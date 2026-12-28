@@ -64,12 +64,13 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-001g.07 · Is expansion explained by the accepted event counts?**
-Run the [matched location replay](experiments/u001/locations.md).
-First preserve the population at every attempt. Then compare
-one-step drift at identical graphs. Keep both answers even if
-they disagree. Follow with a local source and contact test under
-L-021. Check true contact losses separately from all selections.
+**U-003a.04 · Can the inverse rule produce a local net sink?**
+Check the [local source bound](experiments/u003/local.md).
+The [matched comparison](experiments/u001/locations.md) shows that
+merger location strongly affects distance even with a fixed site
+count history. Recheck L-010 and L-011 here. Seek a uniform rate
+observable without detecting rejected events. Preserve the distinction
+between a fresh neighbor average and a persistent clock.
 
 ## What we know
 

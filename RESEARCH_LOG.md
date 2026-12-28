@@ -609,3 +609,15 @@ scale factor and dimension tests failed. Every crossing retained
 cycles. Both cards matched CPU at a million sites. NAS
 `experiments/U-001g.06/`. Test whether identical event counts
 with different contraction locations give the same result.
+
+## 2026-12-28 · U-001g.07 · Separate event count from merger location
+
+**The schedule alone fails.** In [128 matched replays](experiments/u001/locations.md#results)
+every attempt had identical population in both copies. At 65,536,
+the confirmation ratio fell from 3.522 to 1.162 after assigning
+successful mergers to uniform links. At fixed graph the legal
+directions put only 34% as much shortening weight on shortest
+routes as uniform thinning would. Both paired predictions and
+the hub test passed. The late replay factor was consistent with
+one. NAS `experiments/U-001g.07/`. Next check local production
+and clock bias under the restricted directions.

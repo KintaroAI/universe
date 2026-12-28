@@ -265,7 +265,9 @@ About 82.5% of accepted events were splits. These means apply to
 the stated finite crossings from one site and the original 127
 markers. Initial separation matters and no radius met all the
 criteria for dimension three. L-021 rules out universal positive
-drift even at the marker count.
+drift even at the marker count. [Matched replays](experiments/u001/locations.md#results)
+gave very different distances when the count stayed identical
+at every step and accepted mergers were placed uniformly.
 
 ## Mechanisms ruled out under stated assumptions
 
