@@ -64,19 +64,16 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-001g.04 · Can a fair proposal expand old distances?**
-Run the [three matched arms](experiments/u001/fair.md). The
-[inverse bound](experiments/u001/bias.md) guarantees conditional
-site growth above the pair boundary under rejection, with no
-result yet for distance. If count and distance diverge, isolate
-the signed distance drift. If both grow, repeat the geometry and
-contact tests with the new acceptance probabilities.
+**U-001g.05 · Does the independent cohort repeat the fair result?**
+Run the [frozen replication](experiments/u001/fair.md) on IDs
+128–255. Keep the original decision separate. If confirmed, test
+growth on a million sites, isolate the selection of merger locations
+at a matched birth schedule, and retest contact clocks. If growth
+fails, partition the drift by shortest-path multiplicity.
 
-Before interpreting results, run `python3 tools/verify.py --without accepted`.
-[V-001](verification/pilot.md) checked the merger criterion and growth
-bound in Lean. Keep proposal counts, accepted updates and rejections
-separate. The [pilot review](docs/iterations.md#next-run-after-the-pilot)
-sets the recommended order of work without changing the frozen cohort.
+Before changing assumptions, run `python3 tools/verify.py --without accepted`.
+[V-002](verification/population.md) bounds the population under
+ideal proposals. It makes no prediction about graph distances.
 
 ## What we know
 
@@ -119,6 +116,11 @@ Even longer echo windows failed the ruler test. L-018 classifies
 exact inverse moves. Some legal choices get stuck before one
 site. L-019 proves positive count drift for fair proposals above
 two sites when invalid mergers are rejected without a redraw.
+
+L-020 covers every return to one or two sites. The unstopped
+population from one site grows in expectation by at least
+one site per six attempts on average. Under the ideal draws a
+missed 65,536 crossing by 524,288 attempts warrants a code audit.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

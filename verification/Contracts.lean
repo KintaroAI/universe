@@ -39,3 +39,18 @@ example : prism.Connected ∧ prism.sites.length = 6 ∧
 
 example : pair.Connected ∧ pair.sites.length = 2 ∧ gain (1/2) pair.fraction = 0 :=
   pair_exception
+
+example {t : Nat} (s : Population.Run 1 t) :
+    1 + (t : Rat)/6 ≤ s.mean (fun k => k) := Population.mean_bound s
+
+example {t : Nat} (s : Population.Run 1 t) (h : Nat) :
+    ((63/64:Rat)^3)^h * s.mean (fun k => if k < h then 1 else 0) ≤ (143/144:Rat)^t :=
+  Population.lower_tail s h
+
+example {h : Nat} (s : Population.Run 1 (8*h)) :
+    s.mean (fun k => if k < h then 1 else 0) ≤ (118/119:Rat)^h :=
+  Population.eight_per_site s
+
+example (s : Population.Run 1 524288) :
+    s.mean (fun k => if k < 65536 then 1 else 0) ≤ (1/10:Rat)^240 :=
+  Population.budget_bound s

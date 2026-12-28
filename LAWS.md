@@ -196,6 +196,20 @@ the expected gain is **at least one sixth of a site per attempt**.
 The [bound and small-size exceptions](experiments/u001/bias.md)
 depend on the scheduler. No distance or dimension conclusion follows.
 
+## L-020 · Population from one site under fair proposals
+
+**Derived and machine checked.** Start on one site. Allow it to
+split and count each empty or rejected merger as one attempt.
+With the [L-019 rule](experiments/u001/bias.md) and ideal fair
+draws, the unstopped population satisfies
+$\mathbb E[N_t]\ge 1+t/6$. For a target $h$ the probability of
+ending below it after $8h$ attempts is at most $(118/119)^h$.
+At $h=65{,}536$ it is at most $10^{-240}$. Missing the target
+implies ending below it. With unrestricted fair contractions,
+arrival instead has probability at most $8/(h-1)$ for $h>1$.
+[Proof and scope](verification/population.md). Counts alone
+imply no motion of old markers.
+
 ## Replicated observations in finite graphs
 
 **L-007 · Dependence on initial separation.** At $2^{20}$ sites under

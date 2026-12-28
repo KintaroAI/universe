@@ -547,3 +547,30 @@ and the CPU and both GPUs produced identical files on IDs 3000
 and 3001. The formal count proof and independent distance audit
 are separate from this numerical decision. No production IDs
 entered the choice of parameters or thresholds.
+
+## 2026-12-28 · V-002 · Growth through returns to the boundary
+
+**Machine checked.** [L-020](verification/population.md) extends
+L-019 to all fixed horizons from the singleton. Subtracting one
+third at every larger size absorbs the zero drift at the pair.
+Lean checked the mean bound and an exact rational tail giving at
+most $10^{-240}$ probability of ending below 65,536 by 524,288
+attempts. A written comparison bounds arrival in the unrestricted
+arm by $8/65{,}535$. No seed or measured size was used to fit
+the bounds. Keep the first-passage and fixed-time questions separate.
+
+## 2026-12-28 · U-001g.04 · Fair proposals expand old distances
+
+**Predictions passed except for the separate dimension target.**
+With [frozen code](experiments/u001/fair.md) `1213422`, every
+inverse and 95% reference run reached 65,536. No unrestricted
+fair run reached 4,096. The two inverse cohorts grew to mean
+distance ratios of 3.515 and 3.464 relative to 127 sites. Both
+averaged a further factor of 1.315 or 1.314 over the last step.
+All retained cycles. No radius passed the dimension screen.
+NAS `experiments/U-001g.04/{0,64}/`.
+
+**Decision.** Preserve the original result. Execute the registered
+U-001g.05 replication separately. Then test whether expansion
+persists at a million sites and identify the effect of choosing
+*which* mergers to accept.

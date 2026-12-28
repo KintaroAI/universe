@@ -125,6 +125,14 @@
       "assumes": ["inverse", "oriented", "uniform", "reject", "fair", "size"], "uses": ["L-018"],
       "scope": "Fraction bound for arbitrary graph sizes, rational gain, sharp prism and pair exception.",
       "proofs": ["Universe.Graph.directions_pos", "Universe.Graph.fraction_bound", "Universe.Graph.drift_bound", "Universe.Graph.fair_gain", "Universe.sharp", "Universe.pair_exception"]
+    },
+    "L-020": {
+      "status": "Formal",
+      "source": "verification/population.md",
+      "assumes": ["single-start"],
+      "uses": ["L-019"],
+      "scope": "Fair inverse mean and terminal tail on finite probability trees. First passage and unrestricted control are written deductions.",
+      "proofs": ["Universe.Population.mean_bound", "Universe.Population.lower_tail", "Universe.Population.eight_per_site", "Universe.Population.budget_bound"]
     }
   }
 }

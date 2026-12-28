@@ -27,6 +27,7 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-017](../experiments/u005/race.md) | Derived | Equal expected readings. The joint law also requires three distinct channels. | uniform, contact, common-stop |
 | [L-018](../experiments/u001/inverse.md) | Formal | Local recovery iff the degree test passes. Singleton action separate. The five-site example is enumerated. | graph, transfer, sharing |
 | [L-019](../experiments/u001/bias.md) | Formal | Fraction bound for arbitrary graph sizes, rational gain, sharp prism and pair exception. | L-018, inverse, oriented, uniform, reject, fair, size |
+| [L-020](../verification/population.md) | Formal | Fair inverse mean and terminal tail on finite probability trees. First passage and unrestricted control are written deductions. | L-019, single-start |
 
 ## Assumptions
 
@@ -62,3 +63,4 @@ Inputs list direct assumptions and earlier results used. They are review depende
 - **L-001** — `Universe.successful_gain`
 - **L-018** — `Universe.Graph.recovery_iff`
 - **L-019** — `Universe.Graph.directions_pos`, `Universe.Graph.fraction_bound`, `Universe.Graph.drift_bound`, `Universe.Graph.fair_gain`, `Universe.sharp`, `Universe.pair_exception`
+- **L-020** — `Universe.Population.mean_bound`, `Universe.Population.lower_tail`, `Universe.Population.eight_per_site`, `Universe.Population.budget_bound`
