@@ -1,6 +1,6 @@
 # Universe 2.0
 
-[Research brief (3-page PDF)](docs/research-objective.pdf) · [Derivations](docs/derivations.md) · [First experiment](experiments/u001/README.md)
+[Current step](AGENTS.md#current-step) · [Research plan](RESEARCH_PLAN.md) · [Laws and limits](LAWS.md) · [Research log](RESEARCH_LOG.md)
 
 ## Research objective
 
@@ -16,6 +16,11 @@ The starting point is Baraban’s [Universe 2.0 Concept](https://kintaroai.com/b
 and the December 2026 discussion in `Universe-2.0-Chat.pdf`. The derivations
 reconstruct the arguments from that discussion and identify which steps
 still need a physical explanation.
+
+Read the [three-page brief](docs/research-objective.pdf) for the original
+proposal and pilot or the [derivations](docs/derivations.md) for the
+hourglass, gravity and clock arguments. Contributors can pick up the
+next experiment from [AGENTS.md](AGENTS.md).
 
 ## Starting principles
 
@@ -79,7 +84,7 @@ its own quantitative tests. For example, random splitting and merging alone
 would give us fluctuations. We would still need to explain interference and
 the probabilities of detector outcomes.
 
-## First experiment
+## What we have learned
 
 In the [U-001 pilot](experiments/u001/README.md) at 60% split probability,
 both graphs grew from 63 to about 75 nodes on average. Across identical
@@ -88,9 +93,16 @@ markers by **30%**. Inserting a node between neighbors increased it by
 **19%**. The tree model explains why connectivity matters. Whether three
 dimensions can emerge remains open.
 
-Reproduce the experiment with Python 3.8 or newer using only the
-standard library.
+A [second test](experiments/u001/rewrites.md) explains why adding loops
+alone cannot solve the problem. A new node can share a neighbor with its
+parent and form a triangle while **every old separation stays fixed**.
+Transferring a link to the new node can increase an old distance. We proved
+the one-event bounds and verified them on all 771 connected labeled
+graphs with two through five vertices.
+
+Reproduce both checks with Python 3.8 or newer using only the standard library.
 
 ```sh
 python3 experiments/u001/geometry.py
+python3 experiments/u001/check_rewrites.py
 ```

@@ -1,0 +1,56 @@
+# Laws, evidence and limits
+
+[Objective](README.md) · [Research plan](RESEARCH_PLAN.md) · [Research log](RESEARCH_LOG.md)
+
+**So far we have proved properties of graph models. No physical law has
+yet been recovered from the microscopic rules.** A proof about a graph
+can rule out a mechanism even while the relation to physical space is open.
+
+## Exact results in the model
+
+Let $N$ count vertices, $m$ count links, $d$ be the shortest-path distance
+between two marked vertices and $p$ be the probability of a split in a
+successful event. Links have unit length. Markers stay with the original
+vertex on a split and follow the surviving vertex on a merge. Two markers
+can coincide. These assumptions matter.
+
+| ID | Statement | Domain and evidence |
+| --- | --- | --- |
+| L-001 | $\mathbb E[\Delta N]=2p-1$. | One split adds one vertex and one contraction removes one. Both events must be available. This is per event, with no physical clock. [Derivation](docs/derivations.md#does-producing-more-space-make-two-points-recede) |
+| L-002 | Leaf attachment gives $\mathbb E[\Delta d]=-(1-p)d/m$. Uniform link insertion gives $(2p-1)d/m$. | Conditional on the current tree and marker pair. Both use uniform link contraction. [Path argument and pilot](experiments/u001/README.md#why-the-sign-changes) |
+| L-003 | For insertion and contraction, the expected final distance divided by starting distance equals $m_f/m_i$ given the event sequence. | A tree, distinct initial markers, a fixed feasible schedule and uniform link choice at each event. Multiply the successive factors $(m\pm1)/m$. [Test](experiments/u001/README.md#results) |
+| L-004 | A split adds $s$ independent cycles. A merge removes $k$. | Connected simple graphs with the [specified rewrites](experiments/u001/rewrites.md#protocol). Here $s$ counts shared neighbors and $k$ counts common neighbors of the two merging vertices. [Proof](experiments/u001/rewrites.md#proof-for-arbitrary-sizes) |
+| L-005 | A split changes old distances by 0 or +1 hop. A merge changes them by 0 or −1. A split increases at least one old distance exactly when it transfers at least one neighbor exclusively to the new child. | Same rewrites as L-004. The existence claim considers **all** vertices just before the event. A sparse set of surviving observers may miss the change. [Proof and enumeration](experiments/u001/rewrites.md#result) |
+
+## Mechanisms ruled out under stated assumptions
+
+- **Growth alone guarantees expansion.** A leaf-only split preserves all
+  old distances. Adding contractions can shorten them. See L-002.
+- **Creating loops is enough.** Sharing a neighbor while retaining every
+  old link can add a cycle without increasing any old distance. See L-004
+  and L-005.
+- **A steady constant-volume spherical sink alone generates inverse-square
+  acceleration.** A comoving tracer in three Euclidean dimensions instead
+  has $a_r\propto-r^{-5}$. This is a [conditional continuum calculation](docs/derivations.md#two-different-meanings-of-constant-flow).
+  It leaves open other flow laws and how formations move.
+
+## What still needs explaining
+
+| Target | What we have | Evidence still needed |
+| --- | --- | --- |
+| Three-dimensional expansion | A distance can grow on a tree. | A widening range of three-dimensional scaling, directional checks and common fractional growth across separations. |
+| Matter, inertia and gravity | [Conditional flow profiles](docs/derivations.md#working-backward-from-gravity) obtained by working backward from Newtonian gravity. | Persistent formations, direct probes, separate flux and inertia measurements, and blind predictions across masses. |
+| Time dilation | A [velocity variance identity](docs/derivations.md#a-clock-needs-a-physical-process) if microscopic speed is fixed. | Different internal clocks must give consistent ratios with a separately measured propagation speed. |
+| Mass and energy | A [photon comparison](docs/derivations.md#a-direction-distribution-can-carry-invariant-mass) assumes relativistic kinematics. | Identify conserved quantities independently, then predict energy and momentum of moving patterns. |
+| Other interactions and new phenomena | Open questions in the [plan](RESEARCH_PLAN.md). | Distinct, falsifiable predictions and independent tests. |
+
+## Recording a new relation
+
+Give a relation a stable ID, its formula or operational statement, domain,
+assumptions, any known counterexamples or limiting cases, and links to
+the relevant runs. Use **candidate** for an unexplained observation,
+**replicated** for an independent test of a frozen prediction, and
+**derived in the model** for a mathematical argument. Record any
+**physical comparison** separately with observations, uncertainty and
+competing explanations. These are different kinds of evidence. If a
+claim fails, keep its ID and link the correction or narrower domain.

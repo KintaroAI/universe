@@ -1,6 +1,6 @@
 # U-001 · Can a growing graph expand?
 
-[Research objective](../../README.md) · [Derivations](../../docs/derivations.md) · [Simulation](geometry.py)
+[Research plan](../../RESEARCH_PLAN.md) · [Tree simulation](geometry.py) · [Single-event proof](rewrites.md) · [Current step](../../AGENTS.md#current-step)
 
 **The choice of connections changes even the sign of the result.** With a
 60% split probability, both rules grew the graph from 63 to about 75 nodes
@@ -90,8 +90,9 @@ expectation. A uniform three-dimensional expansion at fixed volume per
 quantum would instead give a characteristic length proportional to $N^{1/3}$.
 A growing mean distance is only a first check.
 
-Next, test a local split that lets the two new neighbors share another
-neighbor, so loops can form. Compare multiple seed graphs and sizes.
+The [follow-up test](rewrites.md) showed how to create a loop and lengthen
+an old distance in a single split. Testing sustained expansion requires
+multiple seed graphs and sizes.
 Measure the number $B(r)$ of nodes within $r$ hops of a typical node and
 estimate $d_{\rm eff}=d\log B/d\log r$ away from the single-link and
 finite-size limits. Look for a stable range near three that widens with

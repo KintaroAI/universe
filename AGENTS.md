@@ -1,0 +1,95 @@
+# Working on Universe 2.0
+
+**Objective.** Find the smallest set of local rules from which an observer
+inside the model could recover known physics and discover testable new
+relations. The proposed constituents are quanta of space. They can split,
+neighboring quanta can merge, and local arrangements may change the rates.
+Try uniform rates first. Treat the graph, ordering of events, distance
+measure, clock and volume convention as explicit choices.
+
+We want one set of rules to explain geometry, persistent matter, gravity,
+inertia, time, energy, light, quantum behavior and other interactions.
+The aim is to explain why a relation holds, predict where it fails and
+distinguish a property of the simulator from a physical observation.
+
+## Current step
+
+**U-001c.01 · Validate the dimension measurement.** This section is the
+single place to set the active attempt. Read the [protocol and decision
+criteria](RESEARCH_PLAN.md#u-001c-validate-a-dimension-measurement) and the
+latest [log entry](RESEARCH_LOG.md) before starting.
+
+Implement a graph-distance estimator under `experiments/u001/`. Test it on
+periodic grids of known dimensions and a saturated graph. Save measured
+counts, slopes, command and verdict. If the controls pass, the next step
+is U-001d, a matched comparison of four split rules. If they fail, isolate
+the reason and log a revised calibration attempt. The current controls
+measure the instrument only.
+
+## What we know
+
+Read [LAWS.md](LAWS.md) for the exact domains and evidence. At present
+L-001 through L-003 describe node counts and expected distances on trees.
+The tree pilot showed that growing a graph can bring original markers
+closer together. L-004 and L-005 show that sharing neighbors creates
+cycles and transferring a connection can increase a distance. Loops
+alone cannot guarantee expansion.
+
+We have yet to establish three-dimensional space or recover a physical
+law from the rules. The [hourglass and clock calculations](docs/derivations.md)
+start from extra assumptions. The gravity profile, a value of the speed
+of light and relativistic clock rates belong in comparisons. Keep them out
+of the dynamics and out of definitions of measured quantities.
+
+## How to work on a step
+
+1. Read the [objective](README.md), [plan](RESEARCH_PLAN.md), relevant
+   experiment notes and [history](RESEARCH_LOG.md). The original
+   [article](https://kintaroai.com/blog/2026/02/06/universe-2.0-concept/)
+   motivates the hypotheses. The repository contains the adapted transcript
+   notes, so the original PDF is optional.
+2. Scope the task to one question. Give the attempt a unique ID. Before
+   running, record assumptions changed, controls, seed ranges, observable,
+   predicted outcome, failure condition and reserved tests. For an unplanned
+   observation, label the original run exploratory and test a fresh prediction.
+3. Prefer a small exact test or counterexample first. Keep update rules
+   separate from measurement and benchmark code. Compare with the simplest
+   surviving alternative. Preserve failed cases, uncertainty and limits.
+4. Put runnable code, a reproduction command and compact evidence in the
+   experiment directory. Append an entry to [RESEARCH_LOG.md](RESEARCH_LOG.md)
+   for every decision, including null results, invalid runs and failures.
+   Update [LAWS.md](LAWS.md) and this summary when evidence changes.
+5. Set **Current step** above to the next unresolved test, including the
+   attempt ID, protocol link, decision and fallback. Keep historical entries
+   intact. Commit the evidence and handoff together. Check links, run the
+   relevant checks and review the diff before pushing.
+
+For delegated work, follow the assigned question and file scope. Report
+the command, evidence, uncertainties and proposed next decision to the
+lead. The lead integrates shared log, law and current-step updates and
+pushes to `origin/master` unless that work is explicitly delegated. Preserve
+other contributors’ edits. Normal pushes are authorized for this project.
+
+## Running experiments
+
+From the repository root, the baseline checks use Python 3.8+ and its
+standard library. Compare the first output with the [pilot table](experiments/u001/README.md#results).
+The second should cover 771 graphs, 73,134 splits and 4,294 merges.
+
+~~~sh
+python3 experiments/u001/geometry.py
+python3 experiments/u001/check_rewrites.py
+~~~
+
+The owner permits writing code, installing libraries and using both GPUs
+when useful. Keep dependencies isolated, for example in `.venv/`, and record
+versions and reproduction steps. Check the hardware on the host you use.
+
+- This machine has an RTX 3090 and RTX 4090 with about 24 GiB each.
+  `nvidia-smi -L` lists the devices. CUDA enumerated them in the opposite
+  order during setup. Select by GPU UUID through `CUDA_VISIBLE_DEVICES`
+  when targeting a particular card, and record the model in the run log.
+- Compare accelerated code against a small CPU reference. For large sweeps
+  split independent trial IDs across cards, keep seeds independent of device
+  order and aggregate by trial ID. Record precision and backend. Check that
+  parallel scheduling or rounding does not change the conclusion.

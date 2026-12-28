@@ -1,5 +1,7 @@
 # Research log
 
+[Current step](AGENTS.md#current-step) · [Research plan](RESEARCH_PLAN.md) · [Laws and limits](LAWS.md)
+
 Each entry records a decision, including failures and inconclusive runs.
 Entries below are in chronological order. Append corrections with a link to
 the original entry so a later reader can reconstruct what changed.
@@ -53,8 +55,9 @@ predicted changes in cycle count and distances for a single event.
 The [protocol](experiments/u001/rewrites.md#protocol) was committed in
 `ecc0848` before enumeration.
 
-**Reproduce.** Run `python3 experiments/u001/check_rewrites.py` with
-Python 3.12.3 on CPU. No sampling or parameters were fitted. The
+**Reproduce.** Run `python3 experiments/u001/check_rewrites.py` at
+revision `52fd09d` with Python 3.12.3 on CPU. The enumeration uses
+no random samples or fitted parameters. The
 [enumeration and proof](experiments/u001/rewrites.md#result) cover
 different scopes. The code checked 73,134 splits and 4,294 contractions on
 all 771 connected labeled graphs of sizes 2–5 without a counterexample.
