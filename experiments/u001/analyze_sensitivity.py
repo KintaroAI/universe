@@ -16,7 +16,7 @@ def review(folder, first):
     data = {}
     for arm in arms:
         path = folder / arm
-        with (path / "report.txt").open("w") as log:
+        with (path / "report.txt").open("w") as log, redirect_stdout(log):
             analyze(path, first, 32)
         data[arm] = read(path / "trials.csv")
     for shape, p, i in product(("path", "tree"), (80, 95), range(first, first+32)):
