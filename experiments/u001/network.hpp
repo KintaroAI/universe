@@ -141,15 +141,24 @@ public:
     int edges() const { return int(links.size()); }
     int degree(int v) const { return int(adj[v].size()); }
 
-    Event update(Rule rule, bool split, Random &sites) {
-        int i = sites.draw(edges());
-        int v = links[i].a, x = links[i].b, y = -1;
+    Event update(Rule rule, bool split, Random &sites, bool uniform_parent = false) {
+        int i, v, x, y = -1;
+        if (split && uniform_parent) {
+            // Rejection on birth IDs is uniform on the surviving sites.
+            do { v = sites.draw(int(parent.size())); } while (parent[v] != v);
+            i = adj[v][sites.draw(degree(v))];
+            x = links[i].other(v);
+        } else {
+            i = sites.draw(edges());
+            v = links[i].a;
+            x = links[i].b;
+            if (split && sites.draw(2)) std::swap(v, x);
+        }
         if (!split) {
             // Either naming gives the same quotient graph and marker map.
             if (degree(v) < degree(x)) std::swap(v, x);
             contract(v, x);
         } else {
-            if (sites.draw(2)) std::swap(v, x);
             ++splits;
             int w = birth();
             if (rule == Transfer || rule == Both) erase(i);
@@ -165,7 +174,7 @@ public:
         return {split, v, x, y};
     }
 
-    Snapshot snapshot(int marked) const {
+    Snapshot snapshot(int marked, const std::vector<int> &locations = {}) const {
         Snapshot s;
         std::vector<int> index(parent.size(), -1);
         int id = 0;
@@ -180,7 +189,7 @@ public:
         }
         s.offsets.push_back(int(s.neighbors.size()));
         for (int m = 0; m < marked; ++m) {
-            int v = m;
+            int v = locations.empty() ? m : locations.at(m);
             while (parent[v] != v) v = parent[v];
             s.markers.push_back(index[v]);
         }

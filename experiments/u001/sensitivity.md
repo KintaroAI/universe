@@ -45,3 +45,35 @@ A reproducible expanding control can be tested from one quantum even
 if the dimension screen fails. If changing a convention removes a
 discrepancy, first check which measurements improved or worsened on
 the other tests.
+
+## Reproduction
+
+Use [the same environment](scale.md#reproduction). A new optional
+argument to [scale.cu](scale.cu) selects an intervention. For parent
+sampling, rejection of retired birth IDs gives a uniform live site.
+Periodic runs draw the initial phase from the event stream. Inheritance
+adds an independent stream with channel 9. Each split consumes one coin
+even if no marker is present. The experiment still samples all original
+pairs, including coincident pairs.
+
+~~~bash
+set -euo pipefail
+mountpoint -q /data
+src=experiments/u001
+out=/data/universe/experiments/U-001e.03
+bin=$(mktemp -d)
+nvcc -std=c++17 -O3 -arch=sm_86 -ccbin g++-12 -Xcompiler=-fopenmp,-Wall,-Wextra \
+    "$src/scale.cu" -o "$bin/scale"
+bash "$src/run_sensitivity.sh" "$bin/scale" "$out/development" 192
+python3 "$src/analyze_sensitivity.py" "$out/development" 192
+bash "$src/run_sensitivity.sh" "$bin/scale" "$out/confirmation" 224
+python3 "$src/analyze_sensitivity.py" "$out/confirmation" 224
+~~~
+
+Before the large runs we repeated the CPU and GPU comparison on ID
+3072 through size 65,536 with each arm. All files agreed byte for
+byte. The unchanged control also reproduced the earlier four control
+filesets. [Reference tests](test_network.cpp) replayed 21,912 events
+using both parent samplers. [Analysis](analyze_sensitivity.py) repeats
+the existing screens within each arm and writes matched differences
+to `contrasts.csv`. Device assignment follows [run_sensitivity.sh](run_sensitivity.sh).
