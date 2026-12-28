@@ -62,12 +62,12 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-002a.01 · Test triangle persistence.** The [one-site 95% graph](experiments/u001/origin.md#results)
-sustained expansion with no qualifying three-dimensional interval.
-Use it as a graph control only. Follow the [triangle protocol](experiments/u002/triangles.md),
-then compare lifetimes, turnover and recovery against matched random
-controls. Keep the [diffusion check](experiments/u001/diffusion.md)
-separate from pattern dynamics.
+**U-002a.02 · Matched pattern survival.** Follow the [frozen design](experiments/u002/support.md)
+on the one-site 95% expanding graph. Match triangles on all three
+degrees, measure lifetime, turnover and recovery after damage. A miss
+on any criterion rules out this particular advantage as evidence
+for a persistent pattern. Follow the failed mechanism, keeping the
+[diffusion check](experiments/u001/diffusion.md) separate.
 
 ## What we know
 
@@ -87,7 +87,8 @@ Changing the parent sampler or marker policy changes measured growth.
 A lone site needs an extra boundary action because it has no edge.
 With that action, the 95% one-site start sustained growth through
 1,048,576 sites. The measured geometry retained a strong dependence
-on any preparation.
+on any preparation. L-009 gives one-step triangle loss probabilities
+and shows how allowing a child to replace its parent changes survival.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

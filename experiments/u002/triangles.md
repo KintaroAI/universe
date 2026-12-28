@@ -47,3 +47,37 @@ test before interpreting lifetimes as evidence for a candidate
 matter pattern. Persisting roles still have ancestry in the original
 sites. This tracker measures replacement of graph vertices. It leaves
 open how much history the pattern retains.
+
+## Proof and enumeration
+
+A fixed marked triangle survives every operation away from its three
+edges. This includes a contraction joining one corner to an external
+site. Its image is still a triangle on three distinct sites. Splitting
+one of the triangle's edges removes a required link and contracting
+one identifies two corners. Both choices of event select each edge
+with the same probability. The conditional failure probability for
+the fixed tracker is therefore exactly $3/m$, independent of $p$.
+
+For the switching tracker, take an oriented triangle edge from corner
+$i$ to another corner. Transferring it moves the link to the child.
+The remaining two corners retain their mutual link, so the child can
+fill the parent's role if and only if the third corner is shared.
+The chance of sharing it is $1/(k_i-1)$. Exactly two orientations
+start at $i$, each with probability $p/(2m)$. Their contributions
+give the predicted switch probability. The three possible switches
+are mutually exclusive. Subtracting their total probability from the
+fixed failure rate proves the second formula.
+
+For example, a single triangle has three degree-two sites. A pure
+split always breaks the fixed triangle and always preserves a
+triangle with one child substitution. A merger destroys both. This
+shows why persistence depends on the definition of identity.
+
+[Exact enumeration](check_triangles.py) agreed on all 1,149 marked
+triangles, including triangles with other routes between their sites.
+Run `python3 experiments/u002/check_triangles.py` from the repository
+root with Python 3.12.3, standard library. The prediction was frozen
+at `ec29b2c`. The NAS transcript is `experiments/U-002a.01/enumeration.txt`.
+These probabilities condition on the graph **before** one event.
+We cannot multiply them along an arbitrarily selected surviving
+history and call the product an unconditional survival probability.

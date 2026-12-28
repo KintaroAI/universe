@@ -52,6 +52,17 @@ of vertices of each fixed degree $k\ge3$ is
 $1440/[k(k+1)(k+2)(k+3)(k+4)]$. The result concerns graph connectivity.
 It does not imply a law of mass or the same exponent under mergers.
 
+## L-009 · How long can an identified triangle last?
+
+For a marked triangle with corner degrees $k_i$, fixed markers lose
+the triangle at the next event with probability $3/m$. If a splitting
+parent can be replaced by its child to preserve the triangle, the
+probability falls to $(3-p\sum_i 1/(k_i-1))/m$. Both use uniform
+oriented edge selection, transfer with sharing, and uniform edge
+contraction. [Proof and enumeration](experiments/u002/triangles.md)
+show why a tracking convention can create the appearance of greater
+stability. This is a conditional one-event hazard.
+
 ## Replicated observations in finite graphs
 
 **L-007 · Dependence on initial separation.** At $2^{20}$ sites under

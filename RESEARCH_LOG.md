@@ -250,3 +250,18 @@ A prepared path still gave much longer probe distances. NAS
 patterns. No three-dimensional gravity or physical clock follows.
 Run the independent [diffusion test](experiments/u001/diffusion.md)
 on frozen graphs to separate transport from ball growth.
+
+## 2026-12-28 · U-002a.01 · Tracking changes triangle lifetime
+
+**Derived in the model.** [L-009](experiments/u002/triangles.md)
+predicts the exact loss probability for fixed and switching roles.
+The prediction at `ec29b2c` matched all 1,149 marked triangles on
+graphs through five vertices. Every triangle has fixed-marker loss
+probability $3/m$ per event. The switching advantage is built into
+the observation rule. It cannot demonstrate a protected structure.
+
+**Decision.** Compare supported and isolated triangles with identical
+degree profiles on naturally grown graphs. [U-002a.02](experiments/u002/support.md)
+scouting found 32 disjoint matched pairs on every 8,192-site graph
+in 64 histories. Freeze the survival, turnover and repair tests
+before measuring later events.
