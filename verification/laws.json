@@ -30,6 +30,9 @@
     "unmarked": "Forget all vertex labels and observer records. Sum probabilities across equally shaped target graphs.",
     "paired-moves": "Use the matched-neighbor or uniform legal-move probabilities, including their respective boundary action.",
     "uncapped": "Do not reject splits at an artificial population ceiling.",
+    "unit-weight": "Each site has at least degree in birth weight and at most its exact inverse count in death weight. Use the stated pair and singleton laws.",
+    "identity": "Credit a split to its parent and charge the whole loss to the removed site.",
+    "two-channels": "The local instrument can identify two unit-weight directed transfer channels before a step. It is silent at one site.",
     "fair": "Propose a split or a contraction with equal probability, independently of the choice of oriented link.",
     "size": "At least three sites for the bound. Two sites have the singleton boundary exception."
   },
@@ -205,6 +208,22 @@
       "assumes": ["single-start", "unmarked", "paired-moves"],
       "uses": ["L-018"],
       "scope": "Detailed balance for unlabelled graph classes. Unbounded path mass prevents normalization."
+    },
+    "L-030": {
+      "status": "Formal",
+      "source": "experiments/u003/lineage.md",
+      "assumes": ["identity", "unit-weight", "two-channels"],
+      "uses": ["L-018"],
+      "scope": "Every vertex at size four or larger has a spare birth direction. The three probability interpretations are written applications.",
+      "proofs": ["Universe.Graph.spare"]
+    },
+    "L-031": {
+      "status": "Formal",
+      "source": "experiments/u003/lineage.md",
+      "assumes": ["uncapped"],
+      "uses": ["L-030"],
+      "scope": "Rational step and arbitrary finite stopped histories with stated channel weights. Infinite limit, harmonic expression and sampler mapping are written.",
+      "proofs": ["Universe.Clock.tick_bound", "Universe.Clock.boundary", "Universe.Clock.stopped"]
     }
   }
 }

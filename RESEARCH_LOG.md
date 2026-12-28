@@ -673,3 +673,29 @@ start. Lean checked the rational cycle obstruction and the
 one-step gain bounds after explicitly reducing the two-direction
 case to equal degrees of three. NAS `experiments/U-001g.08/`.
 Test the spatial price of the two changes before preferring either.
+
+## 2026-12-28 · U-001g.09 · Growth with balanced shape weights
+
+**Both samplers expanded.** [384 million-site histories](experiments/u001/balanced_growth.md#results)
+ended at mean ratios of about 6.1 for original inverse, 7.5
+for matched neighbors and 12.8 for uniform legal moves.
+Matching passed the original late factor tolerance by only
+0.00012 in confirmation. Uniform moves gave 95.17% births
+without a direction coin, an exploratory observation. Their
+transfer-rate coefficient of variation was 0.508. All arms
+failed the dimension and common scale tests. NAS
+`experiments/U-001g.09/`. Preserve all comparisons and check
+whether a single clock convention can cover the three rules.
+
+## 2026-12-28 · U-003a.05 / V-005 · Growth measured in transfer ticks
+
+**The no-sink result survives a different ledger.**
+[L-030 and L-031](experiments/u003/lineage.md) give a mean
+creation floor even when the removed site pays the entire
+cost. At four or more sites each vertex has at least one extra
+birth direction. Lean checked the degree result, potential
+increments and finite stopped histories. The written limit
+bounds expected ticks from a singleton to 1,048,576 by 29.214.
+The local counter for uniform moves must select the sharing
+choice. NAS `experiments/U-003a.05/`. Test the clock's utility
+and noise against raw transfer counts.

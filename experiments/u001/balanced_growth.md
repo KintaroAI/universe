@@ -125,3 +125,88 @@ for first in 576 640; do
   python3 analyze_balanced_growth.py "$w/$first" "$first" 64 20
 done
 ~~~
+
+## Results
+
+**Both balanced rules grew old distances.** All 384 histories
+crossed all six sizes and retained cycles at every large
+crossing. No fitted rate entered either new arm. The uniform
+legal rule produced approximately **95.17% splits** on its own,
+close to the earlier trial setting of 95%. This is an empirical
+fraction of graph changes. It is explained conditionally by
+the number of available choices and has no measured physical
+counterpart.
+
+| First ID | Sampler | Accepted split fraction | Final ratio from 127 | Penultimate factor | Final factor |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 576 | Original | .825009 ± .000038 | 6.043 ± .047 | 1.324 ± .004 | 1.316 ± .003 |
+| 640 | Original | .825101 ± .000044 | 6.075 ± .041 | 1.318 ± .003 | 1.319 ± .003 |
+| 576 | Matched | .933855 ± .000027 | 7.580 ± .051 | 1.358 ± .003 | 1.359 ± .003 |
+| 640 | Matched | .933836 ± .000028 | 7.532 ± .043 | 1.366 ± .003 | 1.362 ± .003 |
+| 576 | Uniform | .951651 ± .000029 | 12.709 ± .061 | 1.488 ± .002 | 1.488 ± .001 |
+| 640 | Uniform | .951701 ± .000027 | 12.786 ± .061 | 1.486 ± .002 | 1.486 ± .001 |
+
+Each cell is a mean and one standard error over 64 graphs.
+Both growth tests passed. The 1.32 prediction for matching
+**barely** passed. Absolute mean error plus three standard
+errors was 0.04849 and 0.04988 against a tolerance of 0.05.
+It would be unsafe to assume precisely the same exponent.
+The 1.32 factor fails clearly for uniform moves. On the final
+uniform graphs of confirmation the mean counts were 15,796,906
+possible complete splits and 801,749 inverse moves. Choosing
+one of these gives conditional birth probability $B/(B+C)$.
+The counts evolve. A fixed coin cannot reproduce this dependence.
+
+### Geometry and clock cost
+
+At 1,048,576 sites in confirmation the following are means
+over all histories. The adjacent and 8–15 columns divide final
+old distances in the bin by initial distances in the same bin.
+Current hops are between 256 uniformly selected live sites.
+
+| Sampler | Adjacent | 8–15 | Current hops | Max degree | Coincident pairs | Link variation of K |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original | 9.41 | 5.44 | 43.62 | 128.3 | .234% | 0 |
+| Matched | 10.89 | 6.85 | 51.71 | 134.5 | .066% | 0 |
+| Uniform | 25.11 | 10.41 | 68.90 | 82.2 | .050% | .508 |
+
+All 128 graphs per arm contributed both bins. Every near-minus-far
+contrast exceeded the three-error margin. In uniform confirmation
+the difference was 14.701 ± .126. Transfer rates varied strongly
+under uniform moves, with coefficients of variation .50690 ±
+.00047 and .50794 ± .00065. Removing the event coin makes the
+choice of a clock more consequential.
+
+**No qualifying radius** in either cohort at any size. At
+radii 4, 8 and 16, the uniform confirmation medians at a million
+sites were 2.705, 3.114 and 3.357, with full interior coverage.
+Only 63.5%, 67.4% and 55.8% were within half a unit of three.
+The matched arm's median at 4 was 2.975 but only 60.7% met
+that tolerance. A rule that grows faster need not have more
+uniform geometry.
+
+### Cost and decision
+
+| First ID | Arm | Model steps | Accepted updates | Shared-neighbor mismatches | Internal redraws |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 576 | Original | 170,354,109 | 103,241,416 | 0 | 0 |
+| 640 | Original | 170,317,987 | 103,212,222 | 0 | 0 |
+| 576 | Matched | 144,450,411 | 77,340,140 | 11,176,509 | 0 |
+| 640 | Matched | 144,450,131 | 77,343,556 | 11,176,913 | 0 |
+| 576 | Uniform | 74,292,812 | 74,292,812 | 0 | 15,185,851 |
+| 640 | Uniform | 74,284,488 | 74,284,488 | 0 | 15,180,462 |
+
+Mismatches are a subset of all rejections. Uniform redraws are
+excluded from model steps. Both batches divided 30 / 34 IDs
+between the RTX 3090 and 4090 and took 143.71 and 144.37 seconds
+before analysis. Program `fbac42c`. Report development and
+confirmation separately.
+
+Keep the original inverse as a control. Matching has a symmetric
+probability measure and a simple local transfer clock. Uniform
+legal choices eliminate the event coin but require counting
+branches to interpret that clock. [Check the local ledger](../u003/lineage.md)
+and the cost of making a comparable clock. The repeated 95.17%
+fraction is exploratory, deserving a separate forecast under
+other preparations. A fitted correction to dimension would
+need an independent motivation.

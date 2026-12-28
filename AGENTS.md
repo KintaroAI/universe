@@ -64,13 +64,15 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-001g.09 · Compare the two balanced samplers to fair inverses.**
-Run the [registered growth test](experiments/u001/balanced_growth.md).
-Keep the extra neighbor test and the uniform complete-move
-sampler separate. Measure expansion, geometry and transfer-clock
-exposure on the same terms. Compare which assumptions each can
-remove before adopting either. Do not transfer a clock, source
-or signal law without a new check on its assumptions.
+**U-005a.13 · Predict three population quadruplings from one graph.**
+Use [the branch clock protocol](experiments/u005/branch_clock.md).
+The [balanced samplers](experiments/u001/balanced_growth.md)
+both expanded through a million sites. Uniform legal moves gave
+about 95.17% births without a split coin, but a simple transfer
+watch saw very different rates on different links. Compare raw
+and normalized clocks, forecast errors and single-watch noise.
+Preserve failures and test the emerging split fraction under
+new preparations before interpreting it as universal.
 
 ## What we know
 
@@ -156,6 +158,14 @@ per matched-neighbor attempt or a third per uniform legal move.
 L-029 gives detailed-balance weights on unmarked shapes for
 both paired measures. Without a size ceiling the weights
 cannot be normalized.
+
+L-030 rules out expected net consumption at four or more
+sites even charging a loss entirely to the erased identity.
+The uniform legal clock must specify the sharing choice.
+
+L-031 bounds expected observable ticks to a population threshold
+via a harmonic sum. The upper bound per quadrupling approaches
+2.773, independent of distances.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

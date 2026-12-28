@@ -37,6 +37,8 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-027](../experiments/u001/balance.md) | Formal | Inconsistency of the four rational balance equations. Transition probabilities and reachability are checked separately by graph enumeration. | L-018, inverse, reject, uniform, oriented, fair, single-start, unmarked |
 | [L-028](../experiments/u001/balance.md) | Formal | Link sums and one-step rational gain bounds above the pair. Boundary correction and fixed-horizon application are written. | L-018, single-start, paired-moves, uncapped |
 | [L-029](../experiments/u001/balance.md) | Derived | Detailed balance for unlabelled graph classes. Unbounded path mass prevents normalization. | L-018, single-start, unmarked, paired-moves |
+| [L-030](../experiments/u003/lineage.md) | Formal | Every vertex at size four or larger has a spare birth direction. The three probability interpretations are written applications. | L-018, identity, unit-weight, two-channels |
+| [L-031](../experiments/u003/lineage.md) | Formal | Rational step and arbitrary finite stopped histories with stated channel weights. Infinite limit, harmonic expression and sampler mapping are written. | L-030, uncapped |
 
 ## Assumptions
 
@@ -70,6 +72,9 @@ Inputs list direct assumptions and earlier results used. They are review depende
 - **unmarked** — Forget all vertex labels and observer records. Sum probabilities across equally shaped target graphs.
 - **paired-moves** — Use the matched-neighbor or uniform legal-move probabilities, including their respective boundary action.
 - **uncapped** — Do not reject splits at an artificial population ceiling.
+- **unit-weight** — Each site has at least degree in birth weight and at most its exact inverse count in death weight. Use the stated pair and singleton laws.
+- **identity** — Credit a split to its parent and charge the whole loss to the removed site.
+- **two-channels** — The local instrument can identify two unit-weight directed transfer channels before a step. It is silent at one site.
 - **fair** — Propose a split or a contraction with equal probability, independently of the choice of oriented link.
 - **size** — At least three sites for the bound. Two sites have the singleton boundary exception.
 
@@ -82,3 +87,5 @@ Inputs list direct assumptions and earlier results used. They are review depende
 - **L-023** — `Universe.Graph.incident_other`, `Universe.Graph.incident_bound`, `Universe.Graph.balance`, `Universe.Graph.local_bounds`, `Universe.local_sharp`
 - **L-027** — `Universe.cycle_obstruction`
 - **L-028** — `Universe.Graph.channels`, `Universe.sampling_gains`
+- **L-030** — `Universe.Graph.spare`
+- **L-031** — `Universe.Clock.tick_bound`, `Universe.Clock.boundary`, `Universe.Clock.stopped`

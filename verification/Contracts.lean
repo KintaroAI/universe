@@ -86,3 +86,17 @@ example (a b c d : Rat) (ha : 0 < a)
     (ab : a*(1/4) = b*(1/4)) (bc : b*(1/4) = c*(5/32))
     (cd : c*(1/32) = d*(1/36)) (da : d*(1/12) = a*(1/8)) : False :=
   cycle_obstruction a b c d ha ab bc cd da
+
+example [DecidableEq V] (conn : g.Connected) (n : 4 ≤ g.sites.length) (w : V) :
+    g.row w + 1 ≤ (g.nbr w).length := g.spare conn n w
+
+example (j : Nat) (b c : Rat) (surplus : ((j+4 : Nat) : Rat) ≤ b-c)
+    (ratio : 3*c ≤ 2*b) : 2 ≤ b*Clock.u (j+4) - c*Clock.u (j+3) :=
+  Clock.tick_bound j b c surplus ratio
+
+example (b c : Rat) (surplus : 2 ≤ b-c) :
+    2*Clock.u 2 - 2*Clock.u 1 = 2 ∧ 2 ≤ b*Clock.u 3 - c*Clock.u 2 :=
+  Clock.boundary b c surplus
+
+example {n : Nat} (s : Clock.History n) : Clock.potential n ≤ s.net :=
+  Clock.stopped s

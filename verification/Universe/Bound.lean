@@ -6,6 +6,19 @@ variable {V : Type} (g : Graph V)
 
 def directions : Nat := (g.sites.map fun w => (g.nbr w).length).sum
 
+theorem degree_pos (conn : g.Connected) (n : 3 ≤ g.sites.length) (w : V) :
+    0 < (g.nbr w).length := by
+  apply Nat.pos_of_ne_zero
+  intro zero
+  have all : ∀ u, u = w := conn (· = w) w rfl (by
+    rintro _ _ rfl hu
+    simp [List.length_eq_zero_iff.mp zero] at hu)
+  have sub : g.sites.Perm [w] :=
+    (List.perm_ext_iff_of_nodup g.unique (by simp)).mpr
+      (fun u => by simp [g.complete, all u])
+  have heq : g.sites.length = 1 := sub.length_eq
+  omega
+
 -- A connected graph with at least three sites has a proposal.
 theorem directions_pos (conn : g.Connected) (n : 3 ≤ g.sites.length) :
     0 < g.directions := by
@@ -13,16 +26,7 @@ theorem directions_pos (conn : g.Connected) (n : 3 ≤ g.sites.length) :
   cases h : g.sites with
   | nil => simp [h] at n
   | cons w ws =>
-    have hw : (g.nbr w).length ≠ 0 := by
-      intro zero
-      have all : ∀ u, u = w := conn (· = w) w rfl (by
-        rintro _ _ rfl hu
-        simp [List.length_eq_zero_iff.mp zero] at hu)
-      have sub : g.sites.Perm [w] :=
-        (List.perm_ext_iff_of_nodup g.unique (by simp)).mpr
-          (fun u => by simp [g.complete, all u])
-      have heq : g.sites.length = 1 := sub.length_eq
-      omega
+    have hw := g.degree_pos conn n w
     rw [List.map_cons, List.sum_cons]
     omega
 
@@ -87,9 +91,10 @@ private theorem sum_perm {a b : List Nat} (p : a.Perm b) : a.sum = b.sum := by
   | swap => simp [Nat.add_left_comm]
   | trans _ _ i j => exact i.trans j
 
-private theorem path_bound (conn : g.Connected) (p : g.TwoLeaves) :
-    3 * g.accepted ≤ 2 * g.directions := by
-  obtain ⟨w,x,y,hw,hx,hy⟩ := p
+omit [DecidableEq V] in
+private theorem path_vertices (conn : g.Connected) {w x y : V}
+    (hw : g.nbr w = [x,y]) (hx : g.nbr x = [w]) (hy : g.nbr y = [w]) :
+    g.sites.Perm [w,x,y] := by
   have separate : [w,x,y].Nodup := by
     apply List.nodup_cons.mpr
     rw [← hw]
@@ -98,8 +103,25 @@ private theorem path_bound (conn : g.Connected) (p : g.TwoLeaves) :
     intro u v hu hv
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hu
     rcases hu with rfl | rfl | rfl <;> simp_all)
-  have perm := (List.perm_ext_iff_of_nodup g.unique separate).mpr
+  exact (List.perm_ext_iff_of_nodup g.unique separate).mpr
     (fun u => ⟨fun _ => all u, fun _ => g.complete u⟩)
+
+-- L-030. Even a ledger charged to the removed identity has a spare
+-- birth direction at every site, except possibly in the small states.
+theorem spare (conn : g.Connected) (n : 4 ≤ g.sites.length) (w : V) :
+    g.row w + 1 ≤ (g.nbr w).length := by
+  have no : ¬g.TwoLeaves := by
+    rintro ⟨a,x,y,ha,hx,hy⟩
+    have eq : g.sites.length = 3 := (g.path_vertices conn ha hx hy).length_eq
+    omega
+  have := g.row_bound no w
+  have pos := g.degree_pos conn (by omega) w
+  omega
+
+private theorem path_bound (conn : g.Connected) (p : g.TwoLeaves) :
+    3 * g.accepted ≤ 2 * g.directions := by
+  obtain ⟨w,x,y,hw,hx,hy⟩ := p
+  have perm := g.path_vertices conn hw hx hy
   unfold accepted directions
   rw [sum_perm (perm.map g.row), sum_perm (perm.map (fun u => (g.nbr u).length))]
   simp [row, eligible, hw, hx, hy]

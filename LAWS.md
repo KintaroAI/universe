@@ -307,6 +307,26 @@ normalize at finite ceilings with outward choices held as
 self transitions. Their masses diverge on the unbounded
 singleton component. They describe shapes without observers.
 
+## L-030 · A source bound in units of observable events
+
+For any site on at least four sites the number of legal
+directions that remove it is at most its degree minus one.
+With births credited to their parents and losses charged in
+full to the removed site, all three inverse samplers give
+$\mathbb E[J_v^{\rm id}]\ge\mathbb E[X]/2$. Here $X$ counts
+a transfer of a nominated contact. For uniform legal moves
+it must also match a nominated sharing choice. The three-site
+path center has zero mean source. [Proof and checks](experiments/u003/lineage.md).
+
+## L-031 · Expected transfer ticks to a population threshold
+
+For the [three instruments](experiments/u003/lineage.md)
+let $u_1=0$, $u_2=u_3=1$ and $3u_n-2u_{n-1}=2/n$ above three.
+Then $F(n)=\sum_{i<n}u_i$ bounds mean ticks to first reach
+$h>n$ by $F(h)-F(n)$. The upper bound per quadrupling tends
+to $2\log4$. It constrains a mean at population crossings.
+Individual waits and marker distances remain unconstrained.
+
 ## Replicated observations in finite graphs
 
 **L-007 · Dependence on initial separation.** At $2^{20}$ sites under
