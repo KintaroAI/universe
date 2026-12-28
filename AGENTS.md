@@ -62,11 +62,13 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-005a.10 · Extend the echo measurement.**
-Use the [longer matched deadlines](experiments/u005/late.md).
-Record late returns and whether completion and ruler accuracy
-recover. If they fail, identify the simplest change to test
-before treating clock or signal counts as physical measurements.
+**U-001g.04 · Can a fair proposal expand old distances?**
+Run the [three matched arms](experiments/u001/fair.md). The
+[inverse bound](experiments/u001/bias.md) guarantees conditional
+site growth above the pair boundary under rejection, with no
+result yet for distance. If count and distance diverge, isolate
+the signed distance drift. If both grow, repeat the geometry and
+contact tests with the new acceptance probabilities.
 
 ## What we know
 
@@ -105,6 +107,10 @@ Sharing helped arrival substantially at the tested exposures.
 A ruler from half the completed echo time failed at all radii.
 L-017 rules out a systematic mean motion effect for a clock
 watching one contact at a time under uniform edge selection.
+Even longer echo windows failed the ruler test. L-018 classifies
+exact inverse moves. Some legal choices get stuck before one
+site. L-019 proves positive count drift for fair proposals above
+two sites when invalid mergers are rejected without a redraw.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

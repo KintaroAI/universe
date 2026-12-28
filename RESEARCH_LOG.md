@@ -471,3 +471,47 @@ confirmation, A minus B was +0.0009 ± 0.0054 overall and
 **Decision.** [Extend the echo window](experiments/u005/late.md)
 to challenge the failed distance calibration before selecting a
 new clock or scheduler.
+
+## 2026-12-28 · U-005a.10 · Do late echoes rescue the ruler?
+
+**More replies, still no calibration.** Extending exposure from
+three to five on [fresh matched graphs](experiments/u005/late.md)
+raised the distinct four-hop confirmation count from 23 to 103
+of 1,024 at 95% and 395 to 937 at 80%. Even the latter estimated
+1.602 ± 0.032 hops for four. All early records replayed exactly.
+Code `61fa240`. NAS `experiments/U-005a.10/`.
+
+**Decision.** Keep the clock and relay results as limits. Test
+whether making the two changes inverses can remove an assumption
+before introducing a different scheduler or more clock mechanisms.
+
+## 2026-12-28 · U-001g.01 · Can every merger undo a split?
+
+**No.** [L-018](experiments/u001/inverse.md) identifies the exact
+local criterion. Only 87,200 out of 436,988 oriented contractions
+could be undone over all connected labeled graphs through six
+sites. The triangle already fails. Code `4c60315`. NAS
+`experiments/U-001g.01/`. Check whether local inverses suffice
+to recover a split-only start.
+
+## 2026-12-28 · U-001g.02 · Does the choice of inverse matter?
+
+**Smallest counterexample.** A [triangle with two leaves](experiments/u001/reduction.md)
+can reduce to one site or get stuck at a four-site star. Of 360
+reachable five-site labeled graphs, 120 have both outcomes.
+Code `5bfe17a`. NAS `experiments/U-001g.02/`. Treat rejected
+mergers as explicit outcomes and measure the induced bias.
+
+## 2026-12-28 · U-001g.03 · Growth from a fair proposal
+
+**Derived.** [L-019](experiments/u001/bias.md) bounds the fraction
+of allowed oriented mergers by two thirds at three or more sites.
+A triangular prism saturates the bound. A fair coin gives at least
+one sixth of a site in expected growth per attempt if rejections
+are retained. Direct enumeration verified the bound through six
+sites. NAS `experiments/U-001g.03/`.
+
+**Decision.** Run [U-001g.04](experiments/u001/fair.md) next.
+Compare growth of site count against growth of old distances,
+retaining unrestricted fair and 95% controls. No extra spatial
+dimension, rate fit or force was supplied.

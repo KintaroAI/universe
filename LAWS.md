@@ -169,6 +169,27 @@ an example where conditioning on realized motion produces an
 apparent difference. This clock cannot supply a systematic
 rate shift in the comparison as specified.
 
+## L-018 · Which contractions undo a split?
+
+For transfer with sharing on three or more sites, a child can be
+absorbed into a neighbor and recreated exactly if it has a single
+exclusive neighbor and either one common neighbor or a leaf as
+the survivor with no common neighbors. At two sites the boundary
+action permits either orientation. [Proof and exhaustive check](experiments/u001/inverse.md).
+Even a graph grown by splits from one site can [get stuck after
+a different valid reduction](experiments/u001/reduction.md).
+The smallest example has five vertices.
+
+## L-019 · Unbiased proposals with a biased acceptance rate
+
+On a connected simple graph with at least three sites, at most
+two thirds of oriented proposals to undo a split satisfy L-018.
+A triangular prism attains the bound. With one uniform oriented
+edge per attempt, a fair coin and no redraw of invalid proposals,
+the expected gain is **at least one sixth of a site per attempt**.
+The [bound and small-size exceptions](experiments/u001/bias.md)
+depend on the scheduler. No distance or dimension conclusion follows.
+
 ## Replicated observations in finite graphs
 
 **L-007 · Dependence on initial separation.** At $2^{20}$ sites under
