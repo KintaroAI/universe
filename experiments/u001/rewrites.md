@@ -52,3 +52,54 @@ finite enumeration alone supports only a bounded observation. If the
 predictions hold, keep sharing without transfer as a negative control and
 test a transfer with sharing against simple insertion in the next dynamics
 experiment.
+
+## Result
+
+All checks passed for the predictions recorded in `ecc0848`. Run
+`python3 experiments/u001/check_rewrites.py` from the repository root
+with Python 3 and the standard library. The [checker](check_rewrites.py)
+enumerates each labeled graph once, each labeled split with its original
+marker on the retained child, and each undirected contraction once.
+
+| Vertices | Connected graphs | Splits | Merges |
+| ---: | ---: | ---: | ---: |
+| 2 | 1 | 6 | 1 |
+| 3 | 4 | 72 | 9 |
+| 4 | 38 | 1,656 | 144 |
+| 5 | 728 | 71,400 | 4,140 |
+| **Total** | **771** | **73,134** | **4,294** |
+
+## Proof for arbitrary sizes
+
+**Cycles.** A split adds one vertex, the link between the children and
+one additional link per shared neighbor. Transfers replace links one for
+one. Thus $\Delta b=(1+s)-1=s$. A merge removes one vertex, the contracted
+link and one duplicate per common neighbor. Thus $\Delta b=-(1+k)+1=-k$.
+
+**Distances.** Contracting an edge projects an old path to a walk of at
+most the same length. Conversely, a shortest path after contraction visits
+the merged vertex at most once. Lift that path back to the original graph.
+Even if the path starts or ends at the merged vertex, at most one extra
+crossing of the contracted edge is needed. If both markers merged, their
+old separation was one. Hence a merge shortens any old distance by at
+most one hop and never lengthens it.
+
+Contracting the link between split children restores the original graph,
+so reversing the argument bounds the distance change under a split by
+zero and one. If no neighbor transfers, all original links remain and
+every old path still exists. All old distances are then unchanged. If a
+neighbor $x$ transfers, the old pair $v,x$ loses its direct link and now
+has the two-hop path $v,w,x$. This proves the criterion.
+
+## Consequence for the next test
+
+A triangle built on a single old link is a counterexample to the idea
+that more cycles imply expansion. A minimal example that permits both
+effects starts with the path $x,v,y$. Transfer $x$ and share $y$. The new
+triangle $v,w,y$ adds a cycle and the distance from $v$ to $x$ doubles.
+
+The strict increase concerns markers on **all pre-event vertices**. At
+later times some vertices have no original marker. Even a transfer can
+then leave the tracked pairs unchanged. These bounds establish neither
+sustained expansion nor an effective dimension. We need measurements
+over many events to answer those questions.

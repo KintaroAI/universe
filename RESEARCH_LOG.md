@@ -45,3 +45,24 @@ distances unchanged. A repeat on the same machine reproduced all six
 **Decision.** Keep both rules as controls. Both preserve trees, and
 neither establishes three-dimensional geometry. Check whether the proposed
 addition of loops is sufficient to separate old markers.
+
+## 2026-12-28 · U-001b.01 · Can a loop separate existing points?
+
+**Ruled out** the sufficiency of loop creation. **Supported** the
+predicted changes in cycle count and distances for a single event.
+The [protocol](experiments/u001/rewrites.md#protocol) was committed in
+`ecc0848` before enumeration.
+
+**Reproduce.** Run `python3 experiments/u001/check_rewrites.py` with
+Python 3.12.3 on CPU. No sampling or parameters were fitted. The
+[enumeration and proof](experiments/u001/rewrites.md#result) cover
+different scopes. The code checked 73,134 splits and 4,294 contractions on
+all 771 connected labeled graphs of sizes 2–5 without a counterexample.
+The path argument extends the claims to arbitrary finite sizes under the
+stated assumptions.
+
+**Decision.** Keep the triangle built on an existing link as a control.
+A local split that transfers one link and shares another can create a loop
+and increase an old distance. Whether it sustains expansion is open.
+Validate the dimension measurement on known graphs before applying it to
+unknown geometries.
