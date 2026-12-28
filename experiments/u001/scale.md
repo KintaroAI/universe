@@ -80,3 +80,34 @@ geometry and observer symmetry separate. Follow with sensitivity to
 marker inheritance, schedule and edge-biased sampling. A finite model
 with reproducible growth can serve as a control for the one-quantum
 test even if the three-dimensional test fails.
+
+## Reproduction
+
+The [host](scale.cu) uses the same C++17 network and random streams
+as the smaller screen. [Measurement](measure.cuh) assigns one CUDA
+block to each breadth-first search. Atomic discovery enqueues each
+site once, with a barrier between layers. Each source row yields the
+distances to all 383 sources, eccentricity and 13 ball counts through
+radius 4,096. Retain the marker matrix, the 256 probe rows (including
+the sum of distances to other probes) and graph statistics. Arithmetic
+on the devices uses 32-bit integers. The host uses 64-bit sums and
+[NumPy](analyze_scale.py) uses double precision for derived quantities.
+
+From the repository root, on Linux with CUDA 12.0.140, GCC 12.4,
+OpenMP, Python 3.12.3 and NumPy 2.4.2. The CPU option runs the same
+experiment against [ordinary breadth-first search](bfs.hpp). The
+GPU code targets compute capability 8.6 and runs on both cards here.
+Use a new output path on reruns. The [script](run_scale.sh) runs even
+and odd IDs separately and pools by ID.
+
+~~~sh
+mountpoint -q /data && bash experiments/u001/run_scale.sh /data/universe/experiments/U-001e.01
+~~~
+
+Before production, [test_measure.cu](test_measure.cu) compared 220,978
+integer values on each device with CPU search on eleven graphs. This
+included repeated markers, a singleton, a path longer than the ball
+range, a star, three periodic grids, all four rewrite variants and
+a 65,536-site case. Three GPU runs per case agreed exactly. Four
+independent trials at ID 3072 through size 65,536 agreed byte for byte
+across CPU, RTX 3090 and RTX 4090.
