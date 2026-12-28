@@ -181,3 +181,19 @@ degrees accompanied contraction as predicted. This is the same dataset
 as U-001e.01. Neither a cause nor physical time has been identified.
 Record [L-007](LAWS.md#replicated-observations-in-finite-graphs) as
 empirical and check sensitivity to the observer definition.
+
+## 2026-12-28 · U-001e.04 · Uniform choices can reinforce high degree
+
+**Derived in the model.** [L-008](experiments/u001/degree.md) gives
+conditional degree and cycle changes for both U-001e.03 samplers.
+All 3,806 marked sites in the small graphs agreed. With no leaves
+and pure splitting, a fixed site's expected degree grows with exponent
+one quarter. The limiting expected fraction at degree three is $4/7$.
+All 120 finite-recurrence checks passed over two cohorts of 256 CPU
+trials each. The code and rare-count caveat were frozen at `dc65f6e`.
+NAS `experiments/U-001e.04/` contains both cohorts.
+
+**Limit.** The star center is a counterexample to reinforcement based
+solely on degree when leaves exist. Merges introduce neighbor-degree
+and triangle terms. Keep the pure-split result as a control while the
+paired sensitivity tests run.

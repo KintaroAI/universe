@@ -81,7 +81,8 @@ four rules. Transfer can lengthen a route only via a link common to all
 shortest paths. Contraction can shorten it via any shortest route.
 At 95% splitting old marker distances grew with cycles up to a million
 sites. The 80% effect reversed at large sizes. A [fitted offset](experiments/u001/offset.md)
-predicts much of the dependence on separation at a fixed size.
+predicts much of the dependence on separation at a fixed size. L-008
+shows how uniform edge sampling reinforces degree under pure splitting.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

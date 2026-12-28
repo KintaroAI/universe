@@ -37,6 +37,21 @@ initial drift rises with separation as $d/(d+1)$. Even a graph growing
 rapidly in vertex count can contract at long distances. This is a
 conditional one-event result. [Proof and exhaustive check](experiments/u001/drift.md)
 
+## L-008 · Degree reinforcement from uniform edge choices
+
+Under transfer with sharing, conditional on a split with uniform oriented
+edge selection, an existing site's degree increases by one with probability
+equal to its number of non-leaf neighbors divided by $2m$. Otherwise
+it stays fixed. A merge depends also on neighbor degrees and triangles.
+See the [general identities and proof](experiments/u001/degree.md).
+
+In a finite connected simple graph with minimum degree two and **only
+splits**, the expected degree of a fixed original site grows proportionally
+to $t^{1/4}$ for large event counts $t$. The limiting expected fraction
+of vertices of each fixed degree $k\ge3$ is
+$1440/[k(k+1)(k+2)(k+3)(k+4)]$. The result concerns graph connectivity.
+It does not imply a law of mass or the same exponent under mergers.
+
 ## Replicated observations in finite graphs
 
 **L-007 · Dependence on initial separation.** At $2^{20}$ sites under
