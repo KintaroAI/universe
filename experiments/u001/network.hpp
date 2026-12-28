@@ -162,6 +162,7 @@ public:
     int degree(int v) const { return int(adj[v].size()); }
     int births() const { return int(parent.size()); }
     bool linked(int v, int w) const { return present.count(key(v,w)) != 0; }
+    int neighbor(int v, int index) const { return links[adj[v].at(index)].other(v); }
     template<class Visit>
     void visit_neighbors(int v, Visit visit) const {
         for (int i : adj[v]) visit(links[i].other(v));

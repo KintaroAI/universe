@@ -109,3 +109,41 @@ A pass would support an approximate relation between two internal
 measurements in a finite graph. It would leave open whether different
 kinds of clocks agree and whether physical observers can exchange
 and synchronize readings.
+
+## Proof of the clock rates
+
+A contact between two distinct adjacent sites disappears precisely
+when its own link is selected. A transfer removes that link, even
+if there is another two-hop route. A merger identifies the two
+sites. Every other event leaves the two sites distinct and adjacent.
+There are $m$ equally likely links, so the tick probability is
+$1/m$. Selecting one particular site as the parent of a split
+requires a split and one of its $k$ outward orientations among $2m$.
+The B rate and the W correction follow directly. They are conditional
+means, without a claim that increments are independent.
+
+[Enumeration](check_contact.py) agreed for all 8,588 oriented
+contacts across 771 small graphs. For validation IDs 3000–3001 at
+both probabilities, CPU inspection checked the actual adjacency
+after every one of the first 4,096 clock events for all 512 observers
+per graph. The full CPU and both GPU runs produced byte-identical
+clock, checkpoint and distance files.
+
+## Reproduction
+
+Run the [driver](run_contact.sh) with an empty output directory.
+The [simulation](contact.cu) uses CUDA 12.0.140, GCC 12.4, OpenMP
+and the same integer searches as U-001e.01. Even IDs used the RTX
+3090 and odd IDs the RTX 4090. The [analysis](analyze_contact.py)
+uses Python 3.12.3 and NumPy 2.4.2. Counts and distances are
+integers. W and the analysis use double precision.
+
+~~~sh
+mountpoint -q /data && bash experiments/u005/run_contact.sh /data/universe/experiments/U-005a.01
+~~~
+
+In the CSVs, reading numbers 0–4 denote half-tick increments.
+Indices 0–255 are the timekeepers, 256–383 are the initially
+lowest-degree comparison group and 384–511 the highest. Error
+columns with suffix 0 summarize all distinct probe pairs. Suffixes
+1–4 indicate the four quartiles in order of increasing separation.
