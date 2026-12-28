@@ -51,6 +51,12 @@ private theorem triple {w x y z : V} (h : g.nbr w = [x,y,z]) :
     g.loopless, xy, xz, yz] at hx hy hz
   grind
 
+theorem three_row (w : V) (d : (g.nbr w).length = 3) : g.row w ≤ 2 := by
+  obtain ⟨x,y,z,h⟩ := listThree d
+  have ne := g.triple h
+  have le : g.row w ≤ (g.nbr w).length := List.countP_le_length
+  omega
+
 -- A center with two leaf neighbors violates the row bound by itself.
 -- Connectedness then forces the entire graph to be the three-site path.
 private def TwoLeaves : Prop :=
@@ -69,8 +75,7 @@ private theorem row_bound (no : ¬g.TwoLeaves) (w : V) :
       exact no ⟨w,x,y,h,both x (by simp [h]),both y (by simp [h])⟩
     omega
   by_cases three : (g.nbr w).length = 3
-  · obtain ⟨x,y,z,h⟩ := listThree three
-    have ne := g.triple h
+  · have := g.three_row w three
     omega
   have zero : g.row w = 0 := List.countP_eq_zero.mpr (by simp [eligible, two, three])
   omega

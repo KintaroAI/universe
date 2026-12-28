@@ -232,6 +232,24 @@ that records contact loss can tick twice as fast as another at
 the same center. L-017 still applies to counting all selections,
 including rejected ones. All formulas are per attempt for $m>0$.
 
+## L-023 · A local production floor and contact-rate ceiling
+
+**Derived with machine-checked bounds.** On at least three sites
+under fair inverse proposals, let $J_v$ credit births to parent
+$v$ and charge half each incident contraction. Let $T_v$ detect
+loss of a **fresh uniform** incident contact. At degree $k>0$,
+
+$$
+\mathbb E[J_v]\ge k/(12m),\qquad
+\mathbb E[T_v]+\tfrac{2}{k}\mathbb E[J_v]=1/m,\qquad
+\mathbb E[T_v]\le 5/(6m).
+$$
+
+Every prospectively selected region has nonnegative expected
+source. The [proof](experiments/u003/local.md) is sharp on a
+prism and fails at the pair boundary. An individual preselected
+contact can be faster than this fresh-neighbor average.
+
 ## Replicated observations in finite graphs
 
 **L-007 · Dependence on initial separation.** At $2^{20}$ sites under

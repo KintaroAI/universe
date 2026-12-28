@@ -30,6 +30,7 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-020](../verification/population.md) | Formal | Fair inverse mean and terminal tail on finite probability trees. First passage and unrestricted control are written deductions. | L-019, single-start |
 | [L-021](../experiments/u001/inverse_drift.md) | Derived | One-step signed drift, mandatory-route inequality and contact disappearance under fair inverse proposals. | L-005, L-018, oriented, uniform, inverse, reject, fair, loss |
 | [L-022](../experiments/u001/fair_scale.md) | Numerical | Finite extrapolation on new million-site cohorts. No claim of an asymptotic exponent or uniform expansion. | single-start, graph, transfer, sharing, oriented, uniform, inverse, reject, fair, inherit, hops, fit |
+| [L-023](../experiments/u003/local.md) | Formal | Incident-direction and rational rate bounds. Event interpretation and regional sum are written arguments. | L-018, size, ledger, uniform, oriented, fair, reject, inverse, loss, fresh |
 
 ## Assumptions
 
@@ -51,6 +52,7 @@ Inputs list direct assumptions and earlier results used. They are review depende
 - **ledger** — Preselect the region. Credit births to the parent and charge half a merger to each old endpoint.
 - **contact** — One link nominated before each event, with one tick on its selection.
 - **loss** — Tick on actual loss or coalescence of a preselected contact. Outside contractions preserve adjacency.
+- **fresh** — Choose an incident link uniformly anew before the next event.
 - **off-path** — Distinct watched contacts start off the marked path. Stop at their first loss.
 - **relay** — A passive bit passes to both selected endpoints and their child, or to the survivor.
 - **common-stop** — Use a common stopping time of finite expected exposure for the mean difference.
@@ -67,3 +69,4 @@ Inputs list direct assumptions and earlier results used. They are review depende
 - **L-018** — `Universe.Graph.recovery_iff`
 - **L-019** — `Universe.Graph.directions_pos`, `Universe.Graph.fraction_bound`, `Universe.Graph.drift_bound`, `Universe.Graph.fair_gain`, `Universe.sharp`, `Universe.pair_exception`
 - **L-020** — `Universe.Population.mean_bound`, `Universe.Population.lower_tail`, `Universe.Population.eight_per_site`, `Universe.Population.budget_bound`
+- **L-023** — `Universe.Graph.incident_other`, `Universe.Graph.incident_bound`, `Universe.Graph.balance`, `Universe.Graph.local_bounds`, `Universe.local_sharp`

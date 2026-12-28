@@ -621,3 +621,15 @@ routes as uniform thinning would. Both paired predictions and
 the hub test passed. The late replay factor was consistent with
 one. NAS `experiments/U-001g.07/`. Next check local production
 and clock bias under the restricted directions.
+
+## 2026-12-28 · U-003a.04 / V-003 · Pointwise source bound
+
+**A negative mean source is impossible here.** [L-023](experiments/u003/local.md)
+bounds valid merger directions incident to **each** site, improving
+the global count argument. Under the half-merger ledger the
+conditional expected source is at least degree divided by $12m$.
+Actual loss of a fresh uniform contact has the complementary rate.
+Lean checked the count and rational bounds and their exceptions.
+Direct event enumeration agreed at all 164,030 marked sites on
+graphs of two through six sites. NAS `experiments/U-003a.04/`.
+Test a clock recording transfer without coalescence next.

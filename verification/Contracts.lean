@@ -54,3 +54,20 @@ example {h : Nat} (s : Population.Run 1 (8*h)) :
 example (s : Population.Run 1 524288) :
     s.mean (fun k => if k < 65536 then 1 else 0) ≤ (1/10:Rat)^240 :=
   Population.budget_bound s
+
+example [DecidableEq V] (n : 3 ≤ g.sites.length) (w : V) (h : (g.nbr w).length ≠ 3) :
+    g.incident w ≤ (g.nbr w).length := g.incident_other n w h
+
+example [DecidableEq V] (n : 3 ≤ g.sites.length) (w : V) :
+    3 * g.incident w ≤ 4 * (g.nbr w).length := g.incident_bound n w
+
+example [DecidableEq V] (w : V) (q : Rat) :
+    g.losses w q + 2 * g.source w q = 4 * ((g.nbr w).length : Rat) * q := g.balance w q
+
+example [DecidableEq V] (n : 3 ≤ g.sites.length) (w : V) (q : Rat) (pos : 0 ≤ q) :
+    ((g.nbr w).length : Rat) * q ≤ 3 * g.source w q ∧
+    2 * ((g.nbr w).length : Rat) * q ≤ g.losses w q ∧
+    3 * g.losses w q ≤ 10 * ((g.nbr w).length : Rat) * q := g.local_bounds n w q pos
+
+example : prism.incident 0 = 4 ∧ (prism.nbr 0).length = 3 ∧
+    pair.incident false = 2 ∧ (pair.nbr false).length = 1 := local_sharp

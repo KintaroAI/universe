@@ -1,4 +1,3 @@
 -- The verification runner audits declarations imported from this module.
-import Universe.Examples
-
+import Universe.Local
 import Universe.Population

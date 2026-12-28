@@ -64,13 +64,13 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-003a.04 · Can the inverse rule produce a local net sink?**
-Check the [local source bound](experiments/u003/local.md).
-The [matched comparison](experiments/u001/locations.md) shows that
-merger location strongly affects distance even with a fixed site
-count history. Recheck L-010 and L-011 here. Seek a uniform rate
-observable without detecting rejected events. Preserve the distinction
-between a fresh neighbor average and a persistent clock.
+**U-005a.11 · Can a contact clock ignore rejected proposals?**
+Run the [three watches at each center](experiments/u005/transfer_clock.md).
+Count transfers separately from coalescences. Check mean differences
+at a shared bounded stop and compare the frozen expansion forecast
+against all four clock readings. A persistent watch has different
+sampling from the fresh-contact bound in L-023. Retest message
+delivery after the clock comparison.
 
 ## What we know
 
@@ -128,6 +128,11 @@ L-022 replicated a late multiplier near 1.32 for old distances
 under fair inverse proposals through 1,048,576 sites. The mean
 growth depended on separation. No radius qualified for dimension
 three.
+
+L-023 shows each preselected region is a net source in conditional
+expectation under fair inverses and symmetric site accounting at
+three or more sites. Faster fresh contact loss means less expected
+production per incident link.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)
