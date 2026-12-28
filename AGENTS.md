@@ -64,15 +64,12 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-005a.13 · Predict three population quadruplings from one graph.**
-Use [the branch clock protocol](experiments/u005/branch_clock.md).
-The [balanced samplers](experiments/u001/balanced_growth.md)
-both expanded through a million sites. Uniform legal moves gave
-about 95.17% births without a split coin, but a simple transfer
-watch saw very different rates on different links. Compare raw
-and normalized clocks, forecast errors and single-watch noise.
-Preserve failures and test the emerging split fraction under
-new preparations before interpreting it as universal.
+**U-001g.10 · Why do so many legal moves split?**
+Follow [the bound check](experiments/u001/branch_bias.md).
+Separate a degree constraint from an empirical probability.
+Use direct enumeration, a sharp example, Lean and full replay
+of the earlier uniform cohorts. Then test the measured 95.17%
+fraction after changing the starting graph.
 
 ## What we know
 
@@ -166,6 +163,11 @@ The uniform legal clock must specify the sharing choice.
 L-031 bounds expected observable ticks to a population threshold
 via a harmonic sum. The upper bound per quadrupling approaches
 2.773, independent of distances.
+
+L-032 predicted mean ticks and old distances over three
+quadruplings with matched neighbors. For uniform legal moves
+fractional credit worked better than counting every transfer.
+More than half the discrete branch watches read zero.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

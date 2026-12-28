@@ -39,6 +39,7 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-029](../experiments/u001/balance.md) | Derived | Detailed balance for unlabelled graph classes. Unbounded path mass prevents normalization. | L-018, single-start, unmarked, paired-moves |
 | [L-030](../experiments/u003/lineage.md) | Formal | Every vertex at size four or larger has a spare birth direction. The three probability interpretations are written applications. | L-018, identity, unit-weight, two-channels |
 | [L-031](../experiments/u003/lineage.md) | Formal | Rational step and arbitrary finite stopped histories with stated channel weights. Infinite limit, harmonic expression and sampler mapping are written. | L-030, uncapped |
+| [L-032](../experiments/u005/branch_clock.md) | Numerical | Finite, graph-level forecasts with 256 simultaneous watches. Single watch accuracy and extrapolation are open. | L-005, L-018, L-030, single-start, paired-moves, transfer-clock, hops, inherit, fit |
 
 ## Assumptions
 

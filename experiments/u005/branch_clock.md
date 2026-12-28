@@ -135,3 +135,91 @@ done
 NAS `experiments/U-005a.13/` contains the [simulator](branch_clock.cu)
 records, per-ID predictions, [analysis](analyze_branch_clock.py)
 and cohort summaries.
+
+## What survived three quadruplings
+
+**Local degree information restored equality of mean readings.**
+At any step, given the graph and the chosen contact, uniform
+moves give the two directions transfer weights $c_v$ and $c_w$.
+Multiplying each by the reciprocal of its own count gives
+$1+1=2$ in expectation for X or exactly in weighted units for W.
+An ordinary transfer cannot depend only on the watched end.
+The instrument must recognize which end acted and its degree.
+The other arms already have weight one in each direction.
+
+For each shortest path, [L-021](../u001/inverse_drift.md)
+counts a lengthening only on unavoidable links. A split from
+$v$ has $f_v$ units per transfer and the fraction that fails
+to bypass the added step is $1-h_v$. A contraction shortens
+the path if its link lies on any shortest route. Summing these
+contributions and dividing by the two tick channels gives $G$
+as a ratio of one-step conditional means for $\Delta D/D$ and
+the tick. This argument allows a different $G$ at each step.
+
+All 384 histories reached the target. These are trial means over
+64 histories per row. X and W use the uniform renewal policy.
+The last column is the fraction of its individual X watches
+with no tick. For original and matched, K, X and W coincide.
+
+| First ID | Sampler | Old ratio from 16,384 | Mean K | Mean X | Mean W | Forecast X | Zero X |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 704 | Original | 2.286 ± .008 | 2.644 | 2.644 | 2.644 | 2.640 | 7.10% |
+| 768 | Original | 2.292 ± .008 | 2.633 | 2.633 | 2.633 | 2.639 | 7.23% |
+| 704 | Matched | 2.511 ± .008 | 2.245 | 2.245 | 2.245 | 2.238 | 10.60% |
+| 768 | Matched | 2.535 ± .009 | 2.244 | 2.244 | 2.244 | 2.238 | 10.49% |
+| 704 | Uniform | 3.282 ± .008 | 2.824 | .584 | .582 | .584 | 55.66% |
+| 768 | Uniform | 3.283 ± .006 | 2.808 | .582 | .581 | .584 | 55.79% |
+
+Uncertainties here and below are one standard error over graphs.
+Across both cohorts and all crossings mean X increments per
+quadrupling were .869–.886, .739–.753 and .190–.200, respectively,
+below the [L-031](../u003/lineage.md) upper bound (at least
+$2\log 4$ at these finite sizes). Individual watches need not
+satisfy the bound. The high-minus-low differences in uniform K
+were .8334 ± .0136 and .8331 ± .0164. They fell to .0063 ± .0078
+and .0045 ± .0081 in X, and −.0001 ± .0039 and .0033 ± .0044
+in W. All policy comparisons passed. The largest absolute
+difference for the other arms was .0173 or less.
+
+### Forecast decisions
+
+Maximum of the preregistered mean-error statistic over the
+three sizes, as a percentage. Tick errors use the observed mean
+X denominator. All other columns concern distance. Each value
+must be below 5%. Median absolute errors for distance also
+stayed below 10% except for uniform K, where they already
+exceeded 200% at the first crossing.
+
+| First ID | Sampler | Ticks | Distance via X | Via W | Via forecast X | Via raw K |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 704 | Original | 2.44 | **5.66** | **5.66** | **5.21** | **5.66** |
+| 768 | Original | 3.99 | **6.30** | **6.30** | **6.01** | **6.30** |
+| 704 | Matched | 3.22 | 2.97 | 2.97 | 2.42 | 2.97 |
+| 768 | Matched | 3.75 | 4.17 | 4.17 | 2.97 | 4.17 |
+| 704 | Uniform | **5.82** | **5.21** | 3.38 | 2.88 | **12,025** |
+| 768 | Uniform | **7.68** | 4.87 | 3.72 | 2.86 | **10,607** |
+
+**The joint X prediction failed.** The original missed on
+distance at the last crossing. Uniform missed the tick criterion
+early and X distance in development. These misses include
+sampling uncertainty. For example the last original mean
+relative error in confirmation was +2.24% ± 1.35%. Keep the
+earlier [shorter forecast](transfer_clock.md) in its original
+domain. Matched passed the full test. For uniform moves,
+using fractional credit W or the population alone in the
+distance forecast passed in both cohorts. Raw K in the same
+formula confuses the unit of time with degree-dependent counts.
+Success of a mean relation leaves the problem of reading one
+noisy clock open. Computing $G$ itself uses the whole graph.
+
+### Cost
+
+Compiled code `cfbfa5a`. The RTX 3090 took 30 IDs and RTX 4090
+34 IDs in each cohort. Batches took 82.44 and 78.99 s before
+analysis. Entries below are model steps / accepted changes.
+Uniform also made 15,200,190 and 15,195,938 internal redraws.
+
+| First ID | Original | Matched | Uniform (all accepted) |
+| --- | ---: | ---: | ---: |
+| 704 | 170,380,246 / 103,256,900 | 144,468,990 / 77,345,272 | 74,285,946 |
+| 768 | 170,351,463 / 103,242,952 | 144,453,709 / 77,339,926 | 74,285,324 |

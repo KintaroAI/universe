@@ -224,6 +224,13 @@
       "uses": ["L-030"],
       "scope": "Rational step and arbitrary finite stopped histories with stated channel weights. Infinite limit, harmonic expression and sampler mapping are written.",
       "proofs": ["Universe.Clock.tick_bound", "Universe.Clock.boundary", "Universe.Clock.stopped"]
+    },
+    "L-032": {
+      "status": "Numerical",
+      "source": "experiments/u005/branch_clock.md",
+      "assumes": ["single-start", "paired-moves", "transfer-clock", "hops", "inherit", "fit"],
+      "uses": ["L-005", "L-018", "L-030"],
+      "scope": "Finite, graph-level forecasts with 256 simultaneous watches. Single watch accuracy and extrapolation are open."
     }
   }
 }

@@ -373,6 +373,14 @@ sites and the initial ratio $G_0=\sum(S-A_U)/D_0$. Replacing
 $G_0$ by the earlier measured 0.32 also passed. This uses
 records across the graph and a finite observation window.
 
+**L-032 · Predicting old distances from a single graph.**
+In two [three-quadrupling tests](experiments/u005/branch_clock.md)
+the matched sampler passed both mean clock and distance
+screens from 16,384 to 1,048,576 sites. Uniform legal moves
+passed the distance test with reciprocal branch credit or
+a population forecast. The discrete clock test failed.
+The original inverse missed the longest distance test.
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Growth alone guarantees expansion.** A leaf-only split preserves all

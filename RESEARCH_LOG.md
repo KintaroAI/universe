@@ -699,3 +699,15 @@ bounds expected ticks from a singleton to 1,048,576 by 29.214.
 The local counter for uniform moves must select the sharing
 choice. NAS `experiments/U-003a.05/`. Test the clock's utility
 and noise against raw transfer counts.
+
+## 2026-12-28 · U-005a.13 · Read the same unit on different links
+
+**One successful joint forecast.** [Matched neighbors](experiments/u005/branch_clock.md#forecast-decisions)
+passed the tick and distance screens over three quadruplings.
+The original failed at the longest distance. For uniform moves
+raw transfer counts differed by .833 on high versus low
+degree links. Weighting by the reciprocal number of choices
+removed the detectable mean difference and passed the distance
+test. Over 55% of individual discrete watches had no ticks
+and the joint forecast failed. NAS `experiments/U-005a.13/`.
+Check why uniform choices favor births so strongly.
