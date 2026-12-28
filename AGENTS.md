@@ -64,16 +64,14 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-001g.05 · Does the independent cohort repeat the fair result?**
-Run the [frozen replication](experiments/u001/fair.md) on IDs
-128–255. Keep the original decision separate. If confirmed, test
-growth on a million sites, isolate the selection of merger locations
-at a matched birth schedule, and retest contact clocks. If growth
-fails, partition the drift by shortest-path multiplicity.
-
-Before changing assumptions, run `python3 tools/verify.py --without accepted`.
-[V-002](verification/population.md) bounds the population under
-ideal proposals. It makes no prediction about graph distances.
+**U-001g.06 · Does fair expansion persist at a million sites?**
+Run the [larger size test](experiments/u001/fair_scale.md).
+[U-001g.04–05](experiments/u001/fair.md) reproduced expansion
+in all four cohorts through 65,536 sites and failed the dimension
+screen. If it survives, change merger locations at the same
+accepted schedule and retest contacts. If it reverses, partition
+the signed contributions from shortest paths. The [population bound](verification/population.md)
+covers the singleton returns and says nothing about distances.
 
 ## What we know
 

@@ -1,12 +1,12 @@
 # U-001g.04 · Do fair proposals expand old distances?
 
-## Next experiment
+## Protocol before production
 
 The [acceptance bound](bias.md) removes the need for a split-biased
 coin to increase site count. The [pilot](README.md) warns that sites
 can multiply as old markers approach one another. Test both effects
-on the same history. This is a proposed experiment. No results have
-been collected yet.
+on the same history. The following protocol preceded the
+[results](#results).
 
 ### Three matched runs
 
@@ -150,3 +150,75 @@ uses ten threads per device and gives the next unclaimed ID to
 the next available worker. Each cohort retains device assignments,
 per-ID durations, all crossings, all final sizes, and full
 `trials.csv`, `stops.csv`, `summary.csv` and `dimension.csv`.
+
+## Results
+
+**A fair proposal grew old distances.** All 256 inverse histories
+and all 256 reference histories crossed every target. In the
+unrestricted fair control all 256 reached 127 and none reached
+4,096 or either larger target. Replication used the same programs
+and new seeds. A cell shows the mean over 64 graphs and one
+standard error. The last column is the mean of **within-graph**
+ratios from 16,384 to 65,536. The earlier columns start at 127.
+
+| IDs | Rule | 4,096 | 16,384 | 65,536 | Last step |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 0–63 | Fair inverse | 2.014 ± .015 | 2.675 ± .021 | 3.515 ± .027 | 1.315 ± .004 |
+| 64–127 | Fair inverse | 1.991 ± .013 | 2.635 ± .018 | 3.464 ± .025 | 1.314 ± .004 |
+| 0–63 | 95% reference | 1.972 ± .014 | 2.553 ± .018 | 3.307 ± .026 | 1.295 ± .004 |
+| 64–127 | 95% reference | 1.951 ± .016 | 2.543 ± .019 | 3.289 ± .029 | 1.293 ± .005 |
+| 128–191 | Fair inverse | 1.997 ± .012 | 2.624 ± .017 | 3.487 ± .024 | 1.329 ± .004 |
+| 192–255 | Fair inverse | 1.989 ± .013 | 2.651 ± .018 | 3.496 ± .024 | 1.319 ± .005 |
+| 128–191 | 95% reference | 1.951 ± .015 | 2.526 ± .023 | 3.280 ± .030 | 1.299 ± .005 |
+| 192–255 | 95% reference | 1.971 ± .017 | 2.548 ± .022 | 3.298 ± .030 | 1.295 ± .004 |
+
+Every individual late ratio exceeded one, with the smallest inverse
+ratio about 1.213. Every measured large crossing retained cycles.
+The trial means of cycle rank at 65,536 lay between 65,513 and
+65,515 across inverse cohorts. Mean maximum degree ranged from 64
+to 71, compared with 107–113 in the reference. Coincident pairs
+made up 0.22–0.24% and 0.19–0.21% respectively. Expansion was
+uneven. Initially adjacent pairs in the inverse arm grew by
+5.24–5.29 on average, pairs starting 8–15 links apart by
+3.09–3.14.
+
+**No qualifying radius** in any arm at any measured size. In the
+first cohort at 65,536 and radius four, the inverse interior median
+was 3.13 but only 58% of the probes were within half a unit of
+three. At radius eight the median was 3.63 and coverage fell to
+86%. A single favorable median does not meet the geometry test.
+
+### Population and runtime
+
+All arms were separately replayed for exactly 16,384 attempts
+without conditioning on arrival. The last three columns give
+minimum, median and maximum final population in the capped control.
+
+| IDs | Fair inverse | Fair unrestricted | 95% reference | Min | Median | Max |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0–63 | 6,453 ± 9 | 99 ± 9 | 14,745 ± 6 | 2 | 541 | 1,967 |
+| 64–127 | 6,442 ± 10 | 105 ± 9 | 14,749 ± 7 | 4 | 431 | 1,464 |
+| 128–191 | 6,458 ± 10 | 108 ± 11 | 14,751 ± 7 | 1 | 470 | 1,544 |
+| 192–255 | 6,462 ± 9 | 104 ± 9 | 14,743 ± 7 | 1 | 488 | 1,804 |
+
+The fixed replays used identical birth counts in both fair arms
+for every ID. The [finite-horizon bounds](../../verification/population.md)
+explain why the arrival contrast is expected. At 65,536, inverse
+growth averaged 0.393–0.395 sites per proposal and 0.649–0.651
+per accepted event. About **82.5% of accepted events were splits**.
+The claim is about an unbiased coin with unequal acceptance rates.
+
+| IDs | Inverse attempts | Accepted births | Accepted mergers | Invalid directions | RTX 3090 / 4090 IDs | Wall seconds |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0–63 | 10,649,953 | 5,324,072 | 1,129,832 | 4,195,819 | 29 / 35 | 7.02 |
+| 64–127 | 10,658,972 | 5,326,150 | 1,131,910 | 4,200,740 | 31 / 33 | 6.23 |
+| 128–191 | 10,643,188 | 5,323,095 | 1,128,855 | 4,191,052 | 32 / 32 | 7.08 |
+| 192–255 | 10,651,749 | 5,323,124 | 1,128,884 | 4,199,564 | 29 / 35 | 6.15 |
+
+The remaining attempts are empty tails. Wall times include all
+three arms and fixed replays, excluding analysis. Full logs under
+NAS `experiments/U-001g.04/{0,64}` and `experiments/U-001g.05/{128,192}`
+include individual nonarrival sizes. The high distance ratio
+despite a lower fraction of accepted splits motivates a control
+with exactly the same schedule and unrestricted merger locations.
+First check the much larger [size test](fair_scale.md).

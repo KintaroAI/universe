@@ -574,3 +574,14 @@ NAS `experiments/U-001g.04/{0,64}/`.
 U-001g.05 replication separately. Then test whether expansion
 persists at a million sites and identify the effect of choosing
 *which* mergers to accept.
+
+## 2026-12-28 · U-001g.05 · Independent replication
+
+**Repeated.** In [128 fresh matched triples](experiments/u001/fair.md#results)
+the inverse rule passed again, with late factors 1.329 and
+1.319 and no individual declines. Both active arms retained
+cycles. The unrestricted fair control again never reached 4,096.
+No radius passed the dimension screen. NAS `experiments/U-001g.05/`.
+Proceed to [U-001g.06](experiments/u001/fair_scale.md) before
+testing whether the observed 82.5% accepted split fraction alone
+can explain the expansion.
