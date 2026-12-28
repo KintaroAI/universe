@@ -307,3 +307,20 @@ during a local birth. All balances closed exactly. NAS
 **Decision.** Check [shell flows over whole histories](experiments/u003/shells.md).
 The candidate object is missing, so report these as transient-site
 measurements only. Do not advance a claim of gravity.
+
+## 2026-12-28 · U-003a.02 · Ball accumulation is a poor production proxy
+
+**Replicated.** [Transient region measurements](experiments/u003/shells.md#result)
+at `c8c2c06` on 4,096 CPU graphs closed every half-site balance.
+The radius-one gain was below half the local source. At radius
+three, 14–18% of confirmation balls shrank despite positive net
+creation. No shell showed a negative mean source. The development
+CSV reader initially lacked its comma delimiter. It stopped before
+analysis, then parsed the same raw data after correction. Results
+and full counts are under `experiments/U-003a.02/`.
+
+**Exploratory.** Despite matching center degrees, supported centers
+saw fewer births net of losses within three hops under uniform
+selection. Starting ball sizes also differed. Use the [pre-event
+link exposure](experiments/u003/exposure.md) on new graphs to test
+the difference.

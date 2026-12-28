@@ -62,12 +62,13 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-003a.02 · Test the local count balance.** [Local slowing](experiments/u002/feedback.md#result)
-increased lifetime without demonstrated self-maintenance. No matter
-candidate yet. Check [sources, crossings and shell counts](experiments/u003/shells.md)
-on transient regions. Separate geometric relabeling from net site loss.
-If the bookkeeping closes, use it to bound consumption mechanisms.
-Keep the [walk measurement](experiments/u001/diffusion.md) independent.
+**U-003a.03 · Diagnose a local production difference.** Every
+[shell balance](experiments/u003/shells.md#result) closed. At three
+hops, supported centers saw less production in the uniform graph.
+Test the [prospective exposure prediction](experiments/u003/exposure.md)
+on fresh graphs. If exposure accounts for it, retain uniform dynamics
+and treat regional event counts as a possible clock confound. There
+is no verified stable body for the gravitational tests.
 
 ## What we know
 
