@@ -53,11 +53,12 @@ def read_trial(folder, geometry):
     assert np.all((dist == 0) == (sites[:, :, None] == sites[:, None, :]))
     start, i, j, bins, center, halves = geometry
     pairs = dist[:, i, j]
-    central = dist[:, center]
     metrics = dict(R=pairs.sum(axis=1)/start.sum(), b=(steps[:, 2]+1)/SIZES-1,
                    coincident=(pairs == 0).mean(axis=1), fallback=steps[:, 4]/steps[:, 3],
-                   degree_max=steps[:, 5], steps=steps[:, 1],
-                   reflection=(central @ halves)/central.sum(axis=1))
+                   degree_max=steps[:, 5], steps=steps[:, 1])
+    if center is not None:
+        central = dist[:, center]
+        metrics["reflection"] = (central @ halves)/central.sum(axis=1)
     for k in range(bins.max()+1):
         selected = bins == k
         metrics[f"bin{1<<k}"] = pairs[:, selected].sum(axis=1) / start[selected].sum()

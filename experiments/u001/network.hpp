@@ -148,6 +148,22 @@ public:
     int edges() const { return int(links.size()); }
     int degree(int v) const { return int(adj[v].size()); }
 
+    // Extra U-001f boundary action. At size one no edge can be sampled.
+    void split_singleton() {
+        assert(live == 1);
+        int v = 0;
+        while (parent[v] != v) v = parent[v];
+        connect(v, birth());
+        ++splits;
+    }
+
+    std::vector<int> live_ids() const {
+        std::vector<int> sites;
+        for (int v = 0; v < int(parent.size()); ++v)
+            if (parent[v] == v) sites.push_back(v);
+        return sites;
+    }
+
     Event update(Rule rule, bool split, Random &sites, bool uniform_parent = false) {
         int i, v, x, y = -1;
         if (split && uniform_parent) {

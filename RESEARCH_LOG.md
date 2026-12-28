@@ -197,3 +197,20 @@ NAS `experiments/U-001e.04/` contains both cohorts.
 solely on degree when leaves exist. Merges introduce neighbor-degree
 and triangle terms. Keep the pure-split result as a control while the
 paired sensitivity tests run.
+
+## 2026-12-28 · U-001f.01 · The isolated boundary
+
+**An extra action is necessary for the edge model.** [First-passage
+test](experiments/u001/beginning.md) at `99966db`. Without a rule
+at one, a singleton stalls and even a pair can collapse. At 80% a
+linked pair has about a one-in-four chance of stalling before 127.
+Allow one site to split into a linked pair and the two starting
+conditions agree in distribution after the initial wait, without
+a fixed deadline. All 131,072 repaired size walks reached 127 within
+512 attempted events. Both cohorts agreed with the exact recurrence
+including the untreated controls. NAS `experiments/U-001f.01/`.
+
+**Decision.** While U-001e.03 finishes, prepare [the graph-level
+test](experiments/u001/origin.md) at matched size. The recurrence
+measures arrival only. It cannot tell us which geometry is supplied
+by a prepared path or tree.
