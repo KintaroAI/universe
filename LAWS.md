@@ -22,6 +22,21 @@ can coincide. These assumptions matter.
 | L-004 | A split adds $s$ independent cycles. A merge removes $k$. | Connected simple graphs with the [specified rewrites](experiments/u001/rewrites.md#protocol). Here $s$ counts shared neighbors and $k$ counts common neighbors of the two merging vertices. [Proof](experiments/u001/rewrites.md#proof-for-arbitrary-sizes) |
 | L-005 | A split changes old distances by 0 or +1 hop. A merge changes them by 0 or −1. A split increases at least one old distance exactly when it transfers at least one neighbor exclusively to the new child. | Same rewrites as L-004. The existence claim considers **all** vertices just before the event. A sparse set of surviving observers may miss the change. [Proof and enumeration](experiments/u001/rewrites.md#result) |
 
+## L-006 · Expected distance change with loops
+
+For the four [uniform edge rules](experiments/u001/dynamics.md) on any
+connected simple graph with distinct markers,
+$m\,\mathbb E[\Delta d]=pS-(1-p)M$. Here $M$ counts all links used by
+at least one shortest path. Only links used by **every** shortest path
+can contribute to $S$. Each contributes one for transfer, zero for leaf
+or share, and the probability that sharing fails to restore the distance
+for the combined rule. Thus $0\le S\le d\le M$.
+
+On a path the combined rule has $S=1$. The threshold for positive
+initial drift rises with separation as $d/(d+1)$. Even a graph growing
+rapidly in vertex count can contract at long distances. This is a
+conditional one-event result. [Proof and exhaustive check](experiments/u001/drift.md)
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Growth alone guarantees expansion.** A leaf-only split preserves all

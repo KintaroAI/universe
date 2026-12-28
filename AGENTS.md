@@ -76,7 +76,9 @@ L-001 through L-003 describe node counts and expected distances on trees.
 The tree pilot showed that growing a graph can bring original markers
 closer together. L-004 and L-005 show that sharing neighbors creates
 cycles and transferring a connection can increase a distance. Loops
-alone cannot guarantee expansion.
+alone cannot guarantee expansion. L-006 gives the exact drift for the
+four rules. Transfer can lengthen a route only via a link common to all
+shortest paths. Contraction can shorten it via any shortest route.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

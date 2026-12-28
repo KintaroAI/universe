@@ -127,3 +127,16 @@ dimension. The known geometry was supplied only by the test fixtures.
 **Decision.** Advance to matched dynamics. Preserve missing slopes and
 their frequency when a graph runs out of range. No claim about physical
 dimension follows from this calibration.
+
+## 2026-12-28 · U-001d.02 · A prediction for the four-rule comparison
+
+**Derived in the model.** [L-006](LAWS.md#l-006--expected-distance-change-with-loops)
+matches the [prediction](experiments/u001/drift.md) frozen at `9d35736`.
+An independent derivation and an exhaustive comparison of 7,521 marked
+pairs on 771 graphs agreed. No new dynamical assumption. Reproduce with
+`python3 experiments/u001/check_drift.py`. Under transfer with sharing
+a long path initially contracts in expectation even at 95% splitting
+when the separation exceeds 19. Branches can reverse this sign.
+
+**Decision.** Finish U-001d.01 with the original thresholds. Check the
+sign at later times separately. The graph changes after every event.
