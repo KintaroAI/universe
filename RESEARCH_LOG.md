@@ -379,3 +379,21 @@ predictions. Code `d668e92`, NAS `experiments/U-005a.02/`.
 **Decision.** Check [clock aggregation and a rate computed directly
 from links](experiments/u005/forecast.md) on the growing graphs with
 loops. Keep the tree result separate from that prediction.
+
+## 2026-12-28 · U-005a.03–04 · Clocks and a forecast from the graph
+
+**Replicated in scope.** Independent [first ticks with a cutoff](experiments/u005/forecast.md#one-observer-versus-many)
+gave a 1.443 multiplier at 95%, versus 1.402 using an ensemble
+clock and 1.375 discarding incomplete records. All order and
+precision tests passed. [L-014](experiments/u005/forecast.md#growth-from-shortest-paths)
+used the graph alone and the chosen split probability. It predicted
+1.403 for the first ensemble interval. Average errors passed at
+both rates for all three intervals. The old fit still won on
+individual 95% errors. No change beat the forecast on the first
+80% interval. Checked all 7,521 small-graph pairs, repeated
+markers and CPU versus both GPUs. Code `7a6b280`, 512 graphs,
+shared NAS `experiments/U-005a.03/`.
+
+**Decision.** [Change the input probability](experiments/u005/switch.md)
+after preparing the graph. Test whether the initial rate can predict
+the response and when the frozen approximation breaks down.

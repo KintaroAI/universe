@@ -102,6 +102,25 @@ and infinite variance. At pure splitting the mean diverges. This is
 a [tree theorem](experiments/u005/first_tick.md), with no assertion
 about those moments in graphs with loops.
 
+## L-014 · Instantaneous expansion per mean contact tick
+
+Sum L-006 over old pairs, keeping later coincidences, and divide
+by L-011 and their total distance $D>0$. For the uniform transfer
+and sharing rule, the ratio of conditional expected increments is
+
+$$
+\frac{\mathbb E[\Delta D\mid G]}{D\,\mathbb E[\Delta C\mid G]}
+= h(G,p)=\frac{p\sum S-(1-p)\sum M}{D}.
+$$
+
+This is a ratio of means. The [finite approximation](experiments/u005/forecast.md#growth-from-shortest-paths)
+$\exp(h\Delta C)$ assumes slow change of the graph statistics.
+It passed a mean error test over single intervals at 80% and 95%
+but missed the direction in 39 of 128 initial confirmation intervals
+at 80%. Even at 95% a fitted constant gave smaller individual errors.
+Changing [how clocks are pooled](experiments/u005/forecast.md#one-observer-versus-many)
+also changed the observed growth.
+
 ## Replicated observations in finite graphs
 
 **L-007 · Dependence on initial separation.** At $2^{20}$ sites under

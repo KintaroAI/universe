@@ -62,12 +62,12 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-005a.03–04 · Clock choice and a graph-derived forecast.**
-The [first-tick law](experiments/u005/first_tick.md) is exact on
-trees. Test [finite clock bias and the predicted rate from shortest paths](experiments/u005/forecast.md)
-in the model with loops. Keep both observation protocols, retain
-unresolved clocks and separate the exact conditional identity from
-the finite-interval approximation.
+**U-005a.05 · Change the split rate after preparing a graph.**
+Test the [frozen intervention protocol](experiments/u005/switch.md)
+on copies of the same graph. Measure the change in growth across
+rates and whether the initial forecast survives two intervals.
+If it fails, compare the measured drift of the rate itself. Then
+test signal delivery with a tree control.
 
 ## What we know
 
@@ -96,7 +96,9 @@ expectation under that accounting. L-011 separates contact loss from
 site-specific split rates. L-012 describes a short, approximate
 expansion relation measured against an ensemble of contact clocks.
 L-013 gives the exact first-tick moment threshold on trees. Rare
-waiting times can dominate single-observer means.
+waiting times can dominate single-observer means. L-014 gives a
+ratio of conditional means from shortest paths. Its one-tick
+forecast worked better for averages than individual histories.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)
