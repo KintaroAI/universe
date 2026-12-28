@@ -37,3 +37,35 @@ equivalence or explain which aspect of the starting neighborhood
 changed exposure. Check cumulative exposures against a full
 recomputation at every step on the small histories before production.
 No fitted coefficient, new dynamics or further radius selection.
+
+## Reproduction
+
+[The exposure calculation](exposure.cpp) sums the pre-event fractions
+in double precision, using the same integer graph engine and seeds
+as [U-003a.02](shells.md). It also retains a fourth layer around the
+radius-three ball. An event just outside the boundary can change
+the degree of a vertex inside. Skipping it would bias exposure.
+The smaller verification histories compared the pre-event degree sum
+and radius-three count to a full search before every draw. They all
+agreed. The extracted [ball search](ball.hpp) also gave identical
+earlier ledger outputs on the small uniform controls.
+
+Run on CPU with GCC 13.3, Python 3.12.3 and NumPy 2.4.2. The
+[report](analyze_exposure.py) subtracts the two regions within each
+graph before computing standard errors.
+
+~~~bash
+set -euo pipefail
+mountpoint -q /data
+out=/data/universe/experiments/U-003a.03
+src=experiments/u003
+bin=$(mktemp -d)
+mkdir -p "$out"
+g++ -std=c++17 -O3 -fopenmp "$src/exposure.cpp" -o "$bin/exposure"
+OMP_NUM_THREADS=8 "$bin/exposure" 3200 3208 check > "$out/check.csv"
+export OMP_NUM_THREADS=28
+"$bin/exposure" 12288 16384 > "$out/development.csv"
+python3 "$src/analyze_exposure.py" "$out/development.csv" 12288
+"$bin/exposure" 16384 20480 > "$out/confirmation.csv"
+python3 "$src/analyze_exposure.py" "$out/confirmation.csv" 16384
+~~~
