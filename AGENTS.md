@@ -19,6 +19,11 @@ distinct. A consumption tick is hypothetical. Measure elapsed time with
 repeatable interactions inside the model and label the denominator of
 every rate. The simulation update counter is a diagnostic.
 
+Use [seeded randomness](docs/foundations.md#4-is-randomness-fundamental)
+where it simplifies a test. Record the generator and seeds. Leave the
+physical origin of randomness open. Introduce extra mechanisms only
+when they change a prediction we can check.
+
 We want one set of rules to explain geometry, persistent matter, gravity,
 inertia, time, energy, light, quantum behavior and other interactions.
 The aim is to explain why a relation holds, predict where it fails and

@@ -126,3 +126,30 @@ This comparison needs no access to $K$. If both clocks change rate by the
 same factor, their ratio alone cannot reveal that factor. To distinguish a
 microscopic tick from a choice of units, look for a prediction that changes
 an observable ratio.
+
+## 4. Is randomness fundamental?
+
+**Open.** Start with simple probabilities when a model needs a choice.
+Use a seeded generator so we can replay a run, then test fresh seeds.
+This modeling choice leaves open whether the underlying physics is
+random or a complete microscopic state would determine its future.
+
+If the distinction matters for a result, compare the stochastic rule
+with a deterministic local rule. Specify which information determines
+the next event, including the selection of its location. Look for a
+prediction that differs, such as correlations between successive events
+even when their overall frequencies agree.
+
+### Branching histories
+
+Splitting a quantum changes one configuration of space. A separate idea
+for U-008 is that a binary measurement could lead to two histories, one
+for each outcome. Specify how an observer acquires a record and how the
+model predicts outcome frequencies before adding this mechanism.
+
+Recombining similar histories would require a further rule. Consider two
+histories in which a detector has reset but a notebook still contains
+different results. Which records survive a merger, and what would a
+second observer read? A proposed connection to the Mandela effect remains
+speculative. It would need an independently testable prediction that
+distinguishes it from shared errors in recall.

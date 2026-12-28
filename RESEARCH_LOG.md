@@ -96,3 +96,10 @@ The tick has no established measurement or synchronization rule. U-003
 and U-005 will [compare consumption and clock cycles](docs/foundations.md#3-what-does-a-clock-measure)
 without assuming a simulation update is a unit of elapsed time. This
 leaves the current geometry calibration unchanged.
+
+## 2026-12-28 · Foundational question 4 · Keep randomness open
+
+**Modeling decision.** Use reproducible random choices when helpful.
+Keep [determinism, branching and possible recombination](docs/foundations.md#4-is-randomness-fundamental)
+open for later tests. No mechanism for branching or merging entire
+histories is assumed in the current graph experiments.

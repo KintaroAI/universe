@@ -196,6 +196,11 @@ paths before attributing a rate change to motion or gravity.
 | U-009 · Other interactions | Search for conserved labels, distinct interaction ranges, bound states and scattering patterns. | One candidate mechanism predicts independent force, spectrum or scattering measurements across several formations. |
 | U-010 · Cosmology | Revisit expansion, redshift, large-scale structure and strong fields with the same rules. | Compare with independent observations using fixed calibrations. Report residuals, failed regimes and alternatives. |
 
+For U-008, begin with the simplest model that predicts the observations.
+Keep [deterministic rules and branching histories](docs/foundations.md#4-is-randomness-fundamental)
+as optional comparisons. Specify what each would predict differently
+before simulating extra histories.
+
 ## Discovery at any step
 
 1. Keep an unexplained residual or invariant with the exact run that
