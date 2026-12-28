@@ -327,6 +327,15 @@ $h>n$ by $F(h)-F(n)$. The upper bound per quadrupling tends
 to $2\log4$. It constrains a mean at population crossings.
 Individual waits and marker distances remain unconstrained.
 
+## L-033 · A split floor from mean degree
+
+For ordinary [complete legal choices](experiments/u001/branch_bias.md)
+on $n\ge3$ sites with $m$ links, $B$ splits and $C$ directed
+inverses satisfy $B+28(2n-m)\ge10C$. Uniform legal choices
+therefore split with probability at least $10/11$ at mean
+degree four or above. A 20-site example attains the bound.
+The numerical fraction near 95.17% needs more information.
+
 ## Replicated observations in finite graphs
 
 **L-007 · Dependence on initial separation.** At $2^{20}$ sites under

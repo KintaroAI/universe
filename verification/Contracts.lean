@@ -100,3 +100,9 @@ example (b c : Rat) (surplus : 2 ≤ b-c) :
 
 example {n : Nat} (s : Clock.History n) : Clock.potential n ≤ s.net :=
   Clock.stopped s
+
+example [DecidableEq V] :
+    10*g.accepted + 14*g.directions ≤ g.births + 56*g.sites.length := g.birth_bound
+
+example [DecidableEq V] (n : 3 ≤ g.sites.length) (dense : 4*g.sites.length ≤ g.directions) :
+    10/11 ≤ (g.births : Rat)/(g.births+g.accepted) := g.split_floor n dense

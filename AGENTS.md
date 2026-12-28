@@ -64,12 +64,12 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-001g.10 · Why do so many legal moves split?**
-Follow [the bound check](experiments/u001/branch_bias.md).
-Separate a degree constraint from an empirical probability.
-Use direct enumeration, a sharp example, Lean and full replay
-of the earlier uniform cohorts. Then test the measured 95.17%
-fraction after changing the starting graph.
+**U-001g.11 · Can growth forget the preparation?**
+Use [the five prepared graphs](experiments/u001/starts.md).
+Check both the realized split fraction and conditional
+probability. Test distance growth and memory separately.
+If the rates agree, isolate the local mechanism. If they
+differ, use the degree and triangle counts to diagnose why.
 
 ## What we know
 
@@ -168,6 +168,10 @@ L-032 predicted mean ticks and old distances over three
 quadruplings with matched neighbors. For uniform legal moves
 fractional credit worked better than counting every transfer.
 More than half the discrete branch watches read zero.
+
+L-033 forces at least 10/11 splits at mean degree four
+under uniform complete choices. A degree and triangle count
+gives the exact next-step probability.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

@@ -60,7 +60,7 @@ struct UniformMoves {
     Network net{Path,1};
     Random events, sites, share;
     Choices choices;
-    int attempts=0, merges=0, redraws=0;
+    int attempts=0, merges=0, redraws=0, undo_fallback=0;
 
     explicit UniformMoves(unsigned id)
         : events{60,id,0}, sites{60,id,4}, share{60,id,8} {
@@ -95,6 +95,7 @@ struct UniformMoves {
             Event e=net.propose(false,true,i,flip,share);
             assert(e.v==v && e.x==x);
             ++merges;
+            if (y==-1 && net.size()>1) ++undo_fallback;
             choices.update(x,0);
             if (y>=0) choices.update(y,net.degree(y));
             if (net.size()==1) choices.update(v,0);

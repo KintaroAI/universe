@@ -231,6 +231,14 @@
       "assumes": ["single-start", "paired-moves", "transfer-clock", "hops", "inherit", "fit"],
       "uses": ["L-005", "L-018", "L-030"],
       "scope": "Finite, graph-level forecasts with 256 simultaneous watches. Single watch accuracy and extrapolation are open."
+    },
+    "L-033": {
+      "status": "Formal",
+      "source": "experiments/u001/branch_bias.md",
+      "assumes": ["size", "graph", "transfer", "sharing", "inverse"],
+      "uses": ["L-018"],
+      "scope": "Ordinary count bound and rational consequence at mean degree at least four. The sharpness example and empirical deficit are checked separately.",
+      "proofs": ["Universe.Graph.birth_bound", "Universe.Graph.split_floor"]
     }
   }
 }

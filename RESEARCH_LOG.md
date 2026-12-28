@@ -711,3 +711,17 @@ removed the detectable mean difference and passed the distance
 test. Over 55% of individual discrete watches had no ticks
 and the joint forecast failed. NAS `experiments/U-005a.13/`.
 Check why uniform choices favor births so strongly.
+
+## 2026-12-28 · U-001g.10 / V-006 · A sharp count bound
+
+**A large part of the birth bias is forced.**
+[At mean degree four](experiments/u001/branch_bias.md)
+uniform legal moves split with probability at least $10/11$.
+A 20-site construction attains equality. Lean checked both
+inequalities. Direct enumeration covered 27,474 graphs.
+The link deficit identity held after 148,577,300 actions.
+The deficit averaged 6.25 links, giving a corrected floor
+just below $10/11$. A measured degree and triangle census
+gave the exact next-step probability at all 768 crossings.
+NAS `experiments/U-001g.10/`. Test the numerical value .9517
+under fresh preparations, without changing the action weights.
