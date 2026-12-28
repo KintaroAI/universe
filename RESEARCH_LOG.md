@@ -79,3 +79,11 @@ share the original volume. Compare measurements during a transition as
 well as at its endpoints. The thread and knot proposals also need rules
 for contact and persistence. This records hypotheses, with no new
 experimental claim. U-001c.01 continues under its existing protocol.
+
+## 2026-12-28 · Foundational question 2 · Start simple and work back to one quantum
+
+**Research decision.** A single quantum is the long-term starting point
+to test. First use prepared graphs to establish what to expect. U-001f
+will test whether the rules can generate those conditions from scratch.
+An unsuccessful start limits the origin claim and leaves other experiments
+available. U-001c.01 remains active.

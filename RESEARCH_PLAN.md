@@ -152,6 +152,22 @@ pairs at different separations. Report dimension and expansion separately.
 Proceed with any viable geometry as a named model. Reserve claims about
 acceleration in physical time until internal clocks exist.
 
+### U-001f Test whether one quantum can generate the starting conditions
+
+Use the [starting conditions strategy](docs/foundations.md#2-how-much-must-exist-at-the-beginning)
+as a follow-up to any promising model. Reduce the initial graph to a
+linked pair and then a single vertex. The U-001d sampler chooses an edge,
+so it cannot act on an isolated vertex. Document how an isolated quantum
+can split, including when a merger brings the graph back to one vertex.
+Count any extra rule as an assumption.
+
+Record how often each start reaches a chosen size within a fixed event
+budget, including stalled runs. At that size, place markers by the same
+procedure and compare subsequent growth, cycles and dimension without
+retuning. If only a prepared start works, report which structure it
+supplied and continue testing what the model can sustain. Keep the
+origin question open.
+
 ## From geometry to physical laws
 
 These stages retain the experiment IDs from the original discussion.

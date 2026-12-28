@@ -65,3 +65,20 @@ during a trial. That would change the assumptions of a
 The point model also leaves open local or nonlocal relations and a whole
 history specified at once, as in a block universe. The order in which
 software evaluates the model does not settle those questions.
+
+## 2. How much must exist at the beginning?
+
+**Aim to start with one quantum.** Explore simpler, prepared starting
+conditions first so we know what behavior to look for. A model might
+sustain a structure once supplied and still be unable to produce it.
+Test those abilities separately.
+
+For example, use a regular grid to check the dimension measurement.
+Then start with paths and branched trees to see what geometry the rules
+can generate. Once there is a reproducible result, remove the initial
+structure in stages, down to a linked pair and finally one quantum.
+Compare at the same system size with the same rules and parameters.
+
+If the single quantum gets stuck, record the first unavailable operation.
+Keep investigating the simplest working start and use it to identify
+what the one-quantum model would have to generate on its own.

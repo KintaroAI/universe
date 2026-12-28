@@ -10,6 +10,9 @@ measure, clock and volume convention as explicit choices.
 The [foundational questions](docs/foundations.md) keep the nature of a
 quantum open. Count vertices for the current graph tests. Keep physical
 volume, signal distance and thread connectivity separate until measured.
+Use simple prepared starting conditions first. Record what they supply
+and later [test whether one quantum can generate it](RESEARCH_PLAN.md#u-001f-test-whether-one-quantum-can-generate-the-starting-conditions).
+If that start stalls, log why and continue from the simplest working case.
 
 We want one set of rules to explain geometry, persistent matter, gravity,
 inertia, time, energy, light, quantum behavior and other interactions.
