@@ -70,3 +70,84 @@ should receive the bit.
   0 for path and 1 for tree, channels 0 for events and 4 for sites.
   For the frozen case use percent 0. A finite delivery deficit in
   a graph with loops will need a separate test and proof.
+
+## Tree result and proof
+
+**A signal can fail forever even on a connected tree.** As soon
+as splits outnumber contractions in probability, every initial
+distance beyond one hop carries a nonzero chance of never receiving
+the bit. This conclusion is specific to the relay and update rule.
+
+### The reduction
+
+On a tree the carriers remain connected. Any subdivision or
+contraction inside the set keeps it connected. A relay to a new
+site attaches it to that set. Before delivery, the target has a
+unique path of length $d$ to the set. Exactly one of its links
+touches a carrier. Selecting that link transmits one step toward
+the target on either kind of event. Any other link of that path
+adds one step if subdivided or removes one when contracted. Changes
+elsewhere leave the distance alone, even if new sites outside
+this path acquire the bit.
+
+Thus among $m$ links the next distance change has probabilities
+
+$$
+\Pr(+1)=\frac{p(d-1)}{m},\qquad
+\Pr(-1)=\frac{1+q(d-1)}{m},\qquad q=1-p.
+$$
+
+Every positive distance eventually changes, since after $t$ updates
+the hazard of a change is at least $1/(m_0+t)$ while waiting.
+In particular at distance one the only possible change delivers
+the bit. The mean distance drift per mean watched-contact tick
+before delivery is $(2p-1)(d-1)-1$. Its sign by itself does not
+establish the probability of arrival.
+
+### Eventual delivery
+
+For $p>0$ let $F_L(d)$ denote arrival before distance $L>d$.
+Boundary values are $F_L(0)=F_L(1)=1$ and $F_L(L)=0$. On
+this finite interval a run ends almost surely, since a sequence
+of at most $L$ decreases has probability bounded away from zero
+when considering only changes. Conditioning on one change makes
+successive drops of $F_L$ proportional to
+
+$$
+w_0=1,\qquad w_j=\prod_{i=1}^j \frac{1+q i}{p i}.
+$$
+
+Indeed, the upward rate times $F_L(d)-F_L(d+1)$ equals the
+downward rate times $F_L(d-1)-F_L(d)$. Summing gives
+
+$$
+F_L(d)=\frac{\sum_{j=d-1}^{L-2}w_j}{\sum_{j=0}^{L-2}w_j}
+\quad(1\le d\le L).
+$$
+
+Every successful delivery takes finitely many updates and reaches
+a finite maximum separation beforehand. The increasing limit as
+$L$ goes to infinity therefore counts exactly the successful runs.
+For $p\le 1/2$ the denominator diverges, so the limiting probability
+is one. At $p=0$ every change decreases separation.
+
+For $1/2<p<1$, the power series $W(z)=\sum w_j z^j$ satisfies
+$(p-qz)W'(z)=(1+q)W(z)$ with $W(0)=1$, by the weight recurrence.
+Thus $W(1)=(1-q/p)^{-(1+1/q)}$. At $p=1$ we have $w_j=1/j!$
+and $W(1)=e$. The probability of ever receiving the bit is
+
+$$
+F(d)=1-\frac{\sum_{j=0}^{d-2}w_j}{W(1)},\qquad d\ge1.
+$$
+
+| Split probability | 1 hop | 2 hops | 3 hops | 4 hops | 6 hops |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 50% | 1 | 1 | 1 | 1 | 1 |
+| 80% | 1 | 0.82202 | 0.55505 | 0.32146 | 0.07813 |
+| 95% | 1 | 0.67871 | 0.32360 | 0.11801 | 0.00886 |
+| 100% | 1 | 0.63212 | 0.26424 | 0.08030 | 0.00366 |
+
+The numbers are infinite-horizon predictions from the proof. A
+frozen tree instead has a fixed chance $1/m$ at every event to
+advance the nearest carrier one hop until delivery. It takes
+$d_0$ advances and eventually succeeds with probability one.
