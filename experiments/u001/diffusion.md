@@ -68,3 +68,52 @@ zero. Rejection sampling gives an unbiased start and choice among
 twice the site's degree, with one half of the outcomes assigned to
 staying put. Separately replay 4,096 walk histories each on a path
 and on an irregular graph using the same raw Philox inputs on the CPU.
+
+## Control results
+
+[Test program](check_diffusion.py) on CPU and [CUDA walk](diffusion.cu),
+frozen at `ec29b2c`. Every return mask agreed on 8,192 replayed walks
+per card. The three complete counts files were identical across the
+RTX 3090 and 4090. The largest absolute count residual divided by its
+binomial standard error was 2.002 or less. Every exact slope passed.
+
+| Grid | Slope at 16 | Slope at 32 | Slope at 64 |
+| --- | ---: | ---: | ---: |
+| 1D | 0.9887 | 0.9944 | 0.9972 |
+| 2D | 2.0057 | 2.0012 | 2.0003 |
+| 3D | 3.0697 | 3.0232 | 3.0098 |
+
+## Frozen experiment after controls
+
+Use 32 development IDs 512–543 and 32 confirmation IDs 544–575.
+For each ID grow a graph from one site with the [isolated-site
+action](beginning.md) at 80%, 95% and 100%. All probability choices
+are fixed. Keep one uninterrupted growth history from the start with
+site and event keys (7, percent, ID, channel), using channels 4 and
+0 respectively. Allow four times the largest target in attempted
+updates. Sample at $2^{16},2^{18},2^{20}$ and, for the 95% expanding
+control only, at $2^{22}$. This last size is a reserved extrapolation.
+Use percent instead of dimension in the walk key above. On each
+snapshot also repeat the ball and current-distance measurements
+with 256 uniform probes and channel 8 followed by size.
+
+At each of the first three sizes use $2^{23}$ independent walks per
+trial. At the extrapolation size use $2^{25}$. Thus the expected total
+return count per cohort is at least 2,560 under the $10/N$ cutoff,
+even at the largest size. Slopes use ratios of cohort mean return
+rates. Estimate their standard errors by leaving out one graph at
+a time. The graph is the sampling unit.
+
+**Decisions.** Test for a common interval of at least three successive
+dyadic times beginning at 16 or later, satisfying
+$|d_s-3|+2\,\mathrm{SE}\le0.2$ at both $2^{18}$ and $2^{20}$ in
+both cohorts, with both return cutoffs met. We predict no such
+interval at 80% or 95%. The pure-split case is exploratory. Predict
+lower mean return probability at time 64 for 80% than for 95% at
+$2^{20}$ by three independent-sample standard errors. This is a
+test for faster spreading, one possible consequence of the high
+degrees. Separately, predict that the 95% **mean distance between
+current probes** grows by a factor within 5% of 1.29 between the
+largest two sizes. This carries the [late growth estimate](offset.md)
+to a new population, fresh starts and new graphs. An agreement would
+not establish an infinite-size power law.

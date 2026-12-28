@@ -74,3 +74,61 @@ and RTX 4090 through 65,536 sites. One bare start collapsed, as
 allowed by the protocol. All 19 successful initial matrices passed.
 The [common output code](scale_log.cuh) reproduced the earlier
 U-001e control files after extraction.
+
+## Results
+
+**One site can generate the expanding graph with the extra boundary
+rule. It does not generate a stable three-dimensional regime.** The
+unchanged 95% control expanded on every class of successful start.
+The 80% control contracted over the last interval in every class.
+This includes graphs that were given no geometry at the start.
+
+The confirmation cohort had 32 runs per row. The first distance
+column is the mean over markers placed on arrival at 127 sites. The
+ratio compares those same pairs at $2^{20}$ sites to their initial
+distances. Gain is the change in ratio since $2^{18}$. Uncertainty
+on the ratio is one standard error across **successful graphs**.
+The last column samples new pairs at the final size.
+
+| Start | Split | Reached 127 | Initial hops | Final ratio ± SE | Gain | Current probe hops |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| One | 80% | 32 | 4.32 | 0.558 ± 0.019 | −0.164 | 10.47 |
+| Pair | 80% | 32 | 4.39 | 0.588 ± 0.019 | −0.119 | 10.58 |
+| Bare pair | 80% | 23 | 4.42 | 0.568 ± 0.025 | −0.120 | 10.75 |
+| Path | 80% | 32 | 42.67 | 0.889 ± 0.018 | −0.114 | 43.88 |
+| Tree | 80% | 32 | 8.35 | 1.340 ± 0.038 | −0.142 | 17.34 |
+| One | 95% | 32 | 5.02 | 5.425 ± 0.058 | +1.231 | 40.32 |
+| Pair | 95% | 32 | 4.83 | 5.384 ± 0.059 | +1.211 | 39.21 |
+| Bare pair | 95% | 30 | 5.02 | 5.467 ± 0.068 | +1.214 | 40.53 |
+| Path | 95% | 32 | 42.67 | 5.053 ± 0.053 | +1.120 | 225.34 |
+| Tree | 95% | 32 | 8.35 | 7.171 ± 0.069 | +1.642 | 67.08 |
+
+The development cohort gave ratios 0.609 ± 0.023 and 5.510 ± 0.060
+for one, and 0.583 ± 0.021 and 5.503 ± 0.063 for the repaired pair.
+It lost 10 bare pairs at 80% and two at 95%. Confirmation lost nine
+and two. Of 640 attempted trials, 617 reached the marking size and
+all 617 reached every subsequent target. Neither cohort flagged
+a difference between the repaired starts. Their paired differences
+on confirmation were −0.030 ± 0.022 and +0.042 ± 0.088.
+
+### What did the preparation supply?
+
+At 95%, a million-site graph from one site has a mean probe distance
+of 40.32 ± 0.53 hops. An initial path produces 225.34 hops under the
+same event schedules. Prepared geometry supplied a long axis that
+survived a growth factor of more than 8,000 in the site count.
+The clear growth of original distances does not require that axis.
+
+Neither cohort yielded even one qualifying radius on **any** start
+or size. At 95% on the largest single-origin graph ensemble, the
+interior slope medians at radii 2, 4 and 8 were 2.406, 3.260 and
+3.984. At radius 4 only 49.5% were within half a unit of three.
+At 80%, 13.4% of original pairs had coalesced, compared with 0.23%
+at 95%. Both graphs have about one independent cycle per site.
+Cycles alone do not distinguish these outcomes.
+
+**Decision.** Use the one-site 95% uniform-edge model as an expanding
+graph control for [pattern tracking](../u002/triangles.md). Keep the
+isolated split in its assumption list. The model has no established
+spatial dimension, physical time, or volume per site. An independent
+[walk test](diffusion.md) checks transport on the frozen geometry.

@@ -62,12 +62,12 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-001f.02 · Test geometry from one site.** The [boundary calculation](experiments/u001/beginning.md)
-requires one extra action at an isolated site. Follow the [full graph
-test](experiments/u001/origin.md). Compare it with a linked pair and
-prepared starts. Keep any expanding control for U-002a with its
-limitations explicit. If the generated graph fails, identify which
-starting structure was needed and continue with the prepared control.
+**U-002a.01 · Test triangle persistence.** The [one-site 95% graph](experiments/u001/origin.md#results)
+sustained expansion with no qualifying three-dimensional interval.
+Use it as a graph control only. Follow the [triangle protocol](experiments/u002/triangles.md),
+then compare lifetimes, turnover and recovery against matched random
+controls. Keep the [diffusion check](experiments/u001/diffusion.md)
+separate from pattern dynamics.
 
 ## What we know
 
@@ -85,6 +85,9 @@ predicts much of the dependence on separation at a fixed size. L-008
 shows how uniform edge sampling reinforces degree under pure splitting.
 Changing the parent sampler or marker policy changes measured growth.
 A lone site needs an extra boundary action because it has no edge.
+With that action, the 95% one-site start sustained growth through
+1,048,576 sites. The measured geometry retained a strong dependence
+on any preparation.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

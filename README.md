@@ -120,6 +120,13 @@ cycles at the tested sizes. At 95% splitting, mean separation grew by
 58% on a 511-site path and 115% on a binary tree of the same size in
 the confirmation runs. The factor also varied by separation.
 
+At [a million sites](experiments/u001/scale.md#results) the 80%
+result reversed. At 95% a graph [grown from one quantum](experiments/u001/origin.md#results)
+increased the separation of markers placed at 127 sites by a factor
+of 5.43. A singleton required one extra rule allowing it to split
+without a neighbor. None of these trials produced a sustained range
+of three-dimensional neighborhood growth.
+
 Reproduce the first two checks with Python 3.8 or newer using only the standard library.
 
 ```sh

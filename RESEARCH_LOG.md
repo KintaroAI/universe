@@ -233,3 +233,20 @@ combined report and contrast CSV matched byte for byte. Measurements
 and cutoffs from `83d4158` were unchanged. Raw and derived files are
 under `experiments/U-001e.03/`. Proceed to [U-001f.02](experiments/u001/origin.md)
 at the original rates and sizes.
+
+## 2026-12-28 · U-001f.02 · Unprepared graphs can expand
+
+**Replicated under the extra boundary convention.** The [graph
+experiment](experiments/u001/origin.md#results) at `c81d2d9` used both
+GPUs, CPU reference searches and independent initial-matrix checks.
+Of 640 trials, 23 unprotected pairs collapsed. Every graph reaching
+127 sites reached a million. Without supplied geometry, one-site
+95% runs gave a confirmation ratio of 5.425 ± 0.058. At 80% the
+ratio fell to 0.558 ± 0.019. Neither rate qualified on dimension.
+A prepared path still gave much longer probe distances. NAS
+`experiments/U-001f.02/` contains the arrivals and all snapshots.
+
+**Decision.** U-002a can use the expanding 95% model to test local
+patterns. No three-dimensional gravity or physical clock follows.
+Run the independent [diffusion test](experiments/u001/diffusion.md)
+on frozen graphs to separate transport from ball growth.
