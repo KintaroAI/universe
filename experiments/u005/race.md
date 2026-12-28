@@ -63,3 +63,86 @@ counts, whichever is larger. Require a nonzero move in at least
 Require the full-sample A minus B at the bounded stop within five
 standard errors of zero, including unfinished trials. Keep actual
 movement groups descriptive since they are selected after the fact.
+
+## Proof
+
+### Equal mean readings for arbitrary routes
+
+Immediately before event $t$, let the two observers designate one
+current link each. The choices can depend on their entire past,
+including relocations. Under uniform edge sampling each tick has
+conditional mean $1/m_t$, where $m_t$ is the current link count.
+The reading difference has zero conditional drift. It remains true
+for overlapping watches and for different probabilities of motion.
+A relocation can change the next watch, but cannot earn a tick for
+an event that has already occurred.
+
+For a common stopping time $T$ the decision to take event $t$
+is made before its outcome is known. Sum the conditional means
+of the nonnegative tick indicators over events still to be taken.
+Starting the two readings at zero gives
+
+$$
+\mathbb E[A_T]=\mathbb E[B_T]
+=\mathbb E\!\left[\sum_{t=1}^{T}1/m_t\right].
+$$
+
+For an unbounded stop this identity allows both means to be
+infinite. A finite expected exposure suffices to compare the
+means by subtraction. For a bounded common stop even the expected
+squared difference has an exact expression,
+
+$$
+\mathbb E[(A_T-B_T)^2]
+=2\,\mathbb E\!\left[\sum_{t=1}^{T}
+\frac{\mathbf 1_{\ell_A(t)\ne\ell_B(t)}}{m_t}\right].
+$$
+
+To see this, expand the square after each event. The cross term
+has zero conditional mean. The squared increment is one exactly
+when a distinct watched link was selected. Equal means permit
+large differences between particular readings.
+
+### Three distinct links
+
+There are three ways to see a relevant event. Each has conditional
+probability $1/m_t$. With uniform transfer updates and at most two
+new links per event, the next relevant event occurs almost surely
+as long as three designations can always be maintained. While
+waiting, the hazard is at least $3/(m_0+2t)$.
+
+Even if irrelevant events change the watches, the next relevant
+label is equally likely to be A, B or return. This statement holds
+given every past history. Hence the successive labels are independent
+uniform draws until return. An ordered string of $i+j$ ticks
+followed by return has probability $3^{-(i+j+1)}$. Choosing which
+$i$ labels were A proves the stated joint law. Each marginal
+is geometric on zero and above with mean one and variance two.
+The readings have covariance one from their shared stopping event.
+If both clocks watch exactly the same link they instead agree on
+every sample, eliminating the off-diagonal cells.
+
+In the motion fixture the return link is always present before
+the next draw. If the traveler hops to the child, that child has
+a link to A by the motion rule. No other event besides selection
+of the existing return channel can destroy it. The minimum degree
+stays at least two, so both exterior contacts exist. All links are
+chosen before each event, even though a move is decided afterward.
+
+### Finite distribution
+
+Let $P_t(i,j)$ be the **unconditional** mass still waiting with
+counts $i,j$ after $t$ events. Start with $P_0(0,0)=1$. At the
+next event add $P_t(i,j)/m$ to the returned cell, where $m=5+2t$.
+The remaining mass satisfies
+
+$$
+P_{t+1}(i,j)=(1-3/m)P_t(i,j)
++[P_t(i-1,j)+P_t(i,j-1)]/m.
+$$
+
+Values with negative indices are zero. Counts never decrease,
+so higher cells cannot affect the nine checked cells. Total
+unreturned mass is $\prod_{t=0}^{1023}(1-1/(5+2t))$. This
+calculation uses only the event count and three designations.
+The simulations perform every graph update.
