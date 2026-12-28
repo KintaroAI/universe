@@ -69,3 +69,13 @@ A local split that transfers one link and shares another can create a loop
 and increase an old distance. Whether it sustains expansion is open.
 Validate the dimension measurement on known graphs before applying it to
 unknown geometries.
+
+## 2026-12-28 · Foundational question 1 · Volume remains open
+
+**Modeling decision.** Preserve the [alternative interpretations of a
+quantum](docs/foundations.md) for comparison. In particular, a single
+quantum might grow before splitting, or two descendants might initially
+share the original volume. Compare measurements during a transition as
+well as at its endpoints. The thread and knot proposals also need rules
+for contact and persistence. This records hypotheses, with no new
+experimental claim. U-001c.01 continues under its existing protocol.

@@ -7,6 +7,10 @@ neighboring quanta can merge, and local arrangements may change the rates.
 Try uniform rates first. Treat the graph, ordering of events, distance
 measure, clock and volume convention as explicit choices.
 
+The [foundational questions](docs/foundations.md) keep the nature of a
+quantum open. Count vertices for the current graph tests. Keep physical
+volume, signal distance and thread connectivity separate until measured.
+
 We want one set of rules to explain geometry, persistent matter, gravity,
 inertia, time, energy, light, quantum behavior and other interactions.
 The aim is to explain why a relation holds, predict where it fails and

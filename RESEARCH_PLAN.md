@@ -52,6 +52,11 @@ test an instrument, with the artificial ingredient clearly labeled.
 
 ## U-001 · Geometry
 
+The [volume and thread hypotheses](docs/foundations.md) remain open.
+U-001c measures how **node counts** grow with **hop radius**. Interpreting
+that slope as a physical dimension requires independent rulers and a
+reason to relate counts to volume.
+
 ### U-001a Separate node count from distance
 
 Follow fixed pairs during leaf attachment, edge subdivision and contraction.
