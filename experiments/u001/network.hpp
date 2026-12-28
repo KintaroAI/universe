@@ -34,12 +34,17 @@ public:
         engine.seed(seed);
     }
 
+    uint64_t draw64(uint64_t n) {
+        assert(n > 0);
+        // The accepted interval has a length divisible by n.
+        uint64_t skip = (-n) % n, x;
+        do { x = engine(); } while (x < skip);
+        return x % n;
+    }
+
     int draw(int count) {
         assert(count > 0);
-        // The accepted interval has a length divisible by count.
-        uint64_t n = count, skip = (-n) % n, x;
-        do { x = engine(); } while (x < skip);
-        return int(x % n);
+        return int(draw64(count));
     }
 
     std::vector<int> sample(int n, int size) {
@@ -240,22 +245,36 @@ public:
         return apply(rule, split, i, v, x, sites);
     }
 
-    // L-018. v is the proposed survivor, x the proposed removed site.
-    bool inverse_eligible(int v, int x) const {
+    // L-018. Return the shared site on recovery, -1 if there was no
+    // sharing (including the pair boundary), or -2 if no split recovers x.
+    int inverse_share(int v, int x) const {
         assert(linked(v, x));
-        if (live == 2) return true;
-        if (degree(x) == 2) return degree(v) == 1;
-        if (degree(x) != 3) return false;
-        int common = 0;
-        visit_neighbors(x, [&](int u) { common += u != v && linked(v, u); });
-        return common == 1;
+        if (live == 2) return -1;
+        if (degree(x) == 2 && degree(v) == 1) return -1;
+        if (degree(x) != 3) return -2;
+        int common = 0, shared = -1;
+        visit_neighbors(x, [&](int u) {
+            if (u != v && linked(v, u)) { ++common; shared = u; }
+        });
+        return common == 1 ? shared : -2;
+    }
+
+    bool inverse_eligible(int v, int x) const { return inverse_share(v,x) != -2; }
+
+    std::pair<int,int> direction(int i, bool flip) const {
+        const Link &e = links.at(i);
+        return flip ? std::make_pair(e.b, e.a) : std::make_pair(e.a, e.b);
+    }
+
+    Event split_at(int v, int index, Random &share) {
+        int i = adj[v].at(index);
+        return apply(Both, true, i, v, links[i].other(v), share);
     }
 
     // U-001g.04. Retain the sampled orientation even for unrestricted
     // contractions. A rejected proposal returns v = -1 without a redraw.
     Event propose(bool split, bool inverse, int i, bool flip, Random &share) {
-        const Link &e = links.at(i);
-        int v = flip ? e.b : e.a, x = e.other(v);
+        auto [v,x] = direction(i, flip);
         if (!split && inverse && !inverse_eligible(v, x))
             return {false, -1, -1, -1};
         return apply(Both, split, i, v, x, share);

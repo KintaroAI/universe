@@ -1,0 +1,114 @@
+// Paired inverse choices on unmarked graphs, U-001g.09.
+#pragma once
+#include "fair.hpp"
+
+namespace universe {
+
+// Number of complete splits at each permanent birth ID. Maintain prefix
+// sums in a growable Fenwick tree. Absorbed sites have zero weight.
+class Choices {
+    std::vector<int64_t> tree{0};
+    int64_t sum = 0;
+    int64_t prefix(int n) const {
+        int64_t s = 0;
+        while (n) {
+            s += tree[n];
+            n -= n & -n;
+        }
+        return s;
+    }
+
+public:
+    static int64_t weight(int k) { return int64_t(k)*std::max(1,k-1); }
+    int64_t total() const { return sum; }
+
+    void update(int v, int k) {
+        int i = v+1;
+        assert(i > 0 && i <= int(tree.size()));
+        if (i == int(tree.size())) {
+            tree.push_back(sum-prefix(i-(i & -i))+weight(k));
+            sum += weight(k);
+        } else {
+            int64_t delta = weight(k)-(prefix(i)-prefix(i-1));
+            sum += delta;
+            for (; i < int(tree.size()); i += i & -i) tree[i] += delta;
+        }
+    }
+
+    int parent(int64_t ticket) const {
+        assert(ticket >= 0 && ticket < sum);
+        int bit = 1, v = 0;
+        while (2*bit < int(tree.size())) bit *= 2;
+        for (; bit; bit /= 2) {
+            int next = v+bit;
+            if (next < int(tree.size()) && tree[next] <= ticket) {
+                ticket -= tree[next];
+                v = next;
+            }
+        }
+        return v;
+    }
+};
+
+struct Matched : Process {
+    Random match;
+    explicit Matched(unsigned id) : Process(Arm::Inverse,id), match{60,id,12} {}
+    Event step() { return Process::step(&match); }
+};
+
+struct UniformMoves {
+    Network net{Path,1};
+    Random events, sites, share;
+    Choices choices;
+    int attempts=0, merges=0, redraws=0;
+
+    explicit UniformMoves(unsigned id)
+        : events{60,id,0}, sites{60,id,4}, share{60,id,8} {
+        choices.update(0,0);
+    }
+
+    Event step() {
+        ++attempts;
+        if (!net.edges()) {
+            int v=net.live_ids().front();
+            net.split_singleton();
+            choices.update(v,1);
+            choices.update(net.births()-1,1);
+            return {true,-1,-1,-1};
+        }
+        while (true) {
+            // Redraw the *entire* choice on an illegal direction. This samples
+            // every complete legal action once, without a split probability.
+            int64_t total=choices.total();
+            if (events.draw64(total+2*net.edges()) < uint64_t(total)) {
+                int v=choices.parent(sites.draw64(total));
+                Event e=net.split_at(v,sites.draw(net.degree(v)),share);
+                if (e.y>=0) choices.update(e.y,net.degree(e.y));
+                choices.update(net.births()-1,net.degree(net.births()-1));
+                return e;
+            }
+            int i=sites.draw(net.edges());
+            bool flip=sites.draw(2);
+            auto [v,x]=net.direction(i,flip);
+            int y=net.inverse_share(v,x);
+            if (y==-2) { ++redraws; continue; }
+            Event e=net.propose(false,true,i,flip,share);
+            assert(e.v==v && e.x==x);
+            ++merges;
+            choices.update(x,0);
+            if (y>=0) choices.update(y,net.degree(y));
+            if (net.size()==1) choices.update(v,0);
+            return e;
+        }
+    }
+
+    void check() const {
+        if (attempts!=net.splits+merges || net.size()!=1+net.splits-merges ||
+            net.edges()<net.size()-1 || net.births()!=1+net.splits)
+            throw std::logic_error("uniform ledger");
+        int64_t total=0;
+        for (int v : net.live_ids()) total+=Choices::weight(net.degree(v));
+        if (total!=choices.total()) throw std::logic_error("wrong split mass");
+    }
+};
+}  // namespace universe

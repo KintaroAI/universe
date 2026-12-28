@@ -66,3 +66,62 @@ model steps. Report every incomplete arrival.
   IDs 3000 and 3001 through 65,536. Check each new output against
   a CPU replay and both GPUs before production. Do not use
   confirmation outcomes to set thresholds.
+
+## Controls and reproduction
+
+The [weighted sampler](balanced.hpp) maintains a Fenwick tree
+indexed by permanent birth ID. A split of a non-singleton
+preserves the parent's and transferred neighbor's degrees.
+Only the new child and possible shared neighbor change the sum
+of branch weights. An ordinary inverse changes these same
+entries in reverse. Handle the pair separately. Using 64-bit
+integers avoids an overflow in the sum of degree products.
+
+If $B$ splits and $C$ contractions are legal, draw a split with
+probability $B/(B+2m)$, then a parent in proportion to its number
+of choices, then the transferred and shared neighbors uniformly
+without replacement. Otherwise draw a uniform directed merger.
+Every complete split and every possible directed merger then
+has the same weight $1/(B+2m)$. Repeating the whole procedure
+on an illegal direction leaves equal probabilities $1/(B+C)$
+for all legal choices. The missing mass is paid in redraws.
+
+The [state tests](test_balanced.cpp) checked 10,132 states,
+3,604,510 split indices, 1,128,788 incident directions and 224
+returns to one. They also checked a sum exceeding 32 bits. The
+32,792 earlier updates and 55,064 recovery checks passed again.
+Both GPUs matched the complete CPU outputs on two validation
+IDs, taking 1.09 s on the 3090, 0.95 s on the 4090 and 3.56 s
+on the CPU. Stats, marker matrices and ball files also reproduced
+the original inverse run exactly. Both cards had already matched
+the [million-site fixture](fair_scale.md#computing-checks).
+
+Use [the existing toolchain](fair.md#reproduction). From
+`experiments/u001` with fresh NAS output `experiments/U-001g.09/`
+the [simulation](balanced_growth.cu) and [analysis](analyze_balanced_growth.py)
+reproduce the trial tables as follows.
+
+~~~sh
+mountpoint -q /data || exit 1
+w=/data/universe/experiments/U-001g.09
+b=$w/bin
+v=$w/validation
+mkdir -p "$b" "$v"/{cpu,3090,4090}
+for test in test_network test_fair test_balanced; do
+  g++-12 -std=c++17 -O3 -Wall -Wextra "$test.cpp" -o "$b/$test"
+  "$b/$test"
+done
+nvcc -std=c++17 -O3 -arch=sm_86 -ccbin g++-12 -Xcompiler=-fopenmp,-Wall,-Wextra \
+  balanced_growth.cu -o "$b/balanced_growth"
+OMP_NUM_THREADS=2 "$b/balanced_growth" 3000 3002 16 "$v/cpu" cpu
+for card in 3090 4090; do
+  export CUDA_VISIBLE_DEVICES=$(nvidia-smi --query-gpu=uuid,name --format=csv,noheader |
+    awk -F, -v card="$card" '$2 ~ card {print $1}')
+  OMP_NUM_THREADS=2 "$b/balanced_growth" 3000 3002 16 "$v/$card" gpu
+  diff -rq "$v/cpu" "$v/$card"
+done
+for first in 576 640; do
+  time bash run_fair.sh "$b/balanced_growth" "$w/$first" "$first" 64 20
+  python3 analyze_balanced_growth.py "$w/$first" "$first" 64 20
+done
+~~~
