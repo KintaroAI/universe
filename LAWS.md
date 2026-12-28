@@ -250,6 +250,18 @@ source. The [proof](experiments/u003/local.md) is sharp on a
 prism and fails at the pair boundary. An individual preselected
 contact can be faster than this fresh-neighbor average.
 
+## L-024 · A local transfer clock
+
+On the fair inverse graph a selected watch can distinguish
+coalescence from two surviving sites losing contact. Counting
+only the latter gives conditional rate $1/(2m)$ for every
+predictable watch. Two such clocks have equal expected readings
+at any common bounded stop while contacts are available. Among
+fixed additive scores of the two kinds of loss, independence of
+the choice of contact requires zero weight for coalescence.
+[Derivation and simultaneous tests](experiments/u005/transfer_clock.md).
+Individual readings are noisy.
+
 ## Replicated observations in finite graphs
 
 **L-007 · Dependence on initial separation.** At $2^{20}$ sites under
@@ -286,6 +298,15 @@ criteria for dimension three. L-021 rules out universal positive
 drift even at the marker count. [Matched replays](experiments/u001/locations.md#results)
 gave very different distances when the count stayed identical
 at every step and accepted mergers were placed uniformly.
+
+**L-025 · A short expansion forecast on the transfer clock.**
+At the tested half-tick readings through two ticks, the
+[forecast](experiments/u005/transfer_clock.md#two-tick-expansion)
+$D/D_0\simeq\exp(G_0\bar K)$ passed the 5% ensemble error test
+in both cohorts. Use 256 uniform timekeepers placed at 16,384
+sites and the initial ratio $G_0=\sum(S-A_U)/D_0$. Replacing
+$G_0$ by the earlier measured 0.32 also passed. This uses
+records across the graph and a finite observation window.
 
 ## Mechanisms ruled out under stated assumptions
 

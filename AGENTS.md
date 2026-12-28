@@ -64,13 +64,12 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-005a.11 · Can a contact clock ignore rejected proposals?**
-Run the [three watches at each center](experiments/u005/transfer_clock.md).
-Count transfers separately from coalescences. Check mean differences
-at a shared bounded stop and compare the frozen expansion forecast
-against all four clock readings. A persistent watch has different
-sampling from the fresh-contact bound in L-023. Retest message
-delivery after the clock comparison.
+**U-005a.12 · Can the transfer clock time a signal?**
+Run the [fair inverse relay and echo test](experiments/u005/fair_echo.md).
+Separate local transfer, coalescence, distinct return and censoring.
+Seek a strict counterexample before judging the statistical ruler.
+Once contact, source and signal tests are in hand, review what the
+inverse rule simplifies and whether its probabilities are reversible.
 
 ## What we know
 
@@ -133,6 +132,14 @@ L-023 shows each preselected region is a net source in conditional
 expectation under fair inverses and symmetric site accounting at
 three or more sites. Faster fresh contact loss means less expected
 production per incident link.
+
+L-024 gives a uniform conditional rate by counting lost contacts
+only when their ends remain distinct. Raw losses differed across
+renewal policies at the same centers.
+
+L-025 predicted a roughly 1.88-fold increase of old distances
+over two mean transfer ticks. About one in seven individual
+uniform watches still had zero ticks.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

@@ -19,6 +19,7 @@
     "contact": "One link nominated before each event, with one tick on its selection.",
     "loss": "Tick on actual loss or coalescence of a preselected contact. Outside contractions preserve adjacency.",
     "fresh": "Choose an incident link uniformly anew before the next event.",
+    "transfer-clock": "Follow a nominated contact. Count actual loss with distinct surviving ends. Renew on coalescence too.",
     "off-path": "Distinct watched contacts start off the marked path. Stop at their first loss.",
     "relay": "A passive bit passes to both selected endpoints and their child, or to the survivor.",
     "common-stop": "Use a common stopping time of finite expected exposure for the mean difference.",
@@ -157,6 +158,20 @@
       "uses": ["L-018"],
       "scope": "Incident-direction and rational rate bounds. Event interpretation and regional sum are written arguments.",
       "proofs": ["Universe.Graph.incident_other", "Universe.Graph.incident_bound", "Universe.Graph.balance", "Universe.Graph.local_bounds", "Universe.local_sharp"]
+    },
+    "L-024": {
+      "status": "Derived",
+      "source": "experiments/u005/transfer_clock.md",
+      "assumes": ["transfer-clock", "common-stop"],
+      "uses": ["L-021"],
+      "scope": "Equal expected readings and uniqueness in the class of constant additive scores for the two visible loss types."
+    },
+    "L-025": {
+      "status": "Numerical",
+      "source": "experiments/u005/transfer_clock.md",
+      "assumes": ["single-start", "fit"],
+      "uses": ["L-024"],
+      "scope": "Finite comparison through two mean K ticks. No single-clock or synchronization guarantee."
     }
   }
 }

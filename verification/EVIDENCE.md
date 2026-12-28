@@ -31,6 +31,8 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-021](../experiments/u001/inverse_drift.md) | Derived | One-step signed drift, mandatory-route inequality and contact disappearance under fair inverse proposals. | L-005, L-018, oriented, uniform, inverse, reject, fair, loss |
 | [L-022](../experiments/u001/fair_scale.md) | Numerical | Finite extrapolation on new million-site cohorts. No claim of an asymptotic exponent or uniform expansion. | single-start, graph, transfer, sharing, oriented, uniform, inverse, reject, fair, inherit, hops, fit |
 | [L-023](../experiments/u003/local.md) | Formal | Incident-direction and rational rate bounds. Event interpretation and regional sum are written arguments. | L-018, size, ledger, uniform, oriented, fair, reject, inverse, loss, fresh |
+| [L-024](../experiments/u005/transfer_clock.md) | Derived | Equal expected readings and uniqueness in the class of constant additive scores for the two visible loss types. | L-021, transfer-clock, common-stop |
+| [L-025](../experiments/u005/transfer_clock.md) | Numerical | Finite comparison through two mean K ticks. No single-clock or synchronization guarantee. | L-024, single-start, fit |
 
 ## Assumptions
 
@@ -53,6 +55,7 @@ Inputs list direct assumptions and earlier results used. They are review depende
 - **contact** — One link nominated before each event, with one tick on its selection.
 - **loss** — Tick on actual loss or coalescence of a preselected contact. Outside contractions preserve adjacency.
 - **fresh** — Choose an incident link uniformly anew before the next event.
+- **transfer-clock** — Follow a nominated contact. Count actual loss with distinct surviving ends. Renew on coalescence too.
 - **off-path** — Distinct watched contacts start off the marked path. Stop at their first loss.
 - **relay** — A passive bit passes to both selected endpoints and their child, or to the survivor.
 - **common-stop** — Use a common stopping time of finite expected exposure for the mean difference.

@@ -633,3 +633,15 @@ Lean checked the count and rational bounds and their exceptions.
 Direct event enumeration agreed at all 164,030 marked sites on
 graphs of two through six sites. NAS `experiments/U-003a.04/`.
 Test a clock recording transfer without coalescence next.
+
+## 2026-12-28 · U-005a.11 · Distinguish two visible losses
+
+**A contact clock with uniform mean exists.** [L-024](experiments/u005/transfer_clock.md)
+counts only lost contacts whose marks remain distinct. The other
+possible loss, coalescence, explains the observed difference
+between renewal policies. [L-025](experiments/u005/transfer_clock.md#two-tick-expansion)
+predicted the four ensemble readings through two transfer ticks
+with both a previously measured coefficient and the initial
+graph alone. Mean ratios ended at 1.872 and 1.883. About 14%
+of individual uniform watches had zero ticks. NAS
+`experiments/U-005a.11/`. Test a single sender's echo next.

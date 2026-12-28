@@ -157,3 +157,56 @@ including the explicit loss check in the CPU replay. Timings
 were 7.51, 3.65 and 3.57 seconds for the two held-out histories.
 NAS `experiments/U-005a.11/` retains all clock, stopping and
 cohort records.
+
+## Results
+
+**The two kinds of loss make different clocks.** All 128 histories
+provided the four readings before a cap. At two mean K ticks
+the three renewal policies at the same centers gave these paired
+contrasts. The value after ± is one trial standard error.
+
+| Final reading | IDs 448–511 | IDs 512–575 |
+| --- | ---: | ---: |
+| A, maximum minus minimum eligibility | .2682 ± .0146 | .3046 ± .0160 |
+| K, maximum minus minimum eligibility | −.0042 ± .0137 | .0247 ± .0140 |
+| M, maximum minus minimum eligibility | .2725 ± .0048 | .2799 ± .0051 |
+| K, high minus low initial degree | .0439 ± .0341 | .0437 ± .0337 |
+| Mean uniform K minus diagnostic exposure | .0055 ± .0097 | −.0089 ± .0100 |
+| Fraction still at zero on uniform K | .1336 ± .0020 | .1370 ± .0023 |
+
+All planned contrasts passed. On confirmation, choosing the
+most eligible contact on renewal gave 2.352 losses on average,
+compared with 2.047 for the least eligible choice and 2.160 for
+a uniform choice. This is a change in the instrument at a common
+site. Counting only transfers removes the systematic difference
+under the stated assumptions. About one observer in seven had
+no such tick at the end of the experiment.
+
+### Two-tick expansion
+
+Mean ratios to the old distance sum at clock placement and the
+relative errors of the 0.32 forecast follow. Positive error means
+the prediction was too high.
+
+| Uniform K | Development ratio | Confirmation ratio | Development error | Confirmation error |
+| ---: | ---: | ---: | ---: | ---: |
+| .5 | 1.173 ± .003 | 1.173 ± .004 | 0.07% ± .29% | 0.13% ± .33% |
+| 1 | 1.370 ± .006 | 1.375 ± .005 | 0.64% ± .42% | 0.27% ± .39% |
+| 1.5 | 1.604 ± .007 | 1.607 ± .006 | 0.91% ± .46% | 0.68% ± .38% |
+| 2 | 1.872 ± .009 | 1.883 ± .008 | 1.46% ± .50% | 0.83% ± .45% |
+
+Both forecasts passed. The largest absolute mean error plus
+three standard errors was 2.97% with the earlier coefficient,
+4.16% using only each initial graph. In the latter case median
+absolute errors at two ticks were 5.70% and 3.98%. The initial
+graph supplies the instantaneous rate exactly. The exponential
+forecast assumes it remains representative. It uses a sum over
+distant pairs and records from 256 clocks, which one observer
+has no demonstrated way to collect.
+
+The two cohorts used 62,199,867 and 63,592,987 attempts including
+preparation, with 37,703,443 and 38,539,188 accepted events.
+They ended at means of 383,087 and 391,394 sites. The RTX
+3090 / 4090 split was 32 / 32 and 31 / 33 IDs. The simulation
+times were 9.63 and 10.27 s. Frozen program `bbe2c27`.
+Next test messages and the time measured by the sender alone.
