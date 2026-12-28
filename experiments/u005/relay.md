@@ -66,3 +66,78 @@ as the first signal test. Pair trial IDs across rules. Preserve
 results if the numerical prediction fails. A larger finite delivery
 fraction than the entire tree ceiling would show an effect of
 sharing that a longer wait in that tree could never reproduce.
+
+## Distance law and delivery bound
+
+**The tree is a worst case for eventual delivery in this class.**
+The lower bound holds on every finite connected simple starting
+graph with these updates. The initial carrier set need not even
+be connected.
+
+### One event
+
+A contraction shortens distance by one exactly on the union
+of shortest paths from the carrier set to the target. Contracted
+carrier labels are simply the images of the old carriers. The
+[L-006 path lifting argument](../u001/drift.md#result-and-proof)
+also applies to the minimum over endpoint choices. Thus the
+contraction count is $M\ge d$.
+
+For a split incident to a carrier, both endpoints and the child
+become carriers. The first step of any affected old shortest
+path can be skipped. There is a decrease exactly when the link
+is a first link of such a path. To see necessity, project the new
+child back to the parent. Each new carrier maps to an old carrier
+or one of its neighbors. A shorter route would have to start at
+such a neighbor at old distance $d-1$ from the target. Adding the
+selected link at its start makes an old shortest path. No decrease
+can be larger than one. Identifying the child with its parent
+in this argument works even when a second neighbor was shared.
+
+All other splits leave the carrier labels fixed. No old distance
+can fall. The minimum rises only when the selected link is on
+every shortest path and no such path can be lifted at unchanged
+length using the shared link. On an unavoidable link all the
+eligible continuations count, including branches toward different
+carriers. This gives exactly $S_i$. There are at most $d-1$ such
+links, since first links are excluded. Hence
+
+$$
+m\Pr(+1)=pS_i\le p(d-1),\qquad
+m\Pr(-1)=p B+(1-p)M\ge 1+(1-p)(d-1).
+$$
+
+### From local changes to eventual receipt
+
+Take the [tree function $F_L$](signal.md#eventual-delivery). It
+decreases with distance. The conditional change of this function
+was zero on the tree away from the boundaries. Reducing the
+probability of an increase in distance and raising that of a
+decrease gives **nonnegative** expected change at every such
+graph state. No assumption of independent paths is needed.
+
+Stop on delivery or distance $L$. While waiting, a decrease
+is always possible with probability at least $1/(m_0+2t)$
+at event $t$ because each update adds at most two links. Thus
+another change occurs almost surely. Given a change, its chance
+of decreasing is at least $1/L$ within the barrier. A block of
+at most $L$ decreases would force termination. The chance of such
+a block stays bounded below by $L^{-L}$, so termination is almost
+sure. Summing the conditional inequalities to a finite cutoff
+and then taking the limit for the bounded score proves
+
+$$
+\Pr(\text{delivery before reaching }L)\ \ge\ F_L(d_0).
+$$
+
+Letting $L$ increase yields the tree lower bound on eventual
+delivery. In particular for $p\le1/2$ delivery is certain under
+either graph rule. For larger $p$ the inequality alone gives no
+upper bound below one. The comparison is about probability before
+a distance barrier or with unlimited waiting. It gives no fixed
+event deadline.
+
+[Independent enumeration](check_relay.py) agreed for 2,019,763
+rewrites in 55,702 carrier and target configurations on all 771
+graphs. Separate orientation and sharing weights used integer
+units of one twelfth for every split choice.
