@@ -57,3 +57,80 @@ site, target and clock draws. Frozen percent 0 uses channel 4.
 Targets within a graph are correlated. Compute errors across
 graphs at a given distance. Check all first receipt and reply
 events against a second propagation implementation on small runs.
+
+## Results
+
+**Four-hop messages arrived often, but most replies did not make
+it back in the observation window.** At 95% the one-way fraction
+was $0.6371\pm0.0053$ in development and $0.6310\pm0.0053$ in
+confirmation. Only $0.0237\pm0.0017$ and $0.0253\pm0.0017$,
+respectively, gave a distinct reply by exposure three. Both
+directional tests passed. No event limit was hit.
+
+### Confirmation counts
+
+The first fraction is the eligible count out of 8,192 graphs.
+Arrivals include those that subsequently return or coalesce.
+Coalesced, distinct and open partition the eligible cases. The
+parentheses after distinct give the subset returned through a
+merger with a third party. Zero counts completed distinct replies
+for which the sender saw no clock tick.
+
+| Split | Hops | Eligible | Arrivals | Coalesced | Distinct (via merge) | Open | Zero | Half mean ticks ± SE |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 80% | 1 | 8,192 | 8,182 | 1,558 | 6,350 (900) | 284 | 1,456 | 0.718 ± 0.008 |
+| 80% | 2 | 8,192 | 8,088 | 436 | 6,099 (1,041) | 1,657 | 901 | 0.975 ± 0.009 |
+| 80% | 4 | 8,192 | 7,565 | 55 | 3,135 (562) | 5,002 | 256 | 1.240 ± 0.014 |
+| 80% | 6 | 7,735 | 6,038 | 12 | 1,001 (189) | 6,722 | 61 | 1.331 ± 0.026 |
+| 95% | 1 | 8,192 | 8,172 | 363 | 7,344 (260) | 485 | 1,622 | 0.746 ± 0.007 |
+| 95% | 2 | 8,192 | 7,808 | 27 | 3,879 (177) | 4,286 | 458 | 1.038 ± 0.012 |
+| 95% | 4 | 8,192 | 5,169 | 0 | 207 (11) | 7,985 | 26 | 1.181 ± 0.059 |
+| 95% | 6 | 8,162 | 1,860 | 0 | 2 (0) | 8,160 | 0 | 1.250 ± 0.250 |
+
+Only two distinct replies contribute to the last estimate. The
+ruler failed at every tested distance in both cohorts. At six
+hops there were 453 and 32 missing shells in development at 80%
+and 95% respectively, 457 and 30 in confirmation. No other shells
+were missing. Open exchanges can still complete later. The table
+cannot determine whether a late reply is possible in each case.
+
+### Calibration and limits
+
+On the frozen path each of the $2d$ successive required links
+has a geometric waiting time with success probability $1/14$.
+Summing the expected waits gives $28d$ events. The sender link
+is sampled at rate $1/14$ at every step up to return, so its
+expected count is $2d$. Both cohorts passed both checks at all
+distances without hitting the cap. At four hops the confirmation
+means were $112.58\pm0.43$ events and $8.047\pm0.039$ activations.
+
+A sender on a branched graph can watch a link other than the one
+that carries the reply. Thus zero clock ticks need not imply
+instantaneous propagation. A finite observation window also selects
+the faster returns. This test rules out using the simple completed
+mean as a calibrated distance here. It establishes no light speed.
+
+### Reproduction
+
+[Simulation](echo.cpp) and [analysis](analyze_echo.py) at `8841392`.
+Same CPU environment as [U-005a.07](relay.md#reproduction).
+The first 32 graphs at each rate in each cohort also propagated
+each message separately with [Relay](relay.hpp), checking receipt,
+reply and actual contact loss at each event. All checks passed.
+NAS `experiments/U-005a.08/`. The numeric zero in `receipt` or
+`end` indicates absence. Unobserved clock readings have value −1.
+
+~~~bash
+set -euo pipefail
+mountpoint -q /data
+src=experiments/u005
+out=/data/universe/experiments/U-005a.08
+bin=$(mktemp -d)
+mkdir -p "$out"
+g++ -std=c++17 -O3 -fopenmp "$src/echo.cpp" -o "$bin/echo_test"
+export OMP_NUM_THREADS=40
+"$bin/echo_test" 0 > "$out/development.csv"
+"$bin/echo_test" 8192 > "$out/confirmation.csv"
+python3 "$src/analyze_echo.py" "$out/development.csv" 0
+python3 "$src/analyze_echo.py" "$out/confirmation.csv" 8192
+~~~

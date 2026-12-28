@@ -442,3 +442,17 @@ alone. Code `6ed8720`. NAS `experiments/U-005a.07/`.
 **Decision.** Try [an actual reply timed by one sender](experiments/u005/echo.md).
 Keep coalescence and failed returns separate. The eventual
 probability on graphs with loops above half splitting stays open.
+
+## 2026-12-28 · U-005a.08 · The echo ruler failed
+
+**Failed despite calibration.** At 95% and four initial hops,
+[5,169 of 8,192](experiments/u005/echo.md#confirmation-counts)
+targets received a message, but only 207 distinct replies returned
+by exposure three. Of those, 26 had zero clock ticks. Frozen
+controls passed. The simple completed-echo ruler failed at every
+distance and both rates. No cap was hit. No inference of permanent
+loss follows. Code `8841392`, NAS `experiments/U-005a.08/`.
+
+**Decision.** Test whether [motion can affect clock readings at
+all](experiments/u005/race.md) under the uniform edge sampler.
+No independent speed calibration is available.

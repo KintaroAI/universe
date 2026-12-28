@@ -62,11 +62,11 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-005a.08 · Time a return message with one sender's clock.**
-Follow the [echo protocol](experiments/u005/echo.md), calibrating
-on a frozen path. If returns are too rare for a ruler, preserve
-the failures and check independently whether the chosen clock
-could detect a rate shift from motion.
+**U-005a.09 · Motion and local contact clocks.**
+Test the [moving contact comparison](experiments/u005/race.md).
+If the law survives, identify the assumptions that prevent a
+systematic motion effect. Preserve the failed echo calibration
+and keep physical velocity undefined.
 
 ## What we know
 
@@ -102,6 +102,7 @@ L-015 shows that a local message on the transfer-only tree can
 fail forever as soon as the split probability exceeds one half.
 L-016 gives the delivery lower bound with multiple paths.
 Sharing helped arrival substantially at the tested exposures.
+A ruler from half the completed echo time failed at all radii.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)
