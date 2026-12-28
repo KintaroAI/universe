@@ -738,3 +738,16 @@ one-site late multiplier. No radius qualified for dimension.
 NAS `experiments/U-001g.11/`. Keep the cases separate. Test
 whether the reversible choices also constrain turnover of
 a marked triangle before inferring any material structure.
+
+## 2026-12-28 · U-002a.03 / V-007 · Replacement under inverse moves
+
+**At most one in ten before a boundary visit.** Under uniform
+legal moves a corner switches at the rate of one branch clock.
+Loss of a triangle is at least twice as fast on four or more
+sites. [The finite history proof](experiments/u002/inverse_turnover.md)
+bounds complete replacement even with changing local rates.
+A diamond refuted a proposed shortcut about returns to three
+sites. A separate proof bounds these visits. Enumeration
+covered 1,149 marked triangles. NAS `experiments/U-002a.03/`.
+Try the earlier lifetime, replacement and repair comparison
+with equal immediate loss probabilities.

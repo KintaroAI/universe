@@ -42,6 +42,7 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-032](../experiments/u005/branch_clock.md) | Numerical | Finite, graph-level forecasts with 256 simultaneous watches. Single watch accuracy and extrapolation are open. | L-005, L-018, L-030, single-start, paired-moves, transfer-clock, hops, inherit, fit |
 | [L-033](../experiments/u001/branch_bias.md) | Formal | Ordinary count bound and rational consequence at mean degree at least four. The sharpness example and empirical deficit are checked separately. | L-018, size, graph, transfer, sharing, inverse |
 | [L-034](../experiments/u001/starts.md) | Numerical | Uniform legal choices only. Numerical checks on five prepared shapes at a million sites. No universal limiting fraction. | L-033, paired-moves, fit, inherit, hops |
+| [L-035](../experiments/u002/inverse_turnover.md) | Formal | Rational finite histories under rate bounds, including the probability of a boundary visit. The graph application is for uniform legal choices. Local counts and infinite limit are written. | L-005, L-018, L-028, triangle, uncapped, two-channels |
 
 ## Assumptions
 
@@ -93,3 +94,4 @@ Inputs list direct assumptions and earlier results used. They are review depende
 - **L-030** — `Universe.Graph.spare`
 - **L-031** — `Universe.Clock.tick_bound`, `Universe.Clock.boundary`, `Universe.Clock.stopped`
 - **L-033** — `Universe.Graph.birth_bound`, `Universe.Graph.split_floor`
+- **L-035** — `Universe.Turnover.bound`, `Universe.Turnover.three`, `Universe.Turnover.visit`

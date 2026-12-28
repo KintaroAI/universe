@@ -64,11 +64,12 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-002a.03 · How often can a triangle replace all three corners?**
-Use [the turnover bound](experiments/u002/inverse_turnover.md).
-Count direct outcomes and check whether the graph can return
-to three sites with a surviving pattern. Derive a bound over
-whole histories. Then test protection under matched risks.
+**U-002a.04 · Does a neighboring triangle help under inverse moves?**
+Use [the matched comparison](experiments/u002/inverse_support.md).
+Match every immediate switch and loss hazard, then check
+survival, turnover and repair under all three rules. Reject
+a protective explanation that cannot predict all three.
+Keep the simplest mechanism compatible with the comparisons.
 
 ## What we know
 
@@ -175,6 +176,10 @@ gives the exact next-step probability.
 L-034 found similar final birth probabilities on five
 preparations. The star broke the cumulative forecast. Current
 distances differed sixfold between path and star starts.
+
+L-035 bounds full replacement of a marked triangle under
+uniform moves by 10% plus a small boundary correction.
+The three roles need to switch before the pattern breaks.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

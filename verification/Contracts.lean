@@ -106,3 +106,11 @@ example [DecidableEq V] :
 
 example [DecidableEq V] (n : 3 ≤ g.sites.length) (dense : 4*g.sites.length ≤ g.directions) :
     10/11 ≤ (g.births : Rat)/(g.births+g.accepted) := g.split_floor n dense
+
+example {k : Nat} (t : Turnover.Trial k) :
+    ((k : Rat)+1)*((k : Rat)+2)*t.chance ≤ 2 := Turnover.bound t
+
+example (t : Turnover.Trial 3) : t.chance ≤ 1/10 := Turnover.three t
+
+example {j : Nat} (t : Turnover.Return j) :
+    t.chance ≤ (1/2 : Rat)^j := Turnover.visit t

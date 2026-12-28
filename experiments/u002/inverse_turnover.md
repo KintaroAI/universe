@@ -85,3 +85,63 @@ confirmed this case, all 1,149 marked triangles on three to
 five sites and all three weight formulas. Uniform loss met
 the floor 132 times. Each of the other two met its own floor
 60 times.
+
+## A bound that survives changes of neighborhood
+
+For uniform legal moves let $k$ be the number of roles yet
+to switch. While the triangle lives on four or more sites,
+a new role switches with probability $a=2kq$. Loss occurs
+with probability $b\ge4q$. A repeated switch leaves $k$
+unchanged. To obtain an upper bound ignore whether old IDs
+are still present after all three roles have switched.
+
+Let $u(0)=1$ and $u(k)=k\,u(k-1)/(k+2)$. Up to the first visit
+to three sites, give a lost or stopped track value zero and a
+completed track value one. A still living track has potential
+
+$$
+u(k)=\frac{2}{(k+1)(k+2)}.
+$$
+
+At $k\ge1$, conditional on all the history, its next mean value
+is at most $a\,u(k-1)+(1-a-b)u(k)$. Subtract $u(k)$. The
+change is at most $(2a/k-b)u(k)\le0$. Iterating for a finite
+horizon bounds success by $u(3)=1/10$. Increasing the horizon
+gives the same bound on ever succeeding before the boundary.
+The three factors are $3/5$, $1/2$ and $1/3$ for getting
+the next previously unswitched role ahead of a loss.
+
+Now let $j=n-3$. [L-028](../u001/balance.md) gives birth
+probability at least twice the contraction probability.
+The mean of $2^{-j}$ cannot increase before a return to zero.
+At zero its value is one. Starting at size $n$ the probability
+of ever visiting three sites is therefore bounded by $2^{3-n}$.
+Even allowing guaranteed success on every such visit, the
+probability of full replacement in the original test is at most
+
+$$
+\min(1,1/10+2^{3-n}).
+$$
+
+This does **not** imply most histories approach the bound.
+The replacement test can only pass if all three switches occur.
+An old site returning via a merger can disqualify a track.
+
+### Scope and reproduction
+
+[Lean](../../verification/Universe/Turnover.lean) checks the
+finite bounds for rational histories with the specified
+inequalities. A mixture permits distinct future histories
+within each outcome. The local graph counting, attribution to
+a tracker, union bound and increasing-horizon limit are written
+arguments. Histories can end early. No assumption about future
+degrees staying fixed is required.
+
+~~~sh
+python3 experiments/u002/check_inverse_turnover.py
+.venv/bin/python tools/verify.py
+~~~
+
+Use Python 3 standard library and the [project verification
+environment](../../verification/README.md). Enumeration log
+in `experiments/U-002a.03/` on the NAS.

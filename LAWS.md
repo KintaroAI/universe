@@ -336,6 +336,16 @@ therefore split with probability at least $10/11$ at mean
 degree four or above. A 20-site example attains the bound.
 The numerical fraction near 95.17% needs more information.
 
+## L-035 · A ceiling on triangle replacement
+
+On $n\ge4$ sites under uniform legal moves, each corner
+of a [switching triangle](experiments/u002/inverse_turnover.md)
+switches at the rate of one branch clock. Loss occurs at least
+twice that fast. The chance all three roles switch before loss
+or a return to three sites is at most $1/10$. Allowing returns
+adds at most $2^{3-n}$. Full turnover also requires the old
+IDs to leave the triangle.
+
 ## Replicated observations in finite graphs
 
 **L-007 · Dependence on initial separation.** At $2^{20}$ sites under

@@ -246,6 +246,14 @@
       "assumes": ["paired-moves", "fit", "inherit", "hops"],
       "uses": ["L-033"],
       "scope": "Uniform legal choices only. Numerical checks on five prepared shapes at a million sites. No universal limiting fraction."
+    },
+    "L-035": {
+      "status": "Formal",
+      "source": "experiments/u002/inverse_turnover.md",
+      "assumes": ["triangle", "uncapped", "two-channels"],
+      "uses": ["L-005", "L-018", "L-028"],
+      "scope": "Rational finite histories under rate bounds, including the probability of a boundary visit. The graph application is for uniform legal choices. Local counts and infinite limit are written.",
+      "proofs": ["Universe.Turnover.bound", "Universe.Turnover.three", "Universe.Turnover.visit"]
     }
   }
 }
