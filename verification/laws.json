@@ -239,6 +239,13 @@
       "uses": ["L-018"],
       "scope": "Ordinary count bound and rational consequence at mean degree at least four. The sharpness example and empirical deficit are checked separately.",
       "proofs": ["Universe.Graph.birth_bound", "Universe.Graph.split_floor"]
+    },
+    "L-034": {
+      "status": "Numerical",
+      "source": "experiments/u001/starts.md",
+      "assumes": ["paired-moves", "fit", "inherit", "hops"],
+      "uses": ["L-033"],
+      "scope": "Uniform legal choices only. Numerical checks on five prepared shapes at a million sites. No universal limiting fraction."
     }
   }
 }

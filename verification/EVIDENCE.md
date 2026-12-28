@@ -41,6 +41,7 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-031](../experiments/u003/lineage.md) | Formal | Rational step and arbitrary finite stopped histories with stated channel weights. Infinite limit, harmonic expression and sampler mapping are written. | L-030, uncapped |
 | [L-032](../experiments/u005/branch_clock.md) | Numerical | Finite, graph-level forecasts with 256 simultaneous watches. Single watch accuracy and extrapolation are open. | L-005, L-018, L-030, single-start, paired-moves, transfer-clock, hops, inherit, fit |
 | [L-033](../experiments/u001/branch_bias.md) | Formal | Ordinary count bound and rational consequence at mean degree at least four. The sharpness example and empirical deficit are checked separately. | L-018, size, graph, transfer, sharing, inverse |
+| [L-034](../experiments/u001/starts.md) | Numerical | Uniform legal choices only. Numerical checks on five prepared shapes at a million sites. No universal limiting fraction. | L-033, paired-moves, fit, inherit, hops |
 
 ## Assumptions
 

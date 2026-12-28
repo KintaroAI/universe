@@ -64,12 +64,11 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-001g.11 · Can growth forget the preparation?**
-Use [the five prepared graphs](experiments/u001/starts.md).
-Check both the realized split fraction and conditional
-probability. Test distance growth and memory separately.
-If the rates agree, isolate the local mechanism. If they
-differ, use the degree and triangle counts to diagnose why.
+**U-002a.03 · How often can a triangle replace all three corners?**
+Use [the turnover bound](experiments/u002/inverse_turnover.md).
+Count direct outcomes and check whether the graph can return
+to three sites with a surviving pattern. Derive a bound over
+whole histories. Then test protection under matched risks.
 
 ## What we know
 
@@ -172,6 +171,10 @@ More than half the discrete branch watches read zero.
 L-033 forces at least 10/11 splits at mean degree four
 under uniform complete choices. A degree and triangle count
 gives the exact next-step probability.
+
+L-034 found similar final birth probabilities on five
+preparations. The star broke the cumulative forecast. Current
+distances differed sixfold between path and star starts.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

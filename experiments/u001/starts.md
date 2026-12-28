@@ -87,3 +87,78 @@ done
 
 NAS `experiments/U-001g.11/` contains the device assignments,
 trial records, dimensions and cohort summaries.
+
+## Results
+
+**A counterexample to a common realized split fraction.**
+All 320 graphs reached 1,048,576. Each entry below uses
+32 independent histories. Uncertainty is one standard error
+over graphs. The last factor compares old distance sums at
+262,144 and 1,048,576. The reported count fraction uses
+every action since initialization. The next-step value uses
+only the final graph.
+
+| First ID | Start | Realized fraction | Next probability | Last factor | Ratio from 127 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 832 | Path | .951436 ± .000039 | .951626 ± .000011 | 1.426 ± .004 | 6.74 |
+| 864 | Path | .951423 ± .000030 | .951638 ± .000009 | 1.433 ± .004 | 6.83 |
+| 832 | Tree | .951486 ± .000029 | .951636 ± .000009 | 1.442 ± .004 | 12.70 |
+| 864 | Tree | .951557 ± .000033 | .951644 ± .000009 | 1.449 ± .004 | 12.71 |
+| 832 | Cycle | .951431 ± .000030 | .951630 ± .000007 | 1.434 ± .003 | 6.74 |
+| 864 | Cycle | .951561 ± .000035 | .951628 ± .000010 | 1.430 ± .003 | 6.73 |
+| 832 | Star | **.952916 ± .000049** | .952120 ± .000021 | 1.442 ± .002 | 17.35 |
+| 864 | Star | **.952877 ± .000044** | .952127 ± .000020 | 1.442 ± .002 | 17.39 |
+| 832 | Ring | .951650 ± .000035 | .951679 ± .000008 | 1.463 ± .004 | 9.93 |
+| 864 | Ring | .951606 ± .000038 | .951666 ± .000010 | 1.454 ± .003 | 9.85 |
+
+Only the star missed the realized forecast. Its errors plus
+three standard errors were .001362 and .001309. Its next-step
+probability **barely passed** at .000483 and .000487 against
+.0005. That tolerance permits a detectable difference. The
+final star graphs still have higher birth weight and lower
+loss weight per site. The degree-squared contribution of a
+large hub supplies a natural reason for this difference. The
+same formula applies at every earlier stage. The star starts
+with 15,876 birth choices versus 252 on the path despite
+identical site and link counts.
+
+**The 1.486 prediction failed for all five preparations** in
+both cohorts. The smallest score was .0340 on the development
+ring, over .03. The earlier [one-site observations](balanced_growth.md)
+remain valid for those histories.
+
+### Spatial memory
+
+Confirmation means at 1,048,576. The final column refers to
+coincidences of distinct original marks.
+
+| Start | Current hops | Maximum degree | $B/n$ | $C/n$ | Coincidences |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Path | 288.50 ± 7.02 | 69.1 | 15.046 | .76464 | .0812% |
+| Tree | 110.96 ± 1.44 | 72.0 | 15.052 | .76486 | .0437% |
+| Cycle | 226.23 ± 3.25 | 67.4 | 15.047 | .76488 | .0699% |
+| Star | 48.01 ± .23 | 420.8 | 15.158 | .76213 | 0% |
+| Ring | 167.32 ± 1.08 | 67.0 | 15.057 | .76474 | .0004% |
+
+The paired difference between path and star was 243.05 ± 6.35
+and 240.50 ± 7.05 hops. This is about a sixfold difference
+between **current** mean separations. No radius passed the
+dimension screen in either cohort for any shape or size.
+Similar local rates can coexist with persistent differences
+in geometry. Event rates alone are insufficient for a common
+expansion prediction.
+
+### Cost
+
+Program `19253b7`. The two batches took 122.31 and 123.90 s
+before analysis. In each, the RTX 3090 finished 12 IDs and
+the 4090 finished 20. Counts below are accepted legal actions
+and internal redraws, respectively.
+
+| Shape | IDs 832–863 | IDs 864–895 |
+| --- | ---: | ---: |
+| Path | 37,159,590 / 7,620,147 | 37,160,680 / 7,619,717 |
+| Tree | 37,155,530 / 7,607,703 | 37,149,670 / 7,612,101 |
+| Cycle | 37,160,012 / 7,610,552 | 37,149,296 / 7,609,078 |
+| Star | 37,038,232 / 7,463,417 | 37,041,356 / 7,467,238 |
+| Ring | 37,141,976 / 7,600,015 | 37,145,660 / 7,601,297 |

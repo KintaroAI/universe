@@ -390,6 +390,13 @@ passed the distance test with reciprocal branch credit or
 a population forecast. The discrete clock test failed.
 The original inverse missed the longest distance test.
 
+**L-034 · Local rates and memory of preparation.**
+At 1,048,576 sites [five 127-site preparations](experiments/u001/starts.md)
+had mean next-split probabilities within .0005 of .9517.
+The realized split fraction missed this tolerance for the
+star. Current path-start separations averaged six times those
+of the star. All five missed a common 1.486 late multiplier.
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Growth alone guarantees expansion.** A leaf-only split preserves all

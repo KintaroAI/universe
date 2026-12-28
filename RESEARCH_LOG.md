@@ -725,3 +725,16 @@ just below $10/11$. A measured degree and triangle census
 gave the exact next-step probability at all 768 crossings.
 NAS `experiments/U-001g.10/`. Test the numerical value .9517
 under fresh preparations, without changing the action weights.
+
+## 2026-12-28 · U-001g.11 · A hub preserves a memory of the start
+
+**The .9517 prediction has a boundary.** In two cohorts of
+[five preparations](experiments/u001/starts.md), the star
+failed the realized split fraction screen. Every final
+conditional probability passed, narrowly for the star.
+Mean distances between current sites differed sixfold
+between path and star, and every preparation missed the
+one-site late multiplier. No radius qualified for dimension.
+NAS `experiments/U-001g.11/`. Keep the cases separate. Test
+whether the reversible choices also constrain turnover of
+a marked triangle before inferring any material structure.
