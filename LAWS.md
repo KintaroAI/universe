@@ -262,6 +262,19 @@ the choice of contact requires zero weight for coalescence.
 [Derivation and simultaneous tests](experiments/u005/transfer_clock.md).
 Individual readings are noisy.
 
+## L-026 · A delivery bound and a zero-reading echo
+
+On a fair inverse graph let $d>0$ be the nearest carrier
+distance. With first-link count $B$ and internal split weight
+$S_i$ from [the relay](experiments/u005/relay.md), the rates of
+increasing and decreasing $d$ are $S_i/(2m)$ and $(B+A_U)/(2m)$.
+The [proof and construction](experiments/u005/fair_echo.md#two-analytic-results)
+give eventual receipt probability at least
+$1-e^{-1}\sum_{j=0}^{d-2}1/j!$. A distinct echo from arbitrary
+initial distance can return before the sender's first transfer
+tick. This single-contact clock cannot provide a strict hop
+limit per tick. Causal event counts are different.
+
 ## Replicated observations in finite graphs
 
 **L-007 · Dependence on initial separation.** At $2^{20}$ sites under

@@ -172,6 +172,13 @@
       "assumes": ["single-start", "fit"],
       "uses": ["L-024"],
       "scope": "Finite comparison through two mean K ticks. No single-clock or synchronization guarantee."
+    },
+    "L-026": {
+      "status": "Derived",
+      "source": "experiments/u005/fair_echo.md",
+      "assumes": ["relay"],
+      "uses": ["L-024"],
+      "scope": "Carrier drift, comparison to the pure tree via finite barriers and explicit paths with arbitrarily distant zero-tick echoes."
     }
   }
 }

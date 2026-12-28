@@ -64,12 +64,13 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-005a.12 · Can the transfer clock time a signal?**
-Run the [fair inverse relay and echo test](experiments/u005/fair_echo.md).
-Separate local transfer, coalescence, distinct return and censoring.
-Seek a strict counterexample before judging the statistical ruler.
-Once contact, source and signal tests are in hand, review what the
-inverse rule simplifies and whether its probabilities are reversible.
+**U-001g.08 · Do inverse moves balance probabilities?**
+Run the [unmarked graph test](experiments/u001/balance.md).
+Seek a finite cycle that distinguishes local recoverability from
+detailed balance. Check the two parameter-free alternatives at
+identical state classes. If either passes, compare growth and
+measurement against the fair inverse baseline using fresh IDs.
+Keep the uncapped and capped probability claims separate.
 
 ## What we know
 
@@ -140,6 +141,10 @@ renewal policies at the same centers.
 L-025 predicted a roughly 1.88-fold increase of old distances
 over two mean transfer ticks. About one in seven individual
 uniform watches still had zero ticks.
+
+L-026 bounds eventual one-way delivery under fair inverses.
+Arbitrarily distant replies can arrive before one local transfer
+tick. The sender's echo ruler failed every tested radius.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

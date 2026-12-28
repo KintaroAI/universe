@@ -33,6 +33,7 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-023](../experiments/u003/local.md) | Formal | Incident-direction and rational rate bounds. Event interpretation and regional sum are written arguments. | L-018, size, ledger, uniform, oriented, fair, reject, inverse, loss, fresh |
 | [L-024](../experiments/u005/transfer_clock.md) | Derived | Equal expected readings and uniqueness in the class of constant additive scores for the two visible loss types. | L-021, transfer-clock, common-stop |
 | [L-025](../experiments/u005/transfer_clock.md) | Numerical | Finite comparison through two mean K ticks. No single-clock or synchronization guarantee. | L-024, single-start, fit |
+| [L-026](../experiments/u005/fair_echo.md) | Derived | Carrier drift, comparison to the pure tree via finite barriers and explicit paths with arbitrarily distant zero-tick echoes. | L-024, relay |
 
 ## Assumptions
 

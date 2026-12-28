@@ -645,3 +645,17 @@ with both a previously measured coefficient and the initial
 graph alone. Mean ratios ended at 1.872 and 1.883. About 14%
 of individual uniform watches had zero ticks. NAS
 `experiments/U-005a.11/`. Test a single sender's echo next.
+
+## 2026-12-28 · U-005a.12 · A clock can miss a round trip
+
+**A strict counterexample and a failed ruler.** [L-026](experiments/u005/fair_echo.md)
+allows an echo at any initial hop distance before the first
+sender tick. The carrier bound passed every small-graph test.
+In confirmation at four hops and exposure three, 5,957 of
+8,192 receivers heard the bit and 383 distinct replies returned.
+31 of those recorded zero transfer ticks. The half-time ruler
+failed all four radii, including after extending the deadline.
+NAS `experiments/U-005a.12/`. With the geometry, local source,
+contact and relay comparisons available, check whether the
+supposed inverse dynamics also balance forward and reverse
+probabilities.
