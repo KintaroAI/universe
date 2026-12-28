@@ -2,3 +2,41 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
+
+# Bulk outputs live under /data/universe on the NAS.
+/data
+/outputs/
+/runs/
+/artifacts/
+/checkpoints/
+/build/
+
+# Bulk figures belong on the NAS. Allow illustrations used in Markdown.
+*.pdf
+*.mp4
+
+# Arrays, datasets, checkpoints, compiled files and archives.
+*.npy
+*.npz
+*.h5
+*.hdf5
+*.parquet
+*.zarr/
+*.sqlite
+*.sqlite3
+*.db
+*.pkl
+*.pickle
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.o
+*.so
+*.a
+*.zip
+*.tar
+*.gz
+*.xz
+*.zst

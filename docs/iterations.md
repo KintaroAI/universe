@@ -43,8 +43,11 @@ Adjust the balance to the evidence and time left.
 Follow the [research cycle](../RESEARCH_PLAN.md#how-an-attempt-advances-the-project)
 one question at a time. Record predictions before running, preserve failures
 and inconclusive results, and distinguish unexpected observations from
-confirmed laws. Update the log and current step at each decision. Commit
-and push verified progress incrementally so an interrupted session can
+confirmed laws. Save large results, binaries and image collections on
+the [NAS](../AGENTS.md#data-storage). Record the output path, generator
+and reproduction command with each result. Update the log and current
+step at each decision. Commit and push verified source, summaries and
+selected figures embedded in Markdown so an interrupted session can
 resume. Continue while the evidence and remaining time permit.
 
 Reserve interruptions for significant discoveries or decisions requiring

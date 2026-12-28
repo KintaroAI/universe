@@ -10,8 +10,9 @@ the original entry so a later reader can reconstruct what changed.
 
 Use one ID per attempt, for example `U-001c.01`. A rerun with a new rule,
 fit window or decision threshold gets a new ID. A faithful reproduction
-can cite the original protocol. Link longer data and calculations from
-the experiment directory.
+can cite the original protocol. Keep longer calculations in the experiment
+notes. Follow the [storage policy](AGENTS.md#data-storage) for NAS
+outputs and selected figures embedded in reports.
 
 ~~~text
 ## YYYY-MM-DD · ID · Short question
@@ -19,7 +20,7 @@ Outcome — supported / ruled out / inconclusive / invalid / unexpected
 Prediction and test — prior protocol, assumptions changed, control, failure criterion
 Model comparison — what was removed or added, predictions gained or lost
 Reproduce — code revision or stable path, command, environment, parameters and seeds
-Evidence — effect and uncertainty or counterexample, artifacts, failed cases
+Evidence — effect and uncertainty or counterexample, NAS path if applicable, failed cases
 Interpretation — scope, competing explanations, effect on any registered law
 Decision — advance, revise, repeat or retire, and the next discriminating test
 ~~~

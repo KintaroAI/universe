@@ -23,8 +23,8 @@ and the December 2026 discussion in `Universe-2.0-Chat.pdf`. The derivations
 reconstruct the arguments from that discussion and identify which steps
 still need a physical explanation.
 
-Read the [three-page brief](docs/research-objective.pdf) for the original
-proposal and pilot or the [derivations](docs/derivations.md) for the
+The [three-page brief](#rebuild-the-research-brief) covers the original
+proposal and pilot. See the [derivations](docs/derivations.md) for the
 hourglass, gravity and clock arguments. Contributors can pick up the
 next experiment from [AGENTS.md](AGENTS.md).
 
@@ -119,3 +119,28 @@ Reproduce both checks with Python 3.8 or newer using only the standard library.
 python3 experiments/u001/geometry.py
 python3 experiments/u001/check_rewrites.py
 ```
+
+## Data storage
+
+Store large data, binaries and image collections on the NAS under
+`/data/universe/`. Use `experiments/<attempt-id>/` within that directory
+for simulation outputs. Keep code, configuration, seeds and compact
+summaries in Git. A small selection of illustrative figures embedded in
+Markdown belongs alongside the report. For external inputs, record their
+location and version. See the [storage instructions](AGENTS.md#data-storage).
+
+### Rebuild the research brief
+
+The [Typst source](docs/research-objective.typ) and [build script](tools/build_brief.py)
+generate `/data/universe/docs/research-objective.pdf`. Use Python 3.9+
+with Noto Sans and Noto Serif installed. The simulations themselves
+still need only the Python standard library.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install typst==0.15.2
+.venv/bin/python tools/build_brief.py
+```
+
+On a machine without the NAS, supply an output path outside the checkout,
+for example `.venv/bin/python tools/build_brief.py /tmp/research-objective.pdf`.

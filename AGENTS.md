@@ -103,7 +103,7 @@ of the dynamics and out of definitions of measured quantities.
 3. Prefer a small exact test or counterexample first. Keep update rules
    separate from measurement and benchmark code. Compare with the simplest
    surviving alternative. Preserve failed cases, uncertainty and limits.
-4. Put runnable code, a reproduction command and compact evidence in the
+4. Put runnable code, a reproduction command and compact text results in the
    experiment directory. Append an entry to [RESEARCH_LOG.md](RESEARCH_LOG.md)
    for every decision, including null results, invalid runs and failures.
    Update [LAWS.md](LAWS.md) and this summary when evidence changes.
@@ -117,6 +117,26 @@ the command, evidence, uncertainties and proposed next decision to the
 lead. The lead integrates shared log, law and current-step updates and
 pushes to `origin/master` unless that work is explicitly delegated. Preserve
 other contributors’ edits. Normal pushes are authorized for this project.
+
+## Data storage
+
+Store large data, binaries, checkpoints and full image collections on
+the NAS under `/data/universe/experiments/<attempt-id>/`. Check that
+`/data` is mounted before a large write. If unavailable, use temporary
+storage outside the checkout for small tests and report any unsaved outputs.
+
+**Documentation exception.** Commit a small selection of illustrations,
+plots or graphs that help readers understand a README or Markdown report.
+Embed them with relative paths and descriptive alt text. Keep the full
+series and high-resolution originals on the NAS. Choose the smallest
+useful set based on the report and file sizes, with no fixed count limit.
+
+Commit generators, settings, seeds, dependency versions and concise text
+summaries. Record the NAS path relative to `/data/universe/` and the
+regeneration command in the experiment notes. Stage files by name and
+review `git diff --cached --numstat` and staged file sizes before each
+commit. Check that any staged images appear in the documentation.
+Exclude large outputs even when the file is plain text.
 
 ## Running experiments
 
