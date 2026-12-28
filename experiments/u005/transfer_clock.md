@@ -86,3 +86,74 @@ second forecast require the same mean test and independently a
 median absolute per-history error below 10%. Preserve failures at
 each reading. A useful fit cannot by itself establish physical
 time, synchronization or a common scale factor.
+
+## Derivation and limit
+
+A transfer of the nominated link separates the old marks into
+two distinct, nonadjacent sites. Both orientations always succeed.
+A contraction of that link leaves coincident marks. A different
+contraction can change the names of the ends or cause duplicate
+links, but the two marks remain distinct and adjacent. Thus the
+two nonzero readings in the table below exhaust the observable
+losses under [L-021](../u001/inverse_drift.md#clocks-and-denominators).
+
+| Observation | Probability at the current graph | K | M |
+| --- | ---: | ---: | ---: |
+| Distinct, no longer adjacent | $1/(2m)$ | 1 | 0 |
+| Coincident | $a_e/(2m)$ | 0 | 1 |
+| Still adjacent | $1-(1+a_e)/(2m)$ | 0 | 0 |
+
+For **any** two such instruments on the same history, the
+conditional expected change of the difference in K is zero.
+Before every attempt it is already known whether the common
+bounded stop has occurred. Multiply by the indicator of taking
+the attempt, average and sum. The expected readings at the
+stop are equal, even if the decision to stop depends on one
+instrument or the two watches overlap. This argument presumes
+a contact exists for each watch at every included attempt.
+On the next accepted update at a fixed graph both rates divide
+by $(1+r)/2$, so equality for K remains.
+
+For any fixed additive score $uK+vM$ the rate is
+$(u+v a_e)/(2m)$. There are realizable values $a_e=0$ and
+$a_e=1$ even at the [same site](../u001/inverse_drift.md#clock-and-acceptance-controls).
+A rate independent of the contact therefore requires $v=0$.
+This uniqueness is restricted to two event scores constant
+across environments, with zero score for no visible change.
+It does not guarantee individual accuracy or agreement with a
+different physical clock.
+
+## Reproduction
+
+Use the [fair simulation environment](../u001/fair.md#reproduction)
+from `experiments/u005`. The [simulator](transfer_clock.cu)
+uses the original graph and proposal streams. Its counters and
+GPU distances are integers. Rate and [statistical calculations](analyze_transfer_clock.py)
+use double precision.
+
+~~~sh
+mountpoint -q /data || exit 1
+w=/data/universe/experiments/U-005a.11
+b=$w/bin
+v=$w/validation
+mkdir -p "$b" "$v"/{cpu,3090,4090}
+nvcc -std=c++17 -O3 -arch=sm_86 -ccbin g++-12 -Xcompiler=-fopenmp,-Wall,-Wextra \
+  transfer_clock.cu -o "$b/transfer_clock"
+OMP_NUM_THREADS=2 "$b/transfer_clock" 3004 3006 14 "$v/cpu" cpu
+for card in 3090 4090; do
+  export CUDA_VISIBLE_DEVICES=$(nvidia-smi --query-gpu=uuid,name --format=csv,noheader |
+    awk -F, -v card="$card" '$2 ~ card {print $1}')
+  OMP_NUM_THREADS=2 "$b/transfer_clock" 3004 3006 14 "$v/$card" gpu
+  diff -rq "$v/cpu" "$v/$card"
+done
+for first in 448 512; do
+  time bash ../u001/run_fair.sh "$b/transfer_clock" "$w/$first" "$first" 64 14
+  python3 analyze_transfer_clock.py "$w/$first" "$first" 64
+done
+~~~
+
+Validation matched byte for byte across CPU, 3090 and 4090,
+including the explicit loss check in the CPU replay. Timings
+were 7.51, 3.65 and 3.57 seconds for the two held-out histories.
+NAS `experiments/U-005a.11/` retains all clock, stopping and
+cohort records.
