@@ -1,0 +1,41 @@
+import Universe
+
+/-!
+Statements reviewed independently of the proofs. A theorem weakened to
+a trivial implication or given a new hypothesis must break this file.
+Keep these outside the library so the verification runner can check
+them against the build it just produced.
+-/
+open Universe
+
+example (p : Rat) : gain p 1 = 2*p-1 := successful_gain p
+
+variable {V : Type} (g : Graph V)
+
+example [DecidableEq V] (v w : V) (h : v ∈ g.nbr w) :
+    g.Recovers v w ↔
+      ((g.nbr w).length = 2 ∧ (g.nbr v).length = 1) ∨
+      ((g.nbr w).length = 3 ∧ g.common w v = 1) := by
+  simpa only [Graph.eligible, decide_eq_true_eq] using g.recovery_iff h
+
+example (conn : g.Connected) (n : 3 ≤ g.sites.length) : 0 < g.directions :=
+  g.directions_pos conn n
+
+example (conn : g.Connected) (n : 3 ≤ g.sites.length) :
+    3 * g.fraction ≤ 2 := g.fraction_bound conn n
+
+example (conn : g.Connected) (n : 3 ≤ g.sites.length) (p : Rat) (hp : p ≤ 1) :
+    5*p-2 ≤ 3*(p - (1-p)*g.fraction) := by
+  have bound := g.drift_bound conn n p hp
+  unfold gain at bound
+  grind
+
+example (conn : g.Connected) (n : 3 ≤ g.sites.length) :
+    1/6 ≤ gain (1/2) g.fraction := g.fair_gain conn n
+
+example : prism.Connected ∧ prism.sites.length = 6 ∧
+    prism.inverses = 12 ∧ prism.directions = 18 ∧ gain (1/2) prism.fraction = 1/6 :=
+  sharp
+
+example : pair.Connected ∧ pair.sites.length = 2 ∧ gain (1/2) pair.fraction = 0 :=
+  pair_exception

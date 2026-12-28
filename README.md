@@ -35,6 +35,19 @@ In a Codex session opened in this repository, say **iterate for the next
 [iteration procedure](docs/iterations.md) covers delegation, compute,
 quota measurement, checkpoints and the end-of-session report.
 
+## Check the mathematics
+
+The [verification index](verification/EVIDENCE.md) tracks assumptions,
+dependencies and evidence for each law. The first [Lean audit](verification/pilot.md)
+covers the successful-event count, local inverse criterion and the
+fair-coin growth bound. Z3 and SymPy check selected counterexamples,
+identities and units. See the [setup and reproduction steps](verification/README.md).
+
+~~~sh
+.venv/bin/python tools/verify.py --replay
+python3 tools/verify.py --without accepted
+~~~
+
 ## Starting principles
 
 1. **Space is the only constituent.** Its quanta constitute space itself. They have no positions in an external container.

@@ -6,6 +6,12 @@
 yet been recovered from the microscopic rules.** A proof about a graph
 can rule out a mechanism even while the relation to physical space is open.
 
+See the [verification index](verification/EVIDENCE.md) for the status
+and assumptions of every law. [V-001](verification/pilot.md) checks
+specific statements of L-001, L-018 and L-019 in Lean. Other analytic
+entries below remain written derivations. The fitted observations have
+their own section.
+
 ## Exact results in the model
 
 Let $N$ count vertices, $m$ count links, $d$ be the shortest-path distance
@@ -247,3 +253,5 @@ the relevant runs. Use **candidate** for an unexplained observation,
 **physical comparison** separately with observations, uncertainty and
 competing explanations. These are different kinds of evidence. If a
 claim fails, keep its ID and link the correction or narrower domain.
+Update [the verification register](verification/README.md#add-or-revise-a-claim)
+with its assumptions, dependencies and the exact scope of its proof.

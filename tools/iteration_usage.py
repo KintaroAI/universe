@@ -28,6 +28,9 @@ def reading(path):
                 continue
             totals = (payload.get("info") or {}).get("total_token_usage") or {}
             result = {"sample": event["timestamp"], "tokens": totals.get("total_tokens")}
+            for field in ("input_tokens", "cached_input_tokens", "output_tokens"):
+                if totals.get(field) is not None:
+                    result[field] = totals[field]
             for key in ("primary", "secondary"):
                 window = limits.get(key)
                 if window:
@@ -62,6 +65,14 @@ def compare(start, end):
         delta = end["tokens"] - start["tokens"]
         if delta >= 0:
             lines.append(f"Lead thread token counter change +{delta:,}")
+    fields = ("input_tokens", "cached_input_tokens", "output_tokens")
+    if all(isinstance(sample.get(k), int) for sample in (start, end) for k in fields):
+        inputs, cached, outputs = (end[k] - start[k] for k in fields)
+        if 0 <= cached <= inputs and outputs >= 0:
+            lines.append(f"Lead thread breakdown {cached:,} cached input, "
+                         f"{inputs-cached:,} uncached input, {outputs:,} output")
+        else:
+            lines.append("Token breakdown unavailable. Inconsistent counters.")
     return lines
 
 
@@ -89,6 +100,9 @@ def main(action):
     record = json.loads(path.read_text())
     if "finish" in record:
         raise ValueError("latest run already closed")
+    if action == "status":
+        print(*compare(record["start"], sample), sep="\n")
+        return
     record.update(finish=sample, finished_at=stamp)
     lines = compare(record["start"], sample)
     path.write_text(json.dumps(record))
@@ -97,7 +111,7 @@ def main(action):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("start", "finish"))
+    parser.add_argument("action", choices=("start", "status", "finish"))
     try:
         main(parser.parse_args().action)
     except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError):

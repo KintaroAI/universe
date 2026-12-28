@@ -1,0 +1,10 @@
+name = "universe"
+version = "0.1.0"
+defaultTargets = ["Universe"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "Universe"
+srcDir = "verification"

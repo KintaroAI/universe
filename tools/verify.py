@@ -1,0 +1,156 @@
+"""Check the law register, Lean declarations and independent model controls."""
+import argparse
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+
+
+ROOT = Path(__file__).resolve().parents[1]
+FOLDER = ROOT / "verification"
+INDEX = FOLDER / "EVIDENCE.md"
+ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def dependencies(laws, key, seen=()):
+    require(key in laws, f"Unknown law dependency {key}")
+    require(key not in seen, f"Circular dependencies {(*seen, key)}")
+    entry = laws[key]
+    return set(entry["assumes"]).union(
+        *(dependencies(laws, parent, (*seen, key)) for parent in entry["uses"])
+    )
+
+
+def validate(data, text):
+    laws, assumptions = data["laws"], data["assumptions"]
+    # The register has table entries, full sections and short observations.
+    ids = re.findall(r"^(?:\| |## |\*\*)(L-\d{3})\b", text, re.M)
+    require(ids and sorted(ids) == sorted(laws), "Law IDs do not match LAWS.md")
+    proofs = []
+    for key, entry in laws.items():
+        status = entry["status"]
+        require(status in {"Conjectured", "Numerical", "Derived", "Formal"},
+                f"{key} invalid mathematical status")
+        require(entry["scope"].strip(), f"{key} missing scope")
+        require((ROOT / entry["source"]).is_file(), f"{key} missing evidence file")
+        extra = dependencies(laws, key) - assumptions.keys()
+        require(not extra, f"{key} unknown assumptions {extra}")
+        names = entry.get("proofs", [])
+        require(bool(names) == (status == "Formal"), f"{key} proof/status mismatch")
+        for name in names:
+            require(re.fullmatch(r"Universe(?:\.[A-Za-z_][A-Za-z_0-9]*)+", name),
+                    f"{key} invalid declaration {name}")
+            proofs.append(name)
+    require(proofs and len(set(proofs)) == len(proofs), "Missing or duplicate proof names")
+    return proofs
+
+
+def render(data):
+    lines = [
+        "# Verification by law", "",
+        "Generated from [laws.json](laws.json). [How to verify](README.md) · "
+        "[Law statements](../LAWS.md)", "",
+        "Formal means Lean checked the indicated statement. Derived means a written "
+        "argument. Numerical covers simulated or fitted results. A conjecture is open. "
+        "Physical validation requires independent observations. No entry has reached it.", "",
+        "Inputs list direct assumptions and earlier results used. They are review "
+        "dependencies. Some apply only to the indicated case or comparison.", "",
+        "| Law | Status | Scope | Inputs |", "| --- | --- | --- | --- |",
+    ]
+    for key, item in data["laws"].items():
+        inputs = ", ".join(item["uses"] + item["assumes"])
+        lines.append(f'| [{key}](../{item["source"]}) | {item["status"]} | '
+                     f'{item["scope"]} | {inputs} |')
+    lines += ["", "## Assumptions", ""]
+    lines += [f"- **{key}** — {value}" for key, value in data["assumptions"].items()]
+    lines += ["", "## Lean declarations", ""]
+    for key, entry in data["laws"].items():
+        if entry.get("proofs"):
+            names = ", ".join(f"`{name}`" for name in entry["proofs"])
+            lines.append(f"- **{key}** — {names}")
+    return "\n".join(lines) + "\n"
+
+
+def audit(output, proofs):
+    for name in proofs:
+        matches = re.findall(rf"^'{re.escape(name)}' (?:does not depend on any axioms"
+                             r"|depends on axioms: \[([^\]]*)\])$", output, re.M)
+        require(len(matches) == 1, f"No unambiguous axiom report for {name}")
+        used = {item.strip() for item in matches[0].split(",") if item.strip()}
+        extra = used - ALLOWED_AXIOMS
+        require(not extra, f"{name} unapproved axioms {sorted(extra)}")
+
+
+def lean_checks(proofs):
+    env = os.environ.copy()
+    cache = Path.home() / ".cache/universe/elan"
+    if not shutil.which("lake") and (cache / "bin/lake").exists():
+        env.setdefault("ELAN_HOME", str(cache))
+        env["PATH"] = str(cache / "bin") + os.pathsep + env["PATH"]
+    if not shutil.which("lake", path=env["PATH"]):
+        raise ValueError("Missing Lake. Follow verification/README.md to install Lean.")
+    subprocess.run(["lake", "build"], cwd=ROOT, env=env, check=True)
+    checks = (FOLDER / "Contracts.lean").read_text() + "\n"
+    checks += "\n".join(f"#print axioms {name}" for name in proofs) + "\n"
+    result = subprocess.run(["lake", "env", "lean", "-DwarningAsError=true", "--stdin"],
+                            cwd=ROOT, env=env, input=checks, text=True, stdout=subprocess.PIPE)
+    if result.returncode:
+        print(result.stdout, file=sys.stderr)
+        result.check_returncode()
+    audit(result.stdout, proofs)
+    print(f"Lean contracts and transitive axiom audits passed for {len(proofs)} declarations.",
+          flush=True)
+
+
+def replay():
+    folder = ROOT / "experiments/u001"
+    inverse = subprocess.check_output([sys.executable, str(folder / "check_inverse.py")], text=True)
+    require(inverse.splitlines()[-1].split() == ["total", "27475", "436988", "87200",
+                                                 "66559", "6279"], "Inverse replay changed")
+    bias = subprocess.check_output([sys.executable, str(folder / "check_bias.py")], text=True)
+    rows = [line.split()[:4] for line in bias.splitlines()[1:]]
+    expected = [["2", "1", "1", "1"], ["3", "4", "1/2", "3"], ["4", "38", "2/5", "6"],
+                ["5", "728", "4/7", "30"], ["6", "26704", "2/3", "60"]]
+    require(rows == expected, "Merger bound replay changed")
+    print("Direct split enumeration matched all 436,988 orientations and size maxima.")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--write-index", action="store_true", help="regenerate EVIDENCE.md")
+    parser.add_argument("--without", help="list dependent results for review and exit")
+    parser.add_argument("--replay", action="store_true", help="also replay the small graph tests")
+    args = parser.parse_args()
+    data = json.loads((FOLDER / "laws.json").read_text())
+    laws = data["laws"]
+    proofs = validate(data, (ROOT / "LAWS.md").read_text())
+    if args.without:
+        require(args.without in data["assumptions"], "Unknown assumption")
+        print("Review if removed or changed:", data["assumptions"][args.without])
+        for key, entry in laws.items():
+            if args.without in dependencies(laws, key):
+                print(key, entry["scope"])
+        return
+    if args.write_index:
+        INDEX.write_text(render(data))
+    require(INDEX.read_text() == render(data), "Stale EVIDENCE.md. Run with --write-index.")
+    print(f"{len(laws)} law records and dependency graph checked.", flush=True)
+    lean_checks(proofs)
+    subprocess.run([sys.executable, str(FOLDER / "checks.py")], cwd=ROOT, check=True)
+    if args.replay:
+        replay()
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (KeyError, OSError, ValueError, subprocess.CalledProcessError) as error:
+        sys.exit(f"Verification failed. {error}")

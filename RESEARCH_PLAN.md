@@ -35,6 +35,13 @@ For example, [treating a split and a merge as two directions of one change](docs
 would simplify the theory if it also explains how the alternatives are
 chosen. Keep the existing model as a comparison while testing the idea.
 
+Before changing a principle, consult the [verification index](verification/EVIDENCE.md)
+and run `python3 tools/verify.py --without NAME` for the affected
+assumption. Recheck the listed claims in the new model. Use the
+[verification workflow](verification/README.md) to distinguish
+a conjecture, numerical support, a written derivation and a formal
+proof. Test agreement with physical observations separately.
+
 ## How an attempt advances the project
 
 1. **Ask one question.** Pick the next unresolved claim. State the smallest

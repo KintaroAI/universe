@@ -1,0 +1,32 @@
+name: Check model laws
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: proof-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Prepare the pinned verification tools
+        run: |
+          bash tools/install_lean.sh
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --only-binary=:all: -r verification/requirements.txt
+      - name: Check Lean, symbolic controls and graph enumeration
+        run: |
+          .venv/bin/python -m unittest discover -s tools
+          .venv/bin/python -m unittest discover -s experiments/u001
+          .venv/bin/python tools/verify.py --replay

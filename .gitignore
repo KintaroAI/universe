@@ -40,3 +40,8 @@ __pycache__/
 *.gz
 *.xz
 *.zst
+
+# Rebuild Lean objects locally with the pinned toolchain.
+.lake/
+*.olean
+*.ilean

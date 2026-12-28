@@ -1,0 +1,130 @@
+{
+  "assumptions": {
+    "graph": "Finite connected simple graph, with no coordinates.",
+    "successful": "Each counted event adds or removes one site. Both event types are available.",
+    "oriented": "Choose the acting end of the sampled link with equal probability.",
+    "accepted": "Each sampled split or contraction takes effect. No rejected attempts.",
+    "uniform": "Each existing link has the same conditional probability of selection.",
+    "inherit": "Old marks stay with the parent and follow the survivor on contraction.",
+    "hops": "Shortest-path distance counts links of unit cost.",
+    "tree": "A tree with uniform subdivision or leaf insertion and uniform edge contraction as specified.",
+    "transfer": "Transfer a selected neighbor to the child, optionally sharing one other according to the rule.",
+    "sharing": "Share a second neighbor uniformly when one is available.",
+    "rewrite": "A split retains, transfers or shares each old link. A contraction removes duplicates.",
+    "schedule": "Condition on a fixed feasible sequence of event types.",
+    "pure": "Only splits, starting with minimum degree two, for the degree limit.",
+    "triangle": "Use the stated triangle tracking and substitution policy.",
+    "same-sampler": "Select the same link distribution for both event types, with a uniform parent orientation on splits.",
+    "ledger": "Preselect the region. Credit births to the parent and charge half a merger to each old endpoint.",
+    "contact": "One link nominated before each event, with one tick on its selection.",
+    "off-path": "Distinct watched contacts start off the marked path. Stop at their first loss.",
+    "relay": "A passive bit passes to both selected endpoints and their child, or to the survivor.",
+    "common-stop": "Use a common stopping time of finite expected exposure for the mean difference.",
+    "single-start": "A single site can split without a link. Use the stated probe and clock initialization.",
+    "fit": "Coefficients, finite interval and selection rules are those of the frozen numerical protocol.",
+    "inverse": "Only accept directed mergers that a legal transfer with sharing can undo.",
+    "reject": "Count an invalid proposal as a zero change without redrawing.",
+    "fair": "Use an independent fair direction coin for the one-sixth corollary.",
+    "size": "At least three sites for the bound. Two sites have the singleton boundary exception."
+  },
+  "laws": {
+    "L-001": {
+      "status": "Formal", "source": "docs/derivations.md",
+      "assumes": ["successful"], "uses": [],
+      "scope": "Expected change for a rational split probability per successful event.",
+      "proofs": ["Universe.successful_gain"]
+    },
+    "L-002": {
+      "status": "Derived", "source": "experiments/u001/README.md",
+      "assumes": ["graph", "tree", "inherit", "hops", "accepted", "uniform"], "uses": [],
+      "scope": "One-event distance drift for two tree rules."
+    },
+    "L-003": {
+      "status": "Derived", "source": "experiments/u001/README.md",
+      "assumes": ["schedule"], "uses": ["L-002"],
+      "scope": "Tree subdivision and contraction under a fixed schedule."
+    },
+    "L-004": {
+      "status": "Derived", "source": "experiments/u001/rewrites.md",
+      "assumes": ["graph", "rewrite"], "uses": [],
+      "scope": "Change in independent cycle count."
+    },
+    "L-005": {
+      "status": "Derived", "source": "experiments/u001/rewrites.md",
+      "assumes": ["graph", "rewrite", "inherit", "hops"], "uses": [],
+      "scope": "One-step distance bounds."
+    },
+    "L-006": {
+      "status": "Derived", "source": "experiments/u001/drift.md",
+      "assumes": ["oriented", "uniform", "sharing", "accepted"], "uses": ["L-005"],
+      "scope": "Drift for the four split rules. Sharing applies to the combined rule."
+    },
+    "L-007": {
+      "status": "Numerical", "source": "experiments/u001/offset.md",
+      "assumes": ["accepted", "graph", "transfer", "sharing", "oriented", "uniform", "inherit", "hops", "fit"], "uses": [],
+      "scope": "Replicated affine fit on held-out distance bins."
+    },
+    "L-008": {
+      "status": "Derived", "source": "experiments/u001/degree.md",
+      "assumes": ["graph", "transfer", "sharing", "oriented", "uniform", "pure"], "uses": [],
+      "scope": "Degree drift and pure-split limit. SymPy checks normalization only."
+    },
+    "L-009": {
+      "status": "Derived", "source": "experiments/u002/triangles.md",
+      "assumes": ["graph", "transfer", "sharing", "oriented", "uniform", "accepted", "triangle"], "uses": [],
+      "scope": "One-event loss under two tracking policies."
+    },
+    "L-010": {
+      "status": "Derived", "source": "experiments/u003/balance.md",
+      "assumes": ["graph", "same-sampler", "accepted", "ledger"], "uses": [],
+      "scope": "Expected regional source. Z3 also tests different samplers."
+    },
+    "L-011": {
+      "status": "Derived", "source": "experiments/u005/contact.md",
+      "assumes": ["graph", "uniform", "oriented", "transfer", "inherit", "accepted", "contact"], "uses": [],
+      "scope": "Contact disappearance and parent split rates under accepted updates."
+    },
+    "L-012": {
+      "status": "Numerical", "source": "experiments/u005/contact.md",
+      "assumes": ["single-start", "fit", "sharing", "hops"], "uses": ["L-011"],
+      "scope": "Replicated 95% two-tick ensemble fit."
+    },
+    "L-013": {
+      "status": "Derived", "source": "experiments/u005/first_tick.md",
+      "assumes": ["off-path"], "uses": ["L-002", "L-011"],
+      "scope": "Moment threshold for the first loss under tree subdivision."
+    },
+    "L-014": {
+      "status": "Derived", "source": "experiments/u005/forecast.md",
+      "assumes": [], "uses": ["L-006", "L-011"],
+      "scope": "Ratio of conditional means. Holding it fixed over an interval is approximate."
+    },
+    "L-015": {
+      "status": "Derived", "source": "experiments/u005/signal.md",
+      "assumes": ["graph", "tree", "relay", "hops", "inherit", "uniform", "accepted"], "uses": [],
+      "scope": "Eventual delivery for the tree relay."
+    },
+    "L-016": {
+      "status": "Derived", "source": "experiments/u005/relay.md",
+      "assumes": ["relay", "transfer"], "uses": ["L-006", "L-015"],
+      "scope": "General graph bound. The tree enters only as a comparison."
+    },
+    "L-017": {
+      "status": "Derived", "source": "experiments/u005/race.md",
+      "assumes": ["uniform", "contact", "common-stop"], "uses": [],
+      "scope": "Equal expected readings. The joint law also requires three distinct channels."
+    },
+    "L-018": {
+      "status": "Formal", "source": "experiments/u001/inverse.md",
+      "assumes": ["graph", "transfer", "sharing"], "uses": [],
+      "scope": "Local recovery iff the degree test passes. Singleton action separate. The five-site example is enumerated.",
+      "proofs": ["Universe.Graph.recovery_iff"]
+    },
+    "L-019": {
+      "status": "Formal", "source": "experiments/u001/bias.md",
+      "assumes": ["inverse", "oriented", "uniform", "reject", "fair", "size"], "uses": ["L-018"],
+      "scope": "Fraction bound for arbitrary graph sizes, rational gain, sharp prism and pair exception.",
+      "proofs": ["Universe.Graph.directions_pos", "Universe.Graph.fraction_bound", "Universe.Graph.drift_bound", "Universe.Graph.fair_gain", "Universe.sharp", "Universe.pair_exception"]
+    }
+  }
+}

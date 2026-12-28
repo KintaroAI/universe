@@ -515,3 +515,25 @@ sites. NAS `experiments/U-001g.03/`.
 Compare growth of site count against growth of old distances,
 retaining unrestricted fair and 95% controls. No extra spatial
 dimension, rate fit or force was supplied.
+
+## 2026-12-28 · V-001 · Which claims have machine-checked proofs?
+
+**Verified within the model.** [Lean checked](verification/pilot.md)
+the rational successful-event identity in L-001, the ordinary
+neighborhood reconstruction criterion in L-018 and the L-019
+bound for arbitrary finite connected simple graphs of at least
+three sites. A prism attains the bound. A pair violates it if
+the size hypothesis is dropped. The proof handles the three-site
+path separately because its center allows both orientations.
+
+Z3, SymPy, an independent replay of 436,988 proposals and a clean
+build passed. The checks rejected an added axiom, a weakened
+theorem and a stale index in disposable test copies. The
+[register](verification/EVIDENCE.md) identifies the remaining
+written derivations and numerical claims. No new physical law
+is asserted and no new simulation cohort was inspected.
+
+**Decision.** Keep [U-001g.04](experiments/u001/fair.md) next.
+Report growth per attempt and per accepted update separately.
+Track assumption changes and run the verification workflow before
+generalizing results. The delegation cap is unchanged.

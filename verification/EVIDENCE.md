@@ -1,0 +1,64 @@
+# Verification by law
+
+Generated from [laws.json](laws.json). [How to verify](README.md) · [Law statements](../LAWS.md)
+
+Formal means Lean checked the indicated statement. Derived means a written argument. Numerical covers simulated or fitted results. A conjecture is open. Physical validation requires independent observations. No entry has reached it.
+
+Inputs list direct assumptions and earlier results used. They are review dependencies. Some apply only to the indicated case or comparison.
+
+| Law | Status | Scope | Inputs |
+| --- | --- | --- | --- |
+| [L-001](../docs/derivations.md) | Formal | Expected change for a rational split probability per successful event. | successful |
+| [L-002](../experiments/u001/README.md) | Derived | One-event distance drift for two tree rules. | graph, tree, inherit, hops, accepted, uniform |
+| [L-003](../experiments/u001/README.md) | Derived | Tree subdivision and contraction under a fixed schedule. | L-002, schedule |
+| [L-004](../experiments/u001/rewrites.md) | Derived | Change in independent cycle count. | graph, rewrite |
+| [L-005](../experiments/u001/rewrites.md) | Derived | One-step distance bounds. | graph, rewrite, inherit, hops |
+| [L-006](../experiments/u001/drift.md) | Derived | Drift for the four split rules. Sharing applies to the combined rule. | L-005, oriented, uniform, sharing, accepted |
+| [L-007](../experiments/u001/offset.md) | Numerical | Replicated affine fit on held-out distance bins. | accepted, graph, transfer, sharing, oriented, uniform, inherit, hops, fit |
+| [L-008](../experiments/u001/degree.md) | Derived | Degree drift and pure-split limit. SymPy checks normalization only. | graph, transfer, sharing, oriented, uniform, pure |
+| [L-009](../experiments/u002/triangles.md) | Derived | One-event loss under two tracking policies. | graph, transfer, sharing, oriented, uniform, accepted, triangle |
+| [L-010](../experiments/u003/balance.md) | Derived | Expected regional source. Z3 also tests different samplers. | graph, same-sampler, accepted, ledger |
+| [L-011](../experiments/u005/contact.md) | Derived | Contact disappearance and parent split rates under accepted updates. | graph, uniform, oriented, transfer, inherit, accepted, contact |
+| [L-012](../experiments/u005/contact.md) | Numerical | Replicated 95% two-tick ensemble fit. | L-011, single-start, fit, sharing, hops |
+| [L-013](../experiments/u005/first_tick.md) | Derived | Moment threshold for the first loss under tree subdivision. | L-002, L-011, off-path |
+| [L-014](../experiments/u005/forecast.md) | Derived | Ratio of conditional means. Holding it fixed over an interval is approximate. | L-006, L-011 |
+| [L-015](../experiments/u005/signal.md) | Derived | Eventual delivery for the tree relay. | graph, tree, relay, hops, inherit, uniform, accepted |
+| [L-016](../experiments/u005/relay.md) | Derived | General graph bound. The tree enters only as a comparison. | L-006, L-015, relay, transfer |
+| [L-017](../experiments/u005/race.md) | Derived | Equal expected readings. The joint law also requires three distinct channels. | uniform, contact, common-stop |
+| [L-018](../experiments/u001/inverse.md) | Formal | Local recovery iff the degree test passes. Singleton action separate. The five-site example is enumerated. | graph, transfer, sharing |
+| [L-019](../experiments/u001/bias.md) | Formal | Fraction bound for arbitrary graph sizes, rational gain, sharp prism and pair exception. | L-018, inverse, oriented, uniform, reject, fair, size |
+
+## Assumptions
+
+- **graph** — Finite connected simple graph, with no coordinates.
+- **successful** — Each counted event adds or removes one site. Both event types are available.
+- **oriented** — Choose the acting end of the sampled link with equal probability.
+- **accepted** — Each sampled split or contraction takes effect. No rejected attempts.
+- **uniform** — Each existing link has the same conditional probability of selection.
+- **inherit** — Old marks stay with the parent and follow the survivor on contraction.
+- **hops** — Shortest-path distance counts links of unit cost.
+- **tree** — A tree with uniform subdivision or leaf insertion and uniform edge contraction as specified.
+- **transfer** — Transfer a selected neighbor to the child, optionally sharing one other according to the rule.
+- **sharing** — Share a second neighbor uniformly when one is available.
+- **rewrite** — A split retains, transfers or shares each old link. A contraction removes duplicates.
+- **schedule** — Condition on a fixed feasible sequence of event types.
+- **pure** — Only splits, starting with minimum degree two, for the degree limit.
+- **triangle** — Use the stated triangle tracking and substitution policy.
+- **same-sampler** — Select the same link distribution for both event types, with a uniform parent orientation on splits.
+- **ledger** — Preselect the region. Credit births to the parent and charge half a merger to each old endpoint.
+- **contact** — One link nominated before each event, with one tick on its selection.
+- **off-path** — Distinct watched contacts start off the marked path. Stop at their first loss.
+- **relay** — A passive bit passes to both selected endpoints and their child, or to the survivor.
+- **common-stop** — Use a common stopping time of finite expected exposure for the mean difference.
+- **single-start** — A single site can split without a link. Use the stated probe and clock initialization.
+- **fit** — Coefficients, finite interval and selection rules are those of the frozen numerical protocol.
+- **inverse** — Only accept directed mergers that a legal transfer with sharing can undo.
+- **reject** — Count an invalid proposal as a zero change without redrawing.
+- **fair** — Use an independent fair direction coin for the one-sixth corollary.
+- **size** — At least three sites for the bound. Two sites have the singleton boundary exception.
+
+## Lean declarations
+
+- **L-001** — `Universe.successful_gain`
+- **L-018** — `Universe.Graph.recovery_iff`
+- **L-019** — `Universe.Graph.directions_pos`, `Universe.Graph.fraction_bound`, `Universe.Graph.drift_bound`, `Universe.Graph.fair_gain`, `Universe.sharp`, `Universe.pair_exception`

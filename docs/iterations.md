@@ -21,13 +21,19 @@ It runs once and leaves a specific next step for a future session.
 ## Work within the quota budget
 
 The lead directs the work, derives predictions, runs experiments and
-integrates evidence. For the first iteration use **at most one subagent
+integrates evidence. The current limit is **at most one subagent
 total**, even if several experiments finish. Give that agent one focused
 assignment such as independently checking the strongest result against
 a counterexample. Supply the assumptions and test, let it form its own
 judgment, and request a concise report. No further delegation. If no
 useful assignment or agent slot is available, perform the check locally.
 Keep the same budget until the owner changes it after reviewing usage.
+
+At the midpoint run `python3 tools/iteration_usage.py status` in the
+lead thread. This reads the latest reported sample without replacing
+the baseline or closing the run. Leave all usage numbers out of Git.
+If a window has reset or a sample is stale, record that limitation in
+the closing chat. No account percentage can establish a per-agent cost.
 
 Use ordinary programs for parameter sweeps. Batch trials and summarize
 results locally. Use both GPUs for suitable parallel work after checking
@@ -37,6 +43,37 @@ Avoid repeatedly reading long logs or polling busy workers.
 As a rough allocation, spend 70% of research effort on the active question,
 20% on criticism and simplification, and 10% on promising alternatives.
 Adjust the balance to the evidence and time left.
+
+## Next run after the pilot
+
+Keep the registered [U-001g.04 comparison](../experiments/u001/fair.md)
+intact. Start with the smallest tests that can disprove the mechanism.
+
+1. Recheck [the formal statements](../verification/README.md).
+   Review `python3 tools/verify.py --without accepted`. Have the bounded
+   reviewer independently try to break inverse acceptance, the choice
+   of survivor or the clock denominator. Keep the confirmation results
+   hidden until code, parameters and predictions are frozen.
+2. Benchmark CPU and GPU work with separate validation IDs before
+   estimating the affordable sweep. Record wall times, card, completed
+   IDs, attempted and accepted counts, and any cap. Retain paired
+   seeds across arms. Use a shared queue for heterogeneous workers
+   when practical. In the pilot's diffusion batches the RTX 4090
+   completed 40 independent IDs and the RTX 3090 completed 24. The
+   [existing driver](../experiments/u001/run_diffusion.sh) shows how
+   to assign work dynamically and verify completion. This division
+   of work is specific to that kernel.
+3. The planned cohorts give 128 graphs per arm. Complete them before
+   widening the search. If extra precision is worth the cost, freeze
+   a separate replication before seeing those outcomes. A second
+   128 independent graphs per arm would reduce the standard error of
+   a pooled mean by about 29% at equal variance. Show the original
+   result separately. Extra runs cannot turn an earlier failed
+   decision into a pass retroactively.
+4. While graphs run, verify one relevant implication or attack the
+   most consequential assumption. Work from concise trial summaries
+   and the current step. Reserve time for reproducing the decision
+   and documenting the next unresolved test.
 
 ## Advance and checkpoint
 
@@ -57,7 +94,9 @@ If a question is blocked, work on an independent check or a simpler case.
 ## Finish
 
 Allow time to finish or checkpoint jobs, collect the review, rerun relevant
-checks, and leave one actionable next test. Verify the pushed commit against
+checks, and leave one actionable next test. Run
+`.venv/bin/python tools/verify.py --replay`, including the graph controls.
+Verify the pushed commit against
 `origin/master`. In the same lead thread run `python3 tools/iteration_usage.py finish`
 once, close to the end of the session. Include these details in the
 closing chat response.
@@ -65,7 +104,8 @@ closing chat response.
 - Actual elapsed time, attempt IDs, results, failures and remaining uncertainty.
 - Commit, next test, subagents used, and whether either GPU was useful.
 - Observed quota change per available window, sample interval and lead
-  token delta if available. Include any reason the comparison is incomplete.
+  token delta if available. Separate cached input, uncached input and
+  output where available. Include any reason the comparison is incomplete.
 
 The [usage helper](../tools/iteration_usage.py) reads the current local
 Codex thread's usage events. It saves counter snapshots under the local

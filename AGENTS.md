@@ -16,12 +16,12 @@ Use the requested wall-clock duration if it varies. Apply this only to
 a direct request to iterate. Quoting or editing the command does not
 start a run. Resume from [Current step](#current-step).
 
-**Quota budget for the first run.** One lead plus at most **one subagent
+**Current delegation budget.** One lead plus at most **one subagent
 total** for one bounded task. No nested delegation or replacement agents.
-Keep this limit for subsequent runs until the owner reviews usage and
-changes it. Take usage readings at the start and finish, and report the
-observed change privately. This cap applies across the whole timed session,
-including all experiments and any context resets.
+Keep this limit until the owner changes it. Take usage readings at
+the start, midpoint and finish. Report changes privately. This cap
+applies across the whole timed session, including all experiments
+and any context resets.
 
 ## Research objective
 
@@ -69,6 +69,12 @@ site growth above the pair boundary under rejection, with no
 result yet for distance. If count and distance diverge, isolate
 the signed distance drift. If both grow, repeat the geometry and
 contact tests with the new acceptance probabilities.
+
+Before interpreting results, run `python3 tools/verify.py --without accepted`.
+[V-001](verification/pilot.md) checked the merger criterion and growth
+bound in Lean. Keep proposal counts, accepted updates and rejections
+separate. The [pilot review](docs/iterations.md#next-run-after-the-pilot)
+sets the recommended order of work without changing the frozen cohort.
 
 ## What we know
 
@@ -132,11 +138,17 @@ of the dynamics and out of definitions of measured quantities.
 3. Prefer a small exact test or counterexample first. Keep update rules
    separate from measurement and benchmark code. Compare with the simplest
    surviving alternative. Preserve failed cases, uncertainty and limits.
-4. Put runnable code, a reproduction command and compact text results in the
+4. Track every law in the [verification register](verification/README.md).
+   Update the ID, assumptions, dependencies, evidence and scope together.
+   A written derivation is distinct from a Lean proof. Run
+   `.venv/bin/python tools/verify.py` after changing a principle or law.
+   Repeat with `--replay` before the final push. Prioritize proofs of
+   claims that determine which experiment can proceed.
+5. Put runnable code, a reproduction command and compact text results in the
    experiment directory. Append an entry to [RESEARCH_LOG.md](RESEARCH_LOG.md)
    for every decision, including null results, invalid runs and failures.
    Update [LAWS.md](LAWS.md) and this summary when evidence changes.
-5. Set **Current step** above to the next unresolved test, including the
+6. Set **Current step** above to the next unresolved test, including the
    attempt ID, protocol link, decision and fallback. Keep historical entries
    intact. Commit the evidence and handoff together. Check links, run the
    relevant checks and review the diff before pushing.
