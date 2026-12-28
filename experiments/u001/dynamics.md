@@ -69,3 +69,41 @@ conclusions. Preserve raw rows and use the same code on fresh IDs.
 If no combination passes, analyze the failed observable before changing
 one local assumption. If one passes, check whether the dimension and
 expansion rate depend on the starting graph or on the observation scale.
+
+## Reproduction
+
+From the repository root, with GCC 13.3, OpenMP, Linux x86-64 and
+Python 3.12.3. Use an empty output path below the NAS on a rerun.
+The reference here is integer CPU breadth-first search. Python computes
+ratios in double precision. Timing and thread order are immaterial.
+
+~~~sh
+src=experiments/u001
+out=/data/universe/experiments/U-001d.01
+mkdir -p "$out"
+g++ -std=c++17 -g -O2 -fsanitize=address,undefined "$src/test_network.cpp" -o /tmp/test-network
+/tmp/test-network
+g++ -std=c++17 -O3 -fopenmp "$src/screen.cpp" -o /tmp/screen
+export OMP_NUM_THREADS=40
+/tmp/screen 0 64 "$out/development"
+python3 "$src/analyze_screen.py" "$out/development" 0
+/tmp/screen 64 128 "$out/confirmation"
+python3 "$src/analyze_screen.py" "$out/confirmation" 64
+~~~
+
+[Network](network.hpp) uses `std::mt19937_64` with `std::seed_seq`
+words (shape 0 path or 1 tree, n, percent, ID, channel). Channel 0 gives
+event types. Channels 1–4 select sites for leaf, share, transfer, both.
+Channels 5–8 in the same order with the additional horizon word 1, 4
+or 16 select origins. Integer draws use rejection before reduction
+modulo the range. Compact site numbers follow birth order among
+survivors. Keeping the higher-degree endpoint on contraction only
+determines the vertex name. Markers on both endpoints follow it.
+
+[Simulation](screen.cpp) saves summary statistics, initial-distance bins,
+degree counts and raw origin balls. [Analysis](analyze_screen.py) checks
+event matching, graph totals, all bin sums, tree and monotonicity controls
+and saturation. It writes trial means and standard errors to `estimates.csv`
+and `separation.csv` and origin quartiles with missing counts to
+`slopes.csv`. The sample unit for a standard error is a trial. Origin
+quartiles describe variation within the combined samples.

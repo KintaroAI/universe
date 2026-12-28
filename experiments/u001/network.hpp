@@ -1,0 +1,190 @@
+// Local graph dynamics. Edges have dense indices for unbiased constant-time draws.
+// Live vertices keep permanent birth IDs. Removed IDs point to the survivor.
+#pragma once
+
+#include <algorithm>
+#include <cassert>
+#include <cstdint>
+#include <numeric>
+#include <random>
+#include <string>
+#include <unordered_set>
+#include <vector>
+
+namespace universe {
+
+enum Shape { Path, Tree };
+enum Rule { Leaf, Share, Transfer, Both };
+inline const char *name(Shape s) { return s == Path ? "path" : "tree"; }
+inline const char *name(Rule r) {
+    static const char *names[] = {"leaf", "share", "transfer", "both"};
+    return names[r];
+}
+
+class Random {
+    std::mt19937_64 engine;
+public:
+    Random(std::initializer_list<unsigned> key) {
+        std::seed_seq seed(key);
+        engine.seed(seed);
+    }
+
+    int draw(int count) {
+        assert(count > 0);
+        // The accepted interval has a length divisible by count.
+        uint64_t n = count, skip = (-n) % n, x;
+        do { x = engine(); } while (x < skip);
+        return int(x % n);
+    }
+
+    std::vector<int> sample(int n, int size) {
+        std::vector<int> ids(n);
+        std::iota(ids.begin(), ids.end(), 0);
+        size = std::min(size, n);
+        for (int i = 0; i < size; ++i)
+            std::swap(ids[i], ids[i + draw(n - i)]);
+        ids.resize(size);
+        return ids;
+    }
+};
+
+struct Snapshot {
+    // Compact adjacency for independent measurements.
+    std::vector<int> offsets, neighbors, markers;
+    int size() const { return int(offsets.size()) - 1; }
+    int degree(int u) const { return offsets[u+1] - offsets[u]; }
+};
+
+struct Event {
+    // The old parent v, selected neighbor x, shared neighbor y (if any).
+    // For merges v survives and x is removed.
+    bool split;
+    int v, x, y;
+};
+
+class Network {
+    struct Link {
+        int a, b, ia, ib;
+        int other(int u) const { return a == u ? b : a; }
+        int &slot(int u) { return a == u ? ia : ib; }
+    };
+    std::vector<Link> links;
+    std::vector<std::vector<int>> adj;
+    std::vector<int> parent;
+    std::unordered_set<uint64_t> present;
+    int live = 0;
+
+    static uint64_t key(int u, int v) {
+        return (uint64_t(std::min(u, v)) << 32) | uint32_t(std::max(u, v));
+    }
+
+    int birth() {
+        int id = int(parent.size());
+        parent.push_back(id);
+        adj.emplace_back();
+        ++live;
+        return id;
+    }
+
+    // Contraction may present a duplicate link. Only keep one copy.
+    void connect(int u, int v) {
+        assert(u != v);
+        if (!present.insert(key(u, v)).second) return;
+        int id = int(links.size());
+        links.push_back({u, v, degree(u), degree(v)});
+        adj[u].push_back(id);
+        adj[v].push_back(id);
+    }
+
+    void detach(int u, int slot) {
+        int last = adj[u].back();
+        adj[u][slot] = last;
+        links[last].slot(u) = slot;
+        adj[u].pop_back();
+    }
+
+    void erase(int i) {
+        Link e = links[i];
+        present.erase(key(e.a, e.b));
+        detach(e.a, e.ia);
+        detach(e.b, e.ib);
+        if (i != int(links.size()) - 1) {
+            Link last = links.back();
+            links[i] = last;
+            adj[last.a][last.ia] = i;
+            adj[last.b][last.ib] = i;
+        }
+        links.pop_back();
+    }
+
+    void contract(int v, int x) {
+        while (!adj[x].empty()) {
+            int i = adj[x].back(), u = links[i].other(x);
+            erase(i);
+            if (u != v) connect(v, u);
+        }
+        parent[x] = v;
+        --live;
+    }
+
+public:
+    int splits = 0, fallback = 0;
+
+    Network(Shape shape, int n) {
+        for (int i = 0; i < n; ++i) {
+            birth();
+            if (i) connect(shape == Path ? i - 1 : (i - 1) / 2, i);
+        }
+    }
+
+    int size() const { return live; }
+    int edges() const { return int(links.size()); }
+    int degree(int v) const { return int(adj[v].size()); }
+
+    Event update(Rule rule, bool split, Random &sites) {
+        int i = sites.draw(edges());
+        int v = links[i].a, x = links[i].b, y = -1;
+        if (!split) {
+            // Either naming gives the same quotient graph and marker map.
+            if (degree(v) < degree(x)) std::swap(v, x);
+            contract(v, x);
+        } else {
+            if (sites.draw(2)) std::swap(v, x);
+            ++splits;
+            int w = birth();
+            if (rule == Transfer || rule == Both) erase(i);
+            if (rule == Share) y = x;
+            if (rule == Both) {
+                if (degree(v)) y = links[adj[v][sites.draw(degree(v))]].other(v);
+                else ++fallback;
+            }
+            connect(v, w);
+            if (rule == Transfer || rule == Both) connect(w, x);
+            if (y != -1) connect(w, y);
+        }
+        return {split, v, x, y};
+    }
+
+    Snapshot snapshot(int marked) const {
+        Snapshot s;
+        std::vector<int> index(parent.size(), -1);
+        int id = 0;
+        for (int v = 0; v < int(parent.size()); ++v)
+            if (parent[v] == v) index[v] = id++;
+        assert(id == live);
+        s.neighbors.reserve(2 * edges());
+        for (int v = 0; v < int(parent.size()); ++v) {
+            if (index[v] < 0) continue;
+            s.offsets.push_back(int(s.neighbors.size()));
+            for (int i : adj[v]) s.neighbors.push_back(index[links[i].other(v)]);
+        }
+        s.offsets.push_back(int(s.neighbors.size()));
+        for (int m = 0; m < marked; ++m) {
+            int v = m;
+            while (parent[v] != v) v = parent[v];
+            s.markers.push_back(index[v]);
+        }
+        return s;
+    }
+};
+}  // namespace universe
