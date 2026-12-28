@@ -12,13 +12,17 @@ namespace universe {
 constexpr int ball_columns = 13;
 inline int width(int sources) { return sources + 1 + ball_columns; }
 
-inline std::vector<int> reference(const Snapshot &g, const std::vector<int> &roots) {
+inline std::vector<int> reference(const Snapshot &g, const std::vector<int> &roots,
+                                  std::vector<int> *labels=nullptr) {
     int k = int(roots.size());
     std::vector<int> result(k * width(k));
+    if (labels) labels->resize(size_t(k)*g.size());
     Search bfs(g.size());
     for (int i = 0; i < k; ++i) {
         int *out = result.data() + i * width(k);
         bfs.run(g, roots[i]);
+        if (labels) std::copy(bfs.distance.begin(), bfs.distance.end(),
+                              labels->begin()+size_t(i)*g.size());
         for (int j = 0; j < k; ++j) out[j] = bfs.distance[roots[j]];
         out[k] = bfs.eccentricity;
         for (int p = 0; p < ball_columns; ++p) out[k+1+p] = bfs.ball(1 << p);
@@ -102,7 +106,8 @@ class Accelerator {
     std::mutex lock;
     Buffer offsets, neighbors, sources, seen, queue, rows;
 public:
-    std::vector<int> run(const Snapshot &g, const std::vector<int> &roots) {
+    std::vector<int> run(const Snapshot &g, const std::vector<int> &roots,
+                                  std::vector<int> *labels=nullptr) {
         std::lock_guard<std::mutex> guard(lock);
         int k = int(roots.size());
         std::vector<int> result(k * width(k));
@@ -119,6 +124,11 @@ public:
         checked(cudaGetLastError());
         checked(cudaMemcpy(result.data(), rows.device, result.size() * sizeof(int),
                            cudaMemcpyDeviceToHost));
+        if (labels) {
+            labels->resize(work);
+            checked(cudaMemcpy(labels->data(), seen.device, work*sizeof(int),
+                               cudaMemcpyDeviceToHost));
+        }
         return result;
     }
 };
