@@ -62,17 +62,12 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-001c.01 · Validate the dimension measurement.** This section is the
-single place to set the active attempt. Read the [protocol and decision
-criteria](RESEARCH_PLAN.md#u-001c-validate-a-dimension-measurement) and the
-latest [log entry](RESEARCH_LOG.md) before starting.
-
-Implement a graph-distance estimator under `experiments/u001/`. Test it on
-periodic grids of known dimensions and a saturated graph. Save measured
-counts, slopes, command and verdict. If the controls pass, the next step
-is U-001d, a matched comparison of four split rules. If they fail, isolate
-the reason and log a revised calibration attempt. The current controls
-measure the instrument only.
+**U-001d.01 · Compare four split rules.** The [dimension controls](experiments/u001/calibration.md)
+passed. Follow the [geometry plan](RESEARCH_PLAN.md#u-001d-evolve-graphs-with-and-without-shared-neighbors)
+and [log](RESEARCH_LOG.md). Freeze the sample and decision rules before
+running. Test whether old separations grow alongside surviving cycles on
+fresh runs. If the proposed combination fails, identify why and change
+one assumption. This section is the single place to set the active attempt.
 
 ## What we know
 

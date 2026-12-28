@@ -114,3 +114,16 @@ mathematical description or a replacement for the original principles is
 welcome if it reduces assumptions or explains more with modest added
 complexity. Compare against earlier successes and failures. This changes
 how we evaluate models and leaves the U-001c.01 calibration unchanged.
+
+## 2026-12-28 · U-001c.01 · Validate the dimension measurement
+
+**Supported on controls.** The [frozen estimator](experiments/u001/dimension.py)
+at `c5d36cd` passed the [predefined grid and saturation tests](RESEARCH_PLAN.md#u-001c-validate-a-dimension-measurement)
+on Python 3.12.3, CPU. Use the [commands and all slopes](experiments/u001/calibration.md).
+Integer counts in `experiments/U-001c.01/` on the NAS matched in 294/294
+cases. Maximum slope error was 0.1474. No saturated control returned a
+dimension. The known geometry was supplied only by the test fixtures.
+
+**Decision.** Advance to matched dynamics. Preserve missing slopes and
+their frequency when a graph runs out of range. No claim about physical
+dimension follows from this calibration.

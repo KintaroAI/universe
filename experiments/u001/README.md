@@ -1,6 +1,6 @@
 # U-001 · Can a growing graph expand?
 
-[Research plan](../../RESEARCH_PLAN.md) · [Tree simulation](geometry.py) · [Single-event proof](rewrites.md) · [Current step](../../AGENTS.md#current-step)
+[Research plan](../../RESEARCH_PLAN.md) · [Tree simulation](geometry.py) · [Single-event proof](rewrites.md) · [Dimension controls](calibration.md) · [Current step](../../AGENTS.md#current-step)
 
 **The choice of connections changes even the sign of the result.** With a
 60% split probability, both rules grew the graph from 63 to about 75 nodes
