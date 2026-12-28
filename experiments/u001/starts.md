@@ -48,3 +48,42 @@ The experiment concerns supplied initial conditions, graph
 distances in hops and counts of choices. Time measured by a
 transfer clock and the origin of the initial shapes remain
 separate questions.
+
+## Reproduction
+
+Use [the same environment](fair.md#reproduction) from
+`experiments/u001`. Keep each ID on one worker. The
+[simulation](starts.cu) uses integer distances and counts,
+plus float64 for the ancillary rate sums. The [analysis](analyze_starts.py)
+checks the maximum-degree, adjacency and ball records and
+initial distances. CPU, 3090 and 4090 validation files agreed
+exactly in 6.12, 1.73 and 1.54 s. Recompiling U-001g.09 after
+extracting [the shared measurement loop](growth.cuh) reproduced
+both original validation histories and analyses byte for byte.
+The two validation graphs per shape at 65,536 suggested larger
+errors for the star. They are excluded from production.
+
+~~~sh
+mountpoint -q /data || exit 1
+w=/data/universe/experiments/U-001g.11
+b=$w/bin
+v=$w/validation
+mkdir -p "$b" "$v"/{cpu,3090,4090}
+nvcc -std=c++17 -O3 -arch=sm_86 -ccbin g++-12 -Xcompiler=-fopenmp,-Wall,-Wextra \
+  starts.cu -o "$b/starts"
+OMP_NUM_THREADS=2 "$b/starts" 3008 3010 16 "$v/cpu" cpu
+for card in 3090 4090; do
+  export CUDA_VISIBLE_DEVICES=$(nvidia-smi --query-gpu=uuid,name --format=csv,noheader |
+    awk -F, -v card="$card" '$2 ~ card {print $1}')
+  OMP_NUM_THREADS=2 "$b/starts" 3008 3010 16 "$v/$card" gpu
+  diff -rq "$v/cpu" "$v/$card"
+done
+python3 analyze_starts.py "$v/cpu" 3008 2 16
+for first in 832 864; do
+  time bash run_fair.sh "$b/starts" "$w/$first" "$first" 32 20
+  python3 analyze_starts.py "$w/$first" "$first" 32 20
+done
+~~~
+
+NAS `experiments/U-001g.11/` contains the device assignments,
+trial records, dimensions and cohort summaries.

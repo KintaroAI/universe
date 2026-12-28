@@ -57,14 +57,15 @@ struct Matched : Process {
 };
 
 struct UniformMoves {
-    Network net{Path,1};
+    Network net;
+    const int start;
     Random events, sites, share;
     Choices choices;
     int attempts=0, merges=0, redraws=0, undo_fallback=0;
 
-    explicit UniformMoves(unsigned id)
-        : events{60,id,0}, sites{60,id,4}, share{60,id,8} {
-        choices.update(0,0);
+    explicit UniformMoves(unsigned id, Shape shape=Path, int n=1)
+        : net(shape,n), start(n), events{60,id,0}, sites{60,id,4}, share{60,id,8} {
+        for (int i=0;i<n;++i) choices.update(i,net.degree(i));
     }
 
     Event step() {
@@ -104,8 +105,8 @@ struct UniformMoves {
     }
 
     void check() const {
-        if (attempts!=net.splits+merges || net.size()!=1+net.splits-merges ||
-            net.edges()<net.size()-1 || net.births()!=1+net.splits)
+        if (attempts!=net.splits+merges || net.size()!=start+net.splits-merges ||
+            net.edges()<net.size()-1 || net.births()!=start+net.splits)
             throw std::logic_error("uniform ledger");
         int64_t total=0;
         for (int v : net.live_ids()) total+=Choices::weight(net.degree(v));

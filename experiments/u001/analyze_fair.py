@@ -37,7 +37,7 @@ def counts(folder, arm, sizes):
     return hits, stop, fixed
 
 
-def geometry(folder, hits):
+def geometry(folder, hits, start_size=1):
     """Yield a record at each first passage, including the initial marker graph."""
     if not hits:
         for name in ("stats", "markers", "balls"):
@@ -83,9 +83,12 @@ def geometry(folder, hits):
             assert np.array_equal(ball[:, 4], d.sum(axis=1)[ball[:, 1]])
         s, c = hit["splits"], hit["merges"]
         total = pairs.sum()
-        metrics = dict(**hit, accepted=s+c, gain_attempt=(n-1)/hit["attempts"],
-                       gain_accepted=(n-1)/(s+c), split_fraction=s/(s+c),
-                       cycles=hit["m"]-n+1, max_degree=row[-1], D=total,
+        metrics = dict(**hit, accepted=s+c)
+        if hit["attempts"]:
+            metrics["gain_attempt"] = (n-start_size)/hit["attempts"]
+        if s+c:
+            metrics.update(gain_accepted=(n-start_size)/(s+c), split_fraction=s/(s+c))
+        metrics.update(cycles=hit["m"]-n+1, max_degree=row[-1], D=total,
                        R=total/start.sum(), coincident=(pairs == 0).mean(),
                        current=ball[:, 4].mean()/(count-1))
         if previous is not None:

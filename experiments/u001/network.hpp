@@ -14,11 +14,11 @@
 
 namespace universe {
 
-enum Shape { Path, Tree, Cycle };
+enum Shape { Path, Tree, Cycle, Star, Ring };
 enum Rule { Leaf, Share, Transfer, Both };
 enum class Selection { Edge, Parent, Redundancy };
 inline const char *name(Shape s) {
-    static const char *names[] = {"path", "tree", "cycle"};
+    static const char *names[] = {"path", "tree", "cycle", "star", "ring"};
     return names[s];
 }
 inline const char *name(Rule r) {
@@ -174,11 +174,15 @@ public:
     Network(Shape shape, int n) {
         for (int i = 0; i < n; ++i) {
             birth();
-            if (i) connect(shape == Tree ? (i - 1) / 2 : i - 1, i);
+            if (i) connect(shape == Star ? 0 : shape == Tree ? (i - 1) / 2 : i - 1, i);
         }
-        if (shape == Cycle) {
+        if (shape == Cycle || shape == Ring) {
             assert(n >= 3);
             connect(n-1, 0);
+        }
+        if (shape == Ring) {
+            assert(n >= 5);
+            for (int i=0;i<n;++i) connect(i,(i+2)%n);
         }
     }
 
