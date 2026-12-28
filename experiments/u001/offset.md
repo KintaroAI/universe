@@ -48,3 +48,25 @@ make iteration of these formulas unjustified. Test the form empirically.
 These are empirical predictions at two fixed sizes, using the
 development measurements. The original U-001e.01 thresholds still
 apply even if the offset reduces the errors.
+
+## Frozen coefficients
+
+The [calibration script](analyze_offset.py) gave these values before
+running confirmation. Rounding here is for display only.
+
+| Start | Split | a | b | Single factor |
+| --- | ---: | ---: | ---: | ---: |
+| Path | 80% | 0.87086 | 1.27324 | 0.88590 |
+| Path | 95% | 4.93032 | 5.59051 | 4.99635 |
+| Tree | 80% | 1.13669 | 1.01460 | 1.23791 |
+| Tree | 95% | 6.79376 | 3.83719 | 7.17656 |
+
+Run these against the analyzed [U-001e.01 data](scale.md#reproduction).
+The outputs `predictions.csv` and `residuals.csv` are kept alongside
+the original measurements under that attempt ID.
+
+~~~sh
+out=/data/universe/experiments/U-001e.01
+python3 experiments/u001/analyze_offset.py calibrate "$out"
+python3 experiments/u001/analyze_offset.py test "$out"
+~~~
