@@ -397,3 +397,19 @@ shared NAS `experiments/U-005a.03/`.
 **Decision.** [Change the input probability](experiments/u005/switch.md)
 after preparing the graph. Test whether the initial rate can predict
 the response and when the frozen approximation breaks down.
+
+## 2026-12-28 · U-005a.05 · Change the split probability
+
+**Partial pass.** [Matched copies](experiments/u005/switch.md#results)
+passed all one-tick mean tests, including 85% and 90%. The slope
+test failed for 80% preparation in confirmation at 15.84% against
+15%. After switching 95 → 80 the mean drift became negative
+within a quarter tick. At two ticks the frozen forecast gave
+1.0094 and observed distance was 0.9431 ± 0.0066. Retain L-014
+only as an instantaneous law. A failed binary lookup ran no trials
+and was corrected before collecting data. Code `044f36e`, 512
+preparations with four branches each, NAS `experiments/U-005a.05/`.
+
+**Decision.** Test whether any local comparison of clocks is even
+possible with a [selected-edge relay](experiments/u005/signal.md).
+Treat the bit and its copying rule as extra assumptions.

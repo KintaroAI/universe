@@ -62,12 +62,11 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-005a.05 · Change the split rate after preparing a graph.**
-Test the [frozen intervention protocol](experiments/u005/switch.md)
-on copies of the same graph. Measure the change in growth across
-rates and whether the initial forecast survives two intervals.
-If it fails, compare the measured drift of the rate itself. Then
-test signal delivery with a tree control.
+**U-005a.06 · Can a local bit catch a receding target?**
+Follow the [relay protocol](experiments/u005/signal.md) on
+trees. Derive and test delivery before a finite separation barrier.
+If the reduction holds, compare graphs with loops. If it fails,
+isolate the first counterexample.
 
 ## What we know
 

@@ -119,7 +119,9 @@ It passed a mean error test over single intervals at 80% and 95%
 but missed the direction in 39 of 128 initial confirmation intervals
 at 80%. Even at 95% a fitted constant gave smaller individual errors.
 Changing [how clocks are pooled](experiments/u005/forecast.md#one-observer-versus-many)
-also changed the observed growth.
+also changed the observed growth. After a [probability switch](experiments/u005/switch.md#how-a-direction-failed)
+the initial rate could predict even the wrong mean direction at
+two ticks. The finite response slope missed one precision target.
 
 ## Replicated observations in finite graphs
 
