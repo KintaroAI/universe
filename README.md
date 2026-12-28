@@ -28,6 +28,13 @@ proposal and pilot or the [derivations](docs/derivations.md) for the
 hourglass, gravity and clock arguments. Contributors can pick up the
 next experiment from [AGENTS.md](AGENTS.md).
 
+## Continue the research
+
+In a Codex session opened in this repository, say **iterate for the next
+2 hours** to resume the [current step](AGENTS.md#current-step). The
+[iteration procedure](docs/iterations.md) covers delegation, compute,
+quota measurement, checkpoints and the end-of-session report.
+
 ## Starting principles
 
 1. **Space is the only constituent.** Its quanta constitute space itself. They have no positions in an external container.

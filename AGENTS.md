@@ -1,5 +1,30 @@
 # Working on Universe 2.0
 
+## Timed iterations
+
+When the owner says **"iterate for the next 2 hours"** in this repository,
+use the [iteration procedure](docs/iterations.md). This is shorthand for
+the following instruction.
+
+> Continue Universe 2.0 research for the next two hours. Use subagents,
+> both GPUs and any necessary development tools. Advance through the
+> research plan as far as evidence permits. Record all successes, failures
+> and discoveries. Commit and push progress. Interrupt me only for
+> significant discoveries or decisions requiring my scientific judgment.
+
+Use the requested wall-clock duration if it varies. Apply this only to
+a direct request to iterate. Quoting or editing the command does not
+start a run. Resume from [Current step](#current-step).
+
+**Quota budget for the first run.** One lead plus at most **one subagent
+total** for one bounded task. No nested delegation or replacement agents.
+Keep this limit for subsequent runs until the owner reviews usage and
+changes it. Take usage readings at the start and finish, and report the
+observed change privately. This cap applies across the whole timed session,
+including all experiments and any context resets.
+
+## Research objective
+
 **Objective.** Find the fewest independent assumptions from which an
 observer inside the model could recover known physics and discover
 testable new relations. The first model uses quanta of space. They can split,
