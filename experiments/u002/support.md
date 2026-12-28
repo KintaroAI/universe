@@ -97,3 +97,36 @@ an independent stream (20, ID, 11). Flag any of the three shuffled
 contrasts outside four standard errors. An apparent positive result
 would need checks of age, surrounding structure and simultaneous
 damage before a causal interpretation.
+
+## Reproduction and checks
+
+From the repository root with GCC 13.3, OpenMP, Python 3.12.3 and
+NumPy 2.4.2. CPU runs use integer graph operations and double-precision
+statistical analysis. [Tracking](track.cpp) indexes sites that have
+ever carried a role. For validation a second tracker checks every
+selected triple after every event by querying the actual links, without
+skipping untouched sites. IDs 3010–3013 gave identical histories for
+the tests and identical saved outcomes with the index on its own.
+[Analysis](analyze_tracks.py) checks aligned degrees, nonincreasing
+survival, nesting and trial IDs. Output contains one row per selected
+triangle and aggregate files with graph-level uncertainty.
+
+~~~bash
+set -euo pipefail
+mountpoint -q /data
+out=/data/universe/experiments/U-002a.02
+src=experiments/u002
+bin=$(mktemp -d)
+mkdir -p "$out"
+g++ -std=c++17 -O3 -fopenmp "$src/scout.cpp" -o "$bin/scout"
+g++ -std=c++17 -O3 -fopenmp -DCHECK_TRACKS "$src/track.cpp" -o "$bin/reference"
+g++ -std=c++17 -O3 -fopenmp "$src/track.cpp" -o "$bin/track"
+OMP_NUM_THREADS=12 "$bin/scout" > "$out/scout.csv"
+OMP_NUM_THREADS=4 "$bin/reference" 3010 3014 > "$bin/reference.csv"
+OMP_NUM_THREADS=4 "$bin/track" 3010 3014 | cmp - "$bin/reference.csv"
+export OMP_NUM_THREADS=28
+"$bin/track" 64 1088 > "$out/development.csv"
+python3 "$src/analyze_tracks.py" "$out/development.csv" 64
+"$bin/track" 1088 2112 > "$out/confirmation.csv"
+python3 "$src/analyze_tracks.py" "$out/confirmation.csv" 1088
+~~~

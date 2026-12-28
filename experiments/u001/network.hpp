@@ -7,6 +7,7 @@
 #include <cstdint>
 #include <numeric>
 #include <random>
+#include <stdexcept>
 #include <string>
 #include <unordered_set>
 #include <vector>
@@ -147,6 +148,24 @@ public:
     int size() const { return live; }
     int edges() const { return int(links.size()); }
     int degree(int v) const { return int(adj[v].size()); }
+    int births() const { return int(parent.size()); }
+    bool linked(int v, int w) const { return present.count(key(v,w)) != 0; }
+
+    // External intervention for U-002a. Keep it separate from update().
+    void subdivide(int v, int x) {
+        assert(linked(v, x));
+        for (int index : adj[v]) {
+            if (links[index].other(v) == x) {
+                erase(index);
+                int child = birth();
+                connect(v, child);
+                connect(child, x);
+                ++splits;
+                return;
+            }
+        }
+        throw std::logic_error("subdivision requires an existing edge");
+    }
 
     // Extra U-001f boundary action. At size one no edge can be sampled.
     void split_singleton() {
