@@ -62,13 +62,12 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-005a.01 · Local clocks and separation.** Fresh [exposure tests](experiments/u003/exposure.md#result)
-accounted for the regional production difference. No stable body
-or sink has passed. Keep U-004 force and mass claims open. Run the
-[independent clock test](experiments/u005/contact.md) at 95% and 80%,
-checking two local processes and a frozen prediction for expansion.
-If clocks disagree, measure the degree bias and dispersion before
-making any time claim.
+**U-005a.02 · A single observer versus an ensemble.** The [late
+growth forecast](experiments/u005/contact.md#distance-prediction) held
+for the 95% ensemble clock. Test the [first contact prediction](experiments/u005/first_tick.md)
+in the simpler tree model. Compare censored and completed runs, prove
+or disprove the moment threshold, then test sensitivity to clock
+aggregation in graphs with loops. No established clock or mass yet.
 
 ## What we know
 
@@ -93,7 +92,9 @@ and shows how allowing a child to replace its parent changes survival.
 Matched support failed the joint lifetime, turnover and repair tests.
 L-010 separates local vertex sources from changing ball membership.
 A rate weight shared by both event types cannot make a net sink in
-expectation under that accounting.
+expectation under that accounting. L-011 separates contact loss from
+site-specific split rates. L-012 describes a short, approximate
+expansion relation measured against an ensemble of contact clocks.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

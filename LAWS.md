@@ -79,6 +79,16 @@ departures measured by inherited membership. It can shrink during a
 local birth. [Proof, example and enumeration](experiments/u003/balance.md)
 distinguish site count from physical volume or gravitational attraction.
 
+## L-011 · Local contact and split clocks
+
+In a graph with $m>0$ links under uniform edge transfer with or
+without sharing and uniform contraction, a preselected contact
+disappears with probability $1/m$ per event. A site of degree $k$
+is the splitting parent with probability $pk/(2m)$. A clock that
+renews its watched contact can have equal expected rates across
+sites where raw split counts differ sharply. [Proof and measurements](experiments/u005/contact.md)
+also show substantial noise at the scale of an individual observer.
+
 ## Replicated observations in finite graphs
 
 **L-007 · Dependence on initial separation.** At $2^{20}$ sites under
@@ -94,6 +104,15 @@ $2^{20}$ within 5%. This uses population as a size coordinate.
 At 80% the [large-scale trial](experiments/u001/scale.md#results)
 reversed the small-scale expansion result. At 95% growth survived.
 Neither yielded a common three-dimensional interval in the tested range.
+
+**L-012 · Late expansion versus an ensemble of contact clocks.**
+Under the single-site 95% reference, the fitted forecast
+$R\simeq\exp(0.332783\,C)$ passed the [predefined two-tick test](experiments/u005/contact.md#distance-prediction)
+with $C$ averaged over 256 timekeepers. The coefficient comes from
+earlier measurements. It is specific to this graph rule, clock,
+starting procedure and interval. The 80% model contracts over the
+same clock interval. The [diffusion check](experiments/u001/diffusion.md#results-on-generated-graphs)
+found no sustained range near dimension three.
 
 ## Mechanisms ruled out under stated assumptions
 

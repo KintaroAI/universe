@@ -338,3 +338,30 @@ gravitational source for U-004. Leave those questions open and test
 the [independent clock prerequisite](experiments/u005/contact.md).
 Use local contact changes to measure intervals and compare them with
 a second count that could be sensitive to degree.
+
+## 2026-12-28 · U-001e.05 · Probe transport independently
+
+**Failed dimension screen, replicated size prediction.** The [lazy
+walk](experiments/u001/diffusion.md#results-on-generated-graphs) passed
+the finite-grid and exact CPU controls. Both GPUs ran 6.98 billion
+walks on 640 snapshots of 192 graphs. No rate had a common interval
+of three qualifying times. The 80% model returned less often at
+64 steps. The 95% multiplier extrapolated to 4,194,304 sites, with
+confirmation 1.3044 ± 0.0062 against a forecast of 1.29. Code
+`e8fc386`, NAS `experiments/U-001e.05/`. This is transport on a
+frozen graph, without a measured propagation speed.
+
+## 2026-12-28 · U-005a.01 · Expansion against local contact counts
+
+**Derived clock rates and replicated empirical growth.** [L-011 and
+L-012](experiments/u005/contact.md) used 8,588 contact checks, CPU
+replay and 512 clock trials across both GPUs. Before confirmation the
+analysis was fixed at `b4dff5c`. The 95% graph gave a distance factor
+1.953 ± 0.009 at two mean ticks, versus the earlier forecast 1.946.
+The quartiles met the tolerance but retained a dependence on initial
+separation. The 80% graph contracted. NAS `experiments/U-005a.01/`.
+
+**Limit and decision.** Raw split counts varied with degree. Over
+13% of individual comparison clocks still showed zero ticks. Test
+[the first local tick](experiments/u005/first_tick.md) before assuming
+that averaging many clocks represents a typical observer.

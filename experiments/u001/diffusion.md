@@ -150,3 +150,40 @@ python3 "$src/analyze_diffusion.py" "$out/development" 512
 bash "$src/run_diffusion.sh" "$bin/walk" "$out/confirmation" 544
 python3 "$src/analyze_diffusion.py" "$out/confirmation" 544
 ~~~
+
+## Results on generated graphs
+
+**The walk and ball tests both failed to find a stable interval near
+three.** The 80% graph passed the walk cutoff at a single time on
+the largest common size in both cohorts. Neither 95% nor pure
+splitting passed there at any tested time. There were no qualifying
+ball radii on any of the three models at any size. The two instruments
+measure different aspects of the graph.
+
+| Split | Slope at 64 | At 256 | At 1,024 | Mean probe distance at 1,048,576 sites |
+| --- | ---: | ---: | ---: | ---: |
+| 80% | 2.568 ± 0.004 | 2.984 ± 0.012 | 3.333 ± 0.033 | 10.58 |
+| 95% | 2.097 ± 0.004 | 2.220 ± 0.005 | 2.251 ± 0.012 | 39.54 |
+| 100% | 2.030 ± 0.002 | 2.117 ± 0.006 | 2.134 ± 0.012 | 52.84 |
+
+Confirmation at $2^{20}$ sites, with one jackknife standard error
+across graphs. All three rates met the return-count and saturation
+conditions at these times. The observed 80% and 95% return rates
+at 64 steps were 0.008405 and 0.011511. Their difference was
+−0.003105 ± 0.000011, consistent with the earlier prediction. The
+development difference was −0.003119 ± 0.000010. A lower chance of
+return does not establish the cause or identify a signal speed.
+
+**A size prediction survived extrapolation.** At 95%, mean distances
+between current probes rose from 39.54 to 51.57 hops at 4,194,304
+sites. The confirmation multiplier was 1.3044 ± 0.0062, following
+1.3139 ± 0.0061 in development. Both were within 5% of the predicted
+1.29. The agreement is approximate and specific to this rule.
+
+Each cohort covered 96 independent growth histories and 320 frozen
+graphs. Across both cohorts we ran 6,979,321,856 walks, each through
+4,096 steps. In each cohort 12 IDs ran on the RTX 3090 and 20 on the
+RTX 4090. Per-trial files preserve exact counts. `slopes.csv` includes
+unusable times, `volume.csv` contains both ball cutoffs and
+`distance.csv` gives the trial means and standard errors. The analysis
+was frozen before confirmation at `e8fc386`.

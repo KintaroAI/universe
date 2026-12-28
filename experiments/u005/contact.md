@@ -147,3 +147,70 @@ Indices 0–255 are the timekeepers, 256–383 are the initially
 lowest-degree comparison group and 384–511 the highest. Error
 columns with suffix 0 summarize all distinct probe pairs. Suffixes
 1–4 indicate the four quartiles in order of increasing separation.
+
+## Results
+
+**The ensemble forecast worked. Single clocks were noisy and a
+different local interaction gave a different reading.** All 512
+graphs reached all four clock thresholds. No history hit either cap.
+The prediction was set before trials and the implementation frozen
+at `b4dff5c` before confirmation.
+
+![Mean distance follows the forecast at 95% splitting and contracts at 80%. Many comparison observers have yet to register a contact tick at the final reading.](contact.png)
+
+Left, means over 128 confirmation graphs per rate with three standard
+errors. Right, 32,768 individual comparison readings at 95%. Rebuild
+with Matplotlib 3.11.2.
+
+~~~sh
+python3 experiments/u005/plot_contact.py /data/universe/experiments/U-005a.01/confirmation experiments/u005/contact.png
+~~~
+
+### Clock agreement
+
+Numbers below are confirmation means when the 256 timekeepers averaged
+two ticks. Differences compare the initially high and low degrees
+within each trial, with one standard error.
+
+| Split | Reading | Low | High | High minus low |
+| --- | --- | ---: | ---: | ---: |
+| 80% | Contact loss A | 1.990 | 2.008 | +0.018 ± 0.015 |
+| 80% | Parent splits B | 21.82 | 133.87 | +112.05 ± 2.98 |
+| 80% | Corrected W | 1.974 | 1.996 | +0.022 ± 0.013 |
+| 95% | Contact loss A | 2.004 | 2.006 | +0.002 ± 0.015 |
+| 95% | Parent splits B | 3.79 | 34.73 | +30.94 ± 0.25 |
+| 95% | Corrected W | 1.998 | 2.006 | +0.008 ± 0.009 |
+
+Neither cohort triggered the A or W alarms. Both showed the predicted
+B disparity. At 95%, 13.6% of comparison clocks still had zero ticks.
+The mean within-graph standard deviation of A was 1.41. The analogous
+zero fraction at 80% was 13.3%. A shared conditional mean does not
+synchronize the individual clocks.
+
+### Distance prediction
+
+The frozen rate was $\kappa=0.332783$ per mean contact tick. It used
+the previous population-based fit, not the new clock observations.
+
+| Mean ticks | Predicted factor at 95% | Measured factor ± SE |
+| ---: | ---: | ---: |
+| 0.5 | 1.181 | 1.184 ± 0.003 |
+| 1.0 | 1.395 | 1.405 ± 0.005 |
+| 1.5 | 1.647 | 1.651 ± 0.007 |
+| 2.0 | 1.946 | 1.953 ± 0.009 |
+
+The largest absolute mean error plus three standard errors across
+readings was 1.78% overall and 7.66% across quartiles, versus 2.47%
+and 7.91% in development. The first-order approximation underpredicted
+the final overall ratio, with measured/predicted minus one equal to
+17.23% ± 0.55 percentage points. The shortest and longest quartiles
+gave 2.066 and 1.904 at two ticks. Approximate scaling leaves a
+measurable separation dependence. At 80% the final mean was
+0.795 ± 0.009, agreeing with the predicted direction and the
+development value 0.796 ± 0.009.
+
+The clock checks are independent of population in the stopping rule.
+They still compare many histories at a common graph update, and
+the measurement of shortest paths assumes access to the graph.
+Neither a physical time standard nor cosmic acceleration follows.
+Test how changing the number of observers changes the prediction.
