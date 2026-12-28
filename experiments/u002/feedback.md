@@ -61,3 +61,46 @@ before production. Also repeat the independent tracking check under
 the changed dynamics. A failure would bound what can be achieved just
 by suppressing updates. It would leave other structures and feedback
 rules open.
+
+## Verification and reproduction
+
+The [sampler check](check_sampler.cpp) takes one million split and
+one million merge samples on identical copies of a 14-site graph with
+19 links, including links with zero, one and two common neighbors.
+The largest deviations from the exact weighted probabilities were
+2.68 and 2.11 binomial standard errors, respectively. Both were below
+the check's five-standard-error limit. The graph tests replayed 32,792
+events including both earlier samplers under sanitizers. Weighted
+tracking agreed with direct inspection of the actual edges at every
+event in validation IDs 3010–3013. Uniform outcomes on those IDs
+also reproduced the earlier code exactly.
+
+Use the [U-002a.02 setup](support.md#reproduction-and-checks) and
+run from the repository root. Graphs use exactly the same streams
+as the earlier test with fresh IDs. The code does not change the
+probability of a split after rejecting a link. The [analysis](analyze_feedback.py)
+estimates changes in contrasts paired by trial ID.
+
+~~~bash
+set -euo pipefail
+mountpoint -q /data
+out=/data/universe/experiments/U-002b.01
+src=experiments/u002
+bin=$(mktemp -d)
+g++ -std=c++17 -O3 "$src/check_sampler.cpp" -o "$bin/sampler"
+"$bin/sampler"
+g++ -std=c++17 -O3 -fopenmp "$src/track.cpp" -o "$bin/track"
+g++ -std=c++17 -O3 -fopenmp -DCHECK_TRACKS "$src/track.cpp" -o "$bin/check"
+OMP_NUM_THREADS=4 "$bin/check" 3010 3014 weighted > "$bin/check.csv"
+OMP_NUM_THREADS=4 "$bin/track" 3010 3014 weighted | cmp - "$bin/check.csv"
+export OMP_NUM_THREADS=28
+for cohort in development confirmation; do
+    first=4096
+    if [[ "$cohort" = confirmation ]]; then first=5120; fi
+    dir="$out/$cohort"
+    mkdir -p "$dir"
+    "$bin/track" "$first" "$((first+1024))" > "$dir/uniform.csv"
+    "$bin/track" "$first" "$((first+1024))" weighted > "$dir/weighted.csv"
+    python3 "$src/analyze_feedback.py" "$dir" "$first"
+done
+~~~

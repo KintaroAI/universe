@@ -31,7 +31,8 @@ void run(Trial trial, int last, const fs::path &dir, Accelerator *gpu, Arm arm) 
         while (net.size() < size && net.edges() && steps < 4 * last) {
             bool split = arm == Arm::Periodic ? (steps+phase)%period != 0
                                               : unsigned(events.draw(100)) < p;
-            Event e = net.update(Both, split, sites, arm == Arm::Parent);
+            Event e = net.update(Both, split, sites,
+                                 arm == Arm::Parent ? Selection::Parent : Selection::Edge);
             if (arm == Arm::Inheritance) {
                 if (!split) std::replace(locations.begin(), locations.end(), e.x, e.v);
                 else if (coins.draw(2))

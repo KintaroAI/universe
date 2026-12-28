@@ -33,6 +33,7 @@ def compare(path, first, count):
     print(f"{count} graphs {len(data)} matching pairs, min {n.min()}, max {n.max()}")
     print("outcome    supported isolated  difference   SE      shuffled   SE   pass")
     decisions = []
+    matched = {}
     with path.with_suffix(".estimates.csv").open("w") as out:
         writer = csv.writer(out)
         writer.writerow("outcome supported isolated difference se shuffled shuffle_se".split())
@@ -49,12 +50,14 @@ def compare(path, first, count):
             writer.writerow([metric, *stats])
             decision = ""
             if metric in ("alive16", "turnover", "repair"):
+                matched[metric] = average(left-right)
                 if abs(random) > 4*random_se:
                     raise ValueError(f"Check sham contrast at {metric}")
                 decisions.append(diff > 3*se)
                 decision = str(decisions[-1])
             print(f"{metric:11}", " ".join(f"{v:9.6f}" for v in stats), decision)
     print("All three outcomes pass:", all(decisions))
+    return matched
 
 
 if __name__ == "__main__":

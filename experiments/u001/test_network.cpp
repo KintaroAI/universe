@@ -41,7 +41,7 @@ void check(const Snapshot &s, const std::vector<int> &marks, const Links &links)
 int main() {
     int steps = 0;
     for (Rule rule : {Leaf, Share, Transfer, Both}) {
-        for (unsigned seed = 0; seed < 48; ++seed) {
+        for (unsigned seed = 0; seed < 72; ++seed) {
             Network net(Tree, 7);
             std::vector<int> marks{0, 1, 2, 3, 4, 5, 6};
             Links links;
@@ -49,7 +49,9 @@ int main() {
             Random rng{42, seed};
             for (int t = 0; t < 120 && net.edges() > 0; ++t) {
                 bool birth = net.size() < 24 && rng.draw(10) < 6;
-                auto [split, v, x, y] = net.update(rule, birth, rng, seed >= 24);
+                Selection policy = seed < 24 ? Selection::Edge :
+                                   seed < 48 ? Selection::Parent : Selection::Redundancy;
+                auto [split, v, x, y] = net.update(rule, birth, rng, policy);
                 assert(split == birth && links.count(edge(v, x)));
                 if (split) {
                     int w = int(marks.size());

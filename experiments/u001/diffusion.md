@@ -117,3 +117,36 @@ current probes** grows by a factor within 5% of 1.29 between the
 largest two sizes. This carries the [late growth estimate](offset.md)
 to a new population, fresh starts and new graphs. An agreement would
 not establish an infinite-size power law.
+
+## Reproduction
+
+Run [the CUDA program](diffusion.cu) with CUDA 12.0.140, cuRAND
+Philox, GCC 12.4 and Linux x86-64. Use Python 3.12.3 and NumPy 2.4.2
+for [analysis](analyze_diffusion.py). Uniform choices and return
+counts are integer operations. Grid sums, ratios and uncertainty
+use double precision. [The two device workers](run_diffusion.sh)
+claim independent trial IDs and save the card model per trial.
+Card order has no effect on seed keys. A trial is marked done only
+after both output files close. Use a new directory for reruns.
+
+~~~bash
+set -euo pipefail
+mountpoint -q /data
+out=/data/universe/experiments/U-001e.05
+src=experiments/u001
+bin=$(mktemp -d)
+mkdir -p "$out"
+nvcc -std=c++17 -O3 -arch=sm_86 -ccbin g++-12 -Xcompiler=-fopenmp,-Wall,-Wextra \
+    "$src/diffusion.cu" -o "$bin/walk"
+for card in 3090 4090; do
+    uuid=$(nvidia-smi --query-gpu=uuid,name --format=csv,noheader |
+        awk -F, -v card="$card" '$2 ~ card {print $1}')
+    CUDA_VISIBLE_DEVICES="$uuid" "$bin/walk" controls 22 500 > "$out/control-$card.csv"
+done
+cmp "$out/control-3090.csv" "$out/control-4090.csv"
+python3 "$src/check_diffusion.py" "$out/control-3090.csv"
+bash "$src/run_diffusion.sh" "$bin/walk" "$out/development" 512
+python3 "$src/analyze_diffusion.py" "$out/development" 512
+bash "$src/run_diffusion.sh" "$bin/walk" "$out/confirmation" 544
+python3 "$src/analyze_diffusion.py" "$out/confirmation" 544
+~~~

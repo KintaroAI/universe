@@ -109,12 +109,14 @@ inline Sample select_pairs(const Network &net, unsigned id, int limit) {
 struct World {
     Network net{Path, 1};
     Random events, sites;
-    explicit World(unsigned id) : events{20, id, 0}, sites{20, id, 4} {}
+    Selection selection;
+    explicit World(unsigned id, Selection policy = Selection::Edge)
+        : events{20, id, 0}, sites{20, id, 4}, selection(policy) {}
 
     void grow(int size) {
         while (net.size() < size) {
             bool split = events.draw(100) < 95;
-            if (net.edges()) net.update(Both, split, sites);
+            if (net.edges()) net.update(Both, split, sites, selection);
             else if (split) net.split_singleton();
         }
     }

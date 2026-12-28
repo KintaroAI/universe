@@ -93,7 +93,7 @@ void follow(World &world, std::vector<Track> &tracks, bool damaged) {
         int target = detection * (4 << (2*j));
         while (g.size() < target) {
             if (!g.edges()) throw std::runtime_error("post-detection collapse");
-            auto e = g.update(Both, world.events.draw(100)<95, world.sites);
+            auto e = g.update(Both, world.events.draw(100)<95, world.sites, world.selection);
             if (e.split) watched.push_back(0);
             if ((e.split && !damaged && watched[e.v] && watched[e.x]) ||
                 (!e.split && (watched[e.x] || watched[e.v]))) {
@@ -119,8 +119,8 @@ void follow(World &world, std::vector<Track> &tracks, bool damaged) {
     }
 }
 
-std::string run(unsigned id) {
-    World world(id);
+std::string run(unsigned id, Selection policy) {
+    World world(id, policy);
     world.grow(detection);
     auto sample = select_pairs(world.net, id, quota);
     if (sample.pairs.empty()) throw std::runtime_error("no matches");
@@ -160,8 +160,8 @@ std::string run(unsigned id) {
 }
 
 int main(int argc, char **argv) {
-    if (argc != 3) {
-        std::cerr << "usage: track FIRST END_EXCLUSIVE\n";
+    if (argc < 3 || argc > 4 || (argc == 4 && std::string(argv[3]) != "weighted")) {
+        std::cerr << "usage: track FIRST END_EXCLUSIVE [weighted]\n";
         return 2;
     }
     int first=std::stoi(argv[1]), last=std::stoi(argv[2]);
@@ -170,7 +170,7 @@ int main(int argc, char **argv) {
                  "turnover,renewed64,repair,coalescence\n";
     #pragma omp parallel for ordered schedule(dynamic)
     for (int i=first; i<last; ++i) {
-        std::string rows = run(unsigned(i));
+        std::string rows = run(unsigned(i), argc == 4 ? Selection::Redundancy : Selection::Edge);
         #pragma omp ordered
         std::cout << rows << std::flush;
     }

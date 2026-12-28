@@ -16,6 +16,7 @@ namespace universe {
 
 enum Shape { Path, Tree, Cycle };
 enum Rule { Leaf, Share, Transfer, Both };
+enum class Selection { Edge, Parent, Redundancy };
 inline const char *name(Shape s) {
     static const char *names[] = {"path", "tree", "cycle"};
     return names[s];
@@ -131,6 +132,17 @@ class Network {
         --live;
     }
 
+    int common_neighbors(int i) const {
+        int a = links[i].a, b = links[i].b;
+        if (degree(a) > degree(b)) std::swap(a,b);
+        int n = 0;
+        for (int j : adj[a]) {
+            int u = links[j].other(a);
+            if (u != b && linked(u, b)) ++n;
+        }
+        return n;
+    }
+
 public:
     int splits = 0, fallback = 0;
 
@@ -183,15 +195,17 @@ public:
         return sites;
     }
 
-    Event update(Rule rule, bool split, Random &sites, bool uniform_parent = false) {
+    Event update(Rule rule, bool split, Random &sites, Selection policy = Selection::Edge) {
         int i, v, x, y = -1;
-        if (split && uniform_parent) {
+        if (split && policy == Selection::Parent) {
             // Rejection on birth IDs is uniform on the surviving sites.
             do { v = sites.draw(int(parent.size())); } while (parent[v] != v);
             i = adj[v][sites.draw(degree(v))];
             x = links[i].other(v);
         } else {
-            i = sites.draw(edges());
+            // Redraw only the edge, leaving the event type unchanged.
+            do { i = sites.draw(edges()); }
+            while (policy == Selection::Redundancy && sites.draw(1+common_neighbors(i)) != 0);
             v = links[i].a;
             x = links[i].b;
             if (split && sites.draw(2)) std::swap(v, x);
