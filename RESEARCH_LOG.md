@@ -140,3 +140,21 @@ when the separation exceeds 19. Branches can reverse this sign.
 
 **Decision.** Finish U-001d.01 with the original thresholds. Check the
 sign at later times separately. The graph changes after every event.
+
+## 2026-12-28 · U-001d.01 · Expansion with cycles
+
+**Replicated in the finite model.** [Methods and results](experiments/u001/dynamics.md#results)
+from 6,144 CPU trials in `experiments/U-001d.01/`. The code frozen at
+`ac5197d` reproduced the development decisions on IDs 64–127. All four
+cells per cohort passed for transfer with sharing at 80% and 95%.
+At 60% that rule contracted old distances. Sharing alone failed on
+growth, transfer alone failed on cycles and leaf failed on both.
+Exact controls, 10,806 replayed transitions and a serial rerun passed.
+
+**Limits and decision.** The predicted early long-distance loss at 95%
+had already reversed by the first measurement. At 511 initial sites
+a tree produced a median slope of 3.032 at radius 16 and exhausted
+the measurement range at the next radius. Path and tree expansion
+factors disagree, as do short and long pairs. Test both probabilities
+in [U-001e.01](experiments/u001/scale.md). No physical time or dimension
+has been established.

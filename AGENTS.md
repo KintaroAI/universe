@@ -62,12 +62,12 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-001d.01 · Compare four split rules.** The [dimension controls](experiments/u001/calibration.md)
-passed. Follow the [geometry plan](RESEARCH_PLAN.md#u-001d-evolve-graphs-with-and-without-shared-neighbors)
-and [log](RESEARCH_LOG.md). Freeze the sample and decision rules before
-running. Test whether old separations grow alongside surviving cycles on
-fresh runs. If the proposed combination fails, identify why and change
-one assumption. This section is the single place to set the active attempt.
+**U-001e.01 · Test whether geometry converges.** Transfer with sharing
+at 80% and 95% passed the [matched screen](experiments/u001/dynamics.md#results).
+Follow the [large-scale protocol](experiments/u001/scale.md), verify both
+GPUs against CPU results and test expansion and dimension separately.
+If dimension fails, retain a reproducible expanding graph as a control.
+Check sensitivity to marker choice, schedule and parent sampling next.
 
 ## What we know
 

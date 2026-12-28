@@ -53,7 +53,7 @@ conditional one-event result. [Proof and exhaustive check](experiments/u001/drif
 
 | Target | What we have | Evidence still needed |
 | --- | --- | --- |
-| Three-dimensional expansion | A distance can grow on a tree. | A widening range of three-dimensional scaling, directional checks and common fractional growth across separations. |
+| Three-dimensional expansion | [Expansion with cycles](experiments/u001/dynamics.md#results) replicated in finite graphs. The rate varies with geometry and separation. | A widening range of three-dimensional scaling, directional checks and common fractional growth across separations. |
 | Matter, inertia and gravity | [Conditional flow profiles](docs/derivations.md#working-backward-from-gravity) obtained by working backward from Newtonian gravity. | Persistent formations, direct probes, separate flux and inertia measurements, and blind predictions across masses. |
 | Time dilation | A [velocity variance identity](docs/derivations.md#a-clock-needs-a-physical-process) if microscopic speed is fixed. | Different internal clocks must give consistent ratios with a separately measured propagation speed. |
 | Mass and energy | A [photon comparison](docs/derivations.md#a-direction-distribution-can-carry-invariant-mass) assumes relativistic kinematics. | Identify conserved quantities independently, then predict energy and momentum of moving patterns. |

@@ -10,6 +10,10 @@ and **19% farther apart** with the second.
 This pilot tests one prerequisite for expansion. It leaves the emergence of
 three dimensions and a physical clock open.
 
+Later tests give an [exact formula for graphs with loops](drift.md),
+compare [four update rules](dynamics.md#results) and test [larger
+sizes](scale.md). The results below describe the original tree pilot.
+
 ## Reproduce the experiment
 
 From the repository root, run the following with Python 3. The results below

@@ -113,7 +113,14 @@ Transferring a link to the new node can increase an old distance. We proved
 the one-event bounds and verified them on all 771 connected labeled
 graphs with two through five vertices.
 
-Reproduce both checks with Python 3.8 or newer using only the standard library.
+We then derived an [exact distance law for graphs with loops](experiments/u001/drift.md)
+and tested [four split rules in 6,144 simulations](experiments/u001/dynamics.md#results).
+Only transfer with sharing sustained both growth of old distances and
+cycles at the tested sizes. At 95% splitting, mean separation grew by
+58% on a 511-site path and 115% on a binary tree of the same size in
+the confirmation runs. The factor also varied by separation.
+
+Reproduce the first two checks with Python 3.8 or newer using only the standard library.
 
 ```sh
 python3 experiments/u001/geometry.py
