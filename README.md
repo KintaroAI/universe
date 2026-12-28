@@ -99,6 +99,17 @@ the probabilities of detector outcomes.
 
 ## What we have learned
 
+**[First iteration report with figures](docs/first-iteration.md)** · 28 December 2026
+
+We derived a way to predict average expansion from the links of
+a graph and tested where it fails. We also found limits on
+[local clocks](experiments/u005/race.md) and
+[message exchange](experiments/u005/echo.md). The tests have
+yet to recover a physical law, persistent matter or a gravitational
+source. The [next test](experiments/u001/fair.md) asks whether
+a fair choice between splitting and merging can replace the bias
+toward splitting.
+
 In the [U-001 pilot](experiments/u001/README.md) at 60% split probability,
 both graphs grew from 63 to about 75 nodes on average. Across identical
 event sequences, attaching a new neighbor reduced mean distance between original
@@ -147,8 +158,10 @@ location and version. See the [storage instructions](AGENTS.md#data-storage).
 
 The [Typst source](docs/research-objective.typ) and [build script](tools/build_brief.py)
 generate `/data/universe/docs/research-objective.pdf`. Use Python 3.9+
-with Noto Sans and Noto Serif installed. The simulations themselves
-still need only the Python standard library.
+with Noto Sans and Noto Serif installed. The pilot simulations
+use only the Python standard library. Larger experiments
+document their own Python, C++ and CUDA requirements alongside
+the results.
 
 ```sh
 python3 -m venv .venv
