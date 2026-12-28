@@ -13,6 +13,28 @@ meaning. Eventually we want one model that predicts many independent
 observations. Preserve the smallest model that passes each test as a
 control for the next one.
 
+## How to compare explanations
+
+Simplicity guides the search. A candidate still has to reproduce the
+observations it claims to explain. When comparing two models, use the
+same observables, calibration data and independent tests.
+
+1. **List what each model needs.** Include state variables, dimensions,
+   rules, adjustable constants, special initial conditions, exceptions
+   and choices hidden in the measurement procedure. A single equation
+   can hide many independent decisions.
+2. **Try removing something.** Pick an assumption and predict what should
+   break without it. Repeat the earlier tests. If the simpler model keeps
+   the same predictive reach within uncertainty, prefer it for that domain.
+3. **Explain the trade.** One new idea may replace several rules or
+   account for a new observation. Test that gain on fresh cases and record
+   any losses. If each failure needs its own exception, revisit the shared
+   assumptions before extending the model again.
+
+For example, [treating a split and a merge as two directions of one change](docs/foundations.md#5-which-principles-can-we-replace)
+would simplify the theory if it also explains how the alternatives are
+chosen. Keep the existing model as a comparison while testing the idea.
+
 ## How an attempt advances the project
 
 1. **Ask one question.** Pick the next unresolved claim. State the smallest

@@ -153,3 +153,52 @@ different results. Which records survive a merger, and what would a
 second observer read? A proposed connection to the Mandela effect remains
 speculative. It would need an independently testable prediction that
 distinguishes it from shared errors in recall.
+
+## 5. Which principles can we replace?
+
+**All of them.** The ideal is one principle, perhaps so simple that what
+looked like separate laws are consequences of the same relation. Even
+the choice of space as the fundamental constituent is provisional. A
+slightly richer model is worth pursuing when a small change explains
+several observations that previously needed separate assumptions.
+
+### Could splitting and merging be one operation?
+
+The [single-event proof](../experiments/u001/rewrites.md#proof-for-arbitrary-sizes)
+gives us a specific place to look. Contracting the link between two
+children restores the parent graph. We can describe both directions
+with one relation between configurations.
+
+The reverse direction still has choices. A parent with two labeled
+neighbors can keep, transfer or share each link. With the children
+distinguished, that gives nine assignments, all of which contract back
+to the same starting graph. The parent graph alone cannot tell us which
+assignment to choose.
+
+One question for a future comparison is whether the same local principle
+could select both the direction and the arrangement of links. If this
+predicts the balance of splits and merges, we might be able to remove
+the independently chosen split probability. Check whether the choice
+has simply moved into the way we count or sample possible changes.
+
+### Can the mathematics change too?
+
+Yes. Define any proposed objects and operations, state which familiar
+identities still hold, and work through a small example where the new
+description helps. Then compare its assumptions and predictions with
+those of the existing model.
+
+For example, treating $z=1/0$ as an ordinary multiplicative inverse
+would require $0z=1$. Distributivity gives $0z=(0+0)z=0z+0z$.
+With additive cancellation this implies $0z=0$. An extension would
+need to specify which rule changes or where it ceases to apply. A
+proposal such as $z\cdot\infty=C$ for a finite constant $C$ would also
+need to define what multiplication by infinity means.
+
+There is a related question about limits. Can one factor approach zero
+while the other grows without bound and their product stays finite?
+Divide a path of fixed length $L$ into $n$ equal links. Each has
+length $\ell=L/n$, so $n\ell=L$ even as $n$ grows and $\ell$ approaches
+zero. This construction fixes $L$ by assumption. A physical explanation
+would have to show why local dynamics preserve that length, or predict
+when it changes.

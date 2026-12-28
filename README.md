@@ -4,13 +4,19 @@
 
 ## Research objective
 
-**How much of known physics can we derive from the local behavior of quanta of space?**
+**How few independent assumptions do we need to recover known physics?**
 
 We want to find the smallest set of rules that can produce a universe with
 measurable distances, clocks, matter and interactions. We will derive the
 consequences of those rules, simulate them, and compare what an observer inside
 the model could measure with established physical laws. The same rules should
 explain many phenomena without changing parameters for each one.
+
+Our first hypothesis is that the local behavior of quanta of space can
+do this. Every part of that hypothesis is open to replacement. Ideally,
+one principle would explain several things we currently assume separately.
+We [compare proposals](RESEARCH_PLAN.md#how-to-compare-explanations) by
+what they predict and how much we had to supply to get there.
 
 The starting point is Baraban’s [Universe 2.0 Concept](https://kintaroai.com/blog/2026/02/06/universe-2.0-concept/)
 and the December 2026 discussion in `Universe-2.0-Chat.pdf`. The derivations

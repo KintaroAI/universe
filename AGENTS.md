@@ -1,11 +1,18 @@
 # Working on Universe 2.0
 
-**Objective.** Find the smallest set of local rules from which an observer
-inside the model could recover known physics and discover testable new
-relations. The proposed constituents are quanta of space. They can split,
+**Objective.** Find the fewest independent assumptions from which an
+observer inside the model could recover known physics and discover
+testable new relations. The first model uses quanta of space. They can split,
 neighboring quanta can merge, and local arrangements may change the rates.
 Try uniform rates first. Treat the graph, ordering of events, distance
 measure, clock and volume convention as explicit choices.
+
+Every starting principle is revisable, including locality and quantized
+space. [Compare explanations](RESEARCH_PLAN.md#how-to-compare-explanations)
+on the same evidence. Prefer fewer independent assumptions for comparable
+predictions. A modest addition can be worthwhile if it explains several
+effects or predicts something new. Record what it replaces, what it costs
+and where it fails.
 
 The [foundational questions](docs/foundations.md) keep the nature of a
 quantum open. Count vertices for the current graph tests. Keep physical
@@ -21,8 +28,7 @@ every rate. The simulation update counter is a diagnostic.
 
 Use [seeded randomness](docs/foundations.md#4-is-randomness-fundamental)
 where it simplifies a test. Record the generator and seeds. Leave the
-physical origin of randomness open. Introduce extra mechanisms only
-when they change a prediction we can check.
+physical origin of randomness open.
 
 We want one set of rules to explain geometry, persistent matter, gravity,
 inertia, time, energy, light, quantum behavior and other interactions.

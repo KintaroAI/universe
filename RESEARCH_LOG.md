@@ -17,6 +17,7 @@ the experiment directory.
 ## YYYY-MM-DD · ID · Short question
 Outcome — supported / ruled out / inconclusive / invalid / unexpected
 Prediction and test — prior protocol, assumptions changed, control, failure criterion
+Model comparison — what was removed or added, predictions gained or lost
 Reproduce — code revision or stable path, command, environment, parameters and seeds
 Evidence — effect and uncertainty or counterexample, artifacts, failed cases
 Interpretation — scope, competing explanations, effect on any registered law
@@ -103,3 +104,12 @@ leaves the current geometry calibration unchanged.
 Keep [determinism, branching and possible recombination](docs/foundations.md#4-is-randomness-fundamental)
 open for later tests. No mechanism for branching or merging entire
 histories is assumed in the current graph experiments.
+
+## 2026-12-28 · Foundational question 5 · Every principle is revisable
+
+**Research decision.** Prefer the [simplest explanation that retains
+predictive power](RESEARCH_PLAN.md#how-to-compare-explanations). A new
+mathematical description or a replacement for the original principles is
+welcome if it reduces assumptions or explains more with modest added
+complexity. Compare against earlier successes and failures. This changes
+how we evaluate models and leaves the U-001c.01 calibration unchanged.
