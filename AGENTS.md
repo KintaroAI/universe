@@ -62,12 +62,11 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-005a.07 · Signal delivery with multiple paths.**
-Test the [general relay protocol](experiments/u005/relay.md).
-Try to prove a tree lower bound and to beat the tree limit with
-sharing. Keep event exposure separate from an observer's reading.
-If the comparison fails, check whether extra links simply delayed
-the first contact.
+**U-005a.08 · Time a return message with one sender's clock.**
+Follow the [echo protocol](experiments/u005/echo.md), calibrating
+on a frozen path. If returns are too rare for a ruler, preserve
+the failures and check independently whether the chosen clock
+could detect a rate shift from motion.
 
 ## What we know
 
@@ -101,6 +100,8 @@ ratio of conditional means from shortest paths. Its one-tick
 forecast worked better for averages than individual histories.
 L-015 shows that a local message on the transfer-only tree can
 fail forever as soon as the split probability exceeds one half.
+L-016 gives the delivery lower bound with multiple paths.
+Sharing helped arrival substantially at the tested exposures.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

@@ -141,3 +141,66 @@ event deadline.
 rewrites in 55,702 carrier and target configurations on all 771
 graphs. Separate orientation and sharing weights used integer
 units of one twelfth for every split choice.
+
+## Finite results
+
+**Sharing beat the eventual tree probability on both shapes, even
+after excluding all first receipts at mergers.** No graph hit the
+cap. Maximum attempts were 2,619. At 95% and four hops, the tree
+probability with unlimited waiting is 0.11801. In the rows below,
+the last column divides successful non-merger receipts by *all*
+8,192 trials. It excludes only the final merger route to receipt.
+Prior mergers can still have helped.
+
+| Start and cohort | Transfer by 3 | Sharing by 3 | Paired gain ± SE | Sharing, excluding final merger |
+| --- | ---: | ---: | ---: | ---: |
+| Path, development | 0.0770 | 0.4572 | 0.3801 ± 0.0061 | 0.4349 |
+| Path, confirmation | 0.0754 | 0.4657 | 0.3903 ± 0.0061 | 0.4427 |
+| Tree, development | 0.0724 | 0.3542 | 0.2819 ± 0.0059 | 0.3365 |
+| Tree, confirmation | 0.0775 | 0.3695 | 0.2920 ± 0.0059 | 0.3510 |
+
+All four primary comparisons exceeded the unlimited tree probability
+by at least 44 standard errors and the paired finite control by at
+least 47. All transfer-only controls respected the upper limit.
+Below are confirmation fractions by exposure, with sharing. Each
+triple shows initial distances 2, 4 and 6 in that order.
+
+| Start | Split | At 1 | At 2 | At 3 |
+| --- | ---: | --- | --- | --- |
+| Path | 80% | .363 / .054 / .003 | .723 / .313 / .095 | .899 / .615 / .311 |
+| Path | 95% | .348 / .040 / .002 | .698 / .228 / .038 | .865 / .466 / .137 |
+| Path | 100% | .343 / .032 / .002 | .690 / .192 / .024 | .846 / .392 / .086 |
+| Tree | 80% | .325 / .043 / .002 | .672 / .261 / .057 | .865 / .536 / .205 |
+| Tree | 95% | .308 / .029 / .001 | .637 / .176 / .018 | .817 / .370 / .068 |
+| Tree | 100% | .289 / .023 / .001 | .609 / .144 / .010 | .774 / .298 / .039 |
+
+Even at pure splitting the extra routes helped. The experiment does
+not establish a horizon on graphs with loops. The starting shape
+still matters, and receiving one bit need not allow a reply.
+
+### Reproduction
+
+CPU, GCC 13.3, OpenMP, 40 workers. Python 3.12.3 and NumPy 2.4.2.
+[Simulation](relay.cpp) and [analysis](analyze_relay.py) frozen at
+`6ed8720` before confirmation. The three D columns give the first
+exposure interval of receipt (zero if still absent), the three M
+columns flag receipt through contraction. Shared random numbers
+pair initial conditions and event types until a run ends. Adding
+sharing changes subsequent site choices and the number of events
+to each threshold. NAS `experiments/U-005a.07/`.
+
+~~~bash
+set -euo pipefail
+mountpoint -q /data
+src=experiments/u005
+out=/data/universe/experiments/U-005a.07
+bin=$(mktemp -d)
+mkdir -p "$out"
+python3 "$src/check_relay.py" | tee "$out/enumeration.txt"
+g++ -std=c++17 -O3 -fopenmp "$src/relay.cpp" -o "$bin/relay"
+export OMP_NUM_THREADS=40
+"$bin/relay" 0 > "$out/development.csv"
+"$bin/relay" 8192 > "$out/confirmation.csv"
+python3 "$src/analyze_relay.py" "$out/development.csv" 0
+python3 "$src/analyze_relay.py" "$out/confirmation.csv" 8192
+~~~

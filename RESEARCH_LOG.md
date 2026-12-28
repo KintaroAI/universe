@@ -427,3 +427,18 @@ L-015, code `9df370a`, 1,638,400 CPU trials on the NAS at
 **Decision.** Test the [general distance-change formula](experiments/u005/relay.md)
 and whether adding sharing can beat the tree's entire eventual
 delivery fraction within three units of contact exposure.
+
+## 2026-12-28 · U-005a.07 · Sharing helps a local relay
+
+**Derived and replicated.** [L-016](experiments/u005/relay.md)
+extends the distance-change count to a set of carriers. The tree
+gives a lower bound on eventual delivery. Across 771 graphs and
+55,702 configurations all 2,019,763 rewrites agreed. In 196,608
+paired graph runs, sharing beat even the unlimited tree delivery
+probability. At 95% and four hops, 46.57% and 36.95% arrived on
+the two starts by exposure three, versus 11.80% ever with transfer
+alone. Code `6ed8720`. NAS `experiments/U-005a.07/`.
+
+**Decision.** Try [an actual reply timed by one sender](experiments/u005/echo.md).
+Keep coalescence and failed returns separate. The eventual
+probability on graphs with loops above half splitting stays open.

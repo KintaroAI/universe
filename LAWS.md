@@ -136,6 +136,25 @@ $1-e^{-1}\sum_{j=0}^{d-2}1/j!$. Memory and copying are additional
 assumptions. The result concerns message reach, with no physical
 light speed inferred.
 
+## L-016 · Delivery on graphs with multiple paths
+
+For the same relay and either transfer rule, let $d$ be the
+minimum distance to the target from any carrier. Count all
+shortest routes from the set. Their $B$ distinct first edges
+give a one-step advance on a split. Use the union size $M$ and
+the L-006 weight $S_i$ on common links excluding first edges.
+Then $m\Pr(+1)=p S_i$ and $m\Pr(-1)=p B+(1-p)M$. Relative to
+the tree there are fewer or equal ways to retreat and at least
+as many ways to advance in these units.
+
+The [resulting lower bound](experiments/u005/relay.md#distance-law-and-delivery-bound)
+on eventual delivery is L-015 at the same $d$. For $p\le1/2$
+delivery is therefore certain. At 95% a shared neighbor let
+36.95% of four-hop messages arrive from the initial binary tree
+within three units of exposure, versus 11.80% **ever** under
+transfer alone. Whether delivery is certain at 95% with sharing
+remains open.
+
 ## Replicated observations in finite graphs
 
 **L-007 · Dependence on initial separation.** At $2^{20}$ sites under
