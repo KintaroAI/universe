@@ -30,9 +30,9 @@ inline int common(const Snapshot &g, int a, int b) {
     return total;
 }
 
-inline Sample select_pairs(const Network &net, unsigned id, int limit) {
+inline Sample select_pairs(const Network &net, unsigned id, int limit, bool inverse=false) {
     int n = net.size();
-    Random rng{20, id, 10, unsigned(n)};
+    Random rng{inverse ? 66u : 20u, id, 10, unsigned(n)};
     auto sites = net.live_ids();
     Snapshot g = net.snapshot(0);
     for (int v = 0; v < n; ++v) {
@@ -73,6 +73,7 @@ inline Sample select_pairs(const Network &net, unsigned id, int limit) {
     for (auto candidate : candidates) {
         if (int(sample.pairs.size()) == limit) break;
         if (occupied(candidate)) continue;
+        if (inverse && (g.degree(candidate[0])<4 || g.degree(candidate[1])<4)) continue;
         auto &pool = controls[degrees(candidate)];
         // A control touching this particular candidate can serve later.
         int pos = int(pool.size())-1;

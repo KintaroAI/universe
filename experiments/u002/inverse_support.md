@@ -52,3 +52,56 @@ within each matched pair with stream `(66, ID, 11)`, and flag
 any absolute primary sham difference beyond four standard
 errors. Use one paired mean per graph. Effects may be specific
 to this selection, marker policy and simultaneous damage.
+
+## Allocation and validation
+
+All 192 scouts supplied 32 pairs. Before the extra degree
+restriction the mean isolated / supported counts were 1,151 /
+2,168 for original, 1,173 / 2,218 for matched and 1,219 /
+1,927 for uniform. The [indexed tracker](tracks.hpp) produced
+identical outcomes and ledgers to direct inspection of the
+triples after every effective move on IDs 3014–3017. With four
+CPU workers the indexed groups of four took 3.16, 2.65 and
+2.61 s. Rebuilding the earlier unrestricted tracker reproduced
+its first four production IDs exactly.
+
+Freeze 1,024 graphs per arm in each cohort, IDs 5000–6023 and
+6024–7047. Use [the existing streams](../u001/balanced_growth.md)
+for graph choices. Branch once at detection, copying graph
+and generator states. The 64 external subdivisions in the
+damaged copy enter the graph size and sampler, and are excluded
+from the natural counts. The generator is untouched by damage.
+Both copies continue according to the given rule. Each clock
+in this test is a population crossing, so differences across
+rules need separate interpretation.
+
+## Reproduction
+
+Use g++-12, Python 3.12.3 and NumPy 2.4.2 inside `experiments/u002`.
+[The simulator](inverse_support.cpp) uses integer event logic
+and [the analysis](analyze_inverse_support.py) uses float64
+graph-level contrasts. NAS `experiments/U-002a.04/` contains
+the executables, validation, per-pair records, ledgers and
+cohort summaries.
+
+~~~sh
+mountpoint -q /data || exit 1
+w=/data/universe/experiments/U-002a.04
+b=$w/bin
+v=$w/validation
+mkdir -p "$b" "$v"
+g++-12 -std=c++17 -Wall -Wextra -O3 -fopenmp inverse_support.cpp -o "$b/inverse_support"
+g++-12 -std=c++17 -Wall -Wextra -O3 -fopenmp -DCHECK_TRACKS inverse_support.cpp -o "$b/inspect"
+for arm in inverse matched uniform; do
+  OMP_NUM_THREADS=32 "$b/inverse_support" "$arm" 896 960 scout "$w/$arm-scout"
+  OMP_NUM_THREADS=4 "$b/inverse_support" "$arm" 3014 3018 test "$v/$arm"
+  OMP_NUM_THREADS=4 "$b/inspect" "$arm" 3014 3018 test "$v/check-$arm"
+  for s in .csv -counts.csv; do cmp "$v/$arm$s" "$v/check-$arm$s"; done
+done
+for first in 5000 6024; do
+  for arm in inverse matched uniform; do
+    time OMP_NUM_THREADS=48 "$b/inverse_support" "$arm" "$first" "$((first+1024))" test "$w/$arm-$first"
+    python3 analyze_inverse_support.py "$w/$arm-$first" "$first" 1024
+  done
+done
+~~~
