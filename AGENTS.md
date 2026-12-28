@@ -64,14 +64,12 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-001g.06 · Does fair expansion persist at a million sites?**
-Run the [larger size test](experiments/u001/fair_scale.md).
-[U-001g.04–05](experiments/u001/fair.md) reproduced expansion
-in all four cohorts through 65,536 sites and failed the dimension
-screen. If it survives, change merger locations at the same
-accepted schedule and retest contacts. If it reverses, partition
-the signed contributions from shortest paths. The [population bound](verification/population.md)
-covers the singleton returns and says nothing about distances.
+**U-001g.07 · Is expansion explained by the accepted event counts?**
+Run the [matched location replay](experiments/u001/locations.md).
+First preserve the population at every attempt. Then compare
+one-step drift at identical graphs. Keep both answers even if
+they disagree. Follow with a local source and contact test under
+L-021. Check true contact losses separately from all selections.
 
 ## What we know
 
@@ -119,6 +117,16 @@ L-020 covers every return to one or two sites. The unstopped
 population from one site grows in expectation by at least
 one site per six attempts on average. Under the ideal draws a
 missed 65,536 crossing by 524,288 attempts warrants a code audit.
+
+L-021 isolates all possible negative drift in eligible contractions
+on optional shortest-route links. A reachable 127-site counterexample
+has falling total distance in expectation. Actual contact loss
+depends on the two local merger directions.
+
+L-022 replicated a late multiplier near 1.32 for old distances
+under fair inverse proposals through 1,048,576 sites. The mean
+growth depended on separation. No radius qualified for dimension
+three.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

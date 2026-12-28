@@ -28,6 +28,8 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-018](../experiments/u001/inverse.md) | Formal | Local recovery iff the degree test passes. Singleton action separate. The five-site example is enumerated. | graph, transfer, sharing |
 | [L-019](../experiments/u001/bias.md) | Formal | Fraction bound for arbitrary graph sizes, rational gain, sharp prism and pair exception. | L-018, inverse, oriented, uniform, reject, fair, size |
 | [L-020](../verification/population.md) | Formal | Fair inverse mean and terminal tail on finite probability trees. First passage and unrestricted control are written deductions. | L-019, single-start |
+| [L-021](../experiments/u001/inverse_drift.md) | Derived | One-step signed drift, mandatory-route inequality and contact disappearance under fair inverse proposals. | L-005, L-018, oriented, uniform, inverse, reject, fair, loss |
+| [L-022](../experiments/u001/fair_scale.md) | Numerical | Finite extrapolation on new million-site cohorts. No claim of an asymptotic exponent or uniform expansion. | single-start, graph, transfer, sharing, oriented, uniform, inverse, reject, fair, inherit, hops, fit |
 
 ## Assumptions
 
@@ -48,6 +50,7 @@ Inputs list direct assumptions and earlier results used. They are review depende
 - **same-sampler** — Select the same link distribution for both event types, with a uniform parent orientation on splits.
 - **ledger** — Preselect the region. Credit births to the parent and charge half a merger to each old endpoint.
 - **contact** — One link nominated before each event, with one tick on its selection.
+- **loss** — Tick on actual loss or coalescence of a preselected contact. Outside contractions preserve adjacency.
 - **off-path** — Distinct watched contacts start off the marked path. Stop at their first loss.
 - **relay** — A passive bit passes to both selected endpoints and their child, or to the survivor.
 - **common-stop** — Use a common stopping time of finite expected exposure for the mean difference.
@@ -55,7 +58,7 @@ Inputs list direct assumptions and earlier results used. They are review depende
 - **fit** — Coefficients, finite interval and selection rules are those of the frozen numerical protocol.
 - **inverse** — Only accept directed mergers that a legal transfer with sharing can undo.
 - **reject** — Count an invalid proposal as a zero change without redrawing.
-- **fair** — Use an independent fair direction coin for the one-sixth corollary.
+- **fair** — Propose a split or a contraction with equal probability, independently of the choice of oriented link.
 - **size** — At least three sites for the bound. Two sites have the singleton boundary exception.
 
 ## Lean declarations

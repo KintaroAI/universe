@@ -585,3 +585,27 @@ No radius passed the dimension screen. NAS `experiments/U-001g.05/`.
 Proceed to [U-001g.06](experiments/u001/fair_scale.md) before
 testing whether the observed 82.5% accepted split fraction alone
 can explain the expansion.
+
+## 2026-12-28 · U-001g.04a · Can growth fail even at marker placement?
+
+**Yes, locally.** The [independent exact audit](experiments/u001/inverse_drift.md)
+checked 27,475 graphs, 408,081 pairs and 218,494 contacts.
+A prepared 127-site graph reached by splits alone gives expected
+site gain $123/256$ and expected summed distance change
+$-15877/512$ hop per attempt. Negative pair drift needs competing
+shortest paths. Replacing the local merger weights by their global
+mean can even reverse the predicted sign. The three watches at
+one site of a seven-site fixture tick at $1/20,3/40,1/10$.
+These are attainable states, with no estimate yet of how often
+they arise. Recheck geometry and clocks with L-021.
+
+## 2026-12-28 · U-001g.06 · A million sites on a fair coin
+
+**Growth and both extrapolations passed.** [L-022](experiments/u001/fair_scale.md)
+gave mean late factors 1.325 and 1.320 and accepted split
+fractions near 0.825. At 1,048,576 sites fixed old distances
+were about six times their initial total. Both the common
+scale factor and dimension tests failed. Every crossing retained
+cycles. Both cards matched CPU at a million sites. NAS
+`experiments/U-001g.06/`. Test whether identical event counts
+with different contraction locations give the same result.

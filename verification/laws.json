@@ -17,6 +17,7 @@
     "same-sampler": "Select the same link distribution for both event types, with a uniform parent orientation on splits.",
     "ledger": "Preselect the region. Credit births to the parent and charge half a merger to each old endpoint.",
     "contact": "One link nominated before each event, with one tick on its selection.",
+    "loss": "Tick on actual loss or coalescence of a preselected contact. Outside contractions preserve adjacency.",
     "off-path": "Distinct watched contacts start off the marked path. Stop at their first loss.",
     "relay": "A passive bit passes to both selected endpoints and their child, or to the survivor.",
     "common-stop": "Use a common stopping time of finite expected exposure for the mean difference.",
@@ -24,7 +25,7 @@
     "fit": "Coefficients, finite interval and selection rules are those of the frozen numerical protocol.",
     "inverse": "Only accept directed mergers that a legal transfer with sharing can undo.",
     "reject": "Count an invalid proposal as a zero change without redrawing.",
-    "fair": "Use an independent fair direction coin for the one-sixth corollary.",
+    "fair": "Propose a split or a contraction with equal probability, independently of the choice of oriented link.",
     "size": "At least three sites for the bound. Two sites have the singleton boundary exception."
   },
   "laws": {
@@ -133,6 +134,20 @@
       "uses": ["L-019"],
       "scope": "Fair inverse mean and terminal tail on finite probability trees. First passage and unrestricted control are written deductions.",
       "proofs": ["Universe.Population.mean_bound", "Universe.Population.lower_tail", "Universe.Population.eight_per_site", "Universe.Population.budget_bound"]
+    },
+    "L-021": {
+      "status": "Derived",
+      "source": "experiments/u001/inverse_drift.md",
+      "assumes": ["oriented", "uniform", "inverse", "reject", "fair", "loss"],
+      "uses": ["L-005", "L-018"],
+      "scope": "One-step signed drift, mandatory-route inequality and contact disappearance under fair inverse proposals."
+    },
+    "L-022": {
+      "status": "Numerical",
+      "source": "experiments/u001/fair_scale.md",
+      "assumes": ["single-start", "graph", "transfer", "sharing", "oriented", "uniform", "inverse", "reject", "fair", "inherit", "hops", "fit"],
+      "uses": [],
+      "scope": "Finite extrapolation on new million-site cohorts. No claim of an asymptotic exponent or uniform expansion."
     }
   }
 }

@@ -210,6 +210,28 @@ arrival instead has probability at most $8/(h-1)$ for $h>1$.
 [Proof and scope](verification/population.md). Counts alone
 imply no motion of old markers.
 
+## L-021 · Shortest paths and contact loss with rejected mergers
+
+**Derived.** For a fixed pair on the fair inverse graph let $U$
+contain all links used by at least one shortest route, $C$ the
+links used by every such route, $a_e$ half the number of legal
+orientations for contracting $e$, and $A_X=\sum_{e\in X}a_e$.
+Using the split part $S$ of [the path calculation](experiments/u001/drift.md),
+
+$$
+2m\,\mathbb E[\Delta d]=(S-A_C)-A_{U\setminus C},\quad
+S-A_C\ge 0,\qquad
+2m\,\Pr(\text{contact }e\text{ expires})=1+a_e.
+$$
+
+Negative drift requires an eligible contraction on an optional
+shortest-route link. The [derivation and exhaustive checks](experiments/u001/inverse_drift.md)
+include a reachable 127-site state where the expected sum over
+8,001 distances falls as the expected population rises. A clock
+that records contact loss can tick twice as fast as another at
+the same center. L-017 still applies to counting all selections,
+including rejected ones. All formulas are per attempt for $m>0$.
+
 ## Replicated observations in finite graphs
 
 **L-007 · Dependence on initial separation.** At $2^{20}$ sites under
@@ -234,6 +256,16 @@ earlier measurements. It is specific to this graph rule, clock,
 starting procedure and interval. The 80% model contracts over the
 same clock interval. The [diffusion check](experiments/u001/diffusion.md#results-on-generated-graphs)
 found no sustained range near dimension three.
+
+**L-022 · Expansion under fair inverse proposals.** The late
+distance multiplier of about 1.32 per population quadrupling,
+estimated at 65,536, [predicted the last step at a million](experiments/u001/fair_scale.md#results)
+within 0.05 including three standard errors in both fresh cohorts.
+About 82.5% of accepted events were splits. These means apply to
+the stated finite crossings from one site and the original 127
+markers. Initial separation matters and no radius met all the
+criteria for dimension three. L-021 rules out universal positive
+drift even at the marker count.
 
 ## Mechanisms ruled out under stated assumptions
 
