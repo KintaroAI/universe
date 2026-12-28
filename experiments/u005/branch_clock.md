@@ -93,3 +93,45 @@ Keep all outcomes even if a prediction fails early.
    X forecast will satisfy both criteria and raw K will fail for
    uniform moves. Use the same screens for the two other
    forecasts. Do not fit corrections on confirmation IDs.
+
+## Reproduction
+
+[Direct enumeration](check_branch_clock.py) agreed with all
+seven weighted coefficients for 8,292 pair or repeated-marker
+queries across 771 small graphs. The two old coefficient checks
+also passed. CPU, RTX 3090 and RTX 4090 gave identical validation
+records at 65,536 sites in 2.72, 1.06 and 1.00 s. Extracting the
+[common watch code](watches.cuh) also reproduced both earlier
+transfer-clock validation histories. Use the [same toolchain](../u001/fair.md#reproduction)
+from `experiments/u005`. CPU and GPU distances and the discrete
+readings are integers. Fractional readings, path coefficients
+and analysis use float64.
+
+~~~sh
+mountpoint -q /data || exit 1
+w=/data/universe/experiments/U-005a.13
+b=$w/bin
+v=$w/validation
+mkdir -p "$b" "$v"/{cpu,3090,4090}
+g++-12 -std=c++17 -Wall -Wextra -O3 check_rate.cpp -o "$b/check_rate"
+python3 check_rate.py "$b/check_rate"
+python3 ../u001/check_locations.py "$b/check_rate"
+python3 check_branch_clock.py "$b/check_rate"
+nvcc -std=c++17 -O3 -arch=sm_86 -ccbin g++-12 -Xcompiler=-fopenmp,-Wall,-Wextra \
+  branch_clock.cu -o "$b/branch_clock"
+OMP_NUM_THREADS=2 "$b/branch_clock" 3006 3008 16 "$v/cpu" cpu
+for card in 3090 4090; do
+  export CUDA_VISIBLE_DEVICES=$(nvidia-smi --query-gpu=uuid,name --format=csv,noheader |
+    awk -F, -v card="$card" '$2 ~ card {print $1}')
+  OMP_NUM_THREADS=2 "$b/branch_clock" 3006 3008 16 "$v/$card" gpu
+  diff -rq "$v/cpu" "$v/$card"
+done
+for first in 704 768; do
+  time bash ../u001/run_fair.sh "$b/branch_clock" "$w/$first" "$first" 64 20
+  python3 analyze_branch_clock.py "$w/$first" "$first" 64 20
+done
+~~~
+
+NAS `experiments/U-005a.13/` contains the [simulator](branch_clock.cu)
+records, per-ID predictions, [analysis](analyze_branch_clock.py)
+and cohort summaries.

@@ -9,11 +9,14 @@ struct Totals {
     double S=0;
     int64_t twice_union=0, twice_common=0;
     int negative=0, coincident=0;
+    int64_t complete_split=0;
+    double matched_loss=0;
 };
 
 // L-021. Store the number of eligible directions of each undirected link
 // on *both* occurrences in the compact adjacency for constant-time lookup.
-inline std::vector<uint8_t> direction_weights(const Snapshot &g) {
+inline std::vector<uint8_t> direction_weights(const Snapshot &g,
+                                               std::vector<double> *matched=nullptr) {
     auto adjacent=[&](int u, int v) {
         if (g.degree(u)>g.degree(v)) std::swap(u,v);
         auto end=g.neighbors.begin()+g.offsets[u+1];
@@ -31,19 +34,26 @@ inline std::vector<uint8_t> direction_weights(const Snapshot &g) {
         return common==1;
     };
     std::vector<uint8_t> weights(g.neighbors.size());
+    if (matched) matched->resize(weights.size());
     for (int x=0;x<g.size();++x)
         for (int i=g.offsets[x];i<g.offsets[x+1];++i) {
             int y=g.neighbors[i];
-            weights[i]=legal(x,y)+legal(y,x);
+            bool xy=legal(x,y), yx=legal(y,x);
+            weights[i]=xy+yx;
+            if (matched)
+                (*matched)[i]=double(xy)/std::max(1,g.degree(x)-1)
+                             +double(yx)/std::max(1,g.degree(y)-1);
         }
     return weights;
 }
 
 inline Totals rate_totals(const Snapshot &g, const std::vector<int> &labels,
-                          const std::vector<uint8_t> *weights=nullptr) {
+                          const std::vector<uint8_t> *weights=nullptr,
+                          const std::vector<double> *matched=nullptr) {
     int n=g.size(), k=int(g.markers.size());
     assert(labels.size()==size_t(k)*n);
     if (weights) assert(weights->size()==g.neighbors.size());
+    if (matched) assert(matched->size()==g.neighbors.size());
     struct Layer { int edges=0, left=-1, right=-1, weight=0; };
     std::vector<Layer> layers;
     std::vector<int> seen(n,-1), front, next;
@@ -71,6 +81,7 @@ inline Totals rate_totals(const Snapshot &g, const std::vector<int> &labels,
                         if (dist[y]!=l-1) continue;
                         ++layer.edges;
                         if (weights) layer.weight+=(*weights)[u];
+                        if (matched) sum.matched_loss+=(*matched)[u];
                         layer.left=y;
                         layer.right=x;
                         if (seen[y]!=stamp) {
@@ -97,6 +108,10 @@ inline Totals rate_totals(const Snapshot &g, const std::vector<int> &labels,
                 dc+=e.weight;
                 double value=1.-.5*(fraction(e.left,layers[l-1].edges)
                                    +fraction(e.right,layers[l+1].edges));
+                // In the uniform legal rule, count the actual choices of
+                // second neighbor that fail to preserve the route.
+                sum.complete_split+=std::max(1,g.degree(e.left)-1)-layers[l-1].edges;
+                sum.complete_split+=std::max(1,g.degree(e.right)-1)-layers[l+1].edges;
                 sum.S+=value;
                 split+=value;
             }
@@ -110,5 +125,22 @@ inline Totals rate_totals(const Snapshot &g, const std::vector<int> &labels,
         }
     }
     return sum;
+}
+
+struct Rates {
+    Totals paths;
+    int64_t births, contractions;
+    double matched;
+};
+
+inline Rates coefficients(const Snapshot &g, const std::vector<int> &labels) {
+    std::vector<double> adjusted;
+    auto weights=direction_weights(g,&adjusted);
+    int64_t births=0;
+    for (int v=0; v<g.size(); ++v)
+        births+=int64_t(g.degree(v))*std::max(1,g.degree(v)-1);
+    return {rate_totals(g,labels,&weights,&adjusted), births,
+            std::accumulate(weights.begin(),weights.end(),int64_t(0))/2,
+            .5*std::accumulate(adjusted.begin(),adjusted.end(),0.)};
 }
 }  // namespace universe
