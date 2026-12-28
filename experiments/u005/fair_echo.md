@@ -66,3 +66,41 @@ per causal event open.
   errors below 20% for half the mean completed reading at
   **all** four radii. Expect failure. Censoring can favor fast
   replies. No estimate of unlimited waits follows.
+
+## Reproduction
+
+Use Python 3.12.3, NumPy 2.4.2 and g++ 12 on CPU. The
+[simulator](fair_echo.cpp) packs the five bits into one byte per
+site. All receipts, contacts, updates and shell distances use
+integer arithmetic. Use double precision for cumulative exposure
+and [analysis](analyze_fair_echo.py). Each graph runs independently.
+From `experiments/u005` in a fresh output directory run
+
+~~~sh
+mountpoint -q /data || exit 1
+w=/data/universe/experiments/U-005a.12
+b=$w/bin
+v=$w/validation
+mkdir -p "$b" "$v"
+python3 check_relay.py
+python3 check_fair_echo.py
+g++-12 -std=c++17 -O3 -Wall -Wextra -fopenmp fair_echo.cpp -o "$b/fair_echo"
+export OMP_NUM_THREADS=48
+for h in 3 5; do
+  "$b/fair_echo" 20000 4 "$h" audit > "$v/20000-$h.csv"
+  "$b/fair_echo" 20000 4 "$h" | cmp - "$v/20000-$h.csv"
+done
+python3 analyze_fair_echo.py "$v" 20000
+for first in 0 8192; do
+  time "$b/fair_echo" "$first" 8192 3 > "$w/$first-3.csv"
+  time "$b/fair_echo" "$first" 1024 5 > "$w/$first-5.csv"
+  python3 analyze_fair_echo.py "$w" "$first"
+done
+~~~
+
+At both validation horizons the independent one-bit replays
+and explicit contact-loss checks agreed on all exchanges. The
+audited and plain outputs were byte identical. The common-prefix
+check compared both directions of arrival, the sender's ticks
+and the classification of every completed reply. NAS
+`experiments/U-005a.12/` retains both windows and validation.
