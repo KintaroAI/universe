@@ -50,7 +50,7 @@ void frozen(std::ostream &out, unsigned id) {
     emit(out,id,0,steps,open>0,targets);
 }
 
-void evolving(std::ostream &out, unsigned p, unsigned id, bool audit) {
+void evolving(std::ostream &out, unsigned p, unsigned id, bool audit, int horizon) {
     Random events{56,p,id,0}, sites{56,p,id,4}, place{56,p,id,8}, clock{56,p,id,9};
     Network net(Path,1);
     while (net.size()<127) {
@@ -81,7 +81,8 @@ void evolving(std::ostream &out, unsigned p, unsigned id, bool audit) {
     int contact=net.neighbor(sender,clock.draw(net.degree(sender)));
     int ticks=0, steps=0;
     double h=0;
-    while (open && h<3 && steps<(1<<19)) {
+    int limit=horizon==3 ? 1<<19 : 1<<23;
+    while (open && h<horizon && steps<limit) {
         if (!net.edges()) throw std::logic_error("missing contact");
         h+=1./net.edges();
         Event e=net.update(Both,unsigned(events.draw(100))<p,sites);
@@ -129,21 +130,24 @@ void evolving(std::ostream &out, unsigned p, unsigned id, bool audit) {
             }
         }
     }
-    emit(out,id,p,steps,open && h<3,targets);
+    emit(out,id,p,steps,open && h<horizon,targets);
 }
 
 int main(int argc, char **argv) {
-    if (argc!=2) {
-        std::cerr<<"usage: echo_test FIRST_ID\n";
+    if (argc!=2 && argc!=4) {
+        std::cerr<<"usage: echo_test FIRST_ID [COUNT HORIZON]\n";
         return 2;
     }
     int first=std::stoi(argv[1]);
+    int count=argc==2 ? 8192 : std::stoi(argv[2]);
+    int horizon=argc==2 ? 3 : std::stoi(argv[3]);
+    if (count<=0 || (horizon!=3 && horizon!=5)) return 2;
     std::cout<<"id,p,d,eligible,steps,cap,receipt,end,ticks,coalesced,via_merge\n";
     #pragma omp parallel for ordered schedule(dynamic)
-    for (int i=first; i<first+8192; ++i) {
+    for (int i=first; i<first+count; ++i) {
         std::ostringstream rows;
         frozen(rows,i);
-        for (unsigned p : {80u,95u}) evolving(rows,p,i,i<first+32);
+        for (unsigned p : {80u,95u}) evolving(rows,p,i,i<first+32,horizon);
         #pragma omp ordered
         std::cout<<rows.str();
     }
