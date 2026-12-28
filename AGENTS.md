@@ -16,9 +16,11 @@ Use the requested wall-clock duration if it varies. Apply this only to
 a direct request to iterate. Quoting or editing the command does not
 start a run. Resume from [Current step](#current-step).
 
-**Current delegation budget.** One lead plus at most **one subagent
-total** for one bounded task. No nested delegation or replacement agents.
-Keep this limit until the owner changes it. Take usage readings at
+**Current delegation budget.** By default, one lead plus at most
+**one subagent total** for one bounded task. The owner approved
+**two total for round two** to split formal proof and independent
+criticism. No nested delegation or replacement agents.
+Keep the default for future runs pending review. Take usage readings at
 the start, midpoint and finish. Report changes privately. This cap
 applies across the whole timed session, including all experiments
 and any context resets.

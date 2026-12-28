@@ -537,3 +537,13 @@ is asserted and no new simulation cohort was inspected.
 Report growth per attempt and per accepted update separately.
 Track assumption changes and run the verification workflow before
 generalizing results. The delegation cap is unchanged.
+
+## 2026-12-28 · U-001g.04–05 · Freeze the matched cohorts
+
+**Controls passed.** Preserved the original 128 IDs in [U-001g.04](experiments/u001/fair.md).
+Added a separate 128-ID replication with the same predictions.
+Before production, direct recovery agreed on 55,064 orientations
+and the CPU and both GPUs produced identical files on IDs 3000
+and 3001. The formal count proof and independent distance audit
+are separate from this numerical decision. No production IDs
+entered the choice of parameters or thresholds.

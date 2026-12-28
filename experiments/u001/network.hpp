@@ -143,6 +143,26 @@ class Network {
         return n;
     }
 
+    Event apply(Rule rule, bool split, int i, int v, int x, Random &share) {
+        int y = -1;
+        if (!split) {
+            contract(v, x);
+        } else {
+            ++splits;
+            int w = birth();
+            if (rule == Transfer || rule == Both) erase(i);
+            if (rule == Share) y = x;
+            if (rule == Both) {
+                if (degree(v)) y = links[adj[v][share.draw(degree(v))]].other(v);
+                else ++fallback;
+            }
+            connect(v, w);
+            if (rule == Transfer || rule == Both) connect(w, x);
+            if (y != -1) connect(w, y);
+        }
+        return {split, v, x, y};
+    }
+
 public:
     int splits = 0, fallback = 0;
 
@@ -201,7 +221,7 @@ public:
     }
 
     Event update(Rule rule, bool split, Random &sites, Selection policy = Selection::Edge) {
-        int i, v, x, y = -1;
+        int i, v, x;
         if (split && policy == Selection::Parent) {
             // Rejection on birth IDs is uniform on the surviving sites.
             do { v = sites.draw(int(parent.size())); } while (parent[v] != v);
@@ -215,24 +235,30 @@ public:
             x = links[i].b;
             if (split && sites.draw(2)) std::swap(v, x);
         }
-        if (!split) {
-            // Either naming gives the same quotient graph and marker map.
-            if (degree(v) < degree(x)) std::swap(v, x);
-            contract(v, x);
-        } else {
-            ++splits;
-            int w = birth();
-            if (rule == Transfer || rule == Both) erase(i);
-            if (rule == Share) y = x;
-            if (rule == Both) {
-                if (degree(v)) y = links[adj[v][sites.draw(degree(v))]].other(v);
-                else ++fallback;
-            }
-            connect(v, w);
-            if (rule == Transfer || rule == Both) connect(w, x);
-            if (y != -1) connect(w, y);
-        }
-        return {split, v, x, y};
+        // Either naming gives the same quotient graph and marker map.
+        if (!split && degree(v) < degree(x)) std::swap(v, x);
+        return apply(rule, split, i, v, x, sites);
+    }
+
+    // L-018. v is the proposed survivor, x the proposed removed site.
+    bool inverse_eligible(int v, int x) const {
+        assert(linked(v, x));
+        if (live == 2) return true;
+        if (degree(x) == 2) return degree(v) == 1;
+        if (degree(x) != 3) return false;
+        int common = 0;
+        visit_neighbors(x, [&](int u) { common += u != v && linked(v, u); });
+        return common == 1;
+    }
+
+    // U-001g.04. Retain the sampled orientation even for unrestricted
+    // contractions. A rejected proposal returns v = -1 without a redraw.
+    Event propose(bool split, bool inverse, int i, bool flip, Random &share) {
+        const Link &e = links.at(i);
+        int v = flip ? e.b : e.a, x = e.other(v);
+        if (!split && inverse && !inverse_eligible(v, x))
+            return {false, -1, -1, -1};
+        return apply(Both, split, i, v, x, share);
     }
 
     Snapshot snapshot(int marked, const std::vector<int> &locations = {}) const {

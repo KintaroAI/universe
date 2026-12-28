@@ -21,8 +21,9 @@ It runs once and leaves a specific next step for a future session.
 ## Work within the quota budget
 
 The lead directs the work, derives predictions, runs experiments and
-integrates evidence. The current limit is **at most one subagent
-total**, even if several experiments finish. Give that agent one focused
+integrates evidence. The default limit is **at most one subagent
+total**, even if several experiments finish. The owner approved two
+total for the second round only. Give each agent one focused
 assignment such as independently checking the strongest result against
 a counterexample. Supply the assumptions and test, let it form its own
 judgment, and request a concise report. No further delegation. If no

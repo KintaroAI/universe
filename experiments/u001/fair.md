@@ -63,3 +63,90 @@ expansion survives, repeat at a million sites and retest contact
 clocks. A rejected contraction leaves its link present, so the
 old one-contact rate need no longer apply. Do not carry L-011,
 L-014 or L-017 into this arm without rederiving their assumptions.
+
+## Analysis choices and U-001g.05 replication
+
+Freeze these choices before viewing production IDs. U-001g.05
+repeats the same three arms on IDs **128–191** and **192–255**
+after the original decision. Same predictions and thresholds. Report
+each 64-ID cohort separately. The replication checks precision and
+the frequency of individual exceptions. It cannot change the decision
+on 0–127. IDs 3000 and 3001 are implementation controls only.
+
+- Each nonempty attempt draws a link index and then a bit, even for a
+  contraction. Absorb the second end literally. An empty attempt
+  consumes only the event coin. Channel 8 draws only when there is a
+  neighbor to share. Leave the streams running through 127. Freeze
+  the 127 **live** birth IDs in order. Use a separate measurement
+  key (60,127,0,ID,8,N) to sample up to 256 current sites uniformly
+  without replacement at every crossing.
+- For each trial divide the sum of old distances by its own starting
+  sum. Use the two larger sizes 16,384 and 65,536, and the ratio
+  of final to 16,384 sums. Also show 4,096. A zero denominator fails
+  the comparison. Require positive cycle rank on each tested crossing.
+  Retain each individual decline and the fraction of coincident pairs.
+  Estimate means and standard errors across independent IDs.
+- Use the [same interior ball test](scale.md#dimension) per arm. A
+  single start can pass the radius screen but cannot establish
+  independence of preparation. Compare the longest runs at 4,096
+  and 65,536. Expect no widening three-radius window. Show the
+  unsaturated statistics as well. Predictions for distances concern
+  crossing runs. The fixed-attempt comparison includes all histories.
+- Record successful splits $s$, contractions $c$, invalid directions
+  $j$ and empty tails $e$ separately. At every checkpoint require
+  $t=s+c+j+e$ and $N=1+s-c$. Compare $(N-1)/t$ with $(N-1)/(s+c)$.
+  Report final sizes of nonarrivals without substituting zero distance.
+  Do not infer physical time from either denominator.
+
+## Reproduction
+
+From `experiments/u001`. Use a fresh output root for each replay.
+Host C++17, g++ 12, CUDA 12, Python 3.12 and NumPy 2.4.2. All
+measurements through the distances and ball counts are integers.
+[Analysis](analyze_fair.py) uses float64 for statistics.
+
+~~~sh
+mountpoint -q /data || exit 1
+root=/data/universe/experiments
+u=$root/U-001g.04
+bin=$u/bin
+mkdir -p "$bin" "$u/validation" "$root/U-001g.05"
+for test in test_network test_fair; do
+  g++-12 -std=c++17 -O3 -Wall -Wextra "$test.cpp" -o "$bin/$test"
+  "$bin/$test"
+done
+for prog in test_measure fair; do
+  nvcc -std=c++17 -O3 -arch=sm_86 -ccbin g++-12 -Xcompiler=-fopenmp,-Wall,-Wextra \
+    "$prog.cu" -o "$bin/$prog"
+done
+v=$u/validation
+mkdir "$v"/{cpu,3090,4090}
+OMP_NUM_THREADS=2 "$bin/fair" 3000 3002 16 "$v/cpu" cpu
+for card in 3090 4090; do
+  export CUDA_VISIBLE_DEVICES=$(nvidia-smi --query-gpu=uuid,name --format=csv,noheader |
+    awk -F, -v card="$card" '$2 ~ card {print $1}')
+  "$bin/test_measure"
+  OMP_NUM_THREADS=2 "$bin/fair" 3000 3002 16 "$v/$card" gpu
+  diff -rq "$v/cpu" "$v/$card"
+done
+for first in 0 64 128 192; do
+  folder=$root/U-001g.0$((4+first/128))/$first
+  time bash run_fair.sh "$bin/fair" "$folder" "$first" 64 16
+  python3 analyze_fair.py "$folder" "$first" 64 16
+done
+~~~
+
+[Set-based checks](test_fair.cpp) independently tried all possible
+forward restorations after the two choices of survivor. Of 55,064
+directed cases, 16,836 could be restored and 38,228 could not.
+9,348 links allowed just one direction. The old generator also
+passed 32,792 event checks. Each card matched all 220,978 integers
+in the [GPU fixtures](test_measure.cu) with three identical passes.
+On two validation IDs for all arms, all saved files matched across
+CPU, RTX 3090 and RTX 4090. The three simultaneous jobs took 3.10,
+1.74 and 1.66 seconds respectively with two host threads apiece.
+These are end-to-end times on this machine. The [production driver](run_fair.sh)
+uses ten threads per device and gives the next unclaimed ID to
+the next available worker. Each cohort retains device assignments,
+per-ID durations, all crossings, all final sizes, and full
+`trials.csv`, `stops.csv`, `summary.csv` and `dimension.csv`.
