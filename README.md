@@ -1,0 +1,96 @@
+# Universe 2.0
+
+[Research brief (3-page PDF)](docs/research-objective.pdf) · [Derivations](docs/derivations.md) · [First experiment](experiments/u001/README.md)
+
+## Research objective
+
+**How much of known physics can we derive from the local behavior of quanta of space?**
+
+We want to find the smallest set of rules that can produce a universe with
+measurable distances, clocks, matter and interactions. We will derive the
+consequences of those rules, simulate them, and compare what an observer inside
+the model could measure with established physical laws. The same rules should
+explain many phenomena without changing parameters for each one.
+
+The starting point is Baraban’s [Universe 2.0 Concept](https://kintaroai.com/blog/2026/02/06/universe-2.0-concept/)
+and the December 2026 discussion in `Universe-2.0-Chat.pdf`. The derivations
+reconstruct the arguments from that discussion and identify which steps
+still need a physical explanation.
+
+## Starting principles
+
+1. **Space is the only constituent.** Its quanta constitute space itself. They have no positions in an external container.
+2. **A quantum can split** into two quanta of the same kind.
+3. **Two neighboring quanta can merge** into one.
+4. **Local arrangements can affect the probabilities** of splitting and merging. Start with uniform probabilities to see which observations actually require this feedback.
+
+These are proposals. They leave open what makes two quanta neighbors, how
+connections change, and how events are ordered. A graph is one way to make
+those choices precise. A slight excess of splits, a fixed volume per quantum,
+and a universal microscopic speed are all additional assumptions to test.
+
+## The central test
+
+The idea we want to test is that one process explains both expansion and
+gravity. A surplus of splits could increase distances across the vacuum.
+A persistent pattern that favors nearby mergers could shorten distances
+around it. Such a pattern would be a candidate for matter. Its internal
+cycles might also supply a clock.
+
+Suppose a pattern survives while its constituent quanta turn over. Does it
+consume more space than the surrounding vacuum? Do two such patterns approach
+each other? Does the pattern that is harder to accelerate also produce a
+stronger gravitational field?
+
+Measure **inertia** from the response to a controlled impulse, **gravitational
+source strength** from the motion of distant probes, and **consumption** from
+local event counts. Test whether one calibration predicts the relationships
+across patterns of different sizes and internal structures. Independently,
+check whether different probes fall alike in the same field. Defining all
+three quantities by the same count would make the test circular.
+
+## What counts as a derivation
+
+- **State every extra assumption.** Record the initial geometry, update rule, free parameters, measurement conventions and boundary conditions. Remove each extra rule in turn and repeat the test.
+- **Keep target laws out of the dynamics.** Applying an inverse-square force between nodes would build gravity into the result. Use Newton’s and Einstein’s equations as independent benchmarks.
+- **Define measurements independently.** A simulation step orders events. A physical clock requires a repeatable process inside the model. Likewise, a growing node count alone says little about distance.
+- **Separate predictions from fits.** Record what fixes the units and parameters. Test new sizes, seeds, source strengths and distances without retuning. Report uncertainty, the range of agreement and failed cases.
+- **Show the reasoning.** A numerical match is evidence for a particular model. For a derivation, explain how the microscopic rules imply the relation, under which approximations, and where it breaks down.
+
+## Simulation program
+
+The first seven questions follow page 11 of the transcript. Each experiment
+has an observable that could contradict the proposed explanation.
+
+| ID | Question | What to measure |
+| --- | --- | --- |
+| [U-001](experiments/u001/README.md) | Can space expand and become effectively three-dimensional? | Follow marked pairs, compare fractional growth across distances, and estimate dimension from how neighborhoods grow with radius. |
+| U-002 | Can matter form spontaneously? | Measure pattern lifetimes and recovery after perturbations against a vacuum with the same average event rates. |
+| U-003 | Do persistent patterns act as sinks? | Count excess merges and splits in shells, track crossings, and measure how distances to passive probes change. |
+| U-004 | Can the same rules produce gravity? | Fit the radial dependence of flow and probe acceleration independently. Test the source-mass dependence and compare different probe compositions. |
+| U-005 | Can internal processes keep relativistic time? | Compare several clocks at rest, in motion, held near a source and in free fall. Measure signal speed separately. |
+| U-006 | Can two formations orbit? | Vary separation and initial motion. Track orbital period, stability and drift without adding a binding force. |
+| U-007 | Do propagating disturbances bend near matter? | Measure far-field deflection versus impact parameter and source strength using the calibration from U-004 and U-005. |
+
+The longer-term goal includes conservation of energy and momentum, the
+mass–energy relation, relativistic symmetry, quantum interference and
+measurement statistics, and the interactions of particle physics. Each needs
+its own quantitative tests. For example, random splitting and merging alone
+would give us fluctuations. We would still need to explain interference and
+the probabilities of detector outcomes.
+
+## First experiment
+
+In the [U-001 pilot](experiments/u001/README.md) at 60% split probability,
+both graphs grew from 63 to about 75 nodes on average. Across identical
+event sequences, attaching a new neighbor reduced mean distance between original
+markers by **30%**. Inserting a node between neighbors increased it by
+**19%**. The tree model explains why connectivity matters. Whether three
+dimensions can emerge remains open.
+
+Reproduce the experiment with Python 3.8 or newer using only the
+standard library.
+
+```sh
+python3 experiments/u001/geometry.py
+```
