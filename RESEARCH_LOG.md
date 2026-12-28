@@ -413,3 +413,17 @@ preparations with four branches each, NAS `experiments/U-005a.05/`.
 **Decision.** Test whether any local comparison of clocks is even
 possible with a [selected-edge relay](experiments/u005/signal.md).
 Treat the bit and its copying rule as extra assumptions.
+
+## 2026-12-28 · U-005a.06 · Can a message catch a target?
+
+**Derived on trees.** With the extra [passive relay](experiments/u005/signal.md),
+beyond one hop delivery is certain exactly at or below 50% splitting.
+At 95% and four hops the exact chance of ever arriving is 11.80%.
+The graph stays connected. All 65,706 rewrites, 534 rational checks
+and 100 finite trial cells passed, including frozen controls.
+L-015, code `9df370a`, 1,638,400 CPU trials on the NAS at
+`experiments/U-005a.06/`.
+
+**Decision.** Test the [general distance-change formula](experiments/u005/relay.md)
+and whether adding sharing can beat the tree's entire eventual
+delivery fraction within three units of contact exposure.

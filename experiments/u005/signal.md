@@ -151,3 +151,55 @@ The numbers are infinite-horizon predictions from the proof. A
 frozen tree instead has a fixed chance $1/m$ at every event to
 advance the nearest carrier one hop until delivery. It takes
 $d_0$ advances and eventually succeeds with probability one.
+
+## Checks and simulation
+
+[Enumeration and rational elimination](check_signal.py) passed
+on 145 labeled trees, 5,570 carrier and target configurations,
+65,706 rewrites and 534 finite probabilities. Both cohorts of
+819,200 [direct graph trials](signal.cpp) passed all 40 evolving
+and 10 frozen tests. Largest deviations in the test units were
+2.17 and 1.99 for evolving graphs, 1.43 and 1.75 for frozen ones.
+
+The table shows confirmation at four hops. The score includes
+unfinished runs at the derived finite-barrier value. The raw
+range shows the two extreme ways of completing them. The last
+column counts first receipts on a contraction out of all observed
+receipts. Frozen trees never contract.
+
+| Start | Splits | Predicted $F_{12}$ | Score ± SE | Raw range | By merger / delivered |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Path | 80% | 0.32126 | 0.3190 ± 0.0036 | 0.2968–0.3528 | 988 / 4,863 |
+| Path | 95% | 0.11801 | 0.1182 ± 0.0025 | 0.1050–0.1425 | 78 / 1,721 |
+| Tree | 95% | 0.11801 | 0.1178 ± 0.0025 | 0.1058–0.1434 | 91 / 1,734 |
+| Path | 100% | 0.08030 | 0.0811 ± 0.0021 | 0.0725–0.1028 | 0 / 1,188 |
+| Tree | 100% | 0.08030 | 0.0790 ± 0.0021 | 0.0698–0.0999 | 0 / 1,143 |
+
+At four hops the frozen path delivered in 68.16% of runs within
+64 samples, against 67.92% predicted. A nominally generous cutoff
+in the evolving graph can still miss some arrivals. Even at one
+hop, 198 pure-split path trials out of 16,384 had yet to deliver
+by 1,024 events, despite the probability-one result.
+
+### Reproduction
+
+CPU, GCC 13.3, OpenMP, 40 workers. Python 3.12.3 and NumPy 2.4.2.
+The code, derivation and [scoring](analyze_signal.py) were frozen
+at `9df370a` before confirmation. The bit is implemented separately
+in [relay.hpp](relay.hpp). Output under `experiments/U-005a.06/`.
+
+~~~bash
+set -euo pipefail
+mountpoint -q /data
+src=experiments/u005
+out=/data/universe/experiments/U-005a.06
+bin=$(mktemp -d)
+mkdir -p "$out"
+python3 "$src/check_signal.py" | tee "$out/check.txt"
+g++ -std=c++17 -O3 -fopenmp "$src/signal.cpp" -o "$bin/signal"
+export OMP_NUM_THREADS=40
+"$bin/signal" 0 > "$out/development.csv"
+"$bin/signal" 16384 > "$out/confirmation.csv"
+python3 "$src/analyze_signal.py" "$out/development.csv" 0
+python3 "$src/analyze_signal.py" "$out/confirmation.csv" 16384
+~~~

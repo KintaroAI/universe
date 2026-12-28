@@ -62,11 +62,12 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-005a.06 · Can a local bit catch a receding target?**
-Follow the [relay protocol](experiments/u005/signal.md) on
-trees. Derive and test delivery before a finite separation barrier.
-If the reduction holds, compare graphs with loops. If it fails,
-isolate the first counterexample.
+**U-005a.07 · Signal delivery with multiple paths.**
+Test the [general relay protocol](experiments/u005/relay.md).
+Try to prove a tree lower bound and to beat the tree limit with
+sharing. Keep event exposure separate from an observer's reading.
+If the comparison fails, check whether extra links simply delayed
+the first contact.
 
 ## What we know
 
@@ -98,6 +99,8 @@ L-013 gives the exact first-tick moment threshold on trees. Rare
 waiting times can dominate single-observer means. L-014 gives a
 ratio of conditional means from shortest paths. Its one-tick
 forecast worked better for averages than individual histories.
+L-015 shows that a local message on the transfer-only tree can
+fail forever as soon as the split probability exceeds one half.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

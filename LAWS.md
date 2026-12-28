@@ -123,6 +123,19 @@ also changed the observed growth. After a [probability switch](experiments/u005/
 the initial rate could predict even the wrong mean direction at
 two ticks. The finite response slope missed one precision target.
 
+## L-015 · Eventual delivery on an evolving tree
+
+Add a passive bit copied across the chosen edge and to any new child.
+For uniform subdivision and contraction starting on a finite tree,
+adjacent targets eventually receive the message with probability one.
+Beyond one hop they do so almost surely exactly for $p\le1/2$. For
+$p>1/2$ there is a positive chance they never receive it. At four
+hops and 95% splitting, the [exact probability of eventual delivery](experiments/u005/signal.md#eventual-delivery)
+is 0.11801. At pure splitting from $d\ge1$ it is
+$1-e^{-1}\sum_{j=0}^{d-2}1/j!$. Memory and copying are additional
+assumptions. The result concerns message reach, with no physical
+light speed inferred.
+
 ## Replicated observations in finite graphs
 
 **L-007 · Dependence on initial separation.** At $2^{20}$ sites under
