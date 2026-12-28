@@ -69,3 +69,30 @@ python3 "$src/analyze_exposure.py" "$out/development.csv" 12288
 "$bin/exposure" 16384 20480 > "$out/confirmation.csv"
 python3 "$src/analyze_exposure.py" "$out/confirmation.csv" 16384
 ~~~
+
+## Result
+
+**The difference replicated and the pre-event prediction accounted
+for it within measurement error.** On fresh graphs supported centers
+had fewer initial sites, less exposure and less net creation within
+three hops. The predicted difference was $0.90(-10.2205)=-9.1985$
+in confirmation. The measured difference was −9.1246.
+
+| Quantity | Supported | Isolated | Paired difference ± SE |
+| --- | ---: | ---: | ---: |
+| Initial ball count | 45.69 | 50.61 | −4.92 ± 0.58 |
+| Exposure | 99.85 | 110.07 | −10.22 ± 1.32 |
+| Local net source | 89.96 | 99.09 | −9.12 ± 1.21 |
+| Residual | 0.100 | 0.026 | +0.074 ± 0.226 |
+
+The development differences in the same order were −5.03 ± 0.59,
+−10.14 ± 1.33, −8.99 ± 1.22 and +0.133 ± 0.226. All directional
+thresholds passed. Neither residual was flagged. The analysis was
+frozen before confirmation at `47515fc`.
+
+Matching the degree of one center leaves different numbers of
+nearby sites and incident links available for interaction. That
+alone makes raw event counts poor evidence of a change in a local
+law. No independent propensity to consume was needed to predict
+the aggregate difference. These are growing regions around transient
+patterns. The data cannot identify a gravitational source.

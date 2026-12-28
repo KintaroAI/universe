@@ -324,3 +324,17 @@ saw fewer births net of losses within three hops under uniform
 selection. Starting ball sizes also differed. Use the [pre-event
 link exposure](experiments/u003/exposure.md) on new graphs to test
 the difference.
+
+## 2026-12-28 · U-003a.03 · Less exposure explains a regional count deficit
+
+**Replicated with no fitted parameter.** On [8,192 new graphs](experiments/u003/exposure.md#result)
+the confirmation difference of −9.12 net births was predicted to be
+−9.20 using pre-event link exposure. The paired residual was
++0.074 ± 0.226. Neither cohort triggered a residual alarm. Code
+`47515fc`, CPU, NAS `experiments/U-003a.03/`.
+
+**Decision.** The tests have no persistent body or independent
+gravitational source for U-004. Leave those questions open and test
+the [independent clock prerequisite](experiments/u005/contact.md).
+Use local contact changes to measure intervals and compare them with
+a second count that could be sensitive to degree.

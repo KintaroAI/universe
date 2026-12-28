@@ -62,13 +62,13 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-003a.03 · Diagnose a local production difference.** Every
-[shell balance](experiments/u003/shells.md#result) closed. At three
-hops, supported centers saw less production in the uniform graph.
-Test the [prospective exposure prediction](experiments/u003/exposure.md)
-on fresh graphs. If exposure accounts for it, retain uniform dynamics
-and treat regional event counts as a possible clock confound. There
-is no verified stable body for the gravitational tests.
+**U-005a.01 · Local clocks and separation.** Fresh [exposure tests](experiments/u003/exposure.md#result)
+accounted for the regional production difference. No stable body
+or sink has passed. Keep U-004 force and mass claims open. Run the
+[independent clock test](experiments/u005/contact.md) at 95% and 80%,
+checking two local processes and a frozen prediction for expansion.
+If clocks disagree, measure the degree bias and dispersion before
+making any time claim.
 
 ## What we know
 
