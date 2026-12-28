@@ -62,11 +62,11 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-005a.09 · Motion and local contact clocks.**
-Test the [moving contact comparison](experiments/u005/race.md).
-If the law survives, identify the assumptions that prevent a
-systematic motion effect. Preserve the failed echo calibration
-and keep physical velocity undefined.
+**U-005a.10 · Extend the echo measurement.**
+Use the [longer matched deadlines](experiments/u005/late.md).
+Record late returns and whether completion and ruler accuracy
+recover. If they fail, identify the simplest change to test
+before treating clock or signal counts as physical measurements.
 
 ## What we know
 
@@ -103,6 +103,8 @@ fail forever as soon as the split probability exceeds one half.
 L-016 gives the delivery lower bound with multiple paths.
 Sharing helped arrival substantially at the tested exposures.
 A ruler from half the completed echo time failed at all radii.
+L-017 rules out a systematic mean motion effect for a clock
+watching one contact at a time under uniform edge selection.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

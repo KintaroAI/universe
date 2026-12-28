@@ -456,3 +456,18 @@ loss follows. Code `8841392`, NAS `experiments/U-005a.08/`.
 **Decision.** Test whether [motion can affect clock readings at
 all](experiments/u005/race.md) under the uniform edge sampler.
 No independent speed calibration is available.
+
+## 2026-12-28 · U-005a.09 · Motion cannot shift this mean clock rate
+
+**Derived.** [L-017](experiments/u005/race.md) proves equal
+expected readings at a common stop with finite expected exposure,
+even with adaptive motion. The stronger joint law for three
+distinct links passed both fixtures and cohorts. Selecting only
+trials with actual hops produced an apparent shift. In mobile
+confirmation, A minus B was +0.0009 ± 0.0054 overall and
+−0.2403 ± 0.0109 among those with a hop. Code `0a27a41`,
+131,072 paired graphs, NAS `experiments/U-005a.09/`.
+
+**Decision.** [Extend the echo window](experiments/u005/late.md)
+to challenge the failed distance calibration before selecting a
+new clock or scheduler.

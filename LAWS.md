@@ -155,6 +155,20 @@ within three units of exposure, versus 11.80% **ever** under
 transfer alone. Whether delivery is certain at 95% with sharing
 remains open.
 
+## L-017 · Moving a contact clock cannot change its mean rate
+
+Any two observers who choose one contact before each uniform
+link draw have the same expected count at any common stop of
+finite expected exposure. Each must count a tick exactly on
+selection of that link. They may relocate based on past events.
+When the two links and a return channel are always distinct and
+sampling continues, readings at first return have joint probability
+$\binom{i+j}{i}3^{-(i+j+1)}$ under the tested updates. The
+[proof and moving exchange](experiments/u005/race.md) include
+an example where conditioning on realized motion produces an
+apparent difference. This clock cannot supply a systematic
+rate shift in the comparison as specified.
+
 ## Replicated observations in finite graphs
 
 **L-007 · Dependence on initial separation.** At $2^{20}$ sites under

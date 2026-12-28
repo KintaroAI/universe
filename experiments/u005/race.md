@@ -146,3 +146,61 @@ so higher cells cannot affect the nine checked cells. Total
 unreturned mass is $\prod_{t=0}^{1023}(1-1/(5+2t))$. This
 calculation uses only the event count and three designations.
 The simulations perform every graph update.
+
+## Results
+
+**Both fixtures passed all count and mean checks.** In confirmation
+25,973 of 65,536 mobile histories involved movement, with 42,408 hops
+and a maximum of 11 in one trial. Development had 26,077 histories
+with movement. The comparison therefore exercised the moving rule.
+
+| Cohort | B route | No return by 1,024 | Mean A | Mean B | A minus B ± SE | Largest scaled cell error |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Development | Fixed | 2,686 | 0.9613 | 0.9568 | +0.0045 ± 0.0054 | 0.99 |
+| Development | Mobile | 2,700 | 0.9562 | 0.9563 | −0.0001 ± 0.0054 | 1.04 |
+| Confirmation | Fixed | 2,734 | 0.9556 | 0.9563 | −0.0008 ± 0.0054 | 1.73 |
+| Confirmation | Mobile | 2,710 | 0.9569 | 0.9560 | +0.0009 ± 0.0054 | 1.19 |
+
+The predicted unfinished fraction was 0.0415064. At a bounded stop
+the expected count of each clock is the chance of return by that
+stop, 0.9584936, because all three have the same hazard. For the
+negative control, copying A's contact onto a second clock at the same
+site makes the (0,1) cell impossible. The distinct-link prediction
+would have assigned 7,278 returns to that cell, out of 65,536.
+
+**Conditioning on actual movement changed the answer.** In mobile
+confirmation runs that included a hop, A minus B averaged
+$-0.2403\pm0.0109$. In those with no hops it was
+$+0.1592\pm0.0052$. The analogous development differences were
+−0.2282 and +0.1507. Events involving B can both trigger its
+clock and enable a move. Selecting histories after observing
+movement need not give the result of assigning a motion rule
+before the trial. These subgroup differences are descriptive.
+
+The route result limits any attempt to derive a systematic
+motion-dependent mean rate with one monitored contact per
+observer and uniform edge sampling. Other clock mechanisms and
+schedulers remain open. No measured physical speed, inertial
+frame or time-dilation law has been obtained.
+
+### Reproduction
+
+[Simulation](race.cpp), [finite recursion and scoring](analyze_race.py).
+Code `0a27a41`. Same CPU environment as [the relay](relay.md#reproduction).
+Both fixtures share the same graph. A zero in `stop` means the
+exchange is unfinished at the cutoff. NAS `experiments/U-005a.09/`.
+
+~~~bash
+set -euo pipefail
+mountpoint -q /data
+src=experiments/u005
+out=/data/universe/experiments/U-005a.09
+bin=$(mktemp -d)
+mkdir -p "$out"
+g++ -std=c++17 -O3 -fopenmp "$src/race.cpp" -o "$bin/race"
+export OMP_NUM_THREADS=40
+"$bin/race" 0 > "$out/development.csv"
+"$bin/race" 65536 > "$out/confirmation.csv"
+python3 "$src/analyze_race.py" "$out/development.csv" 0
+python3 "$src/analyze_race.py" "$out/confirmation.csv" 65536
+~~~
