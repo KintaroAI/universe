@@ -162,6 +162,10 @@ public:
     int degree(int v) const { return int(adj[v].size()); }
     int births() const { return int(parent.size()); }
     bool linked(int v, int w) const { return present.count(key(v,w)) != 0; }
+    template<class Visit>
+    void visit_neighbors(int v, Visit visit) const {
+        for (int i : adj[v]) visit(links[i].other(v));
+    }
 
     // External intervention for U-002a. Keep it separate from update().
     void subdivide(int v, int x) {

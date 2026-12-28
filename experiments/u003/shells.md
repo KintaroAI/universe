@@ -53,3 +53,45 @@ zero. Show paired supported-minus-isolated differences. These are
 finite diagnostics, not velocities. A shell count alone is inadequate
 for inferring inward flow. Use independent full recomputation on a
 small history to check any incremental optimization before production.
+
+## Reproduction
+
+[The local ledger](shells.cpp) updates a ball when at least one
+endpoint lies inside the old outer radius. Otherwise every old
+short path stays intact. The new child cannot get inside by projection,
+and any route to a merged site must first reach one of its old
+endpoints. Skipping that event is exact. A separate validation mode
+checks all live-site distances up to the cutoff against an independent
+full breadth-first search **after every event**. It passed on eight
+histories per arm from 512 through 2,048 sites, IDs 3200–3207.
+
+The raw CSVs store cumulative counts for each ball. Fields ending in
+`2` use half-site units. Crossing fields count selected links with one
+endpoint on either side of the old boundary, separately for split
+and merge events. [Analysis](analyze_shells.py) converts units, checks
+the cumulative balances and matched schedules, differences the nested
+counts and uses graph-level standard errors. Use GCC 13.3, OpenMP,
+Python 3.12.3 and NumPy 2.4.2 on CPU.
+
+~~~bash
+set -euo pipefail
+mountpoint -q /data
+out=/data/universe/experiments/U-003a.02
+src=experiments/u003
+bin=$(mktemp -d)
+mkdir -p "$out"
+g++ -std=c++17 -O3 -fopenmp "$src/shells.cpp" -o "$bin/shells"
+for arm in uniform weighted; do
+    OMP_NUM_THREADS=8 "$bin/shells" 3200 3208 "$arm" check > "$out/check-$arm.csv"
+done
+for cohort in development confirmation; do
+    first=8192
+    if [[ "$cohort" = confirmation ]]; then first=9216; fi
+    dir="$out/$cohort"
+    mkdir -p "$dir"
+    for arm in uniform weighted; do
+        OMP_NUM_THREADS=26 "$bin/shells" "$first" "$((first+1024))" "$arm" > "$dir/$arm.csv"
+    done
+    python3 "$src/analyze_shells.py" "$dir" "$first"
+done
+~~~
