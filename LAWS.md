@@ -96,7 +96,7 @@ Neither yielded a common three-dimensional interval in the tested range.
 | Target | What we have | Evidence still needed |
 | --- | --- | --- |
 | Three-dimensional expansion | [Expansion with cycles](experiments/u001/dynamics.md#results) replicated in finite graphs. The rate varies with geometry and separation. | A widening range of three-dimensional scaling, directional checks and common fractional growth across separations. |
-| Matter, inertia and gravity | [Conditional flow profiles](docs/derivations.md#working-backward-from-gravity) obtained by working backward from Newtonian gravity. | Persistent formations, direct probes, separate flux and inertia measurements, and blind predictions across masses. |
+| Matter, inertia and gravity | [Triangles can replace sites](experiments/u002/support.md#result) but showed no matched protection. [Conditional flow profiles](docs/derivations.md#working-backward-from-gravity) start from Newtonian gravity. | Persistent formations, direct probes, separate flux and inertia measurements, and blind predictions across masses. |
 | Time dilation | A [velocity variance identity](docs/derivations.md#a-clock-needs-a-physical-process) if microscopic speed is fixed. | Different internal clocks must give consistent ratios with a separately measured propagation speed. |
 | Mass and energy | A [photon comparison](docs/derivations.md#a-direction-distribution-can-carry-invariant-mass) assumes relativistic kinematics. | Identify conserved quantities independently, then predict energy and momentum of moving patterns. |
 | Other interactions and new phenomena | Open questions in the [plan](RESEARCH_PLAN.md). | Distinct, falsifiable predictions and independent tests. |

@@ -62,12 +62,12 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-002a.02 · Matched pattern survival.** Follow the [frozen design](experiments/u002/support.md)
-on the one-site 95% expanding graph. Match triangles on all three
-degrees, measure lifetime, turnover and recovery after damage. A miss
-on any criterion rules out this particular advantage as evidence
-for a persistent pattern. Follow the failed mechanism, keeping the
-[diffusion check](experiments/u001/diffusion.md) separate.
+**U-002b.01 · Local rate feedback.** [Matched natural triangles](experiments/u002/support.md#result)
+occasionally replaced all three sites, but a shared edge gave no
+replicated advantage. Test [one local weight and its removal](experiments/u002/feedback.md).
+Distinguish longer life from turnover and recovery. Keep the uniform
+control if the extra assumption does not explain those outcomes.
+The [diffusion check](experiments/u001/diffusion.md) remains independent.
 
 ## What we know
 

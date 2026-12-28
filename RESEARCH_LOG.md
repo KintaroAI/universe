@@ -265,3 +265,18 @@ degree profiles on naturally grown graphs. [U-002a.02](experiments/u002/support.
 scouting found 32 disjoint matched pairs on every 8,192-site graph
 in 64 histories. Freeze the survival, turnover and repair tests
 before measuring later events.
+
+## 2026-12-28 · U-002a.02 · Turnover without demonstrated protection
+
+**Negative matched result.** The [test](experiments/u002/support.md#result)
+at `73c0e89` followed 65,536 degree-matched pairs on 2,048 graphs.
+Only 398 of 131,072 tracks achieved turnover by 64×, and 39 survived
+with turnover to that horizon. Support gave no replicated improvement
+in survival, turnover or repair. All shuffled controls passed. CPU
+reference tracking agreed after every event on the validation runs.
+Raw outcomes and estimates are in `experiments/U-002a.02/`.
+
+**Decision.** No candidate matter pattern yet. Test one parameter-free
+[local rate change](experiments/u002/feedback.md) and remove it again
+in otherwise paired worlds. Do not infer consumption or gravity from
+a count of triangles.

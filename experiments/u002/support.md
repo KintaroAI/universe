@@ -130,3 +130,36 @@ python3 "$src/analyze_tracks.py" "$out/development.csv" 64
 "$bin/track" 1088 2112 > "$out/confirmation.csv"
 python3 "$src/analyze_tracks.py" "$out/confirmation.csv" 1088
 ~~~
+
+## Result
+
+**No replicated protection from one shared edge.** Each cohort had
+1,024 independent graphs and 32,768 matched pairs. All graphs supplied
+32 matches. No shuffled contrast raised a flag. Code was frozen before
+confirmation at `73c0e89`. The three primary tests failed in both cohorts.
+
+| Confirmation outcome | Supported | Isolated | Difference ± SE in percentage points |
+| --- | ---: | ---: | ---: |
+| Switching survival at 16× | 3.388% | 3.311% | +0.076 ± 0.138 |
+| Complete turnover by 64× | 0.342% | 0.269% | +0.073 ± 0.045 |
+| Recovery by 4× | 3.018% | 3.259% | −0.241 ± 0.134 |
+
+Development differences were −0.043, −0.049 and −0.003 percentage
+points respectively. The direction of the turnover contrast changed
+on fresh graphs. This test cannot resolve effects arbitrarily close
+to zero.
+
+**Turnover can occur.** Across the 131,072 tracked triangles, 398
+completed all three switches and shed their starting sites before
+loss or the 64× horizon. Only **39** were still present with that
+turnover at 64×. A long-lived triangle can also retain an old corner.
+In confirmation 337 tracks survived to 64× with switching allowed,
+but only 16 of them had completed turnover. Fixed survival at 16×
+was about 1% in both groups, versus about 3.3% with switching.
+
+**Limits.** A detected triangle has ancestral continuity by definition.
+Initial age and the surrounding graph beyond the three degrees are
+unmatched. The perturbation tests recovery of the same three markers,
+and simultaneous damage can interact. We have found no evidence here
+that this minimal pattern is a self-maintaining object. Keep this
+matched test for a change to the local event rate.
