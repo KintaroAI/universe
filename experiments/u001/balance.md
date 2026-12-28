@@ -78,3 +78,15 @@ has no failed moves away from the ceiling.
   test. Preserve all earlier results for the original rule.
   A probability law on unlabeled graphs says nothing directly
   about reversal of an observer's records or physical time.
+
+## Development through five sites
+
+[Exact enumeration](check_detailed_balance.py) found no conflict
+for the original probabilities in the singleton component at
+ceilings two, three, four or five. At five this component contains
+14 of the 31 connected unlabelled states across sizes one through
+five. Both proposed balanced measures passed on every edge of
+every component. The minimum one-step gains before imposing a
+ceiling were $1/4$ and $1/3$ at three sites. Retain the size-six
+prediction unchanged. If the first unequal product occurs later,
+report the failed threshold.
