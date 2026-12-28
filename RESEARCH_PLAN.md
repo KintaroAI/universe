@@ -236,3 +236,16 @@ before simulating extra histories.
    about the model. Before proposing a new law of nature, compare existing
    literature and predict a measurable difference from established physics
    that independent observations could falsify.
+
+## U-001g · Simplify the dynamics after the first measurement tests
+
+A return to geometry is warranted when a clock or signal test
+exposes a dependency on link selection. First [check whether the
+same local relation can describe both changes](experiments/u001/inverse.md).
+Then compare the restricted reverse moves against unrestricted
+contractions on the same initial graphs. Account for the cost of
+sampling an allowed reverse move, blocked states and any special
+boundary cases. Require independent size, distance, dimension,
+contact, source and message tests before preferring a new model.
+Keep the original uniform rule as a control. A local inverse alone
+does not imply a reversible probability law.
