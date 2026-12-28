@@ -365,3 +365,17 @@ separation. The 80% graph contracted. NAS `experiments/U-005a.01/`.
 13% of individual comparison clocks still showed zero ticks. Test
 [the first local tick](experiments/u005/first_tick.md) before assuming
 that averaging many clocks represents a typical observer.
+
+## 2026-12-28 · U-005a.02 · The observer can change the mean
+
+**Derived in the tree model.** [L-013](experiments/u005/first_tick.md)
+gives an exact stopping-time law. At 95% one off-path contact yields
+mean distance $10d_0$ and infinite variance. A 256-event cutoff gave
+a completed-only average near 11 instead of 40 for $d_0=4$. At pure
+splitting even the mean diverges. All 288 rational barrier checks
+and both cohorts of 262,144 direct CPU runs passed the finite-horizon
+predictions. Code `d668e92`, NAS `experiments/U-005a.02/`.
+
+**Decision.** Check [clock aggregation and a rate computed directly
+from links](experiments/u005/forecast.md) on the growing graphs with
+loops. Keep the tree result separate from that prediction.

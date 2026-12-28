@@ -168,3 +168,51 @@ For example, take $d_0=4$, $p=0.95$ and one clock. Only 1.00026%
 of paths reach 256 before the first tick. Yet the contribution to
 the mean from ticks before reaching that barrier is only **14.393
 of 40**. The remaining histories account for about 64% of the mean.
+
+## Full graph results
+
+All 16 cells in each cohort passed the finite-time score and pure
+split checks. The largest absolute standardized score residuals
+were 2.04 and 2.24. Pure-split unfinished counts differed from the
+prediction by at most 1.38 and 0.24 standard errors respectively.
+For pure splits the graph has $14+t$ edges after $t$ updates, so
+the no-tick probability through 256 updates is
+$\prod_{t=0}^{255}(1-k/(14+t))$.
+
+At 95% in confirmation the effect of discarding slow observers
+was substantial. The third column conditions on seeing a tick
+within the budget. The last gives the exact mean without a cutoff.
+
+| Start | Contacts | Completed-only mean | Unfinished / 16,384 | Score ± SE | Unbounded mean |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Path | 1 | 11.57 | 607 | 3.849 ± 0.117 | 40 |
+| Tree | 1 | 11.26 | 629 | 3.930 ± 0.119 | 40 |
+| Path | 4 | 5.16 | 0 | 4.001 ± 0.013 | 5.161 |
+| Tree | 4 | 5.14 | 0 | 3.983 ± 0.013 | 5.161 |
+
+The finite runs test identities at the cutoff. The proof establishes
+the divergent moments. No observation here permits assigning an
+infinite variance to the model with loops.
+
+### Reproduction
+
+[Full graph code](first_tick.cpp) with GCC 13.3 and OpenMP on CPU.
+[Trial analysis](analyze_first_tick.py) uses Python 3.12.3 and NumPy
+2.4.2. Exact elimination uses the standard library. Code frozen at
+`d668e92` before confirmation. Raw outputs are stored by cohort.
+
+~~~bash
+set -euo pipefail
+mountpoint -q /data
+src=experiments/u005
+out=/data/universe/experiments/U-005a.02
+bin=$(mktemp -d)
+mkdir -p "$out"
+python3 "$src/check_first_tick.py" | tee "$out/rational.txt"
+g++ -std=c++17 -O3 -fopenmp "$src/first_tick.cpp" -o "$bin/first_tick"
+export OMP_NUM_THREADS=28
+"$bin/first_tick" 0 > "$out/development.csv"
+"$bin/first_tick" 16384 > "$out/confirmation.csv"
+python3 "$src/analyze_first_tick.py" "$out/development.csv" 0
+python3 "$src/analyze_first_tick.py" "$out/confirmation.csv" 16384
+~~~

@@ -62,12 +62,12 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-005a.02 · A single observer versus an ensemble.** The [late
-growth forecast](experiments/u005/contact.md#distance-prediction) held
-for the 95% ensemble clock. Test the [first contact prediction](experiments/u005/first_tick.md)
-in the simpler tree model. Compare censored and completed runs, prove
-or disprove the moment threshold, then test sensitivity to clock
-aggregation in graphs with loops. No established clock or mass yet.
+**U-005a.03–04 · Clock choice and a graph-derived forecast.**
+The [first-tick law](experiments/u005/first_tick.md) is exact on
+trees. Test [finite clock bias and the predicted rate from shortest paths](experiments/u005/forecast.md)
+in the model with loops. Keep both observation protocols, retain
+unresolved clocks and separate the exact conditional identity from
+the finite-interval approximation.
 
 ## What we know
 
@@ -95,6 +95,8 @@ A rate weight shared by both event types cannot make a net sink in
 expectation under that accounting. L-011 separates contact loss from
 site-specific split rates. L-012 describes a short, approximate
 expansion relation measured against an ensemble of contact clocks.
+L-013 gives the exact first-tick moment threshold on trees. Rare
+waiting times can dominate single-observer means.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

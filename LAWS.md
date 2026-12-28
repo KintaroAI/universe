@@ -89,6 +89,19 @@ renews its watched contact can have equal expected rates across
 sites where raw split counts differ sharply. [Proof and measurements](experiments/u005/contact.md)
 also show substantial noise at the scale of an individual observer.
 
+## L-013 · First-tick expansion on trees
+
+On the insertion and contraction tree, mark a pair at distance $d_0>0$
+and watch $k$ distinct contacts outside its path. For $\alpha=2p-1\ge0$
+the conditional mean distance change per mean contact tick is exactly
+$\alpha d$. At the first disappearance among the $k$ contacts,
+$\mathbb E[D]=k d_0/(k-\alpha)$ when $k>\alpha$. The positive integer
+moment of order $r$ exists exactly when $k>r\alpha$. At 95% splitting
+a single clock gives ten times the initial distance in expectation
+and infinite variance. At pure splitting the mean diverges. This is
+a [tree theorem](experiments/u005/first_tick.md), with no assertion
+about those moments in graphs with loops.
+
 ## Replicated observations in finite graphs
 
 **L-007 · Dependence on initial separation.** At $2^{20}$ sites under
