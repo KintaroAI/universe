@@ -111,3 +111,74 @@ range, a star, three periodic grids, all four rewrite variants and
 a 65,536-site case. Three GPU runs per case agreed exactly. Four
 independent trials at ID 3072 through size 65,536 agreed byte for byte
 across CPU, RTX 3090 and RTX 4090.
+
+## Results
+
+**Expansion survived at 95% splitting. The 80% effect reversed.**
+Neither rate produced the predicted common range for three dimensions.
+Every one of the 256 graphs reached all five sizes. Each cell below
+is a mean over 32 independent confirmation graphs. The uncertainty is
+one standard error across graphs. The gain compares the two largest
+sizes on the same trajectories.
+
+| Start | Split | Final ratio | Late gain | Cycles/site | Mean distance between current probes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Path | 80% | 0.894 ± 0.020 | −0.114 ± 0.012 | 1.061 | 43.0 ± 0.9 |
+| Tree | 80% | 1.311 ± 0.043 | −0.141 ± 0.016 | 1.061 | 17.2 ± 0.4 |
+| Path | 95% | 5.023 ± 0.058 | +1.142 ± 0.027 | 1.013 | 219.9 ± 3.9 |
+| Tree | 95% | 7.231 ± 0.110 | +1.664 ± 0.035 | 1.013 | 66.6 ± 0.8 |
+
+All four classifications replicated. The respective development gains
+were −0.082, −0.145, +1.149 and +1.653. Growth at **both** rates,
+our initial prediction, failed. The 80% tree still exceeds its starting
+distance but contracts over the final interval. A positive change from
+the beginning can hide a negative change now.
+
+![At 80% old distances turn downward, at 95% they continue to grow. Neighborhood slopes at the largest size rise past three then fall.](scale.png)
+
+Confirmation means with three standard errors on the left and middle.
+The right panel shows interior medians and middle halves at radii with
+at least 90% interior coverage. The gray band is the target median
+interval. To regenerate with Matplotlib 3.11.2, run the following.
+
+~~~sh
+python3 experiments/u001/plot_scale.py /data/universe/experiments/U-001e.01/confirmation experiments/u001/scale.png
+~~~
+
+### Neighborhood growth
+
+**Zero qualifying common radii** at every size in both cohorts at
+both probabilities. At 95% and the largest size, short radii agree
+closely between starts. Yet slopes vary sharply with radius, even
+before finite size is relevant. For example, at radius 4 the path
+and tree medians are 3.218 and 3.219. Only 53% and 54% of interior
+observations are within half a unit of three. At 8 the medians are
+3.592 and 3.627, falling to 2.533 and 2.876 at 16. Standard errors of
+the graph-level medians range from 0.007 to 0.018 at these radii.
+At 32 the path median is 1.393 with 96% coverage, while only 16%
+of the tree origins still meet the interior cutoff.
+
+At 80% and radius 4 the medians reach 5.511 and 5.806. The mean
+largest degrees are 2,329 and 3,416 at 80% compared with about 168
+for both starts at 95%. This suggests testing how mergers affect
+high-degree sites. A large local slope does not imply a space with
+a stable high dimension. `dimension.csv` includes both coverage rules,
+origin quartiles, trial counts and standard errors.
+
+### Expansion and reflection
+
+The original one-factor prediction fails for every cell. In particular,
+at 95% the adjacent pairs on a path grow by 10.406 compared with 4.958
+in the farthest bin. A different, [two-coefficient hypothesis](offset.md)
+was frozen after development and tested on these same fresh IDs.
+
+The signed reflection imbalance never crossed the four-standard-error
+threshold at the largest size. Medians of its absolute value were 9.1%
+(path) and 14.2% (tree) at 80%, and 4.6% and 8.2% at 95%. These figures
+bound the interpretation of the average symmetry. They leave individual
+realizations appreciably asymmetric.
+
+**Decision.** Keep the 95% graph as an expanding control. Retain 80%
+as a counterexample to extrapolation from small graphs. Check
+[observer and update conventions](sensitivity.md) before attributing
+either result to an intrinsic property of space.

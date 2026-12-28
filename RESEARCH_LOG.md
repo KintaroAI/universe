@@ -158,3 +158,26 @@ the measurement range at the next radius. Path and tree expansion
 factors disagree, as do short and long pairs. Test both probabilities
 in [U-001e.01](experiments/u001/scale.md). No physical time or dimension
 has been established.
+
+## 2026-12-28 · U-001e.01 · Change the size by a factor of 256
+
+**Partial replication, failed dimension and scale tests.** [Code and results](experiments/u001/scale.md)
+frozen at `64131b1`. In 256 graphs at five sizes, the 80% control
+lost its early growth, whereas 95% expanded even at 1,048,576 sites.
+No common radius passed the three-dimensional test. The initial
+separation still mattered. No signed reflection alarm. All targets
+reached. The CPU and both GPUs agreed on all reference cases. NAS
+`experiments/U-001e.01/` has per-trial CSVs, estimates and coverage.
+Keep both rates for [paired sensitivity tests](experiments/u001/sensitivity.md).
+
+## 2026-12-28 · U-001e.02 · An offset and a late proportionality
+
+**Replicated empirical fit.** The [secondary prediction](experiments/u001/offset.md)
+used the development cohort from U-001e.01. An affine mean distance,
+frozen at `e4fe0c7` before IDs 160–191, reduced mean bin errors from
+12–21% to 0.24–4.46%. At 95%, a factor of 1.29 for the final population
+quadrupling worked for all bin and probe means. At 80%, large maximum
+degrees accompanied contraction as predicted. This is the same dataset
+as U-001e.01. Neither a cause nor physical time has been identified.
+Record [L-007](LAWS.md#replicated-observations-in-finite-graphs) as
+empirical and check sensitivity to the observer definition.

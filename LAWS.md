@@ -37,6 +37,22 @@ initial drift rises with separation as $d/(d+1)$. Even a graph growing
 rapidly in vertex count can contract at long distances. This is a
 conditional one-event result. [Proof and exhaustive check](experiments/u001/drift.md)
 
+## Replicated observations in finite graphs
+
+**L-007 · Dependence on initial separation.** At $2^{20}$ sites under
+transfer with sharing, a fitted mean distance $a d+b$ predicts held-out
+bins better than a single proportion. In [two seed geometries and two
+probabilities](experiments/u001/offset.md#confirmation-results), the
+largest relative error on a confirmation bin mean was 5.93%. Each
+initial graph and split probability needs its own two coefficients.
+Only the first-step version has a derivation. At 95%, a common late
+multiplier of 1.29 predicted the change in bin means from $2^{18}$ to
+$2^{20}$ within 5%. This uses population as a size coordinate.
+
+At 80% the [large-scale trial](experiments/u001/scale.md#results)
+reversed the small-scale expansion result. At 95% growth survived.
+Neither yielded a common three-dimensional interval in the tested range.
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Growth alone guarantees expansion.** A leaf-only split preserves all

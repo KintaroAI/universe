@@ -70,3 +70,51 @@ out=/data/universe/experiments/U-001e.01
 python3 experiments/u001/analyze_offset.py calibrate "$out"
 python3 experiments/u001/analyze_offset.py test "$out"
 ~~~
+
+## Confirmation results
+
+**The offset predicts the separation dependence on fresh graphs.**
+All four cells met the frozen thresholds. Relative errors below
+compare predictions to confirmation means, averaging with equal weight
+per bin. The baseline is the single factor from the development far
+bin. Even the calibration bins represent new graphs here.
+
+| Start | Split | Bins | Mean error with one factor | Mean error with offset | Worst with offset |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Path | 80% | 7 | 19.74% | 1.97% | 5.60% |
+| Tree | 80% | 4 | 20.56% | 4.46% | 5.93% |
+| Path | 95% | 7 | 15.37% | 0.87% | 1.11% |
+| Tree | 95% | 4 | 12.37% | 0.24% | 0.34% |
+
+For example, the path at 95% gave the following ratios for bins
+excluded from the fit. Error bars are one standard error of a mean
+over 32 graphs and exclude calibration uncertainty. All bin results
+and standard errors are in `residuals.csv`.
+
+| Initial hops | Predicted | Observed |
+| --- | ---: | ---: |
+| 2–3 | 7.168 | 7.118 ± 0.064 |
+| 4–7 | 5.949 | 5.896 ± 0.058 |
+| 8–15 | 5.418 | 5.365 ± 0.057 |
+| 16–31 | 5.170 | 5.124 ± 0.057 |
+| 32–63 | 5.051 | 5.016 ± 0.059 |
+
+**The late interval was different.** At 95%, multiplying distances
+by 1.29 when the population quadrupled correctly predicted all tested
+bin means and mean probe distances to within 5%. The measured factors
+range from 1.291 to 1.299 on paths and 1.297 to 1.322 on trees.
+Old pairs have unequal growth from their original positions, yet the
+late change in their means is approximately proportional over this
+interval. The observation is about ratios of means. It does not establish
+a common factor in a given realization, a universal exponent, or a
+rate measured against an internal clock.
+
+At 80% both mean ratios fell over the last interval. The path ended
+at 0.894. The mean maximum degree exceeded its 95% counterpart by
+factors of 13.88 (path) and 20.37 (tree). All three secondary
+predictions for 80% held. There is no causal identification yet.
+
+**Cost.** The offset requires one more fitted coefficient for each
+geometry and split rate. The estimates differ between starts. They
+describe a finite model and do not by themselves explain why this
+functional form still works after many updates.

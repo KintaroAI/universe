@@ -62,12 +62,12 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-001e.01 · Test whether geometry converges.** Transfer with sharing
-at 80% and 95% passed the [matched screen](experiments/u001/dynamics.md#results).
-Follow the [large-scale protocol](experiments/u001/scale.md), verify both
-GPUs against CPU results and test expansion and dimension separately.
-If dimension fails, retain a reproducible expanding graph as a control.
-Check sensitivity to marker choice, schedule and parent sampling next.
+**U-001e.03 · Which assumptions change the result?** At a million
+sites only the 95% rule kept expanding. The [dimension screen](experiments/u001/scale.md#results)
+failed for both rates. Follow the [paired sensitivity protocol](experiments/u001/sensitivity.md)
+to change inheritance, sampling and event order one at a time. Check any
+surviving expanding control from one quantum in U-001f. If a sensitivity
+test changes the sign, isolate that mechanism before generalizing.
 
 ## What we know
 
@@ -79,6 +79,9 @@ cycles and transferring a connection can increase a distance. Loops
 alone cannot guarantee expansion. L-006 gives the exact drift for the
 four rules. Transfer can lengthen a route only via a link common to all
 shortest paths. Contraction can shorten it via any shortest route.
+At 95% splitting old marker distances grew with cycles up to a million
+sites. The 80% effect reversed at large sizes. A [fitted offset](experiments/u001/offset.md)
+predicts much of the dependence on separation at a fixed size.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)
