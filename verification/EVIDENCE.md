@@ -43,6 +43,8 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-033](../experiments/u001/branch_bias.md) | Formal | Ordinary count bound and rational consequence at mean degree at least four. The sharpness example and empirical deficit are checked separately. | L-018, size, graph, transfer, sharing, inverse |
 | [L-034](../experiments/u001/starts.md) | Numerical | Uniform legal choices only. Numerical checks on five prepared shapes at a million sites. No universal limiting fraction. | L-033, paired-moves, fit, inherit, hops |
 | [L-035](../experiments/u002/inverse_turnover.md) | Formal | Rational finite histories under rate bounds, including the probability of a boundary visit. The graph application is for uniform legal choices. Local counts and infinite limit are written. | L-005, L-018, L-028, triangle, uncapped, two-channels |
+| [L-036](../experiments/u001/reachability.md) | Derived | Constructive reachability of graph shapes and constancy of move-by-move shape invariants. No statement about first arrival, labels or typical probabilities. | L-018, single-start, unmarked, move-support, uncapped |
+| [L-037](../experiments/u001/reachability.md) | Formal | Impossibility in an enlarged family of count histories below the required peak. Graph-to-count reduction and the matching upper construction are written. | L-018, single-start, move-support, graph, inverse |
 
 ## Assumptions
 
@@ -76,6 +78,7 @@ Inputs list direct assumptions and earlier results used. They are review depende
 - **unmarked** — Forget all vertex labels and observer records. Sum probabilities across equally shaped target graphs.
 - **paired-moves** — Use the matched-neighbor or uniform legal-move probabilities, including their respective boundary action.
 - **uncapped** — Do not reject splits at an artificial population ceiling.
+- **move-support** — Every transfer with sharing, leaf fallback, singleton boundary move and legal inverse has positive probability below any stated ceiling.
 - **unit-weight** — Each site has at least degree in birth weight and at most its exact inverse count in death weight. Use the stated pair and singleton laws.
 - **identity** — Credit a split to its parent and charge the whole loss to the removed site.
 - **two-channels** — The local instrument can identify two unit-weight directed transfer channels before a step. It is silent at one site.
@@ -95,3 +98,4 @@ Inputs list direct assumptions and earlier results used. They are review depende
 - **L-031** — `Universe.Clock.tick_bound`, `Universe.Clock.boundary`, `Universe.Clock.stopped`
 - **L-033** — `Universe.Graph.birth_bound`, `Universe.Graph.split_floor`
 - **L-035** — `Universe.Turnover.bound`, `Universe.Turnover.three`, `Universe.Turnover.visit`
+- **L-037** — `Universe.Ceiling.gap`, `Universe.Ceiling.obstruction`

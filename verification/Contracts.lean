@@ -114,3 +114,12 @@ example (t : Turnover.Trial 3) : t.chance ≤ 1/10 := Turnover.three t
 
 example {j : Nat} (t : Turnover.Return j) :
     t.chance ≤ (1/2 : Rat)^j := Turnover.visit t
+
+example {n j m : Nat} {p : Bool} (size : 3 ≤ n) (h : Ceiling.Reach n j m p) :
+    2*m+4*n < 4*(j+3)+n*(n-1) ∧
+    (j = n → p = true → 2*m+4*n+2 < 4*(j+3)+n*(n-1)) :=
+  Ceiling.gap size h
+
+example {n j m : Nat} {p : Bool} (size : 3 ≤ n)
+    (last : j+3 = n) (complete : 2*m = n*(n-1)) : ¬ Ceiling.Reach n j m p :=
+  Ceiling.obstruction size last complete

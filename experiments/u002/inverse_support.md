@@ -105,3 +105,48 @@ for first in 5000 6024; do
   done
 done
 ~~~
+
+## Results
+
+**No support advantage met even one primary test** in either
+cohort for any sampler. All 6,144 graphs supplied 32 pairs
+and reached all horizons. No shuffled difference raised a
+flag. Entries are supported minus isolated percentages, in
+percentage points with one paired graph standard error. The
+smallest positive result that would qualify in a given column
+must exceed three such errors.
+
+| First ID | Sampler | Alive at 16× | Turnover by 64× | Repaired by 4× |
+| --- | --- | ---: | ---: | ---: |
+| 5000 | Original | −.046 ± .081 | −.024 ± .035 | +.198 ± .144 |
+| 6024 | Original | −.027 ± .082 | −.034 ± .035 | +.061 ± .143 |
+| 5000 | Matched | +.208 ± .138 | +.024 ± .035 | −.024 ± .073 |
+| 6024 | Matched | +.198 ± .136 | −.009 ± .034 | −.116 ± .074 |
+| 5000 | Uniform | −.070 ± .088 | +.031 ± .043 | +.006 ± .058 |
+| 6024 | Uniform | −.024 ± .086 | −.073 ± .044 | +.015 ± .057 |
+
+Full turnover was rare. The confirmation rates for supported /
+isolated were .192% / .226%, .198% / .208% and .296% / .369%
+respectively. Of 131,072 triangles per sampler across the two
+cohorts, 263, 285 and 418 turned over. Only 6, 20 and 31 also
+survived to the last crossing. In the uniform arm that leaves
+a large gap below [the worst-case bound](inverse_turnover.md).
+Differences in populations of triangles and time to reach a
+given size confound comparisons across samplers. These negative
+tests still permit other motifs and small effects.
+
+### Cost
+
+Frozen code `333b152`. Each row sums 1,024 CPU histories with
+48 OpenMP workers. Counts include the common prefix once and
+both continuations. Internal redraws in uniform moves and the
+external perturbations are excluded.
+
+| First ID | Arm | Seconds | Attempts | Accepted |
+| --- | --- | ---: | ---: | ---: |
+| 5000 | Original | 71.74 | 1,426,562,649 | 864,522,356 |
+| 6024 | Original | 71.39 | 1,426,458,616 | 864,497,958 |
+| 5000 | Matched | 59.46 | 1,209,735,132 | 647,690,620 |
+| 6024 | Matched | 59.02 | 1,209,632,221 | 647,667,956 |
+| 5000 | Uniform | 60.63 | 622,131,656 | 622,131,656 |
+| 6024 | Uniform | 60.18 | 622,107,664 | 622,107,664 |

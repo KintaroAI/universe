@@ -30,6 +30,7 @@
     "unmarked": "Forget all vertex labels and observer records. Sum probabilities across equally shaped target graphs.",
     "paired-moves": "Use the matched-neighbor or uniform legal-move probabilities, including their respective boundary action.",
     "uncapped": "Do not reject splits at an artificial population ceiling.",
+    "move-support": "Every transfer with sharing, leaf fallback, singleton boundary move and legal inverse has positive probability below any stated ceiling.",
     "unit-weight": "Each site has at least degree in birth weight and at most its exact inverse count in death weight. Use the stated pair and singleton laws.",
     "identity": "Credit a split to its parent and charge the whole loss to the removed site.",
     "two-channels": "The local instrument can identify two unit-weight directed transfer channels before a step. It is silent at one site.",
@@ -254,6 +255,21 @@
       "uses": ["L-005", "L-018", "L-028"],
       "scope": "Rational finite histories under rate bounds, including the probability of a boundary visit. The graph application is for uniform legal choices. Local counts and infinite limit are written.",
       "proofs": ["Universe.Turnover.bound", "Universe.Turnover.three", "Universe.Turnover.visit"]
+    },
+    "L-036": {
+      "status": "Derived",
+      "source": "experiments/u001/reachability.md",
+      "assumes": ["single-start", "unmarked", "move-support", "uncapped"],
+      "uses": ["L-018"],
+      "scope": "Constructive reachability of graph shapes and constancy of move-by-move shape invariants. No statement about first arrival, labels or typical probabilities."
+    },
+    "L-037": {
+      "status": "Formal",
+      "source": "experiments/u001/reachability.md",
+      "assumes": ["single-start", "move-support", "graph", "inverse"],
+      "uses": ["L-018"],
+      "scope": "Impossibility in an enlarged family of count histories below the required peak. Graph-to-count reduction and the matching upper construction are written.",
+      "proofs": ["Universe.Ceiling.gap", "Universe.Ceiling.obstruction"]
     }
   }
 }

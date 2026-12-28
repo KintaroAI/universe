@@ -346,6 +346,27 @@ or a return to three sites is at most $1/10$. Allowing returns
 adds at most $2^{3-n}$. Full turnover also requires the old
 IDs to leave the triangle.
 
+## L-036 · All finite connected shapes communicate
+
+Under [the reversible move relation](experiments/u001/reachability.md)
+every connected simple graph on $n\ge3$ sites has a path
+from one site using at most $n+4$ simultaneous sites. A
+two-step slide can relocate one end of any link along an
+adjacent link if the destination link is absent. Temporary
+growth also allows changing the link count. The path need
+not be likely. An exactly conserved function of the present
+unmarked shape alone must be constant on this state space.
+
+## L-037 · Sharpness of the four spare sites
+
+A complete graph on $n\ge3$ sites cannot be reached from
+one site at a ceiling of $n+3$. To reduce the deficit
+$2s-m$ sufficiently, a reverse fallback must remove a
+two-link tail. [Such a tail](experiments/u001/reachability.md#why-four-spare-sites-are-necessary)
+cannot first appear at the necessary density and peak size.
+Together with L-036 this fixes the least peak for complete
+targets at $n+4$.
+
 ## Replicated observations in finite graphs
 
 **L-007 · Dependence on initial separation.** At $2^{20}$ sites under

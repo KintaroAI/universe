@@ -751,3 +751,30 @@ sites. A separate proof bounds these visits. Enumeration
 covered 1,149 marked triangles. NAS `experiments/U-002a.03/`.
 Try the earlier lifetime, replacement and repair comparison
 with equal immediate loss probabilities.
+
+## 2026-12-28 · U-002a.04 · Equal initial risks, no detectable protection
+
+**None of the inverse samplers rescued shared-edge support.**
+[6,144 unplanted worlds](experiments/u002/inverse_support.md)
+supplied 196,608 pairs of triangles matched on all degrees
+and directed merger risks. Of 393,216 tracks only 57 were
+still present with full turnover at the last crossing. No
+lifetime, turnover or repair contrast passed. NAS
+`experiments/U-002a.04/`. Check whether graph structure
+alone can keep a permanent record at all by revisiting
+accessibility under intermediate expansion.
+
+## 2026-12-28 · U-001g.12 / V-008 · Temporary growth removes obstructions
+
+**All connected shapes communicate.** [An explicit construction](experiments/u001/reachability.md)
+uses a split followed by a different legal inverse to slide
+one end of a link. Any $n$-site target can grow from the
+singleton with peak at most $n+4$. Complete graphs require
+that peak. Lean checked the count obstruction. All 772
+targets through five sites, complete graphs to 12, five
+prepared starts at 127 and both 20-site examples passed.
+Only the path of the five prepared starts can occur at first
+arrival. A nonconstant exact invariant of current unmarked
+shape alone is impossible. NAS `experiments/U-001g.12/`.
+Ask which quantities could still be conserved away from
+the small-degree boundary.

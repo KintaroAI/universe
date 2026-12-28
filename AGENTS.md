@@ -64,12 +64,12 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-002a.04 · Does a neighboring triangle help under inverse moves?**
-Use [the matched comparison](experiments/u002/inverse_support.md).
-Match every immediate switch and loss hazard, then check
-survival, turnover and repair under all three rules. Reject
-a protective explanation that cannot predict all three.
-Keep the simplest mechanism compatible with the comparisons.
+**U-005b.01 · What can ordinary moves conserve?**
+Use [the conservation protocol](experiments/u005/charge.md).
+Classify the components without the leaf boundary moves and
+check which local counts can represent the invariant. Preserve
+the obstruction for the full model. If a conserved count exists,
+test the simpler relation separately.
 
 ## What we know
 
@@ -180,6 +180,14 @@ distances differed sixfold between path and star starts.
 L-035 bounds full replacement of a marked triangle under
 uniform moves by 10% plus a small boundary correction.
 The three roles need to switch before the pattern breaks.
+
+L-036 connects every finite shape to one site if temporary
+growth is allowed. Consequently every exact invariant of
+the instantaneous unmarked graph alone is constant.
+
+L-037 shows complete graphs need all four spare sites
+in that construction. Even a bare triangle first becomes
+accessible at a ceiling of seven.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)
