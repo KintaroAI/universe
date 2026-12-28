@@ -73,3 +73,51 @@ the [prepared failure](inverse_drift.md#all-8001-marker-pairs)
 without assuming it is common. Report the effect of weighting
 links uniformly on this *same* graph independently of the
 many-step comparison. Neither implies the other.
+
+## Reproduction
+
+From `experiments/u001` with the [fair experiment build environment](fair.md#reproduction).
+[The shared queue](device_queue.cuh) now also serves the original
+program, which reproduced both CPU validation IDs byte for byte.
+[The replay](locations.cu) uses integer marker BFS. [Path weights](../u005/rate.hpp)
+use integers for twice the eligible weights and double precision
+for $S$. Classify a pair as negative only beyond $10^{-10}$ times
+its distance. Check the mandatory part against the same tolerance.
+[Graph summaries](analyze_locations.py) use float64 and a negative
+cutoff of $-10^{-10}$ for normalized rates.
+
+~~~sh
+mountpoint -q /data || exit 1
+w=/data/universe/experiments/U-001g.07
+b=$w/bin
+v=$w/validation
+mkdir -p "$b" "$v"/{cpu,3090,4090,sham}
+g++-12 -std=c++17 -O3 -Wall -Wextra ../u005/check_rate.cpp -o "$b/check_rate"
+python3 ../u005/check_rate.py "$b/check_rate"
+python3 check_locations.py "$b/check_rate"
+nvcc -std=c++17 -O3 -arch=sm_86 -ccbin g++-12 -Xcompiler=-fopenmp,-Wall,-Wextra \
+  locations.cu -o "$b/locations"
+OMP_NUM_THREADS=2 "$b/locations" 3002 3004 16 "$v/cpu" cpu
+for card in 3090 4090; do
+  export CUDA_VISIBLE_DEVICES=$(nvidia-smi --query-gpu=uuid,name --format=csv,noheader |
+    awk -F, -v card="$card" '$2 ~ card {print $1}')
+  OMP_NUM_THREADS=2 "$b/locations" 3002 3004 16 "$v/$card" gpu
+  diff -rq "$v/cpu" "$v/$card"
+done
+OMP_NUM_THREADS=2 "$b/locations" 3002 3004 16 "$v/sham" gpu sham
+python3 analyze_locations.py "$v/sham" 3002 2 --sham
+for first in 320 384; do
+  time bash run_fair.sh "$b/locations" "$w/$first" "$first" 64 16
+  python3 analyze_locations.py "$w/$first" "$first" 64
+done
+~~~
+
+[Independent checks](check_locations.py) matched all 7,521 pairs
+and 771 repeated-marker sums through five sites, as did the
+original unrestricted tests. The sham replay reproduced every
+draw and the full graphs and marks at crossings. On the altered
+merger replay the CPU and both cards gave identical output for
+both validation IDs. The two-thread validation times for CPU,
+3090 and 4090 were 1.21, 0.91 and 0.82 seconds. NAS
+`experiments/U-001g.07/` contains the per-trial ledgers,
+coefficients, run logs and `metrics.csv` summaries.

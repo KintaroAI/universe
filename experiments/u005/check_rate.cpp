@@ -4,7 +4,8 @@
 #include <iomanip>
 
 using namespace universe;
-int main() {
+int main(int argc, char **argv) {
+    bool inverse=argc==2 && std::string(argv[1])=="inverse";
     int n,m;
     std::cout<<std::setprecision(17);
     while (std::cin>>n>>m) {
@@ -22,14 +23,18 @@ int main() {
             g.offsets.push_back(int(g.neighbors.size()));
         }
         Search bfs(n);
+        auto weights=direction_weights(g);
         auto evaluate=[&]() {
             std::vector<int> labels;
             for (int v : g.markers) {
                 bfs.run(g,v);
                 labels.insert(labels.end(),bfs.distance.begin(),bfs.distance.end());
             }
-            auto t=rate_totals(g,labels);
-            std::cout<<t.D<<" "<<t.M<<" "<<t.S<<'\n';
+            auto t=rate_totals(g,labels,inverse ? &weights : nullptr);
+            std::cout<<t.D<<" "<<t.M<<" "<<t.S;
+            if (inverse) std::cout<<" "<<t.twice_union<<" "<<t.twice_common<<" "
+                                  <<t.negative<<" "<<std::accumulate(weights.begin(),weights.end(),0)/2;
+            std::cout<<'\n';
         };
         for (int a=0; a<n; ++a)
             for (int b=a+1; b<n; ++b) {

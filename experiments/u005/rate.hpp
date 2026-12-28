@@ -1,17 +1,50 @@
 // Calculate the L-006 coefficients for every pair using source distances.
 #pragma once
 #include "../u001/bfs.hpp"
+#include <cmath>
 
 namespace universe {
 struct Totals {
     int64_t D=0, M=0;
     double S=0;
+    int64_t twice_union=0, twice_common=0;
+    int negative=0, coincident=0;
 };
 
-inline Totals rate_totals(const Snapshot &g, const std::vector<int> &labels) {
+// L-021. Store the number of eligible directions of each undirected link
+// on *both* occurrences in the compact adjacency for constant-time lookup.
+inline std::vector<uint8_t> direction_weights(const Snapshot &g) {
+    auto adjacent=[&](int u, int v) {
+        if (g.degree(u)>g.degree(v)) std::swap(u,v);
+        auto end=g.neighbors.begin()+g.offsets[u+1];
+        return std::find(g.neighbors.begin()+g.offsets[u],end,v)!=end;
+    };
+    auto legal=[&](int v, int w) {
+        if (g.size()==2) return true;
+        if (g.degree(w)==2) return g.degree(v)==1;
+        if (g.degree(w)!=3) return false;
+        int common=0;
+        for (int i=g.offsets[w];i<g.offsets[w+1];++i) {
+            int x=g.neighbors[i];
+            if (x!=v && adjacent(v,x)) ++common;
+        }
+        return common==1;
+    };
+    std::vector<uint8_t> weights(g.neighbors.size());
+    for (int x=0;x<g.size();++x)
+        for (int i=g.offsets[x];i<g.offsets[x+1];++i) {
+            int y=g.neighbors[i];
+            weights[i]=legal(x,y)+legal(y,x);
+        }
+    return weights;
+}
+
+inline Totals rate_totals(const Snapshot &g, const std::vector<int> &labels,
+                          const std::vector<uint8_t> *weights=nullptr) {
     int n=g.size(), k=int(g.markers.size());
     assert(labels.size()==size_t(k)*n);
-    struct Layer { int edges=0, left=-1, right=-1; };
+    if (weights) assert(weights->size()==g.neighbors.size());
+    struct Layer { int edges=0, left=-1, right=-1, weight=0; };
     std::vector<Layer> layers;
     std::vector<int> seen(n,-1), front, next;
     Totals sum;
@@ -19,7 +52,9 @@ inline Totals rate_totals(const Snapshot &g, const std::vector<int> &labels) {
         const int *dist=labels.data()+size_t(i)*n;
         for (int j=i+1; j<k; ++j) {
             int b=g.markers[j], d=dist[b];
-            if (!d) continue;
+            if (!d) { ++sum.coincident; continue; }
+            int du=0, dc=0;
+            double split=0;
             if (d<0 || d>=n) throw std::logic_error("invalid distance");
             sum.D+=d;
             layers.assign(d+2,Layer{});
@@ -35,6 +70,7 @@ inline Totals rate_totals(const Snapshot &g, const std::vector<int> &labels) {
                         int y=g.neighbors[u];
                         if (dist[y]!=l-1) continue;
                         ++layer.edges;
+                        if (weights) layer.weight+=(*weights)[u];
                         layer.left=y;
                         layer.right=x;
                         if (seen[y]!=stamp) {
@@ -44,6 +80,7 @@ inline Totals rate_totals(const Snapshot &g, const std::vector<int> &labels) {
                     }
                 if (!layer.edges) throw std::logic_error("missing shortest path");
                 sum.M+=layer.edges;
+                du+=layer.weight;
                 front.swap(next);
             }
             assert(front.size()==1 && front[0]==g.markers[i]);
@@ -57,8 +94,18 @@ inline Totals rate_totals(const Snapshot &g, const std::vector<int> &labels) {
             for (int l=1; l<=d; ++l) {
                 auto &e=layers[l];
                 if (e.edges!=1) continue;
-                sum.S+=1.-.5*(fraction(e.left,layers[l-1].edges)
-                              +fraction(e.right,layers[l+1].edges));
+                dc+=e.weight;
+                double value=1.-.5*(fraction(e.left,layers[l-1].edges)
+                                   +fraction(e.right,layers[l+1].edges));
+                sum.S+=value;
+                split+=value;
+            }
+            if (weights) {
+                sum.twice_union+=du;
+                sum.twice_common+=dc;
+                double eps=1e-10*std::max(1,d);
+                if (split+eps<dc*.5) throw std::logic_error("negative mandatory part");
+                sum.negative+=split+eps<du*.5;
             }
         }
     }
