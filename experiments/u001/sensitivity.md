@@ -77,3 +77,69 @@ filesets. [Reference tests](test_network.cpp) replayed 21,912 events
 using both parent samplers. [Analysis](analyze_sensitivity.py) repeats
 the existing screens within each arm and writes matched differences
 to `contrasts.csv`. Device assignment follows [run_sensitivity.sh](run_sensitivity.sh).
+
+## Results
+
+**Changing the conventions changes how much expansion we measure.**
+Across 1,024 completed trials all 16 cells at 95% passed the growth
+test, and all 16 at 80% failed it. These counts include both cohorts,
+two starts and the four arms. No cell passed the single scale-factor
+test. The common range for three dimensions remained empty at all
+five sizes in every arm. No signed reflection alarm occurred.
+
+The table gives the confirmation ratio at a million sites, with the
+paired gain over the last population quadrupling in parentheses.
+Each mean uses 32 independent histories.
+
+| Start | Split | Control | Uniform parent | Periodic order | Coin inheritance |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Path | 80% | 0.851 (−0.104) | 0.351 (−0.116) | 0.894 (−0.097) | 0.962 (−0.081) |
+| Tree | 80% | 1.379 (−0.126) | 0.592 (−0.168) | 1.261 (−0.176) | 1.890 (−0.021) |
+| Path | 95% | 5.206 (+1.146) | 2.734 (+0.219) | 5.112 (+1.147) | 5.306 (+1.179) |
+| Tree | 95% | 7.161 (+1.634) | 3.960 (+0.334) | 7.116 (+1.628) | 7.599 (+1.784) |
+
+### Parent sampling
+
+At 95%, uniform parent selection reduced the mean ratio by
+2.472 ± 0.055 (path) and 3.201 ± 0.118 (tree), with paired standard
+errors. Mean current probe distances fell by 104.3 ± 2.7 and 27.1 ± 0.9
+hops. The largest degree increased by 54 ± 11 and 59 ± 11. The late
+multiplier dropped from about 1.29 to about 1.09. Thus [L-007](../../LAWS.md#replicated-observations-in-finite-graphs)
+does not transfer unchanged to the new sampler.
+
+At 80% the largest degree increased by 2,548 ± 288 and 5,732 ± 588.
+Removing the preference to split high-degree parents actually produced
+**larger** extremes. [The local identities](degree.md) explain why
+the parent weight alone cannot settle the question. The degree gain
+goes to a shared neighbor and also depends on the degrees of neighbors
+during contractions. We have not derived the distribution of the maximum.
+
+### Event order and inheritance
+
+Periodic ordering preserved both signs. The change in the final
+ratio was under 2.4 paired standard errors in every confirmation cell.
+This checks one alternative schedule only.
+
+The two inheritance policies had identical non-marker CSVs in all
+256 matched graph pairs. Moving markers particularly affected adjacent
+pairs. Absolute relative changes, averaged over confirmation trials,
+were as follows. The last column uses a paired standard error.
+
+| Start | Split | Adjacent | Farthest | Near minus far, percentage points |
+| --- | ---: | ---: | ---: | ---: |
+| Path | 80% | 175.95% | 6.75% | 169.20 ± 5.34 |
+| Tree | 80% | 179.94% | 30.56% | 149.38 ± 4.11 |
+| Path | 95% | 39.39% | 0.97% | 38.42 ± 1.25 |
+| Tree | 95% | 48.83% | 4.27% | 44.56 ± 1.10 |
+
+All four paired contrasts exceeded three standard errors in both
+cohorts. The 80% tree with coin inheritance has a late gain of
+−0.021 ± 0.021. Its sign is unresolved even though it fails the
+growth test. This is a concrete reason to derive a physical observer
+rule before treating a passive marker as a ruler.
+
+**Decision.** Retain uniform oriented edges with independent event
+types and fixed-parent markers as the reference. At 95% that model
+had the clearest sustained separation increase in the original tests.
+The outcome depends on how sites are sampled and tracked. No arm
+resolved the dimension problem. Proceed to [one-site starts](origin.md).

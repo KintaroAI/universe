@@ -214,3 +214,22 @@ including the untreated controls. NAS `experiments/U-001f.01/`.
 test](experiments/u001/origin.md) at matched size. The recurrence
 measures arrival only. It cannot tell us which geometry is supplied
 by a prepared path or tree.
+
+## 2026-12-28 · U-001e.03 · Sampling and observer sensitivity
+
+**Partial robustness.** Across 1,024 [matched trials](experiments/u001/sensitivity.md#results)
+on the RTX 3090 and 4090, 95% expansion survived every change and
+80% failed the growth screen. One 80% late sign was unresolved.
+Uniform parents weakened expansion and increased the largest degrees.
+Periodic ordering preserved the signs. On identical graph histories
+coin inheritance changed adjacent-pair growth more than far-pair growth.
+No common three-dimensional range or global initial scale factor
+emerged. Keep fixed-parent markers as one explicit convention.
+
+**Reporting correction.** The first development pass printed each arm's
+summary into the combined report and left the individual text reports
+empty. Redirected those lines and reran analysis. The reconstructed
+combined report and contrast CSV matched byte for byte. Measurements
+and cutoffs from `83d4158` were unchanged. Raw and derived files are
+under `experiments/U-001e.03/`. Proceed to [U-001f.02](experiments/u001/origin.md)
+at the original rates and sizes.

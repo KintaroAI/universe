@@ -62,12 +62,12 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-001e.03 · Which assumptions change the result?** At a million
-sites only the 95% rule kept expanding. The [dimension screen](experiments/u001/scale.md#results)
-failed for both rates. Follow the [paired sensitivity protocol](experiments/u001/sensitivity.md)
-to change inheritance, sampling and event order one at a time. Check any
-surviving expanding control from one quantum in U-001f. If a sensitivity
-test changes the sign, isolate that mechanism before generalizing.
+**U-001f.02 · Test geometry from one site.** The [boundary calculation](experiments/u001/beginning.md)
+requires one extra action at an isolated site. Follow the [full graph
+test](experiments/u001/origin.md). Compare it with a linked pair and
+prepared starts. Keep any expanding control for U-002a with its
+limitations explicit. If the generated graph fails, identify which
+starting structure was needed and continue with the prepared control.
 
 ## What we know
 
@@ -83,6 +83,8 @@ At 95% splitting old marker distances grew with cycles up to a million
 sites. The 80% effect reversed at large sizes. A [fitted offset](experiments/u001/offset.md)
 predicts much of the dependence on separation at a fixed size. L-008
 shows how uniform edge sampling reinforces degree under pure splitting.
+Changing the parent sampler or marker policy changes measured growth.
+A lone site needs an extra boundary action because it has no edge.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)
