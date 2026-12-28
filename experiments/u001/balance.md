@@ -90,3 +90,142 @@ every component. The minimum one-step gains before imposing a
 ceiling were $1/4$ and $1/3$ at three sites. Retain the size-six
 prediction unchanged. If the first unequal product occurs later,
 report the failed threshold.
+
+## A six-site obstruction
+
+**The fair inverse process fails detailed balance.** Start at A,
+the triangle with one leaf. It is reachable from one site by
+forming a path on three and then splitting its center with
+sharing. In the diagram the two five-site graphs differ in
+where their leaf attaches to the diamond. Vertex labels have
+been discarded.
+
+![Four graph transitions through four, five, six, five and four sites. Forward probabilities multiply to 1/6144, reverse to 5/36864, giving a ratio of 6/5.](balance.png)
+
+The clockwise product for A to B to C to D to A is $1/6144$.
+The opposite product is $5/36864$. If positive detailed-balance
+weights existed, multiplying the four equalities would cancel
+every state weight and force a ratio of one. Instead the first
+walk is **20% more likely** than its reversal. [Independent
+enumeration](check_cycle.py) recomputed each of the eight
+probabilities by trying every relabeling of the output graph.
+
+The [Lean obstruction](../../verification/Universe/Sampling.lean)
+checks the inconsistent equations for these probabilities by
+rational arithmetic. The probabilities themselves come from
+enumeration. At ceiling six the singleton component reaches
+58 of 143 classes across sizes one through six, and at seven
+it reaches 470 of 996. Six is the smallest ceiling with a
+failure in that component. The same cycle persists without
+a ceiling.
+
+## Why the two alternatives balance
+
+Fix representatives $G,H$ with $H$ one site larger. For every
+specific split producing a copy of $H$, there are exactly
+$|\operatorname{Aut}H|$ ways to identify that copy with $H$.
+The identification picks out the surviving parent and the
+new child in $H$. Contract that directed pair. What remains
+comes with an identification with $G$. This procedure is
+bijective because the [inverse test](inverse.md) uniquely
+recovers the transferred neighbor and the shared one if present.
+At the pair boundary each choice of which endpoint is the
+child is counted separately.
+
+Assign each move a numerator $b$, either one for a uniform
+legal choice or $1/c_v$ for a matched choice. For an ordinary
+split the parent loses one link and gains one. Its degree is
+unchanged, so the numerator agrees in both directions. At the
+singleton set $c_v=1$. The bijection gives
+
+$$
+|\operatorname{Aut}H|\sum_{G\to H} b
+=|\operatorname{Aut}G|\sum_{H\to G} b .
+$$
+
+Divide by both symmetry counts. The remaining expressions
+are the transition probabilities multiplied by $Z/|\operatorname{Aut}G|$
+or $2D/|\operatorname{Aut}G|$ on the respective source side.
+The second common factor of two cancels. Null attempts change
+only the diagonal, which balances automatically. The original
+process breaks the equality by using the branch factor on just
+the split side.
+
+All 1,090 distinct adjacent class pairs through seven sites
+passed both exact balance checks, including pairs outside the
+singleton component. On the pictured cycle the two products
+agree at $1/18432$ for matching and $8/22815$ for uniform moves.
+
+### Finite equilibrium and unbounded growth
+
+At a fixed ceiling the weights normalize on each finite component.
+Without a ceiling, all finite paths are reachable by repeated
+leaf splits. A path on $n\ge2$ sites has two automorphisms and
+$D=2(n-1)$. Its $Z$ is at least $D$. The mass on paths alone
+therefore diverges for both measures. Detailed balance fixes
+all ratios on a connected component, so no positive normalized
+**detailed-balance** law exists there without a ceiling. Starting
+at one site is a particular initial condition. The following
+growth bounds concern that start with the ceiling removed.
+
+## Growth without a preferred direction on a move
+
+Take any link in a graph on at least three sites. Both directions
+can contract only if both endpoints have degree three, in which
+case $c_u=c_v=2$. Otherwise at most one direction contracts.
+This simple observation controls both samplers.
+
+- For matching, sum the inverse weights $1/c_v$ of legal
+  orientations on one link. With zero or one direction the sum
+  is at most one, and with two it is exactly one. Over $m$
+  links the sum $a$ is at most $m$. The expected gain per
+  proposal is $1/2-a/(4m)\ge1/4$.
+- For uniform legal moves the same link supplies $c_u+c_v$
+  split choices, at least twice the number of legal mergers
+  in either case. Writing $B,C$ for the total counts gives
+  $B\ge2C$ and expected gain $(B-C)/(B+C)\ge1/3$ per move.
+
+Both bounds are attained on the three-site path. Both samplers
+also give zero drift at two sites. Extend the
+[boundary correction](../../verification/population.md) with
+$F(1)=1$ and $F(n)=n-\delta$ at larger counts. At two sites
+the mean gain of $F$ is $\delta/2$. At one site it is the
+birth probability times $1-\delta$. With $\delta=1/2$ for
+matching and $2/3$ for uniform moves these two gains coincide
+at $1/4$ and $1/3$, respectively. Elsewhere the correction
+cancels. Since $F(n)\le n$, from the singleton
+
+$$
+\mathbb E N_t\ge1+t/4\ \text{for matched attempts},\qquad
+\mathbb E N_t\ge1+t/3\ \text{for uniform legal moves}.
+$$
+
+[Lean](../../verification/Universe/Sampling.lean) verifies the
+link and list inequalities and the rational gain bounds. The
+state-weight bijection and summing over histories are written
+arguments. Neither mechanism derives physical time from these
+counts.
+
+## Reproduction
+
+The [generator](check_detailed_balance.py) constructs all
+connected classes by attaching one site to a nonempty subset.
+Deleting a leaf of a spanning tree always leaves a connected
+predecessor, so this lists every class. A permutation table
+counts automorphisms and identifies targets. We find legal
+directions by testing actual reverse splits, including all
+fallback choices. Class counts at sizes 1–7 are 1, 1, 2, 6,
+21, 112 and 853. Orbit sizes reproduce every labeled total
+through six. The six- and seven-site checks took 0.16 and
+3.68 seconds on CPU, Python 3.12.3 standard library, frozen
+code `93682de`. NAS `experiments/U-001g.08/`. Run from repository
+root. Only [plotting](plot_balance.py) needs Matplotlib 3.11.2.
+
+~~~sh
+for cap in 2 3 4 5 6 7; do
+  python3 experiments/u001/check_detailed_balance.py "$cap"
+done
+python3 experiments/u001/check_cycle.py
+.venv/bin/python tools/verify.py
+MPLBACKEND=Agg python3 experiments/u001/plot_balance.py experiments/u001/balance.png
+~~~

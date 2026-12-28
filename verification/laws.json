@@ -27,6 +27,9 @@
     "fit": "Coefficients, finite interval and selection rules are those of the frozen numerical protocol.",
     "inverse": "Only accept directed mergers that a legal transfer with sharing can undo.",
     "reject": "Count an invalid proposal as a zero change without redrawing.",
+    "unmarked": "Forget all vertex labels and observer records. Sum probabilities across equally shaped target graphs.",
+    "paired-moves": "Use the matched-neighbor or uniform legal-move probabilities, including their respective boundary action.",
+    "uncapped": "Do not reject splits at an artificial population ceiling.",
     "fair": "Propose a split or a contraction with equal probability, independently of the choice of oriented link.",
     "size": "At least three sites for the bound. Two sites have the singleton boundary exception."
   },
@@ -179,6 +182,29 @@
       "assumes": ["relay"],
       "uses": ["L-024"],
       "scope": "Carrier drift, comparison to the pure tree via finite barriers and explicit paths with arbitrarily distant zero-tick echoes."
+    },
+    "L-027": {
+      "status": "Formal",
+      "source": "experiments/u001/balance.md",
+      "assumes": ["inverse", "reject", "uniform", "oriented", "fair", "single-start", "unmarked"],
+      "uses": ["L-018"],
+      "scope": "Inconsistency of the four rational balance equations. Transition probabilities and reachability are checked separately by graph enumeration.",
+      "proofs": ["Universe.cycle_obstruction"]
+    },
+    "L-028": {
+      "status": "Formal",
+      "source": "experiments/u001/balance.md",
+      "assumes": ["single-start", "paired-moves", "uncapped"],
+      "uses": ["L-018"],
+      "scope": "Link sums and one-step rational gain bounds above the pair. Boundary correction and fixed-horizon application are written.",
+      "proofs": ["Universe.Graph.channels", "Universe.sampling_gains"]
+    },
+    "L-029": {
+      "status": "Derived",
+      "source": "experiments/u001/balance.md",
+      "assumes": ["single-start", "unmarked", "paired-moves"],
+      "uses": ["L-018"],
+      "scope": "Detailed balance for unlabelled graph classes. Unbounded path mass prevents normalization."
     }
   }
 }

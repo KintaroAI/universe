@@ -659,3 +659,17 @@ NAS `experiments/U-005a.12/`. With the geometry, local source,
 contact and relay comparisons available, check whether the
 supposed inverse dynamics also balance forward and reverse
 probabilities.
+
+## 2026-12-28 · U-001g.08 / V-004 · Probability balance and growth
+
+**A counterexample and two repairs.** At ceiling five no cycle
+failed in the singleton component. At six an unmarked cycle was
+[20% more likely](experiments/u001/balance.md) than its reverse.
+Matching the shared neighbor or sampling complete legal moves
+uniformly restores detailed balance on every checked pair through
+seven and by a general counting argument. The unbounded measures
+have infinite mass. Growth persists from the special singleton
+start. Lean checked the rational cycle obstruction and the
+one-step gain bounds after explicitly reducing the two-direction
+case to equal degrees of three. NAS `experiments/U-001g.08/`.
+Test the spatial price of the two changes before preferring either.

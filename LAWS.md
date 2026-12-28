@@ -275,6 +275,38 @@ initial distance can return before the sender's first transfer
 tick. This single-contact clock cannot provide a strict hop
 limit per tick. Causal event counts are different.
 
+## L-027 · A closed walk that cannot balance
+
+In the original fair inverse rule, a reachable four-step cycle
+through graphs of four to six sites has probability $1/6144$
+and its reverse $5/36864$. Their ratio of $6/5$ precludes
+positive detailed-balance weights on the unmarked singleton
+component. [Two enumerations](experiments/u001/balance.md#a-six-site-obstruction)
+supply the probabilities. Lean checks the contradiction given
+those probabilities.
+
+## L-028 · Growth under two ways of pairing moves
+
+On at least three sites, requiring a proposed reverse to
+match the choice of shared neighbor gives expected gain at
+least $1/4$ per proposal. Sampling uniformly among all
+complete legal choices gives at least $1/3$ per move. Both
+bounds are sharp on a path of three. Without a population
+ceiling these minima also bound mean cumulative gain from
+one site after multiplication by the number of steps.
+[Derivation and formal scope](experiments/u001/balance.md#growth-without-a-preferred-direction-on-a-move).
+
+## L-029 · Reversible weights for unmarked shapes
+
+The matched-neighbor and uniform legal samplers balance all
+transitions with weights $\max(1,2m)/|\operatorname{Aut}G|$
+and $Z/|\operatorname{Aut}G|$ respectively, where $Z$ counts
+complete legal moves. The [move bijection](experiments/u001/balance.md#why-the-two-alternatives-balance)
+counts the different ways of labeling a shape. Both measures
+normalize at finite ceilings with outward choices held as
+self transitions. Their masses diverge on the unbounded
+singleton component. They describe shapes without observers.
+
 ## Replicated observations in finite graphs
 
 **L-007 · Dependence on initial separation.** At $2^{20}$ sites under

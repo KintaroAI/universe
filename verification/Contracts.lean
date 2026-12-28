@@ -71,3 +71,18 @@ example [DecidableEq V] (n : 3 ≤ g.sites.length) (w : V) (q : Rat) (pos : 0 �
 
 example : prism.incident 0 = 4 ∧ (prism.nbr 0).length = 3 ∧
     pair.incident false = 2 ∧ (pair.nbr false).length = 1 := local_sharp
+
+example [DecidableEq V] (n : 3 ≤ g.sites.length) (edges : List (V × V)) :
+    (edges.map g.matched).sum ≤ (edges.length : Rat) ∧
+    2 * (edges.map g.returns).sum ≤ (edges.map g.offers).sum :=
+  g.channels n edges
+
+example (m b c : Nat) (a : Rat) (pos : 0 < m) (born : 0 < b)
+    (weighted : a ≤ (m : Rat)) (count : 2*c ≤ b) :
+    1/4 ≤ 1/2 - a/(4*(m : Rat)) ∧ 1/3 ≤ ((b : Rat)-c)/(b+c) :=
+  sampling_gains m b c a pos born weighted count
+
+example (a b c d : Rat) (ha : 0 < a)
+    (ab : a*(1/4) = b*(1/4)) (bc : b*(1/4) = c*(5/32))
+    (cd : c*(1/32) = d*(1/36)) (da : d*(1/12) = a*(1/8)) : False :=
+  cycle_obstruction a b c d ha ab bc cd da

@@ -34,6 +34,9 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-024](../experiments/u005/transfer_clock.md) | Derived | Equal expected readings and uniqueness in the class of constant additive scores for the two visible loss types. | L-021, transfer-clock, common-stop |
 | [L-025](../experiments/u005/transfer_clock.md) | Numerical | Finite comparison through two mean K ticks. No single-clock or synchronization guarantee. | L-024, single-start, fit |
 | [L-026](../experiments/u005/fair_echo.md) | Derived | Carrier drift, comparison to the pure tree via finite barriers and explicit paths with arbitrarily distant zero-tick echoes. | L-024, relay |
+| [L-027](../experiments/u001/balance.md) | Formal | Inconsistency of the four rational balance equations. Transition probabilities and reachability are checked separately by graph enumeration. | L-018, inverse, reject, uniform, oriented, fair, single-start, unmarked |
+| [L-028](../experiments/u001/balance.md) | Formal | Link sums and one-step rational gain bounds above the pair. Boundary correction and fixed-horizon application are written. | L-018, single-start, paired-moves, uncapped |
+| [L-029](../experiments/u001/balance.md) | Derived | Detailed balance for unlabelled graph classes. Unbounded path mass prevents normalization. | L-018, single-start, unmarked, paired-moves |
 
 ## Assumptions
 
@@ -64,6 +67,9 @@ Inputs list direct assumptions and earlier results used. They are review depende
 - **fit** — Coefficients, finite interval and selection rules are those of the frozen numerical protocol.
 - **inverse** — Only accept directed mergers that a legal transfer with sharing can undo.
 - **reject** — Count an invalid proposal as a zero change without redrawing.
+- **unmarked** — Forget all vertex labels and observer records. Sum probabilities across equally shaped target graphs.
+- **paired-moves** — Use the matched-neighbor or uniform legal-move probabilities, including their respective boundary action.
+- **uncapped** — Do not reject splits at an artificial population ceiling.
 - **fair** — Propose a split or a contraction with equal probability, independently of the choice of oriented link.
 - **size** — At least three sites for the bound. Two sites have the singleton boundary exception.
 
@@ -74,3 +80,5 @@ Inputs list direct assumptions and earlier results used. They are review depende
 - **L-019** — `Universe.Graph.directions_pos`, `Universe.Graph.fraction_bound`, `Universe.Graph.drift_bound`, `Universe.Graph.fair_gain`, `Universe.sharp`, `Universe.pair_exception`
 - **L-020** — `Universe.Population.mean_bound`, `Universe.Population.lower_tail`, `Universe.Population.eight_per_site`, `Universe.Population.budget_bound`
 - **L-023** — `Universe.Graph.incident_other`, `Universe.Graph.incident_bound`, `Universe.Graph.balance`, `Universe.Graph.local_bounds`, `Universe.local_sharp`
+- **L-027** — `Universe.cycle_obstruction`
+- **L-028** — `Universe.Graph.channels`, `Universe.sampling_gains`

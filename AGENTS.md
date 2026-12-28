@@ -64,13 +64,13 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-001g.08 · Do inverse moves balance probabilities?**
-Run the [unmarked graph test](experiments/u001/balance.md).
-Seek a finite cycle that distinguishes local recoverability from
-detailed balance. Check the two parameter-free alternatives at
-identical state classes. If either passes, compare growth and
-measurement against the fair inverse baseline using fresh IDs.
-Keep the uncapped and capped probability claims separate.
+**U-001g.09 · Compare the two balanced samplers to fair inverses.**
+Run the [registered growth test](experiments/u001/balanced_growth.md).
+Keep the extra neighbor test and the uniform complete-move
+sampler separate. Measure expansion, geometry and transfer-clock
+exposure on the same terms. Compare which assumptions each can
+remove before adopting either. Do not transfer a clock, source
+or signal law without a new check on its assumptions.
 
 ## What we know
 
@@ -145,6 +145,17 @@ uniform watches still had zero ticks.
 L-026 bounds eventual one-way delivery under fair inverses.
 Arbitrarily distant replies can arrive before one local transfer
 tick. The sender's echo ruler failed every tested radius.
+
+L-027 gives a reachable four-step walk with probability ratio
+6/5 against its reverse. Local invertibility alone does not
+balance the original probabilities.
+
+L-028 bounds mean growth from one site by at least a quarter
+per matched-neighbor attempt or a third per uniform legal move.
+
+L-029 gives detailed-balance weights on unmarked shapes for
+both paired measures. Without a size ceiling the weights
+cannot be normalized.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)
