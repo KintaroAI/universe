@@ -14,6 +14,11 @@ Use simple prepared starting conditions first. Record what they supply
 and later [test whether one quantum can generate it](RESEARCH_PLAN.md#u-001f-test-whether-one-quantum-can-generate-the-starting-conditions).
 If that start stalls, log why and continue from the simplest working case.
 
+Keep [microscopic consumption and observable time](docs/foundations.md#3-what-does-a-clock-measure)
+distinct. A consumption tick is hypothetical. Measure elapsed time with
+repeatable interactions inside the model and label the denominator of
+every rate. The simulation update counter is a diagnostic.
+
 We want one set of rules to explain geometry, persistent matter, gravity,
 inertia, time, energy, light, quantum behavior and other interactions.
 The aim is to explain why a relation holds, predict where it fails and

@@ -87,3 +87,12 @@ to test. First use prepared graphs to establish what to expect. U-001f
 will test whether the rules can generate those conditions from scratch.
 An unsuccessful start limits the origin claim and leaves other experiments
 available. U-001c.01 remains active.
+
+## 2026-12-28 · Foundational question 3 · Time from interactions
+
+**Working hypothesis.** An atom's capacity to consume space per microscopic
+tick may be fundamental, while observable time emerges from interactions.
+The tick has no established measurement or synchronization rule. U-003
+and U-005 will [compare consumption and clock cycles](docs/foundations.md#3-what-does-a-clock-measure)
+without assuming a simulation update is a unit of elapsed time. This
+leaves the current geometry calibration unchanged.

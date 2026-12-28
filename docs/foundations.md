@@ -82,3 +82,47 @@ Compare at the same system size with the same rules and parameters.
 If the single quantum gets stuck, record the first unavailable operation.
 Keep investigating the simplest working start and use it to identify
 what the one-quantum model would have to generate on its own.
+
+## 3. What does a clock measure?
+
+**Working hypothesis.** How much space an atom can consume per microscopic
+tick may be fundamental. Time as an observer experiences and measures it
+may emerge from interactions. We have no independent way to count those
+microscopic ticks yet. Whether they are local or synchronized remains open.
+
+Keep three counts distinct. The simulator orders updates. A proposed
+microscopic rule might give an atom opportunities to consume space.
+An observer counts cycles of a repeatable interaction, such as a signal
+returning to its source. One software update need not correspond to one
+opportunity or one clock cycle.
+
+### A consequence for the hourglass
+
+Suppose a model specifies $K$ microscopic ticks during which a formation
+consumes a total amount $C$ and a nearby clock completes $N$ cycles.
+For positive counts,
+
+$$
+\frac{C}{N}=\frac{C/K}{N/K}.
+$$
+
+If consumption per microscopic tick stays fixed while the clock completes
+half as many cycles over the same number of ticks, consumption per clock
+cycle doubles. A claim of constant flow must say which denominator it uses.
+This example assumes actual consumption stays fixed. A fixed capacity alone
+would still allow actual consumption to vary with the supply of space.
+
+### A test without access to microscopic ticks
+
+Have two clocks count different repeatable interactions between the same
+two meetings. Calibrate their cycle ratio side by side. Let one follow a
+different path and compare their accumulated counts when they meet again.
+Repeat with the clock mechanisms exchanged between paths. A difference
+that follows the path across clock types is evidence for a common timing
+effect. A difference that follows one mechanism calls for a test of that
+clock's sensitivity to its surroundings.
+
+This comparison needs no access to $K$. If both clocks change rate by the
+same factor, their ratio alone cannot reveal that factor. To distinguish a
+microscopic tick from a choice of units, look for a prediction that changes
+an observable ratio.

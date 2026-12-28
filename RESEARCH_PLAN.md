@@ -175,6 +175,12 @@ Each row names a test and the evidence needed to carry its interpretation
 forward. The [mathematical notes](docs/derivations.md) specify the
 conditional benchmarks for gravity, clocks, energy and light bending.
 
+For U-003 through U-005, use the [clock hypothesis](docs/foundations.md#3-what-does-a-clock-measure)
+to distinguish consumption per microscopic tick from consumption per
+observable cycle. Label rates per simulation update as diagnostics.
+Compare clock counts between shared events and exchange the clocks'
+paths before attributing a rate change to motion or gravity.
+
 | Step | Experiment | What would justify advancing the claim |
 | --- | --- | --- |
 | U-002a · Matter | Define a pattern detector before running unseeded worlds. Track persistence through turnover of the constituent nodes. | Lifetimes and recovery after perturbation exceed matched random controls. Rule out static defects inherited from the starting graph. |
