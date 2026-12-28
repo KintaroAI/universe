@@ -104,3 +104,36 @@ for cohort in development confirmation; do
     python3 "$src/analyze_feedback.py" "$dir" "$first"
 done
 ~~~
+
+## Result
+
+**Longer survival replicated. A joint advantage in turnover and
+repair did not.** Every arm in both cohorts supplied 32 pairs in
+each of 1,024 graphs. No shuffled control triggered a flag. Code
+was frozen at `e8fc386` before confirmation. The change in the last
+column compares the within-graph contrast to the corresponding
+uniform contrast, paired by growth schedule. Units are percentage
+points, and uncertainties are one graph-level standard error.
+
+| Outcome | Cohort | Weighted supported | Weighted isolated | Difference ± SE | Change from uniform ± SE |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Survival at 16× | Development | 10.089% | 8.771% | +1.318 ± 0.226 | +1.416 ± 0.266 |
+| Survival at 16× | Confirmation | 10.101% | 8.814% | +1.288 ± 0.222 | +1.251 ± 0.269 |
+| Turnover by 64× | Development | 0.229% | 0.247% | −0.018 ± 0.037 | −0.067 ± 0.057 |
+| Turnover by 64× | Confirmation | 0.192% | 0.165% | +0.027 ± 0.033 | +0.110 ± 0.056 |
+| Repair by 4× | Development | 3.742% | 3.497% | +0.244 ± 0.145 | +0.107 ± 0.197 |
+| Repair by 4× | Confirmation | 3.961% | 3.360% | +0.601 ± 0.147 | +0.665 ± 0.197 |
+
+The repair contrast cleared both thresholds in confirmation alone.
+Turnover did not clear either threshold in either cohort. The
+uniform arm again passed none of the three tests. The weighted
+arm also increased **fixed** 16× survival. For example, in
+confirmation 4.477% of supported triangles survived without a
+switch, compared with 3.793% of isolated ones. Reducing the chance
+of a link being touched can preserve its old constituents. That
+does not explain how a pattern would renew itself.
+
+**Decision.** Keep the uniform graph as the simpler reference.
+Retain the feedback law as a positive control for lifetime only.
+With no verified persistent object, test the [local site balance](../u003/balance.md)
+before deciding what can be said about consumption.

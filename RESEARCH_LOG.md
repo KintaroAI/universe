@@ -280,3 +280,30 @@ Raw outcomes and estimates are in `experiments/U-002a.02/`.
 [local rate change](experiments/u002/feedback.md) and remove it again
 in otherwise paired worlds. Do not infer consumption or gravity from
 a count of triangles.
+
+## 2026-12-28 · U-002b.01 · A local slowdown protects survival alone
+
+**Replicated lifetime effect, failed joint test.** The [paired
+ablation](experiments/u002/feedback.md#result) at `e8fc386` compared
+4,096 graphs with and without the new weight. Supported triangles
+outlived controls. Turnover did not improve reliably. Repair passed
+on the second cohort alone. The weighted sampler and direct tracking
+checks passed. Earlier scale and origin CPU controls reproduced
+byte for byte. NAS `experiments/U-002b.01/` contains both arms.
+Retain the simpler uniform rule as reference. The extra feedback is
+a control for retention, with no established matter interpretation.
+
+## 2026-12-28 · U-003a.01 · Where local site loss can come from
+
+**Derived in the model.** [L-010](experiments/u003/balance.md)
+excludes a negative conditional mean source in any prospectively
+selected region under either edge sampler at the two tested rates.
+This holds when split and merge share the sampler and the endpoints
+share responsibility for a merger equally. The [enumeration](experiments/u003/check_balance.py)
+covered 12,162 balls in 771 graphs. In 1,504 cases the ball shrank
+during a local birth. All balances closed exactly. NAS
+`experiments/U-003a.01/` has the CPU transcript.
+
+**Decision.** Check [shell flows over whole histories](experiments/u003/shells.md).
+The candidate object is missing, so report these as transient-site
+measurements only. Do not advance a claim of gravity.

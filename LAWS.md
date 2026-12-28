@@ -63,6 +63,22 @@ contraction. [Proof and enumeration](experiments/u002/triangles.md)
 show why a tracking convention can create the appearance of greater
 stability. This is a conditional one-event hazard.
 
+## L-010 · Local sources and membership changes
+
+At a split, count a birth at its parent. Attribute half a merger to
+each old endpoint. For any region chosen before the event,
+$\mathbb E[S]=(2p-1)u$, where $u$ is the expected fraction of the
+selected edge's endpoints inside. This assumes uniform split orientation
+and the same edge sampler for both event types. Thus at $p>1/2$, no
+such region is a net sink in conditional expectation, even with a
+common local slowdown. If the samplers differ, the mean becomes
+$p u_s-(1-p)u_m$.
+
+A ball's population change equals its signed source plus entries minus
+departures measured by inherited membership. It can shrink during a
+local birth. [Proof, example and enumeration](experiments/u003/balance.md)
+distinguish site count from physical volume or gravitational attraction.
+
 ## Replicated observations in finite graphs
 
 **L-007 · Dependence on initial separation.** At $2^{20}$ sites under

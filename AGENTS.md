@@ -62,12 +62,12 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-002b.01 · Local rate feedback.** [Matched natural triangles](experiments/u002/support.md#result)
-occasionally replaced all three sites, but a shared edge gave no
-replicated advantage. Test [one local weight and its removal](experiments/u002/feedback.md).
-Distinguish longer life from turnover and recovery. Keep the uniform
-control if the extra assumption does not explain those outcomes.
-The [diffusion check](experiments/u001/diffusion.md) remains independent.
+**U-003a.02 · Test the local count balance.** [Local slowing](experiments/u002/feedback.md#result)
+increased lifetime without demonstrated self-maintenance. No matter
+candidate yet. Check [sources, crossings and shell counts](experiments/u003/shells.md)
+on transient regions. Separate geometric relabeling from net site loss.
+If the bookkeeping closes, use it to bound consumption mechanisms.
+Keep the [walk measurement](experiments/u001/diffusion.md) independent.
 
 ## What we know
 
@@ -89,6 +89,10 @@ With that action, the 95% one-site start sustained growth through
 1,048,576 sites. The measured geometry retained a strong dependence
 on any preparation. L-009 gives one-step triangle loss probabilities
 and shows how allowing a child to replace its parent changes survival.
+Matched support failed the joint lifetime, turnover and repair tests.
+L-010 separates local vertex sources from changing ball membership.
+A rate weight shared by both event types cannot make a net sink in
+expectation under that accounting.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)
