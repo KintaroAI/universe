@@ -2006,3 +2006,23 @@ root mean square width. This profile attains it. A causal
 schedule needs unbounded range. Independent unit arrivals
 still add wave energy at least linearly. Investigate what
 an irregular clock can achieve in a bounded region.
+
+## 2026-12-29 UTC · U-004a.12 · Removing the cycle did not remove the wave cost
+
+A [bounded moving region](experiments/u004/tube.md)
+and nonnegative emission suffice for an energy lower bound
+proportional to squared cumulative loss divided by time.
+The axial speed may be irrational in cell units, and the
+history need not repeat. All 1,296 finite phase comparisons
+passed. This closes the compact motion question under the
+two specified wave laws. Retain their long-wavelength
+behavior as a comparison, and test clock and ruler response
+to the integrated shortage.
+
+## 2026-12-29 UTC · U-005c.01 · Register a clock inside a shell
+
+The static acceleration law does not say how clocks tick.
+Test [three possible inputs](experiments/u005/shell_units.md)
+and whether common local dynamics in a constant background
+can fix the response of both clocks and rulers. Keep
+higher-velocity matter terms open initially.

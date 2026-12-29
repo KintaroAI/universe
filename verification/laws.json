@@ -1,5 +1,6 @@
 {
   "assumptions": {
+    "moving-region": "Nonnegative impulses in a fixed-width region translating at constant nonzero sub-wave speed along one grid axis. Either specified infinite 3-D undamped recurrence with step 1/2, speed one, from rest.",
     "parity": "At integer center the even and odd longitudinal sectors have equal mass and equal second moments. Nonnegative unit mass on lattice sites.",
     "clean-motion": "Exact fractional translation of the mean sampled Fourier profile, nonnegative weights with finite second moments. Quiet start on the unbounded undamped grids. Speed below one third of a cell per update for the example.",
     "shots": "One independent unit mark per step. The example launches repeat phase and velocity with unbounded causal route lengths. Quadratic wave energy in the specified units.",
@@ -1075,6 +1076,13 @@
       "assumes": ["shots"],
       "uses": ["L-140"],
       "scope": "Expected excess energy bound from three endpoint choices at an integer launch phase. No result for general correlated arrivals."
+    },
+    "L-142": {
+      "status": "Derived",
+      "source": "experiments/u004/tube.md",
+      "assumes": ["moving-region"],
+      "uses": ["L-138"],
+      "scope": "Axial speeds need not be rational. Compactness uses finite transverse extent and positivity. No uniform numerical coefficient over different extents, speeds or stencils."
     }
   }
 }

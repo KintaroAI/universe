@@ -149,9 +149,11 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-139](../experiments/u004/guided.md) | Formal | Finite rational inequality and aggregate version given the moment assumptions. Boundary derivatives of translated Fourier series are a separate argument. | parity |
 | [L-140](../experiments/u004/guided.md) | Derived | Constructive mean profile and causal rational-velocity schedule. Infinite tails, fixed direction and decay. The width minimum is for translation without additional temporal harmonics. | L-137, L-138, L-139, clean-motion |
 | [L-141](../experiments/u004/guided.md) | Derived | Expected excess energy bound from three endpoint choices at an integer launch phase. No result for general correlated arrivals. | L-140, shots |
+| [L-142](../experiments/u004/tube.md) | Derived | Axial speeds need not be rational. Compactness uses finite transverse extent and positivity. No uniform numerical coefficient over different extents, speeds or stencils. | L-138, moving-region |
 
 ## Assumptions
 
+- **moving-region** — Nonnegative impulses in a fixed-width region translating at constant nonzero sub-wave speed along one grid axis. Either specified infinite 3-D undamped recurrence with step 1/2, speed one, from rest.
 - **parity** — At integer center the even and odd longitudinal sectors have equal mass and equal second moments. Nonnegative unit mass on lattice sites.
 - **clean-motion** — Exact fractional translation of the mean sampled Fourier profile, nonnegative weights with finite second moments. Quiet start on the unbounded undamped grids. Speed below one third of a cell per update for the example.
 - **shots** — One independent unit mark per step. The example launches repeat phase and velocity with unbounded causal route lengths. Quadratic wave energy in the specified units.

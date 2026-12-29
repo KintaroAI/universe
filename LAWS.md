@@ -1433,6 +1433,13 @@ expected energy exceeds that of the mean field by at least
 0.0331 per completed integer-phase launch. The unit depends
 on the wave equation and impulse. [Variance calculation](experiments/u004/guided.md#the-cost-of-integer-events).
 
+## L-142 · A bounded region cannot avoid the wake with an irregular clock
+
+With $Q_n$ cumulative loss through $n$ steps,
+$\mathcal E_n\ge C Q_n^2/n$ for $C>0$ depending only on
+the fixed extent, speed and stencil. No cycle or independent
+sampling is required. [Comoving frequency proof](experiments/u004/tube.md).
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)

@@ -64,10 +64,10 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-004a.12 · Drop the repeated emission clock.**
-[Test an arbitrary sequence in a bounded region](experiments/u004/tube.md).
-If this still drives a wake, retain the extended mean profile
-as a control. Next test clocks and rulers from the scalar memory.
+**U-005c.01 · Determine which local clock input can work.**
+[Use the interior of a shell](experiments/u005/shell_units.md)
+to test present density, current and memory. Check if a
+common rescaling and the static law fix ruler behavior.
 [Inverse plan](RESEARCH_PLAN.md#inverse-problem--a-proton-as-input).
 Keep [U-002b.09](experiments/u002/competition.md) pending.
 
@@ -582,6 +582,10 @@ unbounded reach and velocity memory.
 
 L-141 shows linear expected excess energy for
 independent discrete losses under that same schedule.
+
+L-142 removes periodicity and rational velocity
+for nonnegative emission in a bounded region moving
+along either grid's axis.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)
