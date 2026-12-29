@@ -64,13 +64,12 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-002a.09 · Intrinsic loops.**
-Try the [test using connected parts of a neighborhood](experiments/u002/parts.md).
-Measure an unfilled circuit without first marking a
-particular link. Prove what one site can detect,
-determine the rank missed even by pooling, and look
-for sharp counterexamples. Then measure typical
-growth and test whether such a witness persists.
+**U-002a.10 · Can one circuit stay small?**
+Follow the [variable perimeter](experiments/u002/circumference.md)
+through every distinct change. Check the conditional
+drift, lifetime within a size limit, and return
+probability after expansion. Try to break each
+bound before measuring survival and turnover.
 
 ## What we know
 
@@ -362,6 +361,10 @@ within that site's neighborhood.
 L-082 finds the exact dimension missed by all such
 observations. Any miss needs a subgraph with at least
 two links per site and at least three erasures from one.
+
+L-083 found an intrinsic square witness at 58.5% of
+sites at 16,384. Pooling the local tests captured
+all unfilled dimensions in 4,096 measured graphs.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

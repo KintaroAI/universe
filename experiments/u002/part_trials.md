@@ -94,3 +94,80 @@ matched, taking .13 and .10 s with eight host threads
 on the final build. The stability forecast was
 inconclusive on those eight checks. No change to
 the registered thresholds.
+
+## Results
+
+In **all 4,096 snapshots** the part tests together
+spanned the whole unfilled dimension. The exact
+[seven-site exception](parts.md#sharp-failure)
+remains possible. In the last snapshots about 58.5%
+of sites could identify a square and 92.4% a circuit
+within eight links, if shown the two neighbors used.
+The old sign experiment found vanishingly few timely
+responses to one particular old signal. Here the
+choice of circuit is completely free and the question
+is static.
+
+Percentages are means across 512 graphs each. Deficit
+is the largest number of dimensions missed by restricting
+to uncovered links. The square comparison in the last
+column requires an uncovered link at the observing site.
+
+| First ID | Sites | Rank / site | Deficit | Several parts | Square | Up to 8 | Restricted square |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 138000 | 256 | .5516 | 3 | 93.74 | 59.59 | 92.37 | 56.20 |
+| | 1,024 | .5650 | 6 | 94.24 | 58.86 | 92.50 | 55.56 |
+| | 4,096 | .5697 | 12 | 94.41 | 58.78 | 92.47 | 55.53 |
+| | 16,384 | .5711 | 34 | 94.46 | 58.52 | 92.42 | 55.29 |
+| 138512 | 256 | .5523 | 3 | 93.79 | 59.20 | 92.40 | 55.80 |
+| | 1,024 | .5651 | 6 | 94.23 | 58.93 | 92.48 | 55.64 |
+| | 4,096 | .5697 | 13 | 94.40 | 58.69 | 92.46 | 55.42 |
+| | 16,384 | .5711 | 32 | 94.45 | 58.48 | 92.41 | 55.27 |
+
+All forecasts passed in both groups. With one standard
+error, the final rank gains were .210 ± .002 and .209
+± .002 percentage points. Square gains were 3.237 ±
+.006 and 3.216 ± .007 points. Square fractions had
+standard errors .029 and .026 points, the eight-link
+fractions .012 and .011 points. The last quadrupling
+changed square frequency by −.256 ± .059 and −.203 ±
+.057 points. The zero count of missed dimensions is
+a finite result. No exact population frequency follows
+from a constant sample.
+
+The [next test](circumference.md) follows the members
+of this abundant population one at a time.
+
+### Reproduction
+
+Registration and executable `edbbd5e`. The 16 held-out
+histories passed (.14 s with extra controls and .13 s
+without). The four timing histories took .09 s. All
+worlds arrived within the cap. Each successful change
+was one birth or erasure. The cohorts used 9,318,340
+and 9,317,448 changes, including 465,122 and 464,676
+erasures and 2,999,236 and 2,999,725 additional internal
+redraws. Concurrent CPU runs took 1.72 and 1.77 s.
+The graph rule, generator and seeds are the [distinct
+growth streams](../u001/distinct_growth.md). g++-12
+with integer counts, Python 3.12.3 standard library
+and double precision summaries. NAS `experiments/U-002a.09/`.
+From `experiments/u002` run
+
+~~~sh
+mountpoint -q /data || exit 1
+w=/data/universe/experiments/U-002a.09
+b=$w/bin; v=$w/validation
+mkdir -p "$b" "$v"
+g++-12 -std=c++17 -Wall -Wextra -Werror -O3 -fopenmp part_trials.cpp -o "$b/part_trials"
+for s in '3594 3602' '3602 3618'; do
+  OMP_NUM_THREADS=8 "$b/part_trials" $s check > "$v/$s-check.csv"
+  OMP_NUM_THREADS=8 "$b/part_trials" $s > "$v/$s.csv"
+  cmp "$v/$s-check.csv" "$v/$s.csv"
+done
+OMP_NUM_THREADS=4 "$b/part_trials" 3618 3622 > "$v/timing.csv"
+for first in 138000 138512; do
+  OMP_NUM_THREADS=32 "$b/part_trials" "$first" "$((first+512))" > "$w/$first.csv"
+  python3 analyze_part_trials.py "$w/$first.csv" "$first" 512
+done
+~~~

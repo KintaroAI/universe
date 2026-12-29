@@ -1326,3 +1326,14 @@ and is reachable from one. The uncovered-link
 restriction already missed dimensions at six. Test
 [ordinary growth](experiments/u002/part_trials.md)
 and availability of short witnesses, with no sign.
+
+## 2026-12-29 UTC · U-002a.09 · Square supply
+
+All 1,024 [unmarked growth histories](experiments/u002/part_trials.md)
+hit the four targets. The 16 extra comparisons matched.
+Pooling recognized every unfilled dimension throughout
+these snapshots. At the last size 58.5% of sites could
+witness a square and 92.4% a circuit through eight
+links. Square coverage was stable to two points.
+NAS `experiments/U-002a.09/`. Follow [one individual
+perimeter](experiments/u002/circumference.md) through time.

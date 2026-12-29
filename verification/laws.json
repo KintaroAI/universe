@@ -606,6 +606,13 @@
       "assumes": ["graph", "loops", "transfer", "inverse", "single-start"],
       "uses": ["L-081"],
       "scope": "Static rank of the neighborhood tests and a necessary dense subgraph. The two-erasure corollary starts at one."
+    },
+    "L-083": {
+      "status": "Numerical",
+      "source": "experiments/u002/part_trials.md",
+      "assumes": ["graph", "hops", "distinct", "inverse", "single-start", "fit"],
+      "uses": ["L-081", "L-082"],
+      "scope": "Two cohorts of 512 histories. Static existence and rank. Individual recognition requires the entrance and exit neighbors of a given circuit."
     }
   }
 }

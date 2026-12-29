@@ -61,3 +61,9 @@ echo "u005/paired_returns"
     experiments/u005/paired_returns.cpp -o "$bin/check"
 OMP_NUM_THREADS=2 "$bin/check" 3396 3400 validate > "$bin/pair.csv"
 grep -q '^3398,16,65,1163,62,420,5,5,2,3,1,1,2,5,4,8150,435,2719,1,1,5,0,3498,7,0,2,2,' "$bin/pair.csv"
+
+echo "u002/part_trials"
+"${CXX:-g++}" -std=c++17 -O2 -fopenmp -Wall -Wextra -Werror \
+    experiments/u002/part_trials.cpp -o "$bin/check"
+OMP_NUM_THREADS=2 "$bin/check" 3594 3596 validate > "$bin/parts.csv"
+grep -Fxq '3594,16384,18161,889,5995,32763,6998,9382,9382,9363,15475,9719,15146,9247,14436' "$bin/parts.csv"

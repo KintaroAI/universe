@@ -883,6 +883,15 @@ minimum cycles rose while their share fell. About
 6% of sites attained the distance bound. [Outcomes
 and rejected forecasts](experiments/u005/observer_map.md#results).
 
+**L-083 · Short intrinsic circuits are plentiful.**
+In 1,024 histories from one at 16,384 sites about
+58.5% of sites could recognize a square from its two
+neighbors, and 92.4% could recognize a circuit within
+eight links. Across four sizes the part tests spanned
+all unfilled dimensions in every observed graph.
+[Graph-only census](experiments/u002/part_trials.md#results).
+No time or survival criterion enters this count.
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)

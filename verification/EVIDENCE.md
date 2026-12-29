@@ -90,6 +90,7 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-080](../experiments/u005/observer_map.md) | Numerical | Fresh all-site launches on the same history. Conditional on survival at launch. Delayed receipt is possible. | L-074, L-079, graph, distinct, inverse, loops, single-start, relay, broadcast, fit, hops |
 | [L-081](../experiments/u002/parts.md) | Formal | Triangle validity of a star sign, potential extension and existence of two neighbors connected away from the site but separated within its neighborhood. | L-066, graph, loops |
 | [L-082](../experiments/u002/parts.md) | Derived | Static rank of the neighborhood tests and a necessary dense subgraph. The two-erasure corollary starts at one. | L-081, graph, loops, transfer, inverse, single-start |
+| [L-083](../experiments/u002/part_trials.md) | Numerical | Two cohorts of 512 histories. Static existence and rank. Individual recognition requires the entrance and exit neighbors of a given circuit. | L-081, L-082, graph, hops, distinct, inverse, single-start, fit |
 
 ## Assumptions
 
