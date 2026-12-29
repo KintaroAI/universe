@@ -97,6 +97,8 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-087](../experiments/u002/extinction.md) | Formal | Algebra of local counter rates, closed collection, exponential cost and drift after clearing positive denominators. The graph laws and limits are separate. | graph, distinct, inverse |
 | [L-088](../experiments/u002/extinction.md) | Derived | The jump chain run with independent exponential holds of current rate Z. Arbitrary finite starts. Counts neighbor-list changes before erasure of the monitored site. | L-053, L-087, graph, distinct, inverse, uncapped, exposure |
 | [L-089](../experiments/u002/extinction.md) | Derived | Almost sure eventual failure for every individual rim under the no-chord and no-hub policy. Other circuits can replace it. The independent rate clocks are a proof device. | L-085, L-087, L-088, graph, distinct, inverse, perimeter, uncapped |
+| [L-090](../experiments/u002/extinction.md) | Derived | Mean and geometric tail of nominated ticks including the final change. No global update bound. | L-085, L-089, L-091, contact, exposure, perimeter |
+| [L-091](../experiments/u002/extinction.md) | Formal | Rational arithmetic only. No probabilistic construction in Lean. | L-087, exposure |
 
 ## Assumptions
 
@@ -176,3 +178,4 @@ Inputs list direct assumptions and earlier results used. They are review depende
 - **L-081** — `Universe.Parts.valid`, `Universe.Parts.trivial`, `Universe.Parts.extend`, `Universe.Parts.witness`
 - **L-084** — `Universe.Perimeter.exposure`, `Universe.Perimeter.return_price`, `Universe.Perimeter.increments`, `Universe.Perimeter.necessary`, `Universe.Perimeter.compare`, `Universe.Perimeter.risk`
 - **L-087** — `Universe.Alarm.rates`, `Universe.Alarm.closure`, `Universe.Alarm.cost`, `Universe.Alarm.discount`, `Universe.Alarm.large`, `Universe.Alarm.remote`
+- **L-091** — `Universe.Lifetime.fraction`, `Universe.Lifetime.packing`, `Universe.Lifetime.window`, `Universe.Lifetime.ratio`, `Universe.Lifetime.repeat_bound`, `Universe.Lifetime.renewal`

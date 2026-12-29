@@ -794,6 +794,25 @@ This concerns one rule for following material links.
 A different representative of an old loop can survive
 the failure.
 
+## L-090 · Uniform lifetime in nominated ticks
+
+For any starting circuit the expected ticks of
+a renewed one-channel watch through its loss are
+bounded uniformly over initial graphs. With
+$K=10^{300}$ an explicit bound is $12K$, with tail
+at most $2^{-j}$ at $24jK$ hits. This deliberately
+loose result concerns finiteness. [Derivation and
+constants](experiments/u002/extinction.md#repeated-opportunities).
+
+## L-091 · Finite constants for uniform trial renewal
+
+Lean checks the [rational bounds](verification/Universe/Lifetime.lean)
+for packing good triples, the probability budget,
+the return ratio, conditional repetition and
+the cost of a finite number of attempts given the
+stated inequalities. This audits the scalar part of
+the lifetime argument.
+
 ## Replicated observations in finite graphs
 
 **L-007 · Dependence on initial separation.** At $2^{20}$ sites under

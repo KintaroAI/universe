@@ -659,6 +659,21 @@
       "assumes": ["graph", "distinct", "inverse", "perimeter", "uncapped"],
       "uses": ["L-085", "L-087", "L-088"],
       "scope": "Almost sure eventual failure for every individual rim under the no-chord and no-hub policy. Other circuits can replace it. The independent rate clocks are a proof device."
+    },
+    "L-090": {
+      "status": "Derived",
+      "source": "experiments/u002/extinction.md",
+      "assumes": ["contact", "exposure", "perimeter"],
+      "uses": ["L-085", "L-089", "L-091"],
+      "scope": "Mean and geometric tail of nominated ticks including the final change. No global update bound."
+    },
+    "L-091": {
+      "status": "Formal",
+      "source": "experiments/u002/extinction.md",
+      "assumes": ["exposure"],
+      "uses": ["L-087"],
+      "scope": "Rational arithmetic only. No probabilistic construction in Lean.",
+      "proofs": ["Universe.Lifetime.fraction", "Universe.Lifetime.packing", "Universe.Lifetime.window", "Universe.Lifetime.ratio", "Universe.Lifetime.repeat_bound", "Universe.Lifetime.renewal"]
     }
   }
 }

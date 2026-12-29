@@ -64,11 +64,12 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-002a.11 · Lifetime in internal ticks.**
-Test the [uniform mean and tail bound](experiments/u002/extinction.md#additional-question-on-lifetime)
-using the three-step chord, the large-degree bound and
-the perimeter estimates. Then ask what remains when
-a circuit can use a new shortcut.
+**U-002a.12 · Let the loop use new shortcuts.**
+Check the [fan of chords](experiments/u002/fan_repair.md)
+after an erasure. Test a single daughter, the full
+family and triangle shortcuts against transported
+parity. Preserve failures. Only then compare
+persistence with the original policy on matched starts.
 
 ## What we know
 
@@ -389,6 +390,13 @@ exposure parameter.
 L-089 rules out indefinite survival of any one of
 these material circuits. Other representatives of
 the same unfilled distinction may remain.
+
+L-090 gives a uniform finite mean and geometric tail
+in nominated ticks. The explicit constants are much
+too large to predict a practical lifetime.
+
+L-091 checks the finite arithmetic used to combine
+the exposure and return bounds.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

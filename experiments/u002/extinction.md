@@ -483,3 +483,84 @@ state require the short recipe to kill with probability
 at least half. Renew if necessary. Check all
 constants with rational inequalities before
 accepting the stronger result.
+
+### Checking the constants
+
+The bound works. Its scale is useless for deciding
+how many updates to simulate. Its purpose is to
+exclude a divergent mean uniformly over all starts.
+
+For $k\ge K$ one has $z\ge1000$ and $M\ge10^{12}$.
+The bad fraction in a regular state is at most
+
+$$
+64(6/z^4+3/z^3+1/z)\le1/14 .
+$$
+
+This leaves at least $k/4$ good triples after
+rounding. The alarm estimate applies since
+$M^{-3}\le1/(1024M)$. From $\exp(t)\ge t$
+applied at $t=5M/(128\cdot64)$,
+
+$$
+\exp(-5M/128)\le (2000/M)^{64}\le M^{-32}.
+$$
+
+Thus $\rho_M\le4M^{-31}\le1/2$. With at most
+$k(M+3)\le2M^{26}$ monitors, the alarm term is at
+most $16M^{-5}$. The magnitude of the negative
+exponent in the clock failure probability is at
+least $k/(72M^9)\ge z^{64}/(72\cdot2^9)>10$.
+Even bounding that exponential by the reciprocal
+of this magnitude, the sum with the alarm and
+disturbance terms is below one half.
+
+### Repeated opportunities
+
+From any finite eligible state use the following
+attempt with all estimates conditional on its start.
+
+1. If below $2K$, run until reaching $2K$ or loss.
+   The expected exposure is at most $(5/4)2K$ by
+   the [first-exit calculation](circumference.md#first-exit).
+   If already at or above that length, skip this step.
+2. From there stop on loss, a regular state or
+   reaching $K$. The irregular drift gives expected
+   exposure at most the initial $U\le10001$.
+   Count hitting $K$ as needing another attempt.
+   Its probability is at most $f_{2K}/f_K\le ((K+3)/(2K-1))^5<1/2$
+   by the [return result](circumference.md#returning-to-a-smaller-size).
+3. If regular before dropping to $K$, allow one
+   short recipe window, of duration below one.
+   The chance of needing another attempt given
+   this history is at most half.
+
+Loss finishes the experiment at any stage. Future
+jumps at a restart in the middle of a holding time
+have the same law by exponential memorylessness.
+Each attempt costs at most $3K$ in conditional mean
+and the chance of needing the next is at most $3/4$.
+Summing the geometric series gives expected total
+exposure at most $12K$. This sum does not assume
+a finite lifetime at the outset.
+
+For each graph jump up to and including death, the
+conditional expected holding time and the conditional
+expected hit of any preselected unit channel are both
+$1/Z$. The stopping index depends on graph changes.
+By summing over finite prefixes and taking increasing
+limits, expected **calibrated ticks** through loss
+are also at most $12K$. From any history where the
+track is live this same uniform bound applies again.
+Markov's inequality, renewed at each block of $24K$
+hits, gives for every integer $j\ge1$
+
+$$
+\Pr(N_{\rm loss}\ge j\cdot24K)\le 2^{-j}.
+$$
+
+This bounds survival **together with** many ticks.
+It does not bound the number of global updates until
+loss. [Lean checks](../../verification/Universe/Lifetime.lean)
+the scalar estimates given the displayed component
+bounds.

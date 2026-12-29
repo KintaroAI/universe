@@ -480,3 +480,38 @@ example (k e r z : Rat) (size : 0 ≤ k) (count : 0 ≤ e)
     (base : 100 ≤ z) (few : e ≤ k*z) (big : k*z^3 ≤ r) :
     (-13*e+406*k)*(4*z)-(r-e) ≤ -(k*z)*(4*z) :=
   Alarm.remote k e r z size count base few big
+
+open Universe.Lifetime in
+example (a b c : Rat) (one : a ≤ 1/1000000000)
+    (two : b ≤ 1/1000000) (three : c ≤ 1/1000) :
+    64*(6*a+3*b+c) ≤ 1/14 :=
+  Lifetime.fraction a b c one two three
+
+open Universe.Lifetime in
+example (k bad groups : Rat) (large : 84 ≤ k)
+    (defects : bad ≤ k/14) (blocks : k/3-1-bad ≤ groups) : k/4 ≤ groups :=
+  Lifetime.packing k bad groups large defects blocks
+
+open Universe.Lifetime in
+example (m a x : Rat) (size : 10^12 ≤ m)
+    (alarms : m*a ≤ 16) (clocks : 10 ≤ x) :
+    a + 100/m + 1/x ≤ 1/2 :=
+  Lifetime.window m a x size alarms clocks
+
+open Universe.Lifetime in
+example (k : Rat) (h : 15 ≤ k) :
+    k+3 ≤ (4/5)*(2*k-1) ∧ (4/5:Rat)^5 < 1/2 :=
+  Lifetime.ratio k h
+
+open Universe.Lifetime in
+example (low escape : Rat) (lo : low ≤ 1/2)
+    (partial_hit : escape ≤ (1-low)/2) :
+    low + escape ≤ 3/4 :=
+  Lifetime.repeat_bound low escape lo partial_hit
+
+open Universe.Lifetime in
+example (k cost next pay : Rat) (big : 20004 ≤ k)
+    (one : cost ≤ (5/4)*(2*k)+10002)
+    (later : next ≤ 12*k) (expected : pay ≤ cost + (3/4)*next) :
+    pay ≤ 12*k :=
+  Lifetime.renewal k cost next pay big one later expected

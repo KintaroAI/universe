@@ -1349,6 +1349,17 @@ either side of length fourteen. Freeze these and the
 initial forecast before six, seven and larger circuits.
 NAS `experiments/U-002a.10/`.
 
+## 2026-12-29 UTC · U-002a.11 / V-022 · Uniform tick tail
+
+The [auxiliary exposure proof](experiments/u002/extinction.md#repeated-opportunities)
+also bounds the expected ticks of any one-vote watch
+uniformly over finite starts. The huge constants serve
+only to distinguish finite and infinite expectation.
+Lean checks the finite combination. Now remove the
+decision to stop at a chord. Freeze a
+[shortcut test](experiments/u002/fan_repair.md)
+that leaves the dynamics alone.
+
 ## 2026-12-29 UTC · U-002a.11 · Every material circuit eventually ends
 
 The first hub failed a proposed equality control.
