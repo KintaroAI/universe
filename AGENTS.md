@@ -64,11 +64,10 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-004a.09 · Explain the trailing wave.**
-[Forecast its spatial frequency](experiments/u004/alias.md)
-before widening a moving core. Keep the failed case.
-In parallel, [U-006a.01](experiments/u006/grid_orbits.md)
-tests orbits under the frozen static current.
+**U-004a.10 · Can a compact source move without exciting waves?**
+[Check periodic motion](experiments/u004/radiation.md) on
+the two grids. Keep conditional continuum probes separate
+from any physical interpretation of the discrete medium.
 [Inverse plan](RESEARCH_PLAN.md#inverse-problem--a-proton-as-input).
 Keep [U-002b.09](experiments/u002/competition.md) pending.
 
@@ -559,6 +558,13 @@ emission. Preserving launch velocity cancels the dipole.
 L-134 reproduced the contrasting lag trends on
 the grid. The faster smooth line missed its accuracy
 target behind the source.
+
+L-135 passes stationary fall, orbit and finite
+escape tests on the 19-point snapshots. Orbit orientation
+and interpolation change small precession signals.
+
+L-136 finds a frequency copy behind moving
+deposits. Smoothing can greatly reduce its size.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

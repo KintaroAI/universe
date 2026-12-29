@@ -1,5 +1,7 @@
 {
   "assumptions": {
+    "orbits": "Frozen A19, B19 and A7 walk snapshots, measured vector with stated interpolation. Independent velocity and unit external response, no back reaction, one strength calibration.",
+    "aliases": "Uniformly translating longitudinal profiles sampled on the undamped 19-point grid. Compare axial components at specified trailing sites and times.",
     "motion-grid": "Two prescribed steady translations with fixed smooth ramps and finite times, 19-point evolution. Compare continuum fields of a continuous line to sampled losses. No back reaction.",
     "translation": "Prescribed source moving uniformly at speed |v| < c_s. No incoming field. Compare the current at a fixed meter. For the steady solution use eternal motion and the decreasing branch.",
     "wait": "Fixed symmetric clamped graph, quiet undamped recurrence, positive incident weights. Hop times are independent of the next direction. A finite remaining stage count uses the common waiting law after an adapted stop.",
@@ -1017,6 +1019,20 @@
       "assumes": ["motion-grid", "staggered"],
       "uses": ["L-132", "L-133"],
       "scope": "Prescribed motions and instantaneous sensor. Frozen speed 1/4 profile exceeded the vector error target. Stencil, smoothing, clock and pulse dependent."
+    },
+    "L-135": {
+      "status": "Numerical",
+      "source": "experiments/u006/grid_orbits.md",
+      "assumes": ["orbits"],
+      "uses": ["L-115", "L-123"],
+      "scope": "Trajectory tests for two strengths and two planes with a supplied velocity update. Stationary fields, external clocks, no dynamical coupling or continuum precession claim."
+    },
+    "L-136": {
+      "status": "Numerical",
+      "source": "experiments/u004/alias.md",
+      "assumes": ["aliases"],
+      "uses": ["L-134"],
+      "scope": "Two speeds. Axial spectral projections explain part of the residual. Smoothing changes the supplied source. No inference of a force on it."
     }
   }
 }

@@ -142,9 +142,13 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-132](../experiments/u004/moving.md) | Derived | Continuum uniform point solution including a damped transient kernel. Meter at rest in a prescribed medium. Does not describe accelerated motion or a force on the source. | L-114, translation, transport |
 | [L-133](../experiments/u004/moving.md) | Derived | Bounded launch cloud and undamped steady motion in wave-speed units. First moment controls the leading gradient direction at a transverse point. No claim about a complete relativistic force law. | L-132, translation, walk |
 | [L-134](../experiments/u004/motion_grid.md) | Numerical | Prescribed motions and instantaneous sensor. Frozen speed 1/4 profile exceeded the vector error target. Stencil, smoothing, clock and pulse dependent. | L-132, L-133, motion-grid, staggered |
+| [L-135](../experiments/u006/grid_orbits.md) | Numerical | Trajectory tests for two strengths and two planes with a supplied velocity update. Stationary fields, external clocks, no dynamical coupling or continuum precession claim. | L-115, L-123, orbits |
+| [L-136](../experiments/u004/alias.md) | Numerical | Two speeds. Axial spectral projections explain part of the residual. Smoothing changes the supplied source. No inference of a force on it. | L-134, aliases |
 
 ## Assumptions
 
+- **orbits** — Frozen A19, B19 and A7 walk snapshots, measured vector with stated interpolation. Independent velocity and unit external response, no back reaction, one strength calibration.
+- **aliases** — Uniformly translating longitudinal profiles sampled on the undamped 19-point grid. Compare axial components at specified trailing sites and times.
 - **motion-grid** — Two prescribed steady translations with fixed smooth ramps and finite times, 19-point evolution. Compare continuum fields of a continuous line to sampled losses. No back reaction.
 - **translation** — Prescribed source moving uniformly at speed |v| < c_s. No incoming field. Compare the current at a fixed meter. For the steady solution use eternal motion and the decreasing branch.
 - **wait** — Fixed symmetric clamped graph, quiet undamped recurrence, positive incident weights. Hop times are independent of the next direction. A finite remaining stage count uses the common waiting law after an adapted stop.

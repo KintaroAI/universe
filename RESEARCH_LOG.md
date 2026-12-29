@@ -1956,3 +1956,22 @@ overlapping samples. The [subcell instrument and integrator
 controls](experiments/u006/grid_orbits.md#instrument-checks)
 passed. Freeze fall times, Newtonian period and apsidal
 tests, escape controls and torque comparison.
+
+## 2026-12-29 UTC · U-006a.01 · One strength predicts slow trajectories
+
+All primary [fall, circular, elliptical and finite crossing
+checks](experiments/u006/grid_orbits.md#results) passed in
+the fixed measured field. Rival powers missed. The 7-point
+and linear interpolation controls failed 9 and 7 of their
+14 comparisons respectively. Orientation and interpolation
+both changed apparent precession. Keep injected velocity and
+the stationary approximation visible in any physical claim.
+
+## 2026-12-29 UTC · U-004a.09 · Predicted grid frequencies found
+
+The [two new spectra](experiments/u004/alias.md#results)
+peaked within 0.0023 radians per cell of the predicted
+frequencies. Broadening the profile cut the worst relative
+current error by factors of 271 and 222. This diagnoses the
+effect without undoing the earlier failure. Continue the
+general no-resonance question.

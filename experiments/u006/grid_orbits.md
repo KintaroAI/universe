@@ -109,3 +109,80 @@ A19 meter as controls, without recalibration.
    of the primary A19 interpolation. Integration and
    interpolation errors are separate hypotheses.
    Retain both controls even if they do well.
+
+## Results
+
+[Initial conditions, comparison and analysis](orbits.py) · [Dynamics](probe.py)
+
+The comparison uses $\mu=0.00124339240469188$ in simulation
+units, or seven times that. The angular momentum diagnostic
+is the largest $|H(t)-H(0)|/|H(0)|$ on the integrator
+endpoints and a uniform set of additional samples. The
+apsidal angle is unwrapped in the initial orbital plane.
+The six-return average is a signed quantity. These are
+deterministic errors, without a statistical sample.
+
+| Worst over both planes | A19 | B19 | A7 | A19 linear |
+| --- | ---: | ---: | ---: | ---: |
+| Half-fall time, relative | 0.0000160 | 0.0000161 | 0.00438 | 0.00107 |
+| Ellipse return time, relative | 0.0000380 | 0.0000372 | 0.0166 | 0.00225 |
+| Ellipse turning radius, relative | 0.0000336 | 0.0000331 | 0.0168 | 0.00209 |
+| Absolute mean apsidal shift, radians | 0.0000192 | 0.0000192 | 0.00735 | 0.00189 |
+| Angular momentum vector change | 0.00000450 | 0.00000448 | 0.00000435 | 0.00129 |
+| Passing grouped decisions | 16/16 | 14/14 | 5/14 | 7/14 |
+
+For release from rest under inward acceleration $K/r^p$,
+integrate $v\,dv=-K r^{-p}dr$ from the release point.
+The predicted fall time to half radius scales as
+$r_0^{(p+1)/2}$. For $p=2$ it is
+$(\pi/4+1/2)\sqrt{r_0^3/(2\mu)}$. The four A19 and B19
+directional slopes ranged from 1.4999879 to 1.4999946.
+The worst relative time errors for $p=1,5$ were 0.556
+and 1.12. The primary circular periods agreed with
+$2\pi\sqrt{r^3/\mu}$ within 0.0025%. Both speed choices
+correctly predicted the crossing versus return decision
+in every geometry and control.
+
+The first tilted A19 ellipse gave mean advances of
+$7.82558$, $7.82219$ and $7.82268$ microradians per
+return at the two caps and with RK45. Yet changing only
+the orbital orientation to the coordinate plane gave
+$19.1684$ microradians. On stencil 7 the orientation
+even changed the sign. Changing only to trilinear
+interpolation multiplied the worst angular momentum
+change by 286. Solver agreement alone would be a poor
+test of a proposed precession law.
+
+**Decision.** The calibrated vector field passes the
+slow, stationary orbit tests. The particle rule has no
+radial dependence built into it. A prepared geometry,
+the propagated field, interpolation, external time and
+an independent velocity are all supplied. For precision
+tests use independent continuum observables and separate
+the grid error. These simulations establish no relativistic
+advance or moving-source reaction force.
+
+### Reproduce
+
+Use the [field packages](../field-requirements.txt) and
+[wave solver](../u004/waves.md#reproduce). Raw arrays,
+checks and sixteen saved ellipses live under
+`experiments/U-006a.01/` on the NAS. A repeat starts in
+the repository root. Replace `A` with the directory of
+regenerated U-004a.05 files if necessary.
+
+~~~sh
+mountpoint -q /data || exit 1
+A=/data/universe/experiments/U-004a.05
+O=$(mktemp -d /data/universe/experiments/U-006a.01/repeat.XXXXXXXX)
+mkdir "$O/ellipses"
+PY="$PWD/.venv/bin/python"
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=12
+cd experiments/u006
+"$PY" dense.py "$O" "$A" --binary "$A/host"
+"$PY" check_probe.py "$O"
+"$PY" orbits.py "$O" --save "$O/ellipses"
+~~~
+
+The trajectory batch took 110 seconds on CPU with
+concurrent work. Omit `--save` to repeat only the scores.

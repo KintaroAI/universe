@@ -55,3 +55,66 @@ Derive the condition for this scalar stencil separately.
    a distinct question about the medium. A numerical
    error in representing a continuum does not by itself
    establish a physical speed limit.
+
+## Results
+
+[Placement and forecast](aliases.py) · [Measurement](check_aliases.py)
+
+A profile translated at $v$ has spatial Fourier components
+$e^{iq(x-vt)}$. At integer positions the components with
+$q=k+2\pi l$ have identical spatial phases but generally
+different time frequencies. In the direction opposite
+the motion, pick $|q|=2\pi-k$. The 19-point equation
+on a purely axial mode reduces to
+$4\sin^2(\omega\tau/2)=4\tau^2\sin^2(k/2)$.
+Equating the frequencies gives the registered root.
+A real wave can also have a transverse wave number. A
+peak on this branch need not explain the whole signal.
+
+| Speed | Forecast $k$ | Peak, degree seven | Variance at forecast frequency | Peak relative error in $j$, degree seven | Degree eleven |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| −1/4 | 1.314906 | 1.313088 | 93.5% | 0.003904 | 0.00001439 |
+| +1/5 | 1.080634 | 1.078389 | 48.3% | 0.001009 | 0.00000453 |
+
+The fourth column is the coefficient of determination for
+a constant, sine and cosine at the **predicted** frequency
+on the untapered distance-scaled residual. The frequency
+search uses the separate specified taper. The fitted
+component explained only part of the discrepancy.
+In particular more than half the variance in the second
+test remains outside that projection.
+
+The three-site filter divided the tapered amplitude at
+the forecast frequency by 128 and 64. Broadening the
+profile divided it by 275 and 660. This is plausible
+from the Fourier transform of a unit box. Each additional
+convolution contributes $\sin(q/2)/(q/2)$. Peak relative
+errors on these new distances fell by factors of 271
+and 222. All eight decisions passed. These are new
+histories with different input shapes. The previous
+0.22486% miss remains a failure for that history.
+
+### Reproduce
+
+The four 769-cell side histories took 215 s in total on
+28 CPU threads. Margins were 55, 53, 72 and 70 steps.
+The raw samples and logs are under `experiments/U-004a.09/`
+on the NAS. Use the [earlier host executable](waves.md#reproduce)
+and [numerical environment](../field-requirements.txt).
+
+~~~sh
+mountpoint -q /data || exit 1
+A=/data/universe/experiments/U-004a.05
+Z=$(mktemp -d /data/universe/experiments/U-004a.09/repeat.XXXXXXXX)
+PY="$PWD/.venv/bin/python"
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=28
+cd experiments/u004
+"$PY" aliases.py "$Z"
+"$PY" aliases.py "$Z" --binary "$A/host"
+"$PY" check_aliases.py "$Z"
+~~~
+
+**Decision.** Grid sampling can dominate a small measured
+lag or torque even at speeds below the long-wavelength
+wave speed. Replace unconstrained claims about free motion
+on a discrete medium with a [resonance test](radiation.md).

@@ -1379,6 +1379,21 @@ grew. Velocity retention reduced the first. The fast
 smooth line missed the field error threshold behind the
 source. [All cases](experiments/u004/motion_grid.md#results).
 
+## L-135 · The frozen measured current predicts slow flights and returns
+
+One calibration predicted half-fall times, periods and
+turning radii on two 19-point grids within 0.004%.
+Trilinear interpolation amplified the largest relative
+angular momentum error 286-fold on A.
+[Free trajectories](experiments/u006/grid_orbits.md#results).
+
+## L-136 · Sampling a moving deposit excites a predictable trailing frequency
+
+The first trailing copy of the translating profile
+predicted both spectral peaks within 0.0023 radians per
+site. A broader profile suppressed the relative error
+more than 200-fold. [Fresh runs](experiments/u004/alias.md#results).
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)
