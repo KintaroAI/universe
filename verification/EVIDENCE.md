@@ -144,9 +144,13 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-134](../experiments/u004/motion_grid.md) | Numerical | Prescribed motions and instantaneous sensor. Frozen speed 1/4 profile exceeded the vector error target. Stencil, smoothing, clock and pulse dependent. | L-132, L-133, motion-grid, staggered |
 | [L-135](../experiments/u006/grid_orbits.md) | Numerical | Trajectory tests for two strengths and two planes with a supplied velocity update. Stationary fields, external clocks, no dynamical coupling or continuum precession claim. | L-115, L-123, orbits |
 | [L-136](../experiments/u004/alias.md) | Numerical | Two speeds. Axial spectral projections explain part of the residual. Smoothing changes the supplied source. No inference of a force on it. | L-134, aliases |
+| [L-137](../experiments/u004/radiation.md) | Formal | Polynomial closure, identity on an infinite product, reduction by the quadratic and obstruction. No complex analysis, existence of the frequency patch or energy estimate in Lean. | quadratic-sheet |
+| [L-138](../experiments/u004/radiation.md) | Derived | Open lattice estimate for the specified rational axial translations. Source-dependent positive coefficient. No inference of mechanical drag, a universal lower rate or behavior in another medium. | L-113, L-137, translated-grid |
 
 ## Assumptions
 
+- **quadratic-sheet** — A polynomial in a third variable with separately polynomial coefficients over a commutative domain. It vanishes at two distinct roots of the stated quadratic over a product of infinite sets. At (1,1) the leading coefficient is nonzero and 1 is a root.
+- **translated-grid** — Infinite undamped 7- or 19-point cubic recurrence from rest, wave speed one and step 1/2. Prescribed spatially finite forcing repeated with translation by p cells on one axis every N steps. Nonzero cycle sum, 0 < 2|p| < N.
 - **orbits** — Frozen A19, B19 and A7 walk snapshots, measured vector with stated interpolation. Independent velocity and unit external response, no back reaction, one strength calibration.
 - **aliases** — Uniformly translating longitudinal profiles sampled on the undamped 19-point grid. Compare axial components at specified trailing sites and times.
 - **motion-grid** — Two prescribed steady translations with fixed smooth ramps and finite times, 19-point evolution. Compare continuum fields of a continuous line to sampled losses. No back reaction.
@@ -268,3 +272,4 @@ Inputs list direct assumptions and earlier results used. They are review depende
 - **L-124** — `Universe.Reciprocity.universal`, `Universe.Reciprocity.reference`, `Universe.Reciprocity.contrast`, `Universe.Reciprocity.equal_counts`
 - **L-128** — `Universe.Arrival.total`, `Universe.Arrival.point`
 - **L-130** — `Universe.Waiting.localize`, `Universe.Waiting.adjacent`
+- **L-137** — `Universe.Sheet.plus`, `Universe.Sheet.times`, `Universe.Sheet.identity`, `Universe.Sheet.plane`, `Universe.Sheet.reduce`, `Universe.Sheet.obstruction`

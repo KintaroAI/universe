@@ -1975,3 +1975,15 @@ frequencies. Broadening the profile cut the worst relative
 current error by factors of 271 and 222. This diagnoses the
 effect without undoing the earlier failure. Continue the
 general no-resonance question.
+
+## 2026-12-29 UTC · U-004a.10 / V-035 · Some moving wave cost is unavoidable on these grids
+
+For a repeating compact emitter translated along an axis
+with nonzero rational speed below the wave speed, a
+[resonant patch](experiments/u004/radiation.md) forces
+at least linear wave energy growth if net cycle loss is
+nonzero. Lean proves the polynomial obstruction. All 18
+periodic modal tests agreed after correcting a phase
+indexing error. Stationary, neutral and one-dimensional
+controls limit the claim. Test [noncompact clouds](experiments/u004/guided.md)
+and distinguish a mean field from individual histories.

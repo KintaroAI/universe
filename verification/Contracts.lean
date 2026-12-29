@@ -821,3 +821,44 @@ example (z a b : Rat) (unit : a+b = 1)
   adjacent z a b unit left right
 
 end WaitingProofs
+
+section ResonanceProofs
+open Universe.Sheet Lean.Grind
+variable {R : Type} [CommRing R] (d : Domain R)
+variable {s t : R → Prop} (hs : abundant s) (ht : abundant t)
+variable {D C : Surface R} (dd : separate D) (cc : separate C) (nz : D 1 1 ≠ 0)
+variable {ps : List (Surface R)} (hp : ∀ p ∈ ps, separate p)
+
+example {f g : R → R} (a : poly f) (b : poly g) :
+    poly (fun x => f x + g x) :=
+  plus a b
+
+example {f g : R → R} (a : poly f) (b : poly g) :
+    poly (fun x => f x * g x) :=
+  Sheet.times a b
+
+include d hs in
+example {f : R → R} (h : poly f) (z : ∀ x, s x → f x = 0) :
+    ∀ x, f x = 0 :=
+  Sheet.identity d hs h z
+
+include d hs ht in
+example {p : Surface R} (h : separate p)
+    (z : ∀ x y, s x → t y → p x y = 0) :
+    ∀ x y, p x y = 0 :=
+  Sheet.plane d hs ht h z
+
+include d dd cc nz hp in
+example :
+    ∃ L A B : Surface R, separate L ∧ separate A ∧ separate B ∧ L 1 1 ≠ 0 ∧
+      ∀ x y z, root D C x y z →
+        L x y * value x y z ps = A x y + z * B x y :=
+  Sheet.reduce d dd cc nz hp
+
+include d hs ht dd cc nz hp in
+example (origin : root D C 1 1 1)
+    (cancel : ∀ x y, s x → t y → two D C ps x y) :
+    value 1 1 1 ps = 0 :=
+  obstruction d hs ht dd cc nz origin hp cancel
+
+end ResonanceProofs

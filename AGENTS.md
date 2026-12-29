@@ -64,10 +64,10 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-004a.10 · Can a compact source move without exciting waves?**
-[Check periodic motion](experiments/u004/radiation.md) on
-the two grids. Keep conditional continuum probes separate
-from any physical interpretation of the discrete medium.
+**U-004a.11 · Test the spatial extent of emission.**
+[Compare finite-state travel and pure translation](experiments/u004/guided.md).
+Distinguish mean-field control from fluctuations and keep the
+compact-source obstruction as a check on any counterexample.
 [Inverse plan](RESEARCH_PLAN.md#inverse-problem--a-proton-as-input).
 Keep [U-002b.09](experiments/u002/competition.md) pending.
 
@@ -565,6 +565,13 @@ and interpolation change small precession signals.
 
 L-136 finds a frequency copy behind moving
 deposits. Smoothing can greatly reduce its size.
+
+L-137 proves the algebraic obstruction to
+canceling both branches of a dispersion surface.
+
+L-138 shows at least linear field energy growth
+for nonzero net loss from compact periodic translation
+along an axis on these two grids. This is a model cost.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

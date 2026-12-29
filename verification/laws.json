@@ -1,5 +1,7 @@
 {
   "assumptions": {
+    "quadratic-sheet": "A polynomial in a third variable with separately polynomial coefficients over a commutative domain. It vanishes at two distinct roots of the stated quadratic over a product of infinite sets. At (1,1) the leading coefficient is nonzero and 1 is a root.",
+    "translated-grid": "Infinite undamped 7- or 19-point cubic recurrence from rest, wave speed one and step 1/2. Prescribed spatially finite forcing repeated with translation by p cells on one axis every N steps. Nonzero cycle sum, 0 < 2|p| < N.",
     "orbits": "Frozen A19, B19 and A7 walk snapshots, measured vector with stated interpolation. Independent velocity and unit external response, no back reaction, one strength calibration.",
     "aliases": "Uniformly translating longitudinal profiles sampled on the undamped 19-point grid. Compare axial components at specified trailing sites and times.",
     "motion-grid": "Two prescribed steady translations with fixed smooth ramps and finite times, 19-point evolution. Compare continuum fields of a continuous line to sampled losses. No back reaction.",
@@ -1033,6 +1035,21 @@
       "assumes": ["aliases"],
       "uses": ["L-134"],
       "scope": "Two speeds. Axial spectral projections explain part of the residual. Smoothing changes the supplied source. No inference of a force on it."
+    },
+    "L-137": {
+      "status": "Formal",
+      "source": "experiments/u004/radiation.md",
+      "assumes": ["quadratic-sheet"],
+      "uses": [],
+      "scope": "Polynomial closure, identity on an infinite product, reduction by the quadratic and obstruction. No complex analysis, existence of the frequency patch or energy estimate in Lean.",
+      "proofs": ["Universe.Sheet.plus", "Universe.Sheet.times", "Universe.Sheet.identity", "Universe.Sheet.plane", "Universe.Sheet.reduce", "Universe.Sheet.obstruction"]
+    },
+    "L-138": {
+      "status": "Derived",
+      "source": "experiments/u004/radiation.md",
+      "assumes": ["translated-grid"],
+      "uses": ["L-113", "L-137"],
+      "scope": "Open lattice estimate for the specified rational axial translations. Source-dependent positive coefficient. No inference of mechanical drag, a universal lower rate or behavior in another medium."
     }
   }
 }

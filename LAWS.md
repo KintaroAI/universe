@@ -1394,6 +1394,22 @@ predicted both spectral peaks within 0.0023 radians per
 site. A broader profile suppressed the relative error
 more than 200-fold. [Fresh runs](experiments/u004/alias.md#results).
 
+## L-137 · Vanishing on both branches forces a zero at unit phases
+
+For $D Z^2-C Z+D=0$, polynomial coefficients, $D(1,1)\ne0$
+and a root at $(1,1,1)$, vanishing on both distinct
+branches over a product of infinite sets forces the
+polynomial to vanish at $(1,1,1)$.
+[Formal argument](experiments/u004/radiation.md).
+
+## L-138 · A translating compact periodic loss drives at least linear wave energy
+
+A compact pattern with nonzero cycle loss translated by
+$p$ cells per $N$ steps, $0<2|p|<N$, drives
+$\mathcal E_{mN}\ge c_*m$ for large $m$ on both grids.
+A static constant source has bounded wave energy in three
+dimensions. [Derivation and controls](experiments/u004/radiation.md).
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)
