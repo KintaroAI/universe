@@ -770,6 +770,30 @@ inequalities imply negative drift. Lean verifies
 the rational estimates given the local counts and
 scalar bounds.
 
+## L-088 · Short-exposure stability near arbitrarily high degrees
+
+Give each distinct change rate one as an auxiliary
+embedding of the graph chain. For $M\ge1024$ integer
+and a site initially of degree at most $M/64$, let
+$\rho=4M\exp(-5M/128)$. The probability of $M$
+neighbor-list changes while it survives within
+exposure $1/(1024M)$ is at most $\rho/(1-\rho)$.
+This is uniform in the surrounding graph, even
+though the instantaneous rate is unbounded.
+[Counter proof](experiments/u002/extinction.md#a-uniform-bound-on-changes-around-one-site).
+
+## L-089 · Each material circuit eventually fails
+
+From every finite eligible start, the specified
+individual rim ends almost surely, **even at
+unbounded permitted length**. Three consecutive
+corners can force a chord. Alarm bounds and a
+second drift estimate ensure enough opportunities.
+[Argument and controls](experiments/u002/extinction.md).
+This concerns one rule for following material links.
+A different representative of an old loop can survive
+the failure.
+
 ## Replicated observations in finite graphs
 
 **L-007 · Dependence on initial separation.** At $2^{20}$ sites under

@@ -64,12 +64,11 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-002a.11 · Can any perimeter survive indefinitely?**
-Test the proposed [fatal chord and exposure argument](experiments/u002/extinction.md).
-Verify interference, the uniform local change estimate,
-finite charge inequalities and the final conditioning.
-Try to construct counterexamples on large-degree
-graphs. Keep any revised scope explicit.
+**U-002a.11 · Lifetime in internal ticks.**
+Test the [uniform mean and tail bound](experiments/u002/extinction.md#additional-question-on-lifetime)
+using the three-step chord, the large-degree bound and
+the perimeter estimates. Then ask what remains when
+a circuit can use a new shortcut.
 
 ## What we know
 
@@ -382,6 +381,14 @@ tracks over 1,024-fold growth.
 L-087 verifies the algebra of high-degree alarms and
 of a potential for exterior contacts. Counts and the
 continuous exposure argument are separate.
+
+L-088 bounds rapid changes at one site uniformly over
+the degrees farther away, using an auxiliary continuous
+exposure parameter.
+
+L-089 rules out indefinite survival of any one of
+these material circuits. Other representatives of
+the same unfilled distinction may remain.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

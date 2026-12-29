@@ -95,9 +95,12 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-085](../experiments/u002/circumference.md) | Derived | One specified material circuit, no chords or common hub, stopping at failure. Includes finite expected clock to exit and almost sure escape conditional in the sense of a joint event. | L-053, L-084, graph, distinct, inverse, uncapped, contact, perimeter |
 | [L-086](../experiments/u002/perimeter_trials.md) | Numerical | Two groups of 1,024 fresh starts. Population horizons, with geometry comparisons on continuing tracks. | L-066, L-076, L-085, graph, hops, fit, single-start, loops, perimeter |
 | [L-087](../experiments/u002/extinction.md) | Formal | Algebra of local counter rates, closed collection, exponential cost and drift after clearing positive denominators. The graph laws and limits are separate. | graph, distinct, inverse |
+| [L-088](../experiments/u002/extinction.md) | Derived | The jump chain run with independent exponential holds of current rate Z. Arbitrary finite starts. Counts neighbor-list changes before erasure of the monitored site. | L-053, L-087, graph, distinct, inverse, uncapped, exposure |
+| [L-089](../experiments/u002/extinction.md) | Derived | Almost sure eventual failure for every individual rim under the no-chord and no-hub policy. Other circuits can replace it. The independent rate clocks are a proof device. | L-085, L-087, L-088, graph, distinct, inverse, perimeter, uncapped |
 
 ## Assumptions
 
+- **exposure** — Embed the graph jump chain in auxiliary continuous exposure with independent exponential holds at the current total vote rate. No physical time identification.
 - **perimeter** — Track a simple rim of at least four sites without chord or common hub. Insert on subdivisions, slide across a new rim triangle and contract on erasure. Stop on failure.
 - **broadcast** — A diagnostic bit passes among every participant including the common neighbor and all neighbors of an erased site.
 - **loops** — Binary link sums vanish on triangles. Identify assignments agreeing on all closed walks. Carry old distinctions only when every intermediate move is consistent.

@@ -57,6 +57,8 @@ parameter has no claim to be physical time.
 
 ### A recipe using three sites
 
+![Four stages of the local change. Replacing p by w, inserting b and erasing it into p leaves an extra link between a and p.](chord.png)
+
 Take consecutive members $a,p,x$ of a live rim.
 
 1. Subdivide $px$ with a new $w$, sharing $a$. The
@@ -399,3 +401,85 @@ and both regions of adverse drift. For the rate
 combination clear the positive denominator $4z$.
 Freeze before six, all seven-site shapes, remote
 hubs of degree up to 80 and the two fans.
+
+## Reserved tests and an error in a fixture
+
+The reserved six-site census passed 356,874 local
+comparisons, including 181,770 with positive hot
+growth votes and 47,880 with equal positive rates.
+It also passed all exterior charges on 652,140
+distinct changes from 21,120 eligible circuits. All
+173,520 oriented three-vote recipes worked. At seven
+the corresponding counts over 853 representatives
+were 14,881 local checks, 75,697 changes and 12,722
+recipes. These large censuses test the three-step
+sequence itself. Interleaving one unrelated change
+is checked separately through five and on fixtures.
+
+The first reserved hub **failed an extra assertion**
+that a positive rate tie would occur. Attach a star
+to one rim site of a hexagon. The latter has degree
+three, with two rim neighbors and the star center
+of degree $d$. The center alone supplies $d-1$
+growth votes there. The link to the center can be
+subdivided in $d+1$ ways. Each leaf has the additional
+fallback option. These comparisons are strict. The
+first run stopped at degree eight and its concurrent
+six-site run was interrupted. Retain this failure
+and require strictness on the original family. Add
+a fixture connecting the hub also to the two adjacent
+rim sites, where the choices overlap.
+
+Fresh complete replays passed. For the initial hub
+degrees 8, 32 and 80 the plain construction never
+tied, while the augmented version had 7, 31 and 79
+positive ties across sites and thresholds. The plain
+graphs retained 2,136, 35,832 and 227,640 permitted
+single interleavings. The two fans on sixteen rim
+sites passed 14,268. **High rates alone at a
+low-degree site are possible.** The probability
+bound controls repeated changes by charging the
+disappearance of the dangerous links.
+
+The checks support the graph counts. The exponential
+estimate, regular visits and coupling above give the
+extinction conclusion by argument. In particular,
+independence of the residual votes *after conditioning
+on success or on no alarm* is never assumed. The
+trial schedule is exposed on its own. Alarms are
+bounded separately under the full original law.
+
+### Reproduction
+
+Python 3.12.3 standard library for the graph checks,
+optional matplotlib 3.11.2 for the diagram. Protocol
+`e2d1913`, checks `8e7bf86` with the fixture adjustment
+above. NAS `experiments/U-002a.11/validation/`.
+Run from `experiments/u002`.
+
+~~~sh
+python3 check_extinction.py 6
+python3 check_extinction.py held
+python3 plot_chord.py chord.png
+~~~
+
+## Additional question on lifetime
+
+Almost sure failure can coexist with an infinite
+expected wait. Before evaluating constants, try to
+show a **uniform finite mean** in calibrated
+one-channel ticks, even starting from an arbitrary
+large graph. Use $K=10^{300}$ for a deliberately
+loose threshold and try an upper bound of $12K$.
+Aim for a geometric tail in blocks of $24K$ ticks.
+This will not give a practical lifetime prediction.
+It would distinguish a uniform bound from finite
+expectation for each isolated start.
+
+Use the first-exit and return arguments jointly.
+Reach $2K$ or stop, then look for a regular state
+above $K$ before returning to $K$. At a regular
+state require the short recipe to kill with probability
+at least half. Renew if necessary. Check all
+constants with rational inequalities before
+accepting the stronger result.

@@ -1349,6 +1349,21 @@ either side of length fourteen. Freeze these and the
 initial forecast before six, seven and larger circuits.
 NAS `experiments/U-002a.10/`.
 
+## 2026-12-29 UTC · U-002a.11 · Every material circuit eventually ends
+
+The first hub failed a proposed equality control.
+The two other rim neighbors and the leaf fallbacks
+make comparisons strict there. Added a shared
+hub where equality holds. Reran the interrupted
+and withheld tests successfully including 173,520
+six-site recipes and 227,640 remote interleavings
+on the large plain hub. A uniform short-exposure
+bound near high degrees closes the [extinction
+argument](experiments/u002/extinction.md). It
+concerns individual circuits with the specified
+correspondence. Check for a uniform bound on mean
+calibrated ticks. NAS `experiments/U-002a.11/`.
+
 ## 2026-12-29 UTC · U-002a.11 / V-021 · Hold out high degrees
 
 The five-site [local tests](experiments/u002/extinction.md#controls-through-five)

@@ -172,7 +172,12 @@ def held():
         ring = list(range(6))
         links = rim(ring) | {(6, x) for x in range(6, size+6) if x != 6} | {(0, 6)}
         stats = batch("hub"+str(size), size+6, [links], True, ring)
-        assert stats["hot"] and stats["equal"]
+        # The plain star has leaf fallbacks and two extra choices on
+        # the rim link. Equality needs the other rim neighbors in common.
+        assert stats["hot"] and not stats["equal"]
+        shared = links | {(1, 6), (5, 6)}
+        equal = batch("shared"+str(size), size+6, [shared], False, ring)
+        assert equal["hot"] and equal["equal"]
         # The fixed degree-three rim site at 0 can gain on size-1
         # distinct splittings of the remote leaves despite that degree.
         assert sum(len(adj[0]) > 3 for _, _, adj, _ in

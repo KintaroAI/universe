@@ -1,5 +1,6 @@
 {
   "assumptions": {
+    "exposure": "Embed the graph jump chain in auxiliary continuous exposure with independent exponential holds at the current total vote rate. No physical time identification.",
     "perimeter": "Track a simple rim of at least four sites without chord or common hub. Insert on subdivisions, slide across a new rim triangle and contract on erasure. Stop on failure.",
     "broadcast": "A diagnostic bit passes among every participant including the common neighbor and all neighbors of an erased site.",
     "loops": "Binary link sums vanish on triangles. Identify assignments agreeing on all closed walks. Carry old distinctions only when every intermediate move is consistent.",
@@ -644,6 +645,20 @@
       "uses": [],
       "scope": "Algebra of local counter rates, closed collection, exponential cost and drift after clearing positive denominators. The graph laws and limits are separate.",
       "proofs": ["Universe.Alarm.rates", "Universe.Alarm.closure", "Universe.Alarm.cost", "Universe.Alarm.discount", "Universe.Alarm.large", "Universe.Alarm.remote"]
+    },
+    "L-088": {
+      "status": "Derived",
+      "source": "experiments/u002/extinction.md",
+      "assumes": ["graph", "distinct", "inverse", "uncapped", "exposure"],
+      "uses": ["L-053", "L-087"],
+      "scope": "The jump chain run with independent exponential holds of current rate Z. Arbitrary finite starts. Counts neighbor-list changes before erasure of the monitored site."
+    },
+    "L-089": {
+      "status": "Derived",
+      "source": "experiments/u002/extinction.md",
+      "assumes": ["graph", "distinct", "inverse", "perimeter", "uncapped"],
+      "uses": ["L-085", "L-087", "L-088"],
+      "scope": "Almost sure eventual failure for every individual rim under the no-chord and no-hub policy. Other circuits can replace it. The independent rate clocks are a proof device."
     }
   }
 }
