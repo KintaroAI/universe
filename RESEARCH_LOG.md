@@ -1459,3 +1459,10 @@ sites in any moving family. Freeze the [exit test](experiments/u002/family_size.
 and a stronger vote comparison for overlapping
 circuits. Restored chronological order in the
 previous nine entries after an insertion error.
+
+## 2026-12-29 UTC · U-002a.13 · Overlapping branches
+
+A shared birth both slid one piece and extended
+another in 360 of the first [5,664 tests](experiments/u002/family_size.md).
+All vote bounds passed. Freeze larger overlap and
+equality examples. NAS `experiments/U-002a.13/`.

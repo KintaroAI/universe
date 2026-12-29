@@ -153,3 +153,11 @@ member remains. For many parallel paths use all
 circuits together, the first alone, and pairs that
 share one or two endpoints. Test shapes with
 $3,6,12$ internal sites each joined to both poles.
+
+### Initial checks
+
+Fixed a mismatched bracket in the subset generator
+before any check ran. All 295 families of cycles
+on four and five labeled sites passed 5,664 moves.
+In 360 of these the same birth both slid and
+inserted. No positive equality $H=2F$ yet.
