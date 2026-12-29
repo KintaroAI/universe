@@ -139,3 +139,12 @@ reduction. NAS `experiments/U-002b.05/`.
 python3 experiments/u002/check_scar.py search
 python3 experiments/u002/check_scar.py 6
 ~~~
+
+The held-out check at six sites, frozen at `38528ce`,
+agreed on 330,600 permitted changes. Among 150,120
+deletions of a link incident to at least one triangle,
+34,545 raised $b$ by less than $c$ and none left it
+unchanged. All 49,035 cases in the closed class raised
+it by exactly $c$. The 16-site book and wheel passed,
+as did the six damage cases on a four-clique. The next
+test measures [actual rates of local repair](repair.md).
