@@ -261,3 +261,21 @@ for first in 152000 154048; do
 done
 python3 plot_ball_trials.py "$w" ball_trials.png
 ~~~
+
+### Final CPU replay of exceptional histories
+
+Repeated all final surviving cases with a
+radius-four reading or no access on new sites,
+plus all [fan cases](fan_trials.md) where a
+nonzero old response required more than one
+piece. Every recorded field at every crossing
+matched the original GPU files byte for byte.
+The [replay](replay_rare.py) took 3.88 s for
+20 and 29 ball histories and two fan histories
+in each group. From `experiments/u002` with
+both production datasets available run
+
+~~~sh
+mountpoint -q /data || exit 1
+OMP_NUM_THREADS=1 python3 replay_rare.py /data/universe/experiments
+~~~

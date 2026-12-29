@@ -1646,3 +1646,10 @@ and the compiled CPU controls passed. GPU
 comparisons and rare positive replays are
 documented with each experiment. Generated
 histories and executables remain outside Git.
+
+## 2026-12-29 UTC · U-002a.12 and U-002a.15 · Final replay
+
+All [53 exceptional histories](experiments/u002/ball_trials.md#final-cpu-replay-of-exceptional-histories)
+reproduced identically on the CPU including the
+four split responses and every radius-four success.
+No decision changed.
