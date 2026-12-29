@@ -16,10 +16,23 @@ This workstation already has the dependencies. From the repository root run
 
 The first command checks the register, builds Lean, checks the exact
 [contracts](Contracts.lean) and runs Z3 and SymPy. The second also
-replays the two exhaustive graph tests through six sites. Both run
-on CPU without data from the NAS. [Continuous integration](../.github/workflows/verify.yml)
-runs the replay and unit tests on pushes to master and pull requests.
-The same commands work before pushing.
+replays small-graph checks for inverse eligibility, the growth
+bounds, temporary expansion, triangle replacement, charge and
+field orientations. Both run on CPU without data from the NAS.
+[Continuous integration](../.github/workflows/verify.yml)
+also runs unit tests and [five C++ controls](../tools/check_simulations.sh)
+for the graph dynamics, samplers and flux solver. To run those
+checks locally with a C++17 compiler, use
+
+~~~sh
+.venv/bin/python -m unittest discover -s tools
+.venv/bin/python -m unittest discover -s experiments/u001
+bash tools/check_simulations.sh
+~~~
+
+The last script builds temporary executables and removes them
+on exit. Set `CXX` to choose another C++ compiler. Production
+cohorts and GPU checks remain separate.
 
 For a fresh Linux x86-64 checkout with Python 3.12, curl, tar, zstd
 and a C toolchain, install the tools once.

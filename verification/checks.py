@@ -47,6 +47,25 @@ def solver_checks():
     check("L-010 negative source with the same sampler", exposure + [u == v], source < 0)
     check("Different samplers can permit a sink", exposure, source < 0, z3.sat)
 
+    degree, erased = z3.Ints("degree erased")
+    local = [degree >= 1, 0 <= erased, erased <= 2,
+             z3.Or(degree == 2, degree == 3, erased == 0)]
+    births = z3.If(degree == 1, 1, degree*(degree-1))
+    check("L-033 local cost violation", local, births+56 < 10*erased+14*degree)
+    check("Dropping the degree restriction fails", local[:-1],
+          births+56 < 10*erased+14*degree, z3.sat)
+    real = z3.Real("fractional_degree")
+    check("Rounding degree before L-033 matters", [real >= 4],
+          real*(real-1)+56 < 14*real, z3.sat)
+    # Check the local charge equations before and after a leaf action.
+    f1, f2, f3, alpha, beta = z3.Reals("f1 f2 f3 triangle bridge")
+    equations = [f3+f2-f1+alpha-beta == 0, 2*f3-f2+alpha-beta == 0,
+                 2*f3-f2+alpha == 0, f3+f2-f1-beta == 0]
+    check("L-039 nonzero triangle or bridge term", equations,
+          z3.Or(alpha != 0, beta != 0))
+    check("L-039 nonzero interior solution", equations, f3 != 0, z3.sat)
+    check("L-039 nonzero solution with a fallback", equations+[f2 == 0], f3 != 0)
+
 
 def symbolic_checks():
     p, r, u = symbols("p r u", real=True)
@@ -62,7 +81,20 @@ def symbolic_checks():
     tail = 360/(k*(k+1)*(k+2)*(k+3))
     require(simplify(freq-tail+tail.subs(k, k+1)) == 0 and tail.subs(k, 3) == 1,
             "L-008 telescoping degree frequencies")
-    print("  SymPy checked L-001, L-008 normalization, L-010 and L-019")
+    # Before the loss boundary, the change in the role potential is
+    # (2a/k-b)*U(k). At the extremal rates it vanishes.
+    j = symbols("j", integer=True, positive=True)
+    fresh, loss = symbols("fresh loss", nonnegative=True)
+    potential = 2/((j+1)*(j+2))
+    delta = fresh*potential.subs(j, j-1)-(fresh+loss)*potential
+    require(simplify(delta-(2*fresh/j-loss)*potential) == 0, "L-035 conditional drift")
+    n, m, boundary = symbols("n m boundary", integer=True, positive=True)
+    charge = 4*n-2*m
+    require(expand(charge.subs({n: n+1, m: m+2})-charge) == 0, "L-038 ordinary")
+    require(expand(charge.subs({n: n+1, m: m+1})-charge) == 2, "L-038 fallback")
+    require(expand((charge-boundary).subs({m: n, boundary: 1})) == 2*n-1,
+            "L-041 cycle attached by one bridge")
+    print("  SymPy checked L-001, L-008 normalization, L-010, L-019, L-035, L-038 and L-041")
 
 
 def dimensional_checks():

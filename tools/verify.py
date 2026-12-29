@@ -121,6 +121,21 @@ def replay():
                 ["5", "728", "4/7", "30"], ["6", "26704", "2/3", "60"]]
     require(rows == expected, "Merger bound replay changed")
     print("Direct split enumeration matched all 436,988 orientations and size maxima.")
+    # Each script checks its own identities. Check a coverage marker too,
+    # so that silently dropping a size or a case fails the replay.
+    controls = [
+        ("u001/check_branch_bias.py", "'graphs': 27474"),
+        ("u001/check_reachability.py", "ceiling, reachable, total 7 470 996"),
+        ("u001/stress_reachability.py", "ring 127 254 131"),
+        ("u002/check_inverse_turnover.py", "surviving 4 to 3 verified"),
+        ("u005/check_charge.py", "degree, unknowns, ordinary rank, with fallback 12 79 78 79"),
+        ("u005/check_orientation.py", "7 33000 1350 0 119040 106800"),
+    ]
+    for script, expected_line in controls:
+        result = subprocess.check_output([sys.executable, str(ROOT / "experiments" / script)],
+                                         cwd=ROOT, text=True)
+        require(expected_line in result, f"Changed coverage in {script}")
+        print(f"Passed {script}", flush=True)
 
 
 def main():

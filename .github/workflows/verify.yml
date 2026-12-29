@@ -30,3 +30,5 @@ jobs:
           .venv/bin/python -m unittest discover -s tools
           .venv/bin/python -m unittest discover -s experiments/u001
           .venv/bin/python tools/verify.py --replay
+      - name: Check the graph samplers and static field against CPU references
+        run: bash tools/check_simulations.sh
