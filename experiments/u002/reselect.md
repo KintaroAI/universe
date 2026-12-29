@@ -88,3 +88,43 @@ A growing number of possible reading sites is a
 different observable from the size of the
 smallest reading circuit. None of these static
 tests provides an actual signal in flight.
+
+## Two changes before tests
+
+The path example as first proposed supplies many
+possible new witnesses but also many births extending
+the only old one. Add a second fixture. Number the
+marked link $01$, complete it to a square on
+$0,1,2,3$, and add paths $0,c,x_i,d,1$, with
+a separate ear on each $cx_i$. With at least
+three such paths predict just four extension
+votes on the old square and one erasure per
+$x_i$ replacing the two internal links by $cd$.
+That erasure doubles the count of minima. Check
+the version without shared $c,d$ too. Increasing
+multiplicity should then have arbitrarily many
+votes against a fixed number favoring longer
+length in the shared version.
+
+We also expect no erasure exception at the sole
+outsider. A bare result means the previous graph
+was obtained by a birth on a bare cycle. Such a
+birth is a slide and puts the child on a minimum
+circuit. Thus charge to $U$ in every case. Try
+$c=M+1$ alongside the first price. Keep the base
+$R=(c+1)N^c$ for each respective version.
+
+## First controls
+
+The first checker expected a shared neighbor in
+every split and stopped on a leaf elsewhere in a
+five-site graph. Such a split cannot cut a circuit
+link. Added that condition and reran. At four and
+five sites 195 sign classes passed 3,384 changes
+and 780 price tests using both exponents at both
+size limits. There were 300 losses. For the reserved
+paths without shared junctions predict $4r$
+extension votes (four for the shared version) and
+at least $r$ erasures adding a second shortest
+cycle. Some may come from additional degree-three
+corners. Keep all six- and seven-site shapes.

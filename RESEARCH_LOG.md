@@ -1478,3 +1478,12 @@ ticks almost surely. Lean checks the finite argument
 after the graph counts. Release all commitments to
 a specific circuit in a [new test](experiments/u002/reselect.md).
 NAS `experiments/U-002a.13/`.
+
+## 2026-12-29 UTC · U-002a.14 · Test all possible current circuits
+
+Fixed an incorrect assumption that every birth in
+the checker has three neighbors. All 3,384 changes
+on four- and five-site cases passed both relative
+[price tests](experiments/u002/reselect.md).
+Freeze larger shapes and bottleneck controls.
+NAS `experiments/U-002a.14/`.
