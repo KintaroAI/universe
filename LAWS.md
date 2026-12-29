@@ -785,6 +785,14 @@ of the old rank remained. About 94% was detectable by
 closed walks restricted to new sites. Under half a percent
 was visible within eight links even including all old sites.
 
+**L-073 · The route to a measurement matters.** In
+[one-site starts](experiments/u005/loop_read.md)
+over 98% of rank survived in both cohorts. By 256
+times placement size the selected relay returned
+comparisons of 6–7% of initial rank to one source,
+broadcast 55–59%. This is the rank across admissible
+assignments, with unlimited passive memory.
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)

@@ -37,3 +37,8 @@ echo "u002/holes"
 OMP_NUM_THREADS=1 "$bin/check" 3110 3118 0 > "$bin/holes.txt"
 python3 experiments/u002/check_holes.py "$bin/holes.txt" |
     grep -Fx 'states changes ambiguous losses new-only 44 34 6 2 1'
+
+echo "u005/loop_read"
+"${CXX:-g++}" -std=c++17 -O2 -fopenmp -Wall -Wextra -Werror \
+    experiments/u005/loop_read.cpp -o "$bin/check"
+"$bin/check" 3172 3180 test | grep -Fx 'changes positive losses 518 5511 2'

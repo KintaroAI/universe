@@ -1174,3 +1174,15 @@ control gave 529 and 521 deliveries in 1,024 starts.
 NAS `experiments/U-005a.21/`. Next ask how much [loop
 information can return](experiments/u005/loop_read.md)
 to a single record on the unprotected graphs.
+
+## 2026-12-29 UTC · U-005a.22 · Routes that can return
+
+[Comparing all causal routes](experiments/u005/loop_read.md)
+first failed on representatives that differed by a triangle
+equation. The corrected quotient check matched explicit
+routes on both sets. In confirmation the single source
+could distinguish 6.09% of initial rank on selected links,
+55.49% by broadcast. A pooled archive reached 95.47%
+with broadcast. All forecasts passed. NAS
+`experiments/U-005a.22/`. Test [one label and a delayed
+probe](experiments/u005/loop_bit.md) next.

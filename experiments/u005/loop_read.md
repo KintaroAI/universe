@@ -131,3 +131,63 @@ histories took 1.35 s on four workers. They brought
 selected readout close to the 10% threshold. Keep the
 original test. There is a hard error if more than 64
 initial free cycle coordinates are needed.
+
+## Results
+
+The withheld direct checks agreed at 2,054 changes,
+36,311 positive site comparisons and four losses,
+including fixtures. All histories reached the deadlines.
+Every world had positive rank at each reading.
+All registered comparisons passed twice. A single
+broadcast record had access to over half the initial
+rank by 16,128 sites. The selected links alone fell
+far short. Pooling results over all sites would have
+given a very different answer.
+
+Percentages are fractions of initial rank per world,
+then mean ± one standard error over 512 independent
+worlds. E uses the selected edge, B uses all participants.
+Every readout was zero at the initial placement.
+
+| First ID | Multiple | Static | E at source | B at source | E pooled | B pooled |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 56000 | 4 | 98.36 ± .10 | .19 ± .04 | 4.29 ± .26 | 1.35 ± .12 | 19.20 ± .72 |
+| 56000 | 16 | 98.27 ± .11 | 1.46 ± .12 | 21.91 ± .72 | 13.17 ± .56 | 67.86 ± 1.04 |
+| 56000 | 64 | 98.27 ± .11 | 4.06 ± .21 | 42.14 ± .95 | 33.18 ± 1.04 | 89.57 ± .74 |
+| 56000 | 256 | 98.27 ± .11 | 6.54 ± .28 | 58.76 ± .99 | 51.03 ± 1.24 | 95.64 ± .45 |
+| 56512 | 4 | 98.17 ± .11 | .13 ± .03 | 3.43 ± .21 | 1.38 ± .12 | 17.10 ± .67 |
+| 56512 | 16 | 98.05 ± .11 | 1.31 ± .12 | 19.10 ± .64 | 12.36 ± .56 | 66.08 ± 1.07 |
+| 56512 | 64 | 98.03 ± .11 | 3.62 ± .20 | 39.73 ± .93 | 30.79 ± .99 | 89.24 ± .71 |
+| 56512 | 256 | 98.03 ± .11 | 6.09 ± .27 | 55.49 ± .97 | 48.80 ± 1.20 | 95.47 ± .42 |
+
+In confirmation the same original site still carried
+the record in 478 worlds. At the last crossing 379
+records could distinguish at least one bit on selected
+links, 508 by broadcast. Only three reached full surviving
+rank by broadcast. The paired source advantage of broadcast
+was 49.40 ± .92 percentage points. An observer starting
+at that late time has no such history for free.
+
+### Reproduction
+
+[Program](loop_read.cpp), [analysis](analyze_loop_read.py)
+at `bf2a142`, g++-12, Python 3.12.3. Integer updates,
+float64 summaries. NAS `experiments/U-005a.22/`.
+Wall times 2.46 and 2.53 s. The cohorts used 9,174,038
+and 9,171,200 changes including 458,507 and 457,088
+merges, with 2,950,121 and 2,954,376 internal redraws.
+From `experiments/u005` run
+
+~~~sh
+mountpoint -q /data || exit 1
+w=/data/universe/experiments/U-005a.22
+mkdir -p "$w"/{bin,validation}
+g++-12 -std=c++17 -Wall -Wextra -O3 -fopenmp -Werror loop_read.cpp -o "$w/bin/loop_read"
+"$w/bin/loop_read" 3172 3180 test
+"$w/bin/loop_read" 3180 3212 test
+OMP_NUM_THREADS=4 "$w/bin/loop_read" 3172 3180 > "$w/validation/timing.csv"
+for first in 56000 56512; do
+  time OMP_NUM_THREADS=36 "$w/bin/loop_read" "$first" "$((first+512))" > "$w/$first.csv"
+  python3 analyze_loop_read.py "$w/$first.csv" "$first" 512
+done
+~~~

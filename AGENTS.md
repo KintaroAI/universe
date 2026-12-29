@@ -66,11 +66,11 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-005a.22 · Reading a loop during growth.**
-Compare a [local return and a pooled archive](experiments/u005/loop_read.md)
-on the same histories. Check against full route sets before
-using compression. If the mechanism fails, keep global
-loop persistence separate from a localized record.
+**U-005a.23 · One bit and a late start.**
+Test [fresh and accumulated probes](experiments/u005/loop_bit.md)
+on a naturally created four-cycle. Keep finite flags local.
+If readout fails, distinguish erasure of the assigned value
+from failure to circulate it.
 
 ## What we know
 
@@ -326,6 +326,9 @@ gaps on one side of a buffered strip.
 L-072 gives permanent silence with high probability
 between prepared neighbors. Broadcasting to all sites
 in the same change restores contact under protection.
+
+L-073 gives one source over half the initial loop rank
+by broadcast and under 7% on selected links by a fixed size.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

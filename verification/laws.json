@@ -534,6 +534,13 @@
       "assumes": ["graph", "inverse", "strip", "faces", "distinct", "uncapped", "relay", "broadcast"],
       "uses": ["L-062", "L-071"],
       "scope": "Prepared finite strip with opposite-side hubs. Selected-edge nonreceipt and all-participant broadcast are separate passive comparisons."
+    },
+    "L-073": {
+      "status": "Numerical",
+      "source": "experiments/u005/loop_read.md",
+      "assumes": ["graph", "distinct", "single-start", "relay", "broadcast", "loops", "fit"],
+      "uses": ["L-066"],
+      "scope": "Causal return at one source versus a pooled archive. Unlimited message paths and passive linear response across allowed labels."
     }
   }
 }
