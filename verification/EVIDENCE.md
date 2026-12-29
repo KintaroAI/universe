@@ -50,6 +50,7 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-040](../experiments/u001/ordinary.md) | Numerical | Finite uniform ordinary choices with supplied path, triangle or complete five-site graph. Full action control on the path. | L-038, ordinary, inherit, hops, fit |
 | [L-041](../experiments/u005/flux.md) | Derived | Existence of an auxiliary static field. No implied dynamics or unique assignment. Exact cut and flow checks through seven sites and on sampled histories. | L-038, flux |
 | [L-042](../experiments/u005/orientation.md) | Derived | Unique extension and a seven-site counterexample to exact projection. Uniform choice of complete directed actions. No field evolution follows in the unmarked model. | L-018, L-041, arrows, inverse |
+| [L-043](../experiments/u005/arrow_paths.md) | Derived | Strong connectivity under splits and the minimum peak for loss from the five-site seed. The pair fractions are numerical. No temporal delivery claim. | L-042, arrows |
 
 ## Assumptions
 

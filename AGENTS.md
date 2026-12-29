@@ -64,11 +64,11 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-005a.15 · Can every site receive a signal?**
-Use [the directed path protocol](experiments/u005/arrow_paths.md).
-Check the smallest possible failure and its typical scale on
-frozen graphs. Do not mistake static paths for delivery under
-time-dependent events.
+**U-005a.16 · How long must an unreachable site wait?**
+Test [the first incoming arrow](experiments/u005/arrow_wait.md).
+Check whether a degree-two site can be lost before activation.
+If the necessary condition fails, preserve the distinction
+between finite delay and permanent isolation.
 
 ## What we know
 
@@ -207,6 +207,10 @@ fully linked sites. Allowing inverses destroys this guarantee.
 L-042 shows that keeping an orientation changes probabilities
 even on identical underlying shapes. At a million sites the
 directed variant produced about 96.11% splits.
+
+L-043 shows a legal inverse can break two-way reachability
+with just seven sites at peak. About 1.3% of pairs lacked
+mutual paths on the frozen directed graphs at a million.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

@@ -310,6 +310,13 @@
       "assumes": ["arrows", "inverse"],
       "uses": ["L-018", "L-041"],
       "scope": "Unique extension and a seven-site counterexample to exact projection. Uniform choice of complete directed actions. No field evolution follows in the unmarked model."
+    },
+    "L-043": {
+      "status": "Derived",
+      "source": "experiments/u005/arrow_paths.md",
+      "assumes": ["arrows"],
+      "uses": ["L-042"],
+      "scope": "Strong connectivity under splits and the minimum peak for loss from the five-site seed. The pair fractions are numerical. No temporal delivery claim."
     }
   }
 }

@@ -406,6 +406,16 @@ Two reachable assignments on the same seven-site shape admit
 four and one inverses respectively. Next split probabilities
 differ even though all underlying degrees and links agree.
 
+## L-043 · Mutual paths on a frozen directed graph
+
+When every site has two outgoing arrows, [a split](experiments/u005/arrow_paths.md)
+preserves strong connectivity by routing through the new site.
+From the regular five-site seed, two splits and a legal
+inverse suffice to create an unreachable site. Peak size
+seven is necessary. In two mixed cohorts about 1.3% of pairs
+at a million sites lacked a path in at least one direction.
+This is a statement about fixed snapshots.
+
 ## Replicated observations in finite graphs
 
 **L-007 · Dependence on initial separation.** At $2^{20}$ sites under

@@ -853,3 +853,14 @@ inverse choices and produced 96.11% splits. The old distance
 comparison passed at 5%. No radius qualified for dimension.
 NAS `experiments/U-005b.03/`. Test whether following the
 arrows can even connect an arbitrary pair in both directions.
+
+## 2026-12-29 UTC · U-005a.15 · A limit on communication by arrows
+
+**A legal inverse can cut off a site.** A [reachable witness](experiments/u005/arrow_paths.md)
+requires a peak of seven. Pure splits preserve all mutual
+paths. All 64 mixed histories at a million sites lost some
+two-way paths, including among sites with incoming links.
+In confirmation 1.306% of ordered pairs lacked mutual paths.
+Component counts agreed with exhaustive searches at 127.
+NAS `experiments/U-005a.15/`. Test how much waiting restores
+by measuring the first incoming link on the same identity.
