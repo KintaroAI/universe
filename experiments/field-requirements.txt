@@ -1,0 +1,5 @@
+# Optional numerical experiments, in addition to verification/requirements.txt.
+# Reference environment is Python 3.12 on Linux.
+numpy==2.4.2
+scipy==1.18.1
+matplotlib==3.11.2

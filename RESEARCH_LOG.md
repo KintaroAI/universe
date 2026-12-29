@@ -1921,3 +1921,11 @@ The [deposition and finite-time controls](experiments/u004/motion_grid.md)
 passed. CPU and both devices returned identical samples.
 Keep two opposite velocity signs and a nearest-cell control.
 Score all histories against separate continuum integrals.
+
+## 2026-12-29 UTC · U-006a.01 · Measure trajectories independently
+
+While moving histories run, start the separate [frozen
+source test](experiments/u006/grid_orbits.md). Regenerate a
+dense readout from the validated time evolution. Require
+exact overlap with stored sparse samples and independent
+subcell controls before testing fall and orbits.
