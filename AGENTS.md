@@ -66,11 +66,12 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-002b.02 · Does a purely local restriction protect triangles?**
-Check the [one-neighborhood rule](experiments/u002/face_rule.md)
-before [finite family comparisons](experiments/u002/family_trials.md).
-Test the component reached from one separately from a bare
-triangle. Keep the unrestricted run even if feedback stalls.
+**U-002b.03–04 · Does protection work from the beginning?**
+Run [the single-rule comparison](experiments/u002/prepared.md)
+on the separate preparations. If turnover fails, preserve
+that result and isolate the cause. Check the exact [strip
+reduction](experiments/u002/strip.md) prompted by the cost
+failure. Keep preparation and feedback distinct.
 
 ## What we know
 
@@ -261,6 +262,22 @@ their absolute difference or time to exchange readings.
 L-055 removes the clock and small-size qualifications for
 eventual extinction of any given triangle family under
 distinct sampling. New triangles may keep forming.
+
+L-056 identifies one local restriction with conservation
+of triangles minus cycle rank. It separates the bare
+triangle from the singleton, despite equal conserved values.
+
+L-057 gives a quadratic bound on mean time to a size
+crossing under the restriction. A uniform positive drift
+fails, and the local source ledger still has no sink.
+
+L-058 protects a family forever in prepared polygons and
+wheels. In a wheel every face keeps the hub forever, so
+persistence alone can be misleading.
+
+L-059 saw about 39% full turnover after imposing protection
+at 1,024 sites, against .6% in the same worlds left alone.
+The switch is an intervention.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

@@ -540,6 +540,36 @@ sites are allowed. This excludes permanent persistence
 by that substitution rule, with no bound here on mean
 lifetime in changes. It does not exclude other structures.
 
+## L-056 · A local choice conserves a count of faces
+
+Requiring all common neighbors of a subdivided edge to be
+its designated third site, in both directions, is exactly
+conservation of $J=T-m+n-1$ for triangle count $T$.
+[Graphs with no induced long cycles or four-cliques](experiments/u002/face_rule.md)
+stay in that class. The singleton and a bare triangle
+both have $J=0$ yet cannot reach each other. Some inputs
+outside this class, including a four-clique, are stuck.
+
+## L-057 · High populations without a uniform positive drift
+
+With the restriction in L-056, every active start below
+$h$ reaches $h$ in at most $h^2-V(n)$ changes in expectation,
+where $V(1)=3$ and $V(n)=n^2$ otherwise. At least three
+sites give nonnegative expected net production per site
+with symmetric credit. In the [closed class](experiments/u002/face_rule.md#a-closed-class)
+the population escapes every fixed size almost surely.
+Open fans have arbitrarily small positive count drift.
+The finite budget and drift inequalities are checked in
+Lean given the census bounds.
+
+## L-058 · Survival can be guaranteed while replacement is impossible
+
+[Triangulated polygons and wheels](experiments/u002/face_rule.md#two-protected-controls)
+preserve at least one descendant per marked face under
+the local restriction. A wheel keeps its original hub
+in every triangle forever. Its rim executes a symmetric
+walk above length four with forced reflection there.
+
 ## Replicated observations in finite graphs
 
 **L-007 · Dependence on initial separation.** At $2^{20}$ sites under
@@ -619,6 +649,14 @@ mark inheritance. Complete sampling passed the cumulative
 at .95082. The separate 5% comparison of current distances
 missed in one cohort. No tested scale qualified for dimension
 three.
+
+**L-059 · Switching on protection enables turnover.**
+In [two cohorts of 512 worlds](experiments/u002/family_trials.md)
+the fraction of families ever fully replaced by 65,536 sites
+was .63% and .60% without the restriction. Imposing it at
+1,024 sites gave 38.67% and 38.57%. The copies took different
+numbers of changes to reach the same population. The switch
+itself requires an externally chosen moment.
 
 ## Mechanisms ruled out under stated assumptions
 

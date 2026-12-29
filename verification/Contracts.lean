@@ -267,3 +267,28 @@ open Universe.Unbounded in
 example {p d cost j : Rat} (t : Pairs p d cost) (cap : cost ≤ j) :
     p^2*d ≤ j :=
   Unbounded.waiting t cap
+
+open Universe.Faces in
+example (c : Nat) (common : Bool) (legal : common = true → 0 < c) :
+    1 + common.toNat = c+1 ↔ c = 0 ∨ (c = 1 ∧ common = true) :=
+  Faces.keep c common legal
+
+open Universe.Faces in
+example (n b c : Nat) (size : 3 ≤ n) (two : c+2 ≤ b)
+    (extra : c+2 ≤ n+(b-c)) : 2*c ≤ n*(b-c) :=
+  Faces.surplus n b c size two extra
+
+open Universe.Faces in
+example (n : Nat) (p : Rat)
+    (rule : if n = 2 then p = 1/3 else 1/2 ≤ p) (size : 2 ≤ n) :
+    Faces.V n+1 ≤ p*Faces.V (n+1)+(1-p)*Faces.V (n-1) :=
+  Faces.step n p rule size
+
+open Universe.Faces in
+example {h n : Nat} (s : Trial h n) : s.mean + Faces.V n ≤ Faces.V h :=
+  Faces.elapsed s
+
+open Universe.Faces in
+example (b c n : Rat) (bias : 2*c ≤ n*(b-c)) :
+    b*n*(n+1)+c*(n+1)*(n+2) ≤ (b+c)*n*(n+2) :=
+  Faces.returning b c n bias

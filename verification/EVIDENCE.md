@@ -63,9 +63,14 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-053](../experiments/u005/unbounded.md) | Formal | Complete and distinct considered separately. Finite scalar charge, drift combination and Cauchy–Schwarz budget. Graph sums and divergence proved in writing. | L-018, L-045, L-049, graph, inverse, distinct, paired-moves, uncapped |
 | [L-054](../experiments/u005/unbounded.md) | Derived | Ratio limit for a specified pair with pathwise common conditional expectation and bounded nonnegative increments. Each comparison uses a single sampler. | L-053, graph, inverse, distinct, paired-moves, uncapped |
 | [L-055](../experiments/u005/unbounded.md) | Derived | All births and finite starts, using the L-052 family rule. No migration to a different triangle while the marked links persist. | L-046, L-052, L-053, graph, inverse, distinct, uncapped, triangle |
+| [L-056](../experiments/u002/face_rule.md) | Derived | Local conservation for all changes. Component and bridge conclusions on connected graphs without induced cycles of length at least four or a four-clique. | L-045, graph, inverse, distinct, faces |
+| [L-057](../experiments/u002/face_rule.md) | Formal | Finite time budget and scalar census, conservation and return inequalities. Link classification, component closure, interpretation of the probability tree and limits are written. | L-056, graph, inverse, distinct, faces, uncapped |
+| [L-058](../experiments/u002/face_rule.md) | Derived | Uses the family convention of L-052 only. Prepared polygons from a triangle, and wheels with rim length at least four. | L-052, L-056, graph, inverse, distinct, faces, triangle |
+| [L-059](../experiments/u002/family_trials.md) | Numerical | Switch at size 1,024. Matched copies, 32 samples per world, until 65,536. No recovery test or equal clock reading. | L-052, L-056, graph, inverse, distinct, single-start, triangle, faces, fit |
 
 ## Assumptions
 
+- **faces** — A distinct change is allowed exactly when every common neighbor on the subdivided edge is the shared site on the smaller graph.
 - **distinct** — Give every distinct next adjacency on live identities the same weight. Use one fixed fresh identity for all candidate births.
 - **graph** — Finite connected simple graph, with no coordinates.
 - **successful** — Each counted event adds or removes one site. Both event types are available.
@@ -128,3 +133,4 @@ Inputs list direct assumptions and earlier results used. They are review depende
 - **L-047** — `Universe.TwoSteps.block_probs`, `Universe.TwoSteps.mean_bound`, `Universe.TwoSteps.tail`, `Universe.TwoSteps.budget`
 - **L-052** — `Universe.Descendants.census`, `Universe.Descendants.clock`, `Universe.Descendants.depth`, `Universe.Descendants.spend`, `Universe.Descendants.ticks`, `Universe.Descendants.generations`, `Universe.Descendants.boundary`
 - **L-053** — `Universe.Unbounded.discount`, `Universe.Unbounded.charge`, `Universe.Unbounded.drift`, `Universe.Unbounded.cauchy`, `Universe.Unbounded.waiting`
+- **L-057** — `Universe.Faces.keep`, `Universe.Faces.surplus`, `Universe.Faces.step`, `Universe.Faces.elapsed`, `Universe.Faces.returning`

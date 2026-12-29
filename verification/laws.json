@@ -1,5 +1,6 @@
 {
   "assumptions": {
+    "faces": "A distinct change is allowed exactly when every common neighbor on the subdivided edge is the shared site on the smaller graph.",
     "distinct": "Give every distinct next adjacency on live identities the same weight. Use one fixed fresh identity for all candidate births.",
     "graph": "Finite connected simple graph, with no coordinates.",
     "successful": "Each counted event adds or removes one site. Both event types are available.",
@@ -407,6 +408,35 @@
       "assumes": ["graph", "inverse", "distinct", "uncapped", "triangle"],
       "uses": ["L-046", "L-052", "L-053"],
       "scope": "All births and finite starts, using the L-052 family rule. No migration to a different triangle while the marked links persist."
+    },
+    "L-056": {
+      "status": "Derived",
+      "source": "experiments/u002/face_rule.md",
+      "assumes": ["graph", "inverse", "distinct", "faces"],
+      "uses": ["L-045"],
+      "scope": "Local conservation for all changes. Component and bridge conclusions on connected graphs without induced cycles of length at least four or a four-clique."
+    },
+    "L-057": {
+      "status": "Formal",
+      "source": "experiments/u002/face_rule.md",
+      "assumes": ["graph", "inverse", "distinct", "faces", "uncapped"],
+      "uses": ["L-056"],
+      "scope": "Finite time budget and scalar census, conservation and return inequalities. Link classification, component closure, interpretation of the probability tree and limits are written.",
+      "proofs": ["Universe.Faces.keep", "Universe.Faces.surplus", "Universe.Faces.step", "Universe.Faces.elapsed", "Universe.Faces.returning"]
+    },
+    "L-058": {
+      "status": "Derived",
+      "source": "experiments/u002/face_rule.md",
+      "assumes": ["graph", "inverse", "distinct", "faces", "triangle"],
+      "uses": ["L-052", "L-056"],
+      "scope": "Uses the family convention of L-052 only. Prepared polygons from a triangle, and wheels with rim length at least four."
+    },
+    "L-059": {
+      "status": "Numerical",
+      "source": "experiments/u002/family_trials.md",
+      "assumes": ["graph", "inverse", "distinct", "single-start", "triangle", "faces", "fit"],
+      "uses": ["L-052", "L-056"],
+      "scope": "Switch at size 1,024. Matched copies, 32 samples per world, until 65,536. No recovery test or equal clock reading."
     }
   }
 }

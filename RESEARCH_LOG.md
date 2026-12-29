@@ -1014,3 +1014,40 @@ controls passed through six and on larger fixtures. NAS
 to protect a structure without naming it. Try [one local
 restriction](experiments/u002/face_rule.md) and compare
 [the two kinds of record](experiments/u002/family_trials.md).
+
+## 2026-12-29 UTC · U-002b.02 / V-014 · Preserving adjacent triangles
+
+[One local test](experiments/u002/face_rule.md) conserves
+triangles minus cycle rank. From one, connected graphs
+stay free of induced long cycles and four-cliques. The
+bare triangle lies in another component. Prepared wheels
+keep every family yet never replace their hubs. At six
+sites 381 inputs stalled and 72 had equal positive birth
+and erasure counts. The finite quadratic crossing bound
+applies to active states. The unrestricted growth detector
+always lands in one. All checks passed through six and on
+larger fans, wheels, strip, book and ring. NAS
+`experiments/U-002b.02/`.
+
+## 2026-12-29 UTC · U-002a.06 · Matched switch at 1,024
+
+[Every family and one marked history](experiments/u002/family_trials.md)
+showed how much the tracking decision mattered. Following
+all branches significantly improved survival and turnover
+under the original dynamics. Full turnover still occurred
+in only about .6% of families. The restricted copy gave
+38.67% and 38.57% by 65,536. Both endpoints passed twice.
+Direct tracking agreed after enabling the previous inspection
+macro. NAS `experiments/U-002a.06/`. The externally imposed
+switch and differing exposure could matter. Start both
+preparations under the same rule from the beginning.
+
+## 2026-12-29 UTC · U-002b.03 · First budget failed
+
+Every excluded test missed 65,536 on the old cap. A faster
+[proposal census](experiments/u002/prepared.md) verified
+the same weighted moves. Four new validation IDs reached
+the goal under extended caps in each arm. Freeze separate
+samples of 256 and 64 histories per cohort. Test an
+[exact word process](experiments/u002/strip.md) suggested
+by the prepared failures independently of these histories.

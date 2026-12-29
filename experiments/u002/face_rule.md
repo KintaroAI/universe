@@ -276,3 +276,10 @@ Python 3 standard library, code and argument frozen at
 `ed7b878`. NAS `experiments/U-002b.02/`. Continue with the
 [same starting worlds under two rules](family_trials.md)
 and a [separate test from the beginning](prepared.md).
+
+[V-014](../../verification/Universe/Faces.lean) checks
+the scalar conservation test, surplus reduction, finite
+budget and return inequality. Identifying eligible graph
+votes, the closed class, protected continuations and
+passage to infinite time are written arguments. Run
+`.venv/bin/python tools/verify.py` from the project root.
