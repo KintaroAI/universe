@@ -379,6 +379,10 @@ L-086 found growth of typical spatial extent slower
 than growth of perimeter. Chords ended 880 of 973 lost
 tracks over 1,024-fold growth.
 
+L-087 verifies the algebra of high-degree alarms and
+of a potential for exterior contacts. Counts and the
+continuous exposure argument are separate.
+
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)
 start from extra assumptions. The gravity profile, a value of the speed

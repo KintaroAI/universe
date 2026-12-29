@@ -758,6 +758,18 @@ supermartingale prices using only length and zero at
 loss. Perimeter does not bound diameter from below
 when outside shortcuts exist.
 
+## L-087 · Charges for changes near large degrees
+
+The [local change calculation](experiments/u002/extinction.md)
+has two finite parts. The rates of the hot events
+bound the gain in exponential score. A closed
+collection of alarmed sites costs at least three
+quarters of its total number of changes. Outside
+the specified region the exterior-incidence
+inequalities imply negative drift. Lean verifies
+the rational estimates given the local counts and
+scalar bounds.
+
 ## Replicated observations in finite graphs
 
 **L-007 · Dependence on initial separation.** At $2^{20}$ sites under

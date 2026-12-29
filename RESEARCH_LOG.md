@@ -1349,6 +1349,15 @@ either side of length fourteen. Freeze these and the
 initial forecast before six, seven and larger circuits.
 NAS `experiments/U-002a.10/`.
 
+## 2026-12-29 UTC · U-002a.11 / V-021 · Hold out high degrees
+
+The five-site [local tests](experiments/u002/extinction.md#controls-through-five)
+passed 7,200 degree and rate comparisons, 1,800
+oriented recipes and 360 permitted interleavings.
+Lean verifies the rate charges and the two irregular
+regimes. Freeze larger graphs and engineered hubs.
+NAS `experiments/U-002a.11/`.
+
 ## 2026-12-29 UTC · U-002a.10 · Chords account for most losses
 
 Both [GPU groups](experiments/u002/perimeter_trials.md#results)

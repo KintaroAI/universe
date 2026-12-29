@@ -377,3 +377,25 @@ The proposed conclusion is **zero probability of
 indefinite survival**. There are countably many finite
 starts, so a countable union would give the same
 conclusion for every such material circuit.
+
+## Controls through five
+
+[Exact controls](check_extinction.py) generate distinct
+changes and try every compatible carrier. The hot/cold
+test sweeps every nontrivial threshold above the current
+site degree and one higher. On five sites it gave 7,200
+queries, including 3,380 with positive hot gain rates and
+900 with equal positive rates. The 222 eligible circuits
+gave 4,140 vote checks and 1,800 oriented recipes. Also
+tested interleaving a single unrelated change at each
+stage. There were 360 allowed interleavings leaving a
+live circuit. The protected triples all remained usable.
+
+[Lean](../../verification/Universe/Alarm.lean) checks
+the finite rational bounds on the exponential gain
+given bounds on the exponentials, the cost of a
+collection, the combination of the exterior charges
+and both regions of adverse drift. For the rate
+combination clear the positive denominator $4z$.
+Freeze before six, all seven-site shapes, remote
+hubs of degree up to 80 and the two fans.

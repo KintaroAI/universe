@@ -443,3 +443,40 @@ example (head tail extra rest c : Rat)
 
 example (low now : Rat) (t : Descendants.Test low now) :
     low*t.chance ≤ now := Perimeter.risk low now t
+
+open Universe.Alarm in
+example (a b c m hot cold other : Rat)
+    (gain : 0 ≤ a) (balance : a ≤ b) (count : 0 ≤ c ∧ c ≤ 16*m^2)
+    (one : hot ≤ 1/3) (two : cold ≤ -1/3) (rest : other ≤ 2) :
+    (a*hot+b*cold+c*other)/4 ≤ 8*m^2 :=
+  Alarm.rates a b c m hot cold other gain balance count one two rest
+
+open Universe.Alarm in
+example (a b c m p : Rat) (size : 1024 ≤ m) (sites : 1 ≤ p)
+    (events : a+b+c = m*p) (bound : b ≤ p*m/64+3*p+c) :
+    3*p*m/4 ≤ a-2*b+4*c :=
+  Alarm.closure a b c m p size sites events bound
+
+open Universe.Alarm in
+example (r p m : Rat) (alarm : 3*p*m/4 ≤ r) :
+    8*m*p/1024-r/16 ≤ -5*p*m/128 :=
+  Alarm.cost r p m alarm
+
+open Universe.Alarm in
+example (k e z rebate : Rat) (size : 0 ≤ k)
+    (count : 0 ≤ e) (base : 1 ≤ z) :
+    (-25*e+400*k+4*(2*e+k))*(4*z)+2*(8*e+4*k)-rebate ≤
+      (-13*e+406*k)*(4*z)-rebate :=
+  Alarm.discount k e z rebate size count base
+
+open Universe.Alarm in
+example (k e z : Rat) (size : 0 ≤ k)
+    (base : 100 ≤ z) (many : k*z ≤ e) :
+    -13*e+406*k ≤ -(k*z) :=
+  Alarm.large k e z size base many
+
+open Universe.Alarm in
+example (k e r z : Rat) (size : 0 ≤ k) (count : 0 ≤ e)
+    (base : 100 ≤ z) (few : e ≤ k*z) (big : k*z^3 ≤ r) :
+    (-13*e+406*k)*(4*z)-(r-e) ≤ -(k*z)*(4*z) :=
+  Alarm.remote k e r z size count base few big

@@ -94,6 +94,7 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-084](../experiments/u002/circumference.md) | Formal | Conditional finite arithmetic given the vote and charge bounds. Excludes graph enumeration and limiting probability arguments. | graph, distinct, inverse |
 | [L-085](../experiments/u002/circumference.md) | Derived | One specified material circuit, no chords or common hub, stopping at failure. Includes finite expected clock to exit and almost sure escape conditional in the sense of a joint event. | L-053, L-084, graph, distinct, inverse, uncapped, contact, perimeter |
 | [L-086](../experiments/u002/perimeter_trials.md) | Numerical | Two groups of 1,024 fresh starts. Population horizons, with geometry comparisons on continuing tracks. | L-066, L-076, L-085, graph, hops, fit, single-start, loops, perimeter |
+| [L-087](../experiments/u002/extinction.md) | Formal | Algebra of local counter rates, closed collection, exponential cost and drift after clearing positive denominators. The graph laws and limits are separate. | graph, distinct, inverse |
 
 ## Assumptions
 
@@ -171,3 +172,4 @@ Inputs list direct assumptions and earlier results used. They are review depende
 - **L-076** — `Universe.Return.certificate`, `Universe.Return.transform`
 - **L-081** — `Universe.Parts.valid`, `Universe.Parts.trivial`, `Universe.Parts.extend`, `Universe.Parts.witness`
 - **L-084** — `Universe.Perimeter.exposure`, `Universe.Perimeter.return_price`, `Universe.Perimeter.increments`, `Universe.Perimeter.necessary`, `Universe.Perimeter.compare`, `Universe.Perimeter.risk`
+- **L-087** — `Universe.Alarm.rates`, `Universe.Alarm.closure`, `Universe.Alarm.cost`, `Universe.Alarm.discount`, `Universe.Alarm.large`, `Universe.Alarm.remote`

@@ -636,6 +636,14 @@
       "assumes": ["graph", "hops", "fit", "single-start", "loops", "perimeter"],
       "uses": ["L-066", "L-076", "L-085"],
       "scope": "Two groups of 1,024 fresh starts. Population horizons, with geometry comparisons on continuing tracks."
+    },
+    "L-087": {
+      "status": "Formal",
+      "source": "experiments/u002/extinction.md",
+      "assumes": ["graph", "distinct", "inverse"],
+      "uses": [],
+      "scope": "Algebra of local counter rates, closed collection, exponential cost and drift after clearing positive denominators. The graph laws and limits are separate.",
+      "proofs": ["Universe.Alarm.rates", "Universe.Alarm.closure", "Universe.Alarm.cost", "Universe.Alarm.discount", "Universe.Alarm.large", "Universe.Alarm.remote"]
     }
   }
 }
