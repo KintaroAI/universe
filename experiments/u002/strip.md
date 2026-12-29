@@ -206,3 +206,37 @@ above by
 $(s+2)d-(s+2)d+2d(t-d)-2td+d^2=-d^2$.
 The crossing is finite by the same harmonic comparison.
 The mean count there is at most $n_0+(s_0+2)H+H^2$.
+
+## Verification
+
+[Direct graph comparison](check_strip.py) enumerates full
+adjacencies and recomputes $J$ to select legal votes. It
+reads each output back from its two ears up to direction
+and side names. Only then are the equal words counted. The
+second calculation uses just the letters. Code and arguments
+were frozen at `d309553` before lengths 7 through 10 and
+three additional words of length 40.
+
+| Input | Cases | Births | Erasures | Least gain of $F$ in votes |
+| --- | ---: | ---: | ---: | ---: |
+| Triangle | 1 | 3 | 0 | 3 |
+| Empty | 1 | 4 | 2 | 2 |
+| 1–6 | 126 | 1,146 | 510 | 2 |
+| 7–10 | 1,920 | 25,472 | 11,776 | 4 |
+| Three long words | 3 | 132 | 68 | 4 |
+
+Every comparison passed. [V-015](../../verification/Universe/Strip.lean)
+checks the local budget inequalities, propagation through
+finite stopped experiments and the conditional exposure
+step. The representation by a word, eligibility and count
+arguments, and passage to random finite tick times are
+written. Truncating the experiment with ticks outstanding
+leaves the budget for the remaining ticks in the theorem.
+
+~~~sh
+python3 experiments/u002/check_strip.py 10
+.venv/bin/python tools/verify.py
+~~~
+
+Standard Python 3 and the [project Lean environment](../../verification/README.md).
+NAS `experiments/U-002b.04/`.

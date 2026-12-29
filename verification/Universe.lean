@@ -12,3 +12,5 @@ import Universe.Descendants
 import Universe.Unbounded
 
 import Universe.Faces
+
+import Universe.Strip

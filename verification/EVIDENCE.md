@@ -67,9 +67,14 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-057](../experiments/u002/face_rule.md) | Formal | Finite time budget and scalar census, conservation and return inequalities. Link classification, component closure, interpretation of the probability tree and limits are written. | L-056, graph, inverse, distinct, faces, uncapped |
 | [L-058](../experiments/u002/face_rule.md) | Derived | Uses the family convention of L-052 only. Prepared polygons from a triangle, and wheels with rim length at least four. | L-052, L-056, graph, inverse, distinct, faces, triangle |
 | [L-059](../experiments/u002/family_trials.md) | Numerical | Switch at size 1,024. Matched copies, 32 samples per world, until 65,536. No recovery test or equal clock reading. | L-052, L-056, graph, inverse, distinct, single-start, triangle, faces, fit |
+| [L-060](../experiments/u002/prepared.md) | Numerical | Two cohorts of 256 one-site starts and 64 polygons, compared at equal population from a detector at 1,024. Extended budgets. | L-056, L-057, L-058, L-059, graph, inverse, distinct, faces, triangle, fit |
+| [L-061](../experiments/u002/strip.md) | Formal | Finite budget inequalities and propagation under the score constraints. The graph reduction and convergence at the actual tick time are written. | L-056, L-058, graph, inverse, distinct, faces, strip, uncapped |
+| [L-062](../experiments/u005/face_clock.md) | Derived | Forest contact choice and divergent activity in the closed class. The disjoint vote calculation needs equal conditional rates and eventual hits only. | L-053, L-054, L-056, L-057, graph, inverse, distinct, faces, uncapped |
+| [L-063](../experiments/u001/strip_geometry.md) | Derived | Mean diameter of the current graph at a tick. Numerical checks on two cohorts of 2,048 worlds through 128 ticks. | L-061, L-062, graph, inverse, distinct, faces, strip, uncapped, hops |
 
 ## Assumptions
 
+- **strip** — Start at a bare triangle and retain both boundary actions under face protection. Observe a prospectively chosen boundary subdivision.
 - **faces** — A distinct change is allowed exactly when every common neighbor on the subdivided edge is the shared site on the smaller graph.
 - **distinct** — Give every distinct next adjacency on live identities the same weight. Use one fixed fresh identity for all candidate births.
 - **graph** — Finite connected simple graph, with no coordinates.
@@ -134,3 +139,4 @@ Inputs list direct assumptions and earlier results used. They are review depende
 - **L-052** — `Universe.Descendants.census`, `Universe.Descendants.clock`, `Universe.Descendants.depth`, `Universe.Descendants.spend`, `Universe.Descendants.ticks`, `Universe.Descendants.generations`, `Universe.Descendants.boundary`
 - **L-053** — `Universe.Unbounded.discount`, `Universe.Unbounded.charge`, `Universe.Unbounded.drift`, `Universe.Unbounded.cauchy`, `Universe.Unbounded.waiting`
 - **L-057** — `Universe.Faces.keep`, `Universe.Faces.surplus`, `Universe.Faces.step`, `Universe.Faces.elapsed`, `Universe.Faces.returning`
+- **L-061** — `Universe.Strip.next`, `Universe.Strip.finite`, `Universe.Strip.exposure`

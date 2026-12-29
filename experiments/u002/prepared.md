@@ -92,3 +92,82 @@ statistics and checks of U-002a.06. These comparisons use
 different sets of histories. Keep the original tests despite
 small turnover fractions on the timing IDs. No threshold
 changes or extra histories after a miss.
+
+## Results
+
+**Protection from the start preserved almost every family
+but missed both turnover thresholds.** In the confirmation
+singleton sample the full turnover fraction was 5.48%.
+In the polygon it was .34%. At the same final size the
+[late intervention](family_trials.md) had produced 38.57%.
+That intervention preserved a different initial graph.
+The comparison cannot isolate a single cause of the gap.
+
+All histories reached 65,536 within the second budgets.
+All supplied 32 triangles. Every tested crossing retained
+$J=0$ and every proposed inverse passed the additional
+test. Entries below are percentages ± one standard error
+over worlds, including every triangle at detection. Ever
+and present require all three split switches and no
+original corner. Here they agreed at the final crossing.
+
+| First ID | Start | Worlds | One live | Family live | One ever | Family ever and present |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 30000 | One | 256 | .74 ± .10 | 99.80 ± .05 | .34 ± .07 | 5.79 ± .28 |
+| 30256 | One | 256 | .89 ± .11 | 99.73 ± .05 | .46 ± .08 | 5.48 ± .28 |
+| 31000 | Triangle | 64 | 0 | 100 | 0 | .39 ± .13 |
+| 31064 | Triangle | 64 | 0 | 100 | 0 | .34 ± .12 |
+
+The one-record disadvantage in survival passed by a wide
+margin in all arms. All 128 polygon worlds kept every
+family exactly as predicted. They failed to replace more
+than 99% of them even after millions of changes. In the
+singleton confirmation cohort, relaxing the turnover
+test to just the absence of old corners yielded 5.51%.
+
+| First ID | Changes | Deaths | Internal redraws | Rejected link tickets | Maximum changes | Wall seconds |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 30000 | 545,906,538 | 264,564,789 | 1,137,003,048 | 279,763,935 | 3,159,585 | 138.13 |
+| 30256 | 550,037,646 | 266,630,343 | 1,145,496,629 | 281,881,453 | 3,072,031 | 122.04 |
+| 31000 | 909,518,752 | 452,662,320 | 1,831,318,395 | 456,768,594 | 15,964,481 | 267.63 |
+| 31064 | 909,630,302 | 452,718,095 | 1,831,699,890 | 456,860,861 | 16,356,193 | 212.17 |
+
+### Reproduction
+
+From `experiments/u002` use g++-12 and Python 3.12.3, the
+[family tracker](family.cpp) and [analysis](analyze_family.py).
+NAS `experiments/U-002b.03/`. Production code `228ba95`.
+The first excluded set uses the original sampler in the
+[previous commands](family_trials.md#reproduction) with
+IDs 3078–3085 and mode 1 or 2. It failed the first cap.
+
+~~~sh
+mountpoint -q /data || exit 1
+w=/data/universe/experiments/U-002b.03
+b=$w/bin
+v=$w/validation
+mkdir -p "$b" "$v"
+g++-12 -std=c++17 -O3 -Wall -Wextra -Werror test_fast_face.cpp -o "$b/test_fast_face"
+"$b/test_fast_face"
+for name in fast direct; do
+  opt="-DFAST_FACE"
+  if [ "$name" = direct ]; then opt="$opt -DCHECK_FAMILY"; fi
+  g++-12 -std=c++17 -O3 -Wall -Wextra -Werror -fopenmp $opt family.cpp -o "$b/$name"
+  for arm in 1 2; do
+    OMP_NUM_THREADS=4 "$b/$name" 3086 3090 12 "$arm" > "$v/$arm-$name.csv"
+  done
+done
+for arm in 1 2; do
+  cmp "$v/$arm-fast.csv" "$v/$arm-direct.csv"
+  OMP_NUM_THREADS=4 "$b/fast" 3086 3090 16 "$arm" > "$v/$arm-timing.csv"
+done
+for first in 30000 30256 31000 31064; do
+  if [ "$first" -lt 31000 ]; then
+    arm=1; n=256; workers=24
+  else
+    arm=2; n=64; workers=16
+  fi
+  time OMP_NUM_THREADS="$workers" "$b/fast" "$first" "$((first+n))" 16 "$arm" > "$w/$first.csv"
+  python3 analyze_family.py "$w/$first.csv" "$first" "$n" "$arm"
+done
+~~~

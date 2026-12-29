@@ -1,5 +1,6 @@
 {
   "assumptions": {
+    "strip": "Start at a bare triangle and retain both boundary actions under face protection. Observe a prospectively chosen boundary subdivision.",
     "faces": "A distinct change is allowed exactly when every common neighbor on the subdivided edge is the shared site on the smaller graph.",
     "distinct": "Give every distinct next adjacency on live identities the same weight. Use one fixed fresh identity for all candidate births.",
     "graph": "Finite connected simple graph, with no coordinates.",
@@ -437,6 +438,35 @@
       "assumes": ["graph", "inverse", "distinct", "single-start", "triangle", "faces", "fit"],
       "uses": ["L-052", "L-056"],
       "scope": "Switch at size 1,024. Matched copies, 32 samples per world, until 65,536. No recovery test or equal clock reading."
+    },
+    "L-060": {
+      "status": "Numerical",
+      "source": "experiments/u002/prepared.md",
+      "assumes": ["graph", "inverse", "distinct", "faces", "triangle", "fit"],
+      "uses": ["L-056", "L-057", "L-058", "L-059"],
+      "scope": "Two cohorts of 256 one-site starts and 64 polygons, compared at equal population from a detector at 1,024. Extended budgets."
+    },
+    "L-061": {
+      "status": "Formal",
+      "source": "experiments/u002/strip.md",
+      "assumes": ["graph", "inverse", "distinct", "faces", "strip", "uncapped"],
+      "uses": ["L-056", "L-058"],
+      "scope": "Finite budget inequalities and propagation under the score constraints. The graph reduction and convergence at the actual tick time are written.",
+      "proofs": ["Universe.Strip.next", "Universe.Strip.finite", "Universe.Strip.exposure"]
+    },
+    "L-062": {
+      "status": "Derived",
+      "source": "experiments/u005/face_clock.md",
+      "assumes": ["graph", "inverse", "distinct", "faces", "uncapped"],
+      "uses": ["L-053", "L-054", "L-056", "L-057"],
+      "scope": "Forest contact choice and divergent activity in the closed class. The disjoint vote calculation needs equal conditional rates and eventual hits only."
+    },
+    "L-063": {
+      "status": "Derived",
+      "source": "experiments/u001/strip_geometry.md",
+      "assumes": ["graph", "inverse", "distinct", "faces", "strip", "uncapped", "hops"],
+      "uses": ["L-061", "L-062"],
+      "scope": "Mean diameter of the current graph at a tick. Numerical checks on two cohorts of 2,048 worlds through 128 ticks."
     }
   }
 }

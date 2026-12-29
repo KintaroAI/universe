@@ -66,12 +66,11 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-002b.03–04 · Does protection work from the beginning?**
-Run [the single-rule comparison](experiments/u002/prepared.md)
-on the separate preparations. If turnover fails, preserve
-that result and isolate the cause. Check the exact [strip
-reduction](experiments/u002/strip.md) prompted by the cost
-failure. Keep preparation and feedback distinct.
+**U-002b.05 · Can a protected family repair a missing link?**
+Test the [global defect and the local records](experiments/u002/scar.md)
+separately. Look for a recovery path first. Preserve any
+impossibility and test a reversible perturbation as a
+control before drawing conclusions about repair.
 
 ## What we know
 
@@ -278,6 +277,22 @@ persistence alone can be misleading.
 L-059 saw about 39% full turnover after imposing protection
 at 1,024 sites, against .6% in the same worlds left alone.
 The switch is an intervention.
+
+L-060 preserved over 99% of sampled families from a
+singleton but only 5–6% fully turned over by 65,536.
+In the polygon fewer than .4% turned over.
+
+L-061 reduces the polygon to a strip of faces. Mean site
+count at actual boundary ticks is of quadratic order from
+a bare triangle. This component needs preparation.
+
+L-062 allows observer renewal despite protected links.
+At tick j of one watch the second has mean j and variance
+2j if hits are disjoint with equal conditional rates.
+
+L-063 gives linear mean diameter growth in the same ticks.
+Both cohorts passed the count, diameter and second-clock
+screens. The extreme separation differs from random pairs.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

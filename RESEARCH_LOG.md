@@ -1051,3 +1051,47 @@ the goal under extended caps in each arm. Freeze separate
 samples of 256 and 64 histories per cohort. Test an
 [exact word process](experiments/u002/strip.md) suggested
 by the prepared failures independently of these histories.
+
+## 2026-12-29 UTC · U-002b.03 · Starts under one rule
+
+[Every extended history](experiments/u002/prepared.md)
+arrived. Survival passed in both singleton cohorts, full
+turnover failed at just 5.79% and 5.48%. Fewer than .4%
+of polygon families turned over despite perfect survival.
+One-time protection of an existing graph therefore gave
+a poor forecast of a single rule from initialization. NAS
+`experiments/U-002b.03/`.
+
+## 2026-12-29 UTC · U-002b.04 / V-015 · The two ears
+
+[Every word and graph output](experiments/u002/strip.md)
+agreed, including the held-out 1,920 words at lengths 7–10
+and three longer sequences. End effects determine the
+growth bias. A corrected run count yields a lower drift
+and an upper bound of quadratic order on mean size at
+actual local ticks. Lean verifies the stopped budgets.
+The argument requires the triangle component. NAS
+`experiments/U-002b.04/`.
+
+## 2026-12-29 UTC · U-005a.20 · Finding live clocks
+
+The [contact forest](experiments/u005/face_clock.md)
+gives a measurable channel at any site above one in
+the closed class. Squared uncovered degrees bound the
+aggregate activity. Unbounded readings still follow.
+At six sites, 19,350 ordered contacts were individually
+blocked. A hub on a wheel can have none available.
+Disjoint equal-rate votes give a negative binomial
+comparison at first passage. NAS `experiments/U-005a.20/`.
+
+## 2026-12-29 UTC · U-001g.16 · Diameter and actual readings
+
+The [ear distance](experiments/u001/strip_geometry.md)
+is the diameter. Its mean grows linearly in order at
+observed ticks. All predictions passed twice, including
+the independent uniform-pair check. From 64 to 128
+ticks in confirmation, the mean count multiplied by
+3.88 and the diameter by 2.03. This cannot identify
+spatial dimension. NAS `experiments/U-001g.16/`. Next
+[damage a single edge](experiments/u002/scar.md) and
+distinguish recovered local records from a global repair.

@@ -15,6 +15,11 @@ for name in u001/test_network u001/test_fair u001/test_balanced u001/test_ordina
     "$bin/check"
 done
 
+echo "u001/strip_clock"
+"${CXX:-g++}" -std=c++17 -O2 -fopenmp -Wall -Wextra -Werror \
+    experiments/u001/strip_clock.cpp -o "$bin/check"
+"$bin/check" | grep -Fx '1023 words, 17918 tickets'
+
 # Compare the two arrow diagnostics on one excluded validation history.
 for name in arrow_paths arrow_wait; do
     echo "u005/$name"

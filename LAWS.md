@@ -570,6 +570,40 @@ the local restriction. A wheel keeps its original hub
 in every triangle forever. Its rim executes a symmetric
 walk above length four with forced reflection there.
 
+## L-061 · Quadratic growth in a local clock on a prepared strip
+
+The [triangle preparation](experiments/u002/strip.md)
+stays a chain of triangular faces described by a binary
+word. Count a nominated boundary subdivision as one tick.
+Starting at a bare triangle, at first reading $j$ the
+expected population lies between $3+j+j^2/5$ and
+$3+4j+j^2$. This allows arbitrary prospective choices of
+the link. Lean checks the budgets on finite experiments.
+Closure, interpretation of votes and the integrable
+passage to a tick time are written arguments.
+
+## L-062 · Protected edges and disjoint watches
+
+In the closed class in L-056 every site above one has
+an [available outcome](experiments/u005/face_clock.md)
+giving a single vote. Continual renewal gives unbounded
+readings and relative agreement almost surely. Any two
+binary watches with equal conditional rates, disjoint
+ticks and guaranteed eventual hits give a negative
+binomial reading on the second at the first's tick $j$.
+Its mean is $j$ and variance $2j$. Coincident watches
+violate the variance prediction.
+
+## L-063 · Linear mean diameter in boundary ticks
+
+The [two end sites](experiments/u001/strip_geometry.md)
+realize the strip diameter. From a bare triangle the
+expected diameter at tick $j$ is between $1+j/5$ and
+$3+2j$ hops. Doubling the observed reading from 64 to 128
+roughly doubled mean diameter and quadrupled mean size
+in both cohorts. Uniform pairs were closer. This does
+not determine the dimension of a metric ball.
+
 ## Replicated observations in finite graphs
 
 **L-007 · Dependence on initial separation.** At $2^{20}$ sites under
@@ -657,6 +691,14 @@ was .63% and .60% without the restriction. Imposing it at
 1,024 sites gave 38.67% and 38.57%. The copies took different
 numbers of changes to reach the same population. The switch
 itself requires an externally chosen moment.
+
+**L-060 · From the start, turnover fails the threshold.**
+Under the [same restriction throughout](experiments/u002/prepared.md)
+at least 99.7% of measured families survived in each
+singleton cohort through 65,536 sites. Only 5.79% and
+5.48% achieved full turnover. A bare triangle guaranteed
+survival and gave under .4% turnover. The original cost
+cap failed. Both enlarged cohorts completed.
 
 ## Mechanisms ruled out under stated assumptions
 

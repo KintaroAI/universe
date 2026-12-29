@@ -153,3 +153,31 @@ boundary choices in the [prepared strip](../u001/strip_geometry.md)
 are always distinct, including separate choices on
 a triangle. The model still needs a means of comparing
 remote records.
+
+## Exact checks
+
+[Direct graph changes](check_face_clock.py) were compared
+to the locally predicted observable choices, including
+the no-choice cases. The gain bounds were checked per
+graph. Code and proof were fixed at `bd9b8b0` before six
+and the larger tests. An ordered blocked contact has
+two or more common neighbors.
+
+| Sites | Graphs in class | Votes | Visible nominations | Blocked contacts |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 1 | 1 | 0 | 0 |
+| 2 | 1 | 3 | 2 | 0 |
+| 3 | 4 | 18 | 18 | 0 |
+| 4 | 34 | 264 | 264 | 12 |
+| 5 | 480 | 4,940 | 5,300 | 500 |
+| 6 | 9,831 | 123,840 | 139,680 | 19,350 |
+
+At 24 sites the star, book with leaves, fan and triangle
+chain gave 529, 77, 45 and 26 votes. All passed. The
+hub of a wheel and a four-clique site failed the channel
+premise outside the class. Use standard Python 3.
+NAS `experiments/U-005a.20/`.
+
+~~~sh
+python3 experiments/u005/check_face_clock.py 6
+~~~

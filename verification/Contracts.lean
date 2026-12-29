@@ -292,3 +292,27 @@ open Universe.Faces in
 example (b c n : Rat) (bias : 2*c ≤ n*(b-c)) :
     b*n*(n+1)+c*(n+1)*(n+2) ≤ (b+c)*n*(n+2) :=
   Faces.returning b c n bias
+
+open Universe.Strip in
+example (j d n q s ny qy sy nn qn sn : Rat)
+    (nonneg : 0 ≤ j) (hd : 0 ≤ d)
+    (gain : d*(1+qy) ≤ d*ny+(1-d)*nn-n)
+    (cost : d*ny+(1-d)*nn-n ≤ d*(sy+2))
+    (raiseQ : 2*d/5 ≤ d*qy+(1-d)*qn-q)
+    (raiseS : d*sy+(1-d)*sn-s ≤ 2*d) :
+    low n q (j+1) ≤ d*low ny qy j+(1-d)*low nn qn (j+1) ∧
+    d*high ny sy j+(1-d)*high nn sn (j+1) ≤ high n s (j+1) :=
+  Strip.next j d n q s ny qy sy nn qn sn nonneg hd gain cost raiseQ raiseS
+
+open Universe.Strip in
+example {j : Nat} {n q s : Rat} (t : Study j n q s) :
+    low n q j ≤ t.mean (fun a b _ k => low a b k) ∧
+    t.mean (fun a _ c k => high a c k) ≤ high n s j :=
+  Strip.finite t
+
+open Universe.Strip in
+example (n s t d newN newS : Rat)
+    (remain : d ≤ t) (growth : newN-n ≤ (s+2)*d)
+    (runs : newS-s ≤ 2*d) :
+    newN+(newS+2)*(t-d)+(t-d)^2+d^2 ≤ n+(s+2)*t+t^2 :=
+  Strip.exposure n s t d newN newS remain growth runs
