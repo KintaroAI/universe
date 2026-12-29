@@ -64,12 +64,11 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-001g.13 · Growth with an exact local conservation law.**
-Use [the ordinary-move protocol](experiments/u001/ordinary.md).
-Check whether removing the leaf and singleton exceptions
-keeps the observed growth and whether neutral graphs can
-carry the signed count on their links. Record what must be
-supplied at initialization.
+**U-005b.02 · Does a conserved count imply a bounded link field?**
+Use [the flux protocol](experiments/u005/flux.md). Compare
+feasible flows and obstructing cuts on neutral graphs. Preserve
+the split-only control. A failure concerns representing a
+snapshot, separate from the exact time-dependent transfer.
 
 ## What we know
 
@@ -196,6 +195,10 @@ neighbor to the new child. A fallback creates two units.
 L-039 makes this the unique additive direction even allowing
 arbitrary endpoint-degree weights and triangle and bridge
 terms. No field or force has been established.
+
+L-040 preserved two finite growth forecasts after requiring
+sharing. The rule cannot start at one site, and every neutral
+million-site graph had leaves.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

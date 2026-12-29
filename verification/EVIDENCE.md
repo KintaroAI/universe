@@ -47,6 +47,7 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-037](../experiments/u001/reachability.md) | Formal | Impossibility in an enlarged family of count histories below the required peak. Graph-to-count reduction and the matching upper construction are written. | L-018, single-start, move-support, graph, inverse |
 | [L-038](../experiments/u005/charge.md) | Derived | The ordinary subsystem only. Equal deficit is sufficient via a constructive path requiring one extra vertex. Full moves have boundary sources. | L-018, graph, ordinary, uncapped, inverse |
 | [L-039](../experiments/u005/charge.md) | Formal | Rational separation and uniqueness from local linear equations. The graph fixtures, real generalization and continuity interpretation are written. | L-038, additive, ordinary |
+| [L-040](../experiments/u001/ordinary.md) | Numerical | Finite uniform ordinary choices with supplied path, triangle or complete five-site graph. Full action control on the path. | L-038, ordinary, inherit, hops, fit |
 
 ## Assumptions
 

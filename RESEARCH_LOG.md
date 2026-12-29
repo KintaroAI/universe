@@ -793,3 +793,15 @@ the exceptions. Restoring a fallback removes the invariant.
 NAS `experiments/U-005b.01/`. Compare growth with and
 without those exceptions before supposing an additional
 degree of freedom is needed.
+
+## 2026-12-29 UTC · U-001g.13 · What does conservation cost?
+
+**Growth survived without a leaf fallback.** [All three
+restricted arms](experiments/u001/ordinary.md) conserved
+the signed count at every move. Both finite growth predictions
+passed. The path-start comparison met its 5% criterion.
+A singleton and pair are inactive. No radius met the dimension
+criterion. Every neutral graph at 1,048,576 had at least one
+leaf, ruling out unit flux there. NAS `experiments/U-001g.13/`.
+Test what capacity would suffice and whether leaves are needed
+for a failure.

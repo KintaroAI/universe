@@ -287,6 +287,13 @@
       "uses": ["L-038"],
       "scope": "Rational separation and uniqueness from local linear equations. The graph fixtures, real generalization and continuity interpretation are written.",
       "proofs": ["Universe.Charge.separate", "Universe.Charge.unique", "Universe.Charge.fallback"]
+    },
+    "L-040": {
+      "status": "Numerical",
+      "source": "experiments/u001/ordinary.md",
+      "assumes": ["ordinary", "inherit", "hops", "fit"],
+      "uses": ["L-038"],
+      "scope": "Finite uniform ordinary choices with supplied path, triangle or complete five-site graph. Full action control on the path."
     }
   }
 }

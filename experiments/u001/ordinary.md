@@ -103,3 +103,66 @@ for first in 7100 7132; do
   python3 analyze_ordinary.py "$w/$first" "$first" 32 20
 done
 ~~~
+
+## Results
+
+**Requiring sharing kept both growth predictions and gave
+exact conservation.** At degree three a site has six birth
+choices and at most two directions that erase it. All other
+sites have nonnegative birth weight and zero erase directions.
+Summing gives $B\ge3C$ with $B>0$ on connected graphs of
+three or more sites. At the three-site path the only possible
+parent is the center. A singleton or pair has no choices.
+That missing start is a real cost of the simpler rule.
+
+All 256 graphs reached every crossing. No restricted history
+violated the deficit identity at any step. The old distance
+factor refers to the final quadrupling. Uncertainties are
+standard errors over 32 independent graphs. The ratio tracks
+old markers from 127 sites and the current sample is in hops.
+
+| First ID | Arm | Fraction splitting | Last factor | Old ratio | Current hops | Mean final charge |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 7100 | Full | .951709 ± .000042 | 1.4850 ± .0020 | 12.70 | 69.46 | 13.13 |
+| 7132 | Full | .951685 ± .000040 | 1.4876 ± .0026 | 12.80 | 68.99 | 13.06 |
+| 7100 | Path | .951682 ± .000031 | 1.4858 ± .0018 | 12.87 | 69.30 | 8 |
+| 7132 | Path | .951596 ± .000040 | 1.4897 ± .0017 | 12.85 | 70.01 | 8 |
+| 7100 | Triangle | .951689 ± .000054 | 1.4883 ± .0022 | 12.84 | 67.72 | 6 |
+| 7132 | Triangle | .951634 ± .000038 | 1.4815 ± .0023 | 12.95 | 68.88 | 6 |
+| 7100 | Neutral | .951699 ± .000042 | 1.4905 ± .0017 | 13.00 | 65.21 | 0 |
+| 7132 | Neutral | .951649 ± .000042 | 1.4918 ± .0018 | 13.13 | 66.02 | 0 |
+
+The largest three-error scores were .000225 and .01130
+or less for the two forecasts. Matching the path preparation,
+the restricted minus full change in ratio was +.172 ± .104
+and +.053 ± .098. Both satisfied the 5% screen at 3.81%
+and 2.72%. These are limited comparisons. The [larger starts](starts.md)
+already show preparation sensitivity. No radius qualified for
+dimension three at any sampled size.
+
+### A limit on the field interpretation
+
+In confirmation, the four mean maximum degrees in table order
+were 85.6, 83.4, 79.6 and 85.6. The mean numbers of leaves
+were 15.6, 16.2, 16.9 and 17.0. Every final graph had leaves.
+A split with sharing never creates a new leaf. Its inverse
+can take the degree of a shared neighbor from two down to
+one. In the two neutral cohorts the counts with at least
+one leaf were 0/0 at 127, 1/2 at 4,096, 12/10 at 16,384,
+19/21 at 65,536, 32/31 at 262,144 and 32/32 at 1,048,576,
+each out of 32. A leaf of signed value three cannot send
+that amount through one unit link. Test the [flux obstruction](../u005/flux.md)
+on all cuts even in the absence of leaves.
+
+### Cost
+
+Frozen code `8bcd01e`. The RTX 3090 took 12 IDs and the
+4090 took 20 in each cohort, in 99.75 and 99.26 seconds
+before analysis. Counts are accepted moves / internal redraws.
+
+| Arm | 7100–7131 | 7132–7163 |
+| --- | ---: | ---: |
+| Full | 37,141,582 / 7,587,772 | 37,143,524 / 7,584,696 |
+| Path | 37,143,736 / 7,595,803 | 37,150,838 / 7,595,357 |
+| Triangle | 37,143,176 / 7,592,890 | 37,147,738 / 7,592,422 |
+| Neutral | 37,142,302 / 7,594,074 | 37,146,434 / 7,594,919 |

@@ -446,6 +446,14 @@ The realized split fraction missed this tolerance for the
 star. Current path-start separations averaged six times those
 of the star. All five missed a common 1.486 late multiplier.
 
+**L-040 · Removing the leaf boundary at fixed preparation.**
+With [small supplied starts](experiments/u001/ordinary.md),
+requiring sharing preserved both the .9517 split and 1.486
+late distance tests in two cohorts. The old distance ratio
+from a three-site path agreed with full moves within the
+5% criterion. All neutral graphs acquired leaves by the final
+crossing. A singleton cannot grow under the restricted rule.
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Growth alone guarantees expansion.** A leaf-only split preserves all
