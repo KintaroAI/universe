@@ -1612,6 +1612,15 @@ has $g_m=2/(1-s^2)$. Matching the proton magnetic
 moment with a circle missed its charge radius by
 10.48%. An extra shape parameter fits both.
 
+## L-161 · Electromagnetic obstruction for the moving line
+
+Under the stated [one-sign assumptions](experiments/u002/loop_light.md),
+zero far-zone power forces the second generating path
+to be constant, even for multiply covered first paths.
+The stationary magnetic factor is then two. The first
+four harmonics of the two-parameter proton fit radiate
+0.117% of the assigned energy per period at leading order.
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)

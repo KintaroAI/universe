@@ -2159,3 +2159,15 @@ proton's 5.586. Moving charge can fit the moment and
 a second shape parameter can fit the radius. Both
 are inputs in the latter case. Check [Maxwell radiation](experiments/u002/loop_light.md)
 without another fit.
+
+## 2026-12-29 UTC · U-002c.05 · A charged loop cannot keep that fit in isolation
+
+A [far-field support argument](experiments/u002/loop_light.md)
+excludes a varying second path with nonzero magnetic
+moment and one-sign charge of full support under the
+outgoing Maxwell test. The first four harmonics of
+the ellipse fit alone require 0.117% of the assigned
+rest energy per cycle. Direct integration, Bessel
+controls and a repeated first path passed. Try
+[opposite streams](experiments/u002/opposite_streams.md)
+and inspect scalar power as well.
