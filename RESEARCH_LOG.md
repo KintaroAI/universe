@@ -1749,3 +1749,10 @@ Twelve shell-pair checks and nine derivatives matched the
 analytic targets. The result uses a supplied response class.
 Test the field with no imposed radial dependence on a local
 lattice and keep the assumptions visible.
+
+## 2026-12-29 UTC · U-003b.03 · Freeze two independent angular choices
+
+The [source and lattice protocol](experiments/u003/cloud.md)
+separates asymmetry from the directions of emitted marks and
+asymmetry from the paths of ordinary current. Test both against
+an independent continuous shell before running waves.
