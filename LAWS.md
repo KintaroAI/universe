@@ -1310,6 +1310,22 @@ $10^{-4}$ changes in specific counts. Equal counts at
 different masses also preclude exact proportionality.
 [Composition tests](experiments/u004/composition.md).
 
+## L-126 · Work and momentum fix a common response at the loss
+
+A single coupling gives $\kappa_i=\rho Q_i/M_i$ for
+the profile-averaged current. The conserved energy includes
+the interaction and field momentum is
+$-(\rho/c_s^2)\int P_t\nabla P$. In a static field the
+net interaction plus field energy is $-\rho\int sP/2$.
+[Account and controls](experiments/u004/exchange.md).
+
+## L-127 · A speed cap makes simple capture too dissipative
+
+Matching the near-Earth field by capturing and re-ejecting
+a slow stream would require $\kappa\ge g/c$ and at least
+64% specific angular momentum loss in a year of central
+motion. [Satellite comparison](experiments/u004/exchange.md#physical-comparison-with-direct-absorption).
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)

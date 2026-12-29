@@ -64,10 +64,11 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-004b.02 · Make emission and acceleration reciprocal.**
-[Test the energy and momentum account](experiments/u004/exchange.md)
-of a common action, and the drag of direct absorption.
-Keep the earlier scalar rule as a benchmark if both fail.
+**U-003b.05 · Test the time distribution of terminal collisions.**
+[Measure arrival times](experiments/u003/arrival.md) after
+a common delay. If the stationary equivalence fails, look for
+a simpler signature that survives. Test a uniformly translating
+source next with the point source as control.
 [Inverse plan](RESEARCH_PLAN.md#inverse-problem--a-proton-as-input).
 Keep [U-002b.09](experiments/u002/competition.md) pending.
 
@@ -529,6 +530,12 @@ static forces require emission proportional to inertia.
 
 L-125 rules out simple fixed proton and neutron
 weights for the whole reciprocal force. Binding matters.
+
+L-126 obtains reciprocal acceleration and momentum
+exchange from one classical coupling at the loss.
+
+L-127 rejects direct capture and isotropic
+re-emission with a subluminal ordinary current.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

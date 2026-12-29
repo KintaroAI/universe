@@ -133,9 +133,13 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-123](../experiments/u004/waves.md) | Numerical | Conditional on supplied geometry, fixed sources and a response coefficient. The histories test currents, their gradients and pulse propagation. No trajectories or source creation. | L-113, L-115, L-116, L-119, L-120, evolution-runs, staggered, cubic |
 | [L-124](../experiments/u004/composition.md) | Formal | Cross products over rationals after removing common geometric and mass factors. Does not prove conservation in nature or determine the overall coupling. | L-115, reciprocal |
 | [L-125](../experiments/u004/composition.md) | Derived | Arithmetic on published nominal compositions and independent sensitivity box. No calculation of microscopic binding or inference of small additional forces from raw data. | L-124, reciprocal, constituents |
+| [L-126](../experiments/u004/exchange.md) | Derived | Conditional classical action. Exact controls are finite mode balances and static integrals. No derivation of an inertial mass or a moving delayed mark. | L-114, L-124, wave-action |
+| [L-127](../experiments/u004/exchange.md) | Derived | Central drag law and speed cap. The small-drag comparison assigns the whole fitted semimajor axis decay to this term. No orbital fit or bound on nonmaterial currents. | L-115, capture |
 
 ## Assumptions
 
+- **wave-action** — Undamped field from rest with constant quadratic wave coefficient ρ and coupling ρsP. Fixed smooth translated profiles, fixed charges and inertial masses. Vanishing net boundary terms.
+- **capture** — Ordinary material capture and isotropic ejection with equal mass rate ρQ. Use a common linear response and central relative motion. For the speed bound take d zero, |j| ≤ c and g = 9.8 m/s².
 - **evolution-runs** — Specified histories A and B of the local staggered grid, finite steps before reflected signals, mean terminal rates and link readings. Calibrate once at distance 24.
 - **reciprocal** — Slow nonoverlapping spherical sources, inertial mass M, acceleration coefficient κ and active rate per inertia Q/M. No extra steady momentum flux in the pair test.
 - **constituents** — Positive normal matter. A nonnegative linear combination of fixed proton and neutron counts is the only active charge. Bulk nominal composition with specified sensitivity perturbations.

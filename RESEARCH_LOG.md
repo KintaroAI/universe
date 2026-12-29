@@ -1868,3 +1868,15 @@ Equal counts can have different total mass. Keep a proton
 prototype with a rate that must account for its environment.
 The [single coupling test](experiments/u004/exchange.md)
 will check momentum, work and the price of physical absorption.
+
+## 2026-12-29 UTC · U-004b.02 · Coupling at the loss can conserve momentum
+
+A [single proposed action](experiments/u004/exchange.md)
+ties response to rate per mass. Sixteen finite mode checks
+preserved energy and momentum. All 48 broken controls failed
+as predicted. Direct momentum capture would remove at least
+64% of angular momentum per year at the inferred universal
+rate for a subluminal stream. Drop that mechanism. A variable
+strength, inertia and binding still need an account. Before
+using the action for moving cores test the [time distribution
+of collisions](experiments/u003/arrival.md).
