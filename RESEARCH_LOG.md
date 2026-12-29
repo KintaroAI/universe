@@ -2037,3 +2037,13 @@ exponential clock and ruler factors. Holding both field
 coefficients fixed is incompatible. This recovers terms
 of a known scalar theory under additional assumptions.
 Test moving clocks before adopting its full action.
+
+## 2026-12-29 UTC · U-005c.02 · Echoes constrain motion if standards are reciprocal
+
+[Balanced echoes](experiments/u005/echo_motion.md) fixed
+the longitudinal ruler response after requiring reciprocal
+transverse standards. All 420 closed paths agreed on
+the rate. A common dilation of both arms and a fixed
+coordinate dead time exposed the assumptions. Fixed
+action per circuit gives the relativistic probe branch.
+Test modes of the proposed field directly.

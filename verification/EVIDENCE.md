@@ -152,9 +152,11 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-142](../experiments/u004/tube.md) | Derived | Axial speeds need not be rational. Compactness uses finite transverse extent and positivity. No uniform numerical coefficient over different extents, speeds or stencils. | L-138, moving-region |
 | [L-143](../experiments/u005/shell_units.md) | Formal | Positive rational factors after matching the transformed action coefficients. Equations given as hypotheses. No derivation of universal coupling from counts. | units |
 | [L-144](../experiments/u005/shell_units.md) | Derived | Conditional continuum reduction. Covers rest release and matter to second order in speed, without deriving microscopic clocks or imposing the full relativistic action. | L-115, L-126, L-143, units, offset |
+| [L-145](../experiments/u005/echo_motion.md) | Derived | Additional kinematic assumptions about ideal coasting standards. No proof of their mechanical stability or universal clock behavior. | L-144, ray-clock, units |
 
 ## Assumptions
 
+- **ray-clock** — Straight rays of common local speed c between uniformly translating supports. Equal echo times, reciprocal transverse comparisons and reversal symmetry. A fixed amount of free action per circuit for the matter completion.
 - **units** — Positive clock and length factors A,B normalize to one at U=0. Same relative field and matter action in local coordinates on each uniform offset. Static and temporal quadratic coefficients K_s,K_t in three spatial dimensions.
 - **offset** — Uniform scalar offsets add in U=κP/c² and their differentiable effects on A,B compose multiplicatively. Local isotropic matter action starts with rest energy mc² and kinetic mass m. For the reciprocal branch K_s=1 exactly.
 - **moving-region** — Nonnegative impulses in a fixed-width region translating at constant nonzero sub-wave speed along one grid axis. Either specified infinite 3-D undamped recurrence with step 1/2, speed one, from rest.

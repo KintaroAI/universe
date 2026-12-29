@@ -64,10 +64,10 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-005c.02 · Test clocks built from rays.**
-[Close ray circuits](experiments/u005/echo_motion.md) with
-unknown length response and check which assumptions select
-a velocity law. Keep the constant-field coefficients as controls.
+**U-005c.03 · Construct a field mode clock.**
+[Compare cavity modes](experiments/u005/cavity.md) and
+round trips. Check finite-size effects before interpreting
+a clock as a point. Look for an internal length mechanism.
 [Inverse plan](RESEARCH_PLAN.md#inverse-problem--a-proton-as-input).
 Keep [U-002b.09](experiments/u002/competition.md) pending.
 
@@ -594,6 +594,10 @@ would leave no redshift.
 L-144 derives reciprocal exponential factors
 under offset composition and the linear static
 operator. This recovers a known scalar branch.
+
+L-145 obtains the relativistic velocity factor
+for closed ideal rays given reciprocal arms. Free
+action per cycle remains a hypothesis.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

@@ -1,5 +1,6 @@
 {
   "assumptions": {
+    "ray-clock": "Straight rays of common local speed c between uniformly translating supports. Equal echo times, reciprocal transverse comparisons and reversal symmetry. A fixed amount of free action per circuit for the matter completion.",
     "units": "Positive clock and length factors A,B normalize to one at U=0. Same relative field and matter action in local coordinates on each uniform offset. Static and temporal quadratic coefficients K_s,K_t in three spatial dimensions.",
     "offset": "Uniform scalar offsets add in U=κP/c² and their differentiable effects on A,B compose multiplicatively. Local isotropic matter action starts with rest energy mc² and kinetic mass m. For the reciprocal branch K_s=1 exactly.",
     "moving-region": "Nonnegative impulses in a fixed-width region translating at constant nonzero sub-wave speed along one grid axis. Either specified infinite 3-D undamped recurrence with step 1/2, speed one, from rest.",
@@ -1100,6 +1101,13 @@
       "assumes": ["units", "offset"],
       "uses": ["L-115", "L-126", "L-143"],
       "scope": "Conditional continuum reduction. Covers rest release and matter to second order in speed, without deriving microscopic clocks or imposing the full relativistic action."
+    },
+    "L-145": {
+      "status": "Derived",
+      "source": "experiments/u005/echo_motion.md",
+      "assumes": ["ray-clock", "units"],
+      "uses": ["L-144"],
+      "scope": "Additional kinematic assumptions about ideal coasting standards. No proof of their mechanical stability or universal clock behavior."
     }
   }
 }

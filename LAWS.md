@@ -1455,6 +1455,15 @@ $K_t=e^{4U}$. The moving relativistic completion with
 $c_s=c$ matches a known scalar theory.
 [Derivation and prior work](experiments/u005/shell_units.md).
 
+## L-145 · Closed ray routes select a velocity factor after balancing arms
+
+Balancing moving echoes with reciprocal transverse
+standards gives longitudinal contraction $1/\Gamma$.
+The velocity-odd delay cancels on any closed polygon.
+Assigning fixed action per cycle gives
+$(E/A)^2=m^2c^4+c^2|\mathbf p|^2/B^2$.
+[Event and kinetic tests](experiments/u005/echo_motion.md).
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)
