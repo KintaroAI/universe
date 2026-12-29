@@ -110,6 +110,7 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-100](../experiments/u002/ball.md) | Formal | Existence of walks for symmetric binary labels with a shortest-path certificate for the ball center. The endpoints formula needs only symmetry. | L-076, graph, loops, hops |
 | [L-101](../experiments/u002/ball.md) | Derived | The radius and diameter are snapshot facts. The arbitrary list is fixed on entry and only shrinks. The alternative on peaks requires distinct sampling and no ceiling. | L-099, L-100, graph, hops, loops |
 | [L-102](../experiments/u002/stretch.md) | Derived | The perturbation is imposed on a particular uncovered link. The extra count is a rate per unit of expected nominated ticks at the first change only. | L-045, L-049, L-068, graph, distinct, inverse, hops, loops |
+| [L-103](../experiments/u002/ball_trials.md) | Numerical | Two groups of 2,048 worlds. The sign is assigned on one uncovered link at detection. Access is a property of each snapshot. | L-048, L-092, L-100, L-101, single-start, fit, graph, hops, loops, distinct, inverse |
 
 ## Assumptions
 

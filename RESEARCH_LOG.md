@@ -1567,3 +1567,14 @@ The small cumulative repair difference had the
 opposite sign to the forecast. Freeze [two groups
 of 65,536](experiments/u002/stretch_trials.md)
 without changing margins. NAS `experiments/U-002a.16/`.
+
+## 2026-12-29 UTC · U-002a.15 · Turnover without accessible local memory
+
+The [paired exclusions](experiments/u002/ball_trials.md#results)
+passed every forecast. Final survival was about
+94%. On new sites alone 3,809 of 3,848 surviving
+signs remained accessible. Any radius-four reading
+occurred in only ten. Both shortest length and the
+number of near-optimal sites increased. This
+distinguishes static access from an actual response.
+NAS `experiments/U-002a.15/`.

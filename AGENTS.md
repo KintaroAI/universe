@@ -441,6 +441,10 @@ L-102 shows that one extra link can increase
 the number of repairing votes but reduce their
 chance per global change.
 
+L-103 found a circuit on new sites in about 99%
+of final survivors. Only ten of 3,848 had any
+radius-four reading, even allowing old sites.
+
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)
 start from extra assumptions. The gravity profile, a value of the speed

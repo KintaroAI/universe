@@ -756,6 +756,13 @@
       "assumes": ["graph", "distinct", "inverse", "hops", "loops"],
       "uses": ["L-045", "L-049", "L-068"],
       "scope": "The perturbation is imposed on a particular uncovered link. The extra count is a rate per unit of expected nominated ticks at the first change only."
+    },
+    "L-103": {
+      "status": "Numerical",
+      "source": "experiments/u002/ball_trials.md",
+      "assumes": ["single-start", "fit", "graph", "hops", "loops", "distinct", "inverse"],
+      "uses": ["L-048", "L-092", "L-100", "L-101"],
+      "scope": "Two groups of 2,048 worlds. The sign is assigned on one uncovered link at detection. Access is a property of each snapshot."
     }
   }
 }

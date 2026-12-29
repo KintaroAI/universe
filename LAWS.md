@@ -1103,6 +1103,15 @@ longest piece. Four of 7,803 needed a combination.
 The mean family occupied about 70 distinct sites.
 [Paired comparison](experiments/u002/fan_trials.md#results).
 
+**L-103 · New sites can retain old information while small balls lose access.**
+After 1,024-fold expansion a reading entirely on
+new sites existed in 3,809 of 3,848 worlds with
+a surviving sign. Only ten allowed any reading
+within four links of any center. The old-distance
+multiplier passed the size forecast for minimum
+radius and near-optimal site count in the last
+quadrupling. [Paired exclusions](experiments/u002/ball_trials.md#results).
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)
