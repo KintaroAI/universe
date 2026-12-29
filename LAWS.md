@@ -1410,6 +1410,29 @@ $\mathcal E_{mN}\ge c_*m$ for large $m$ on both grids.
 A static constant source has bounded wave energy in three
 dimensions. [Derivation and controls](experiments/u004/radiation.md).
 
+## L-139 · Equal parity moments force at least one cell of spread
+
+If mass and second moment split equally by parity, the
+longitudinal second moment is at least one. Each odd site
+lies at least one cell away.
+[Parity proof](experiments/u004/guided.md#why-a-full-cell-of-spread-is-necessary).
+
+## L-140 · Rare long trips can keep mean wave energy bounded
+
+Exact fractional sampling needs at least one cell of
+longitudinal RMS width at the integer phase. A translated
+positive profile attains it and has bounded mean-field
+energy at the stated speeds. Transient homogeneous
+finite-state filters with rational transfer functions
+still excite the grid. [Construction](experiments/u004/guided.md).
+
+## L-141 · Independent whole losses spoil the quiet mean
+
+For independent marks under the proposed schedule the
+expected energy exceeds that of the mean field by at least
+0.0331 per completed integer-phase launch. The unit depends
+on the wave equation and impulse. [Variance calculation](experiments/u004/guided.md#the-cost-of-integer-events).
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)

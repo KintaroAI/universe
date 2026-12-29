@@ -862,3 +862,26 @@ example (origin : root D C 1 1 1)
   obstruction d hs ht dd cc nz origin hp cancel
 
 end ResonanceProofs
+
+section WidthProofs
+open Universe.Width
+
+example (xs : List Sample) (d : Rat)
+    (hyp : ∀ a ∈ xs, 0 ≤ a.w ∧ d ≤ a.r2) :
+    d * mass xs ≤ moment xs :=
+  sector xs d hyp
+
+example (even odd : List Sample)
+    (unit : mass even + mass odd = 1)
+    (edge : mass even - mass odd = 0)
+    (second : moment even - moment odd = 0)
+    (sites : ∀ a ∈ odd, 0 ≤ a.w ∧ 1 ≤ a.r2) :
+    1 ≤ moment even + moment odd :=
+  parity even odd unit edge second sites
+
+example (me mo se so : Rat)
+    (unit : me + mo = 1) (edge : me - mo = 0)
+    (second : se - so = 0) (lower : mo ≤ so) : 1 ≤ se + so :=
+  aggregates me mo se so unit edge second lower
+
+end WidthProofs

@@ -1987,3 +1987,22 @@ periodic modal tests agreed after correcting a phase
 indexing error. Stationary, neutral and one-dimensional
 controls limit the claim. Test [noncompact clouds](experiments/u004/guided.md)
 and distinguish a mean field from individual histories.
+
+## 2026-12-29 UTC · U-004a.12 · Challenge the repetition hypothesis
+
+Register an [irregular clock test](experiments/u004/tube.md)
+before deriving a bound. The question is whether wandering
+of the terminal location inside a rigidly moving region
+can suppress the resonances without any repeating pattern.
+
+## 2026-12-29 UTC · U-004a.11 / V-036 · What a larger cloud buys
+
+Finite-state homogeneous marks with a rational transfer
+retain a resonance. A [positive profile](experiments/u004/guided.md)
+with rare long trips can instead translate without secular
+mean wave energy growth in a speed interval. Exact fractional
+translation requires at least one cell of longitudinal
+root mean square width. This profile attains it. A causal
+schedule needs unbounded range. Independent unit arrivals
+still add wave energy at least linearly. Investigate what
+an irregular clock can achieve in a bounded region.

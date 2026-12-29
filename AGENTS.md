@@ -64,10 +64,10 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-004a.11 · Test the spatial extent of emission.**
-[Compare finite-state travel and pure translation](experiments/u004/guided.md).
-Distinguish mean-field control from fluctuations and keep the
-compact-source obstruction as a check on any counterexample.
+**U-004a.12 · Drop the repeated emission clock.**
+[Test an arbitrary sequence in a bounded region](experiments/u004/tube.md).
+If this still drives a wake, retain the extended mean profile
+as a control. Next test clocks and rulers from the scalar memory.
 [Inverse plan](RESEARCH_PLAN.md#inverse-problem--a-proton-as-input).
 Keep [U-002b.09](experiments/u002/competition.md) pending.
 
@@ -572,6 +572,16 @@ canceling both branches of a dispersion surface.
 L-138 shows at least linear field energy growth
 for nonzero net loss from compact periodic translation
 along an axis on these two grids. This is a model cost.
+
+L-139 bounds the second moment from equal odd
+and even accounts.
+
+L-140 finds a translating profile of minimum
+width with bounded energy of the mean. It needs
+unbounded reach and velocity memory.
+
+L-141 shows linear expected excess energy for
+independent discrete losses under that same schedule.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)
