@@ -86,3 +86,43 @@ difference at the same carrier by the deadline.
   keys and the 512-change detection cap are unchanged.
   If validation makes the run unaffordable record that
   before inspecting any production results.
+
+### Checks before the reserved histories
+
+[The driver](paired_returns.cpp) copies each matched
+history at launch and advances the copy through the
+eightfold cap. This leaves one main trajectory shared
+by all three delays and avoids altering any draws.
+For every individual signal the selected response
+implies broadcast response. As long as both signs
+survive, so does their sum. For either relay, exactly
+one response among the three is impossible. A pair
+of returning routes witnessing one of the signs also
+witnesses one of the others, by addition modulo two.
+The same reasoning applies to survival equations.
+Each copied probe uses the old route rule, with no
+flags retained from before the launch.
+
+Let $A$ and $B$ be the sets of shortest odd walks when
+the finite lengths agree. For their summed assignment
+the shortest odd length $D$ is at least $L$ because
+every shorter walk was even on both. If $D>L$, the
+two sets coincide. Otherwise the number of shortest
+walks for the sum is $|A|+|B|-2|A\cap B|$ since only
+walks in exactly one set contribute. This count uses
+oriented walks. Opposite directions come in pairs.
+Thus the overlap is known without listing paths.
+
+ID groups in the validation range are small timing
+checks only. The first 64 cases took .285 s on eight
+workers with controls, .199 s on four without.
+Output files matched exactly. Validate every election
+of the two nominated neighbors against sorting the
+entire current list. Independently check changed
+neighbors and handoff, one-vote clock hits and all
+equivalent label controls through the entire window.
+The [analysis](analyze_paired_returns.py) reports
+paired standard errors across independent histories.
+The descriptive three-error rule does not produce
+a simultaneous confidence guarantee or resolve very
+small differences near zero. Retain raw counts.
