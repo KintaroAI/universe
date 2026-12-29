@@ -1,5 +1,6 @@
 {
   "assumptions": {
+    "cubic": "An externally supplied unit cubic lattice with equal weights under permutations and independent sign changes. Terminal displacements may be restricted to one radius.",
     "exterior": "Prepared unbounded three-dimensional Euclidean medium. Nonnegative compact spherical net losses for the exterior test, no other loss, stationary fields vanishing at infinity and zero initial circulation.",
     "acceleration": "Probe has independent velocity. Its acceleration depends only on the local accumulated shortage and current, is rotation covariant and adds for independent sources. The sign and common coefficient require further assumptions.",
     "pulse": "Undamped quiet continuum and an outgoing signal, smooth time-dependent point input, three dimensions, away from the singular center.",
@@ -871,6 +872,13 @@
       "assumes": ["pulse"],
       "uses": ["L-114"],
       "scope": "An imposed outgoing wave from time-dependent point loss. The scalar field and current are medium variables. No gravitational radiation interpretation."
+    },
+    "L-117": {
+      "status": "Derived",
+      "source": "experiments/u003/cloud.md",
+      "assumes": ["cubic"],
+      "uses": [],
+      "scope": "Single Euclidean radius and integer endpoints for minimality. Mixed lengths test spatial moments. Angular field checks use the independent continuum benchmark."
     }
   }
 }

@@ -1756,3 +1756,22 @@ The [source and lattice protocol](experiments/u003/cloud.md)
 separates asymmetry from the directions of emitted marks and
 asymmetry from the paths of ordinary current. Test both against
 an independent continuous shell before running waves.
+
+## 2026-12-29 UTC · U-003b.04 · Can a single choice of links replace shell design?
+
+Before inspecting the angular sweep, the relation between a
+neighbor distribution and the current stencil suggested a
+simplification. Register [a stopped mark test](experiments/u003/stopped.md)
+for unprepared angular distributions on arbitrary fixed graphs.
+The two claims concern different comparisons. Removing an
+emission signature need not remove anisotropy of propagation.
+
+## 2026-12-29 UTC · U-003b.03 · Angular error can be reduced independently
+
+The [smallest single-radius mixture](experiments/u003/cloud.md)
+through order four uses 30 endpoints at distance three.
+The measured continuum axial error exponent improved from
+4.0013 to 6.0175. Matching spatial moments with two lengths
+needs just 24 marks instead of 960 per exact batch. Neither
+choice makes the tested transport isotropic to all orders.
+Proceed to U-003b.04 before adopting this extra direction rule.

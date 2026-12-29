@@ -124,9 +124,11 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-114](../experiments/u003/current.md) | Derived | An extra linear response, externally supplied time and mean fields. Discrete work and a sufficient stability bound use positive symmetric weights. No microscopic source or particle motion. | L-113, transport, staggered |
 | [L-115](../experiments/u004/response.md) | Derived | Response of a probe in fixed stationary fields. No formation, source calibration, passive universality, force sign or measurement of inertia follows. | L-114, exterior, acceleration |
 | [L-116](../experiments/u004/response.md) | Derived | An imposed outgoing wave from time-dependent point loss. The scalar field and current are medium variables. No gravitational radiation interpretation. | L-114, pulse |
+| [L-117](../experiments/u003/cloud.md) | Derived | Single Euclidean radius and integer endpoints for minimality. Mixed lengths test spatial moments. Angular field checks use the independent continuum benchmark. | cubic |
 
 ## Assumptions
 
+- **cubic** — An externally supplied unit cubic lattice with equal weights under permutations and independent sign changes. Terminal displacements may be restricted to one radius.
 - **exterior** — Prepared unbounded three-dimensional Euclidean medium. Nonnegative compact spherical net losses for the exterior test, no other loss, stationary fields vanishing at infinity and zero initial circulation.
 - **acceleration** — Probe has independent velocity. Its acceleration depends only on the local accumulated shortage and current, is rotation covariant and adds for independent sources. The sign and common coefficient require further assumptions.
 - **pulse** — Undamped quiet continuum and an outgoing signal, smooth time-dependent point input, three dimensions, away from the singular center.

@@ -1234,6 +1234,15 @@ a sphere is $Q(t_r)+(r/c_s)Q'(t_r)$. A falling source
 can produce a transient outward flow even with nonnegative
 consumption. [Pulse and conservation checks](experiments/u004/response.md#the-start-of-a-signal-is-measurable-separately).
 
+## L-117 · A finite set of emission directions can remove the fourth moment bias
+
+The first single-radius distribution matching the first
+four angular moments combines six axial and 24 other
+directions at radius three. The axial fraction is $13/40$.
+Matching instead the spatial moments of a current on axes
+and face diagonals gives link weights $1/3$ and $1/6$.
+[Derivation and independent comparisons](experiments/u003/cloud.md).
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)
