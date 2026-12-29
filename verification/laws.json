@@ -1,5 +1,6 @@
 {
   "assumptions": {
+    "spherical-static": "Prescribed compact stationary spherical source, weak mass parameter μ fixed at infinity. Particle and ray actions share the field cone. Test mass, vacuum exterior and no other multipoles. Strong predictions require unobstructed exterior.",
     "site-scale": "Stationary parameter circuit with N causal steps of duration τ, ordinary reference volume (cτ)³ and mN² net marks per circuit. The optional speed cap, one-cell link flux, and attribution of ordinary site mass are separate, stronger hypotheses.",
     "opposed-covers": "Allow a signed phase current on identical overlapping strands, a repeated first curve and piecewise smooth second path. Direct coupling of the mechanical source to the weak outgoing massless scalar. Ignore self forces.",
     "outgoing-line": "Free chiral solution with nonzero mean magnetic moment. Finite preimages on the first path. Bounded one-sign charge density of full support, outgoing Maxwell field, no incoming power or other currents. Test leading radiation on the prescribed source.",
@@ -1264,6 +1265,13 @@
       "assumes": ["site-scale"],
       "uses": ["L-126", "L-154", "L-155", "L-163"],
       "scope": "The length, elapsed step and ordinary volume have been identified. Trial radii are inputs. Neither a physical Planck lattice nor an actual proton is derived."
+    },
+    "L-165": {
+      "status": "Derived",
+      "source": "experiments/u006/exterior.md",
+      "assumes": ["spherical-static"],
+      "uses": ["L-144", "L-145", "L-147"],
+      "scope": "Full motion only in a static spherical test-body sector. No binary or preferred-frame agreement implied. The Solar System comparisons share a prior."
     }
   }
 }

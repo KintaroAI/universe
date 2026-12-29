@@ -1652,6 +1652,18 @@ mass would require $3.38\times10^{38}$ sites per station.
 The required energy cannot be credited to a few
 ordinary vertices on that interpretation.
 
+## L-165 · Weak degeneracy and higher-order static departures
+
+For the [static exterior](experiments/u006/exterior.md)
+$\gamma=g,\ \beta=(g+3)/4$. The reciprocal case
+reproduces the leading clock, bending, delay and
+pericenter coefficients. At fixed impact its excess
+bending over Schwarzschild starts at $\pi x^2/4$,
+$x=\mu/(bc^2)$. At fixed frequency the excess
+rotations per radial period start at $X^2$, with
+$X=(\mu\Omega/c^3)^{2/3}$. Both signs persist on
+their shared outer branches.
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)

@@ -2195,3 +2195,14 @@ The whole-ball Planck-scale inequality depends on
 several extra assumptions. Keep independent volume and
 length conventions open. Test the [static exterior](experiments/u006/exterior.md)
 without committing to a core.
+
+## 2026-12-29 UTC · U-006a.02 · Where the static alternatives separate
+
+The [reciprocal exterior](experiments/u006/exterior.md)
+gives both leading static metric coefficients equal to
+one. It survives the correlated Cassini and MESSENGER
+comparisons. It predicts larger bending at fixed impact
+and more rotation per small radial oscillation at fixed
+frequency. A symbolic check needed cancellation of a
+removable singularity. Test [rays](experiments/u007/rays.md)
+then [orbits](experiments/u006/apsides.md).

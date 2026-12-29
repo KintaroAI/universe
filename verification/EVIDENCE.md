@@ -172,9 +172,11 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-162](../experiments/u002/opposite_streams.md) | Derived | Exact cancellation for the specified covered currents. Scalar obstruction for positive thin planar periodic sources with changing supports. SI costs conditional on the assigned mass, clock, geometry and direct emission. | L-147, L-154, L-160, L-161, opposed-covers |
 | [L-163](../experiments/u004/site_scale.md) | Formal | Rational implications for given scales and budgets, and an integer bound for the stipulated axial cut. The physical identifications are assumptions. | site-scale |
 | [L-164](../experiments/u004/site_scale.md) | Derived | The length, elapsed step and ordinary volume have been identified. Trial radii are inputs. Neither a physical Planck lattice nor an actual proton is derived. | L-126, L-154, L-155, L-163, site-scale |
+| [L-165](../experiments/u006/exterior.md) | Derived | Full motion only in a static spherical test-body sector. No binary or preferred-frame agreement implied. The Solar System comparisons share a prior. | L-144, L-145, L-147, spherical-static |
 
 ## Assumptions
 
+- **spherical-static** — Prescribed compact stationary spherical source, weak mass parameter μ fixed at infinity. Particle and ray actions share the field cone. Test mass, vacuum exterior and no other multipoles. Strong predictions require unobstructed exterior.
 - **site-scale** — Stationary parameter circuit with N causal steps of duration τ, ordinary reference volume (cτ)³ and mN² net marks per circuit. The optional speed cap, one-cell link flux, and attribution of ordinary site mass are separate, stronger hypotheses.
 - **opposed-covers** — Allow a signed phase current on identical overlapping strands, a repeated first curve and piecewise smooth second path. Direct coupling of the mechanical source to the weak outgoing massless scalar. Ignore self forces.
 - **outgoing-line** — Free chiral solution with nonzero mean magnetic moment. Finite preimages on the first path. Bounded one-sign charge density of full support, outgoing Maxwell field, no incoming power or other currents. Test leading radiation on the prescribed source.

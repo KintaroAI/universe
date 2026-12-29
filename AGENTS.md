@@ -64,11 +64,10 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-006a.02 · Test the scalar exterior.**
-[Derive common clock, light and orbit predictions](experiments/u006/exterior.md).
-Compare to weak-field measurements, then test numerical
-rays and orbits and identify dynamical failures.
-Keep [U-002b.09](experiments/u002/competition.md)
+**U-007a.01 · Check rays and a return signal.**
+[Integrate the direct trajectories](experiments/u007/rays.md),
+then test [apsidal rotation](experiments/u006/apsides.md)
+and identify dynamical failures. Keep [U-002b.09](experiments/u002/competition.md)
 pending. [Inverse plan](RESEARCH_PLAN.md#inverse-problem--a-proton-as-input).
 
 ## What we know
@@ -679,6 +678,11 @@ L-164 requires an extremely small conversion per
 step if the signal and volume share one length.
 A few ordinary sites per station cannot explain
 the mass under the extra density identification.
+
+L-165 derived leading agreement with static weak
+clock, ray and orbit coefficients in the reciprocal
+branch and larger bending and near-circular advance
+at higher orders.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)
