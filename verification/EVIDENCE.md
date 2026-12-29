@@ -170,9 +170,12 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-160](../experiments/u002/moments.md) | Derived | Stationary uniform coefficients and cycle averages in a prescribed moving chiral family. No quantum spin prediction or measured form factor calculation. | L-152, L-154, charged-line |
 | [L-161](../experiments/u002/loop_light.md) | Derived | Thin prescribed chiral currents. Uses exterior uniqueness, Fourier analysis and the finite-fiber support argument. No electromagnetic self-energy calculation or quantum inference. | L-160, outgoing-line |
 | [L-162](../experiments/u002/opposite_streams.md) | Derived | Exact cancellation for the specified covered currents. Scalar obstruction for positive thin planar periodic sources with changing supports. SI costs conditional on the assigned mass, clock, geometry and direct emission. | L-147, L-154, L-160, L-161, opposed-covers |
+| [L-163](../experiments/u004/site_scale.md) | Formal | Rational implications for given scales and budgets, and an integer bound for the stipulated axial cut. The physical identifications are assumptions. | site-scale |
+| [L-164](../experiments/u004/site_scale.md) | Derived | The length, elapsed step and ordinary volume have been identified. Trial radii are inputs. Neither a physical Planck lattice nor an actual proton is derived. | L-126, L-154, L-155, L-163, site-scale |
 
 ## Assumptions
 
+- **site-scale** — Stationary parameter circuit with N causal steps of duration τ, ordinary reference volume (cτ)³ and mN² net marks per circuit. The optional speed cap, one-cell link flux, and attribution of ordinary site mass are separate, stronger hypotheses.
 - **opposed-covers** — Allow a signed phase current on identical overlapping strands, a repeated first curve and piecewise smooth second path. Direct coupling of the mechanical source to the weak outgoing massless scalar. Ignore self forces.
 - **outgoing-line** — Free chiral solution with nonzero mean magnetic moment. Finite preimages on the first path. Bounded one-sign charge density of full support, outgoing Maxwell field, no incoming power or other currents. Test leading radiation on the prescribed source.
 - **charged-line** — Electric charge proportional to the phase current of the prescribed line. Classical spin projection, loop charge second moment and magnetic dipole compared with proton benchmarks. Supplied mass, charge and spin, no electromagnetic back reaction.
@@ -326,3 +329,4 @@ Inputs list direct assumptions and earlier results used. They are review depende
 - **L-150** — `Universe.Loop.minimum`, `Universe.Loop.minimumBound`, `Universe.Loop.virial`, `Universe.Loop.integrated`, `Universe.Loop.balanced`
 - **L-153** — `Universe.Crossings.add`, `Universe.Crossings.scale`, `Universe.Crossings.cross`, `Universe.Crossings.closed`, `Universe.Crossings.rates`
 - **L-158** — `Universe.Divisor.reduction`, `Universe.Divisor.congruences`, `Universe.Divisor.multiple`, `Universe.Divisor.minimum`, `Universe.Divisor.exampleEight`
+- **L-163** — `Universe.Site.strength`, `Universe.Site.storage`, `Universe.Site.capacity`, `Universe.Site.inlet`

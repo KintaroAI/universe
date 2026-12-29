@@ -64,9 +64,10 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-004c.04 · Quantify microscopic count requirements.**
-[Separate site, signal and volume scales](experiments/u004/site_scale.md)
-then compare common light and orbit predictions.
+**U-006a.02 · Test the scalar exterior.**
+[Derive common clock, light and orbit predictions](experiments/u006/exterior.md).
+Compare to weak-field measurements, then test numerical
+rays and orbits and identify dynamical failures.
 Keep [U-002b.09](experiments/u002/competition.md)
 pending. [Inverse plan](RESEARCH_PLAN.md#inverse-problem--a-proton-as-input).
 
@@ -671,6 +672,13 @@ L-162 constructed coincident opposite currents that
 cancel electrically. A five-cover fit has no electric
 dipole offset. It still emits scalar waves because
 the positive mechanical source moves in a plane.
+
+L-163 checked clock, storage and inlet algebra in Lean.
+
+L-164 requires an extremely small conversion per
+step if the signal and volume share one length.
+A few ordinary sites per station cannot explain
+the mass under the extra density identification.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

@@ -2183,3 +2183,15 @@ varying source there. The fitted first harmonic costs
 4.28 W/kg if powers add. Leave the charged model as
 a failed persistence test. Examine [count and length
 normalization](experiments/u004/site_scale.md).
+
+## 2026-12-29 UTC · U-004c.04 and V-042 · One scale is highly restrictive
+
+A [single-scale crossing rule](experiments/u004/site_scale.md)
+fixes the dimensionless response per elementary step by
+line tension. The larger illustrative proton radius gives
+$2.95\times10^{-39}$ for unit multiplicity. Equal-mass
+storage on a few ordinary vertices fails the budget.
+The whole-ball Planck-scale inequality depends on
+several extra assumptions. Keep independent volume and
+length conventions open. Test the [static exterior](experiments/u006/exterior.md)
+without committing to a core.

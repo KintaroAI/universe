@@ -1632,6 +1632,26 @@ since transverse wave numbers fill a disk. For this fit
 the first scalar harmonic alone would cost 4.28 W/kg
 at the initial rate if powers add.
 
+## L-163 · Finite clock and capacity budgets
+
+The [finite implications](verification/Universe/Site.lean)
+of $P=N\tau$ and the stipulated count give
+$mP(\kappa\tau)=4\pi GM/c^3$ in the chosen units.
+Storing mass as ordinary sites is subject to the
+separate station and capacity inequalities. A cut with
+$mN+2E\le6N$ and $E\ge N>0$ requires $m\le4$.
+
+## L-164 · Microscopic conversion required by one length scale
+
+For the [single-scale word hypothesis](experiments/u004/site_scale.md),
+$\kappa\tau=8\pi G\mathcal T/(m c^4)$ depends on the
+line tension and multiplicity. A trial proton circle
+of radius 0.84075 fm gives $2.95\times10^{-39}$ at $m=1$.
+Counting the wave normalization as stored ordinary
+mass would require $3.38\times10^{38}$ sites per station.
+The required energy cannot be credited to a few
+ordinary vertices on that interpretation.
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)

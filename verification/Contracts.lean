@@ -1026,3 +1026,31 @@ example : rest [1,6,1] = (0, 0) ∧ mass [1,6,1] = 8 ∧ moment [1,6,1] = 8 :=
   exampleEight
 
 end AxialRemainders
+
+section SiteChecks
+open Universe.Site
+
+example (n tau m p k s : Rat)
+    (period : p = n*tau) (clock : 0 < p)
+    (count : m*n*n*tau*tau*tau*k = s*p) :
+    m*p*(k*tau) = s :=
+  strength n tau m p k s period clock count
+
+example (m mass f station stock : Rat) (pos : 0 < mass)
+    (used : m*station = f*mass)
+    (holds : mass ≤ stock*station) (marks : 0 < m) :
+    m ≤ stock*f :=
+  storage m mass f station stock pos used holds marks
+
+example (m f s p tau b : Rat)
+    (count : m*p*f = s) (holds : m*tau*tau ≤ b*p*p*f)
+    (marks : 0 < m) :
+    m*m*tau*tau ≤ b*p*s :=
+  capacity m f s p tau b count holds marks
+
+example (n m bonds : Nat) (sites : 0 < n)
+    (cycle : n ≤ bonds) (flux : m*n + 2*bonds ≤ 6*n) :
+    m ≤ 4 :=
+  inlet n m bonds sites cycle flux
+
+end SiteChecks
