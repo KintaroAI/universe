@@ -64,11 +64,10 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-004a.05 · Measure the time-dependent local field.**
-[Validate](experiments/u004/waves.md) the bond and scalar
-simulations, then freeze independent predictions of the
-exterior, tidal tensor and pulse. Keep the
-[benchmark](experiments/u004/lattice.md) out of the propagation rule.
+**U-004b.02 · Make emission and acceleration reciprocal.**
+[Test the energy and momentum account](experiments/u004/exchange.md)
+of a common action, and the drag of direct absorption.
+Keep the earlier scalar rule as a benchmark if both fail.
 [Inverse plan](RESEARCH_PLAN.md#inverse-problem--a-proton-as-input).
 Keep [U-002b.09](experiments/u002/competition.md) pending.
 
@@ -520,6 +519,16 @@ bias in the magnitudes.
 L-122 finds one allowed ratio of link weights
 for those two one-link meters. Interpolated
 measurements can still give transverse acceleration.
+
+L-123 measured 311 held-out vectors and four pair
+tides on the prepared grid. The 19-point response
+passed. The simpler stencil missed the accuracy target.
+
+L-124 checks that equal response and reciprocal
+static forces require emission proportional to inertia.
+
+L-125 rules out simple fixed proton and neutron
+weights for the whole reciprocal force. Binding matters.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

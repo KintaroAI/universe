@@ -1,5 +1,8 @@
 {
   "assumptions": {
+    "evolution-runs": "Specified histories A and B of the local staggered grid, finite steps before reflected signals, mean terminal rates and link readings. Calibrate once at distance 24.",
+    "reciprocal": "Slow nonoverlapping spherical sources, inertial mass M, acceleration coefficient κ and active rate per inertia Q/M. No extra steady momentum flux in the pair test.",
+    "constituents": "Positive normal matter. A nonnegative linear combination of fixed proton and neutron counts is the only active charge. Bulk nominal composition with specified sensitivity perturbations.",
     "convolution": "Fixed commuting shifts and translation-invariant weights. Coordinate increments are additive. Use the matched first moment at actual lattice sites.",
     "meter": "A linear one-link difference meter on exactly the stated neighborhood. Require zero transverse response to every point impulse power.",
     "fourier-grid": "Infinite unit cubic lattice with a single unit point loss, the specified 7- and 19-point operators and link gradient. Numerical quadrature and an expansion near zero wave number.",
@@ -921,6 +924,28 @@
       "assumes": ["cubic", "meter"],
       "uses": ["L-121"],
       "scope": "Exact finite rank calculations for the six and eighteen neighbor difference instruments. A different support or interpolation can break the conclusion."
+    },
+    "L-123": {
+      "status": "Numerical",
+      "source": "experiments/u004/waves.md",
+      "assumes": ["evolution-runs", "staggered", "cubic"],
+      "uses": ["L-113", "L-115", "L-116", "L-119", "L-120"],
+      "scope": "Conditional on supplied geometry, fixed sources and a response coefficient. The histories test currents, their gradients and pulse propagation. No trajectories or source creation."
+    },
+    "L-124": {
+      "status": "Formal",
+      "source": "experiments/u004/composition.md",
+      "assumes": ["reciprocal"],
+      "uses": ["L-115"],
+      "scope": "Cross products over rationals after removing common geometric and mass factors. Does not prove conservation in nature or determine the overall coupling.",
+      "proofs": ["Universe.Reciprocity.universal", "Universe.Reciprocity.reference", "Universe.Reciprocity.contrast", "Universe.Reciprocity.equal_counts"]
+    },
+    "L-125": {
+      "status": "Derived",
+      "source": "experiments/u004/composition.md",
+      "assumes": ["reciprocal", "constituents"],
+      "uses": ["L-124"],
+      "scope": "Arithmetic on published nominal compositions and independent sensitivity box. No calculation of microscopic binding or inference of small additional forces from raw data."
     }
   }
 }

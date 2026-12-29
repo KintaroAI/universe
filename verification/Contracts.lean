@@ -759,3 +759,28 @@ example (hu : coord go u d) (hv : coord go v e)
   direction go xs w h u v d e hu hv src a b terms x
 
 end DirectionProofs
+
+section ForceProofs
+open Universe.Reciprocity
+
+example (x u v : Rat) (pos : 0 < x) :
+    (x*v = x*u) ↔ (u = v) :=
+  universal x u v pos
+
+example {I : Type} (act pass : I → Rat) (i : I) (pos : 0 < act i) :
+    (∀ j, pass j * act i = pass i * act j) ↔
+    (∀ j l, pass j * act l = pass l * act j) :=
+  reference act pass i pos
+
+example (x y u v p a h : Rat)
+    (nz : 0 < (x+y)*(u+v))
+    (pass : p*(x+y) = 2*(x-y)) (act : a*(u+v) = 2*(u-v))
+    (pair : h*(x*v+y*u) = 2*(x*v-y*u)) :
+    h*(4-p*a) = 4*(p-a) :=
+  contrast x y u v p a h nz pass act pair
+
+example (M N q k : Rat) (pos : 0 < k)
+    (left : q = k*M) (right : q = k*N) : M = N :=
+  equal_counts M N q k pos left right
+
+end ForceProofs

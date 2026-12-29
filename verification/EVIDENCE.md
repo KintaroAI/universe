@@ -130,9 +130,15 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-120](../experiments/u004/lattice.md) | Numerical | Axial comparison with continuum, quadrature at radii 8 to 128 and symbolic coefficient calculation. No certified asymptotic remainder or continuum limit. | L-117, fourier-grid |
 | [L-121](../experiments/u004/radial_direction.md) | Formal | Rational commutation and displacement identities, any finite polynomial of the propagation operator from a point. No spherical equality of magnitudes. | convolution |
 | [L-122](../experiments/u004/radial_direction.md) | Derived | Exact finite rank calculations for the six and eighteen neighbor difference instruments. A different support or interpolation can break the conclusion. | L-121, cubic, meter |
+| [L-123](../experiments/u004/waves.md) | Numerical | Conditional on supplied geometry, fixed sources and a response coefficient. The histories test currents, their gradients and pulse propagation. No trajectories or source creation. | L-113, L-115, L-116, L-119, L-120, evolution-runs, staggered, cubic |
+| [L-124](../experiments/u004/composition.md) | Formal | Cross products over rationals after removing common geometric and mass factors. Does not prove conservation in nature or determine the overall coupling. | L-115, reciprocal |
+| [L-125](../experiments/u004/composition.md) | Derived | Arithmetic on published nominal compositions and independent sensitivity box. No calculation of microscopic binding or inference of small additional forces from raw data. | L-124, reciprocal, constituents |
 
 ## Assumptions
 
+- **evolution-runs** — Specified histories A and B of the local staggered grid, finite steps before reflected signals, mean terminal rates and link readings. Calibrate once at distance 24.
+- **reciprocal** — Slow nonoverlapping spherical sources, inertial mass M, acceleration coefficient κ and active rate per inertia Q/M. No extra steady momentum flux in the pair test.
+- **constituents** — Positive normal matter. A nonnegative linear combination of fixed proton and neutron counts is the only active charge. Bulk nominal composition with specified sensitivity perturbations.
 - **convolution** — Fixed commuting shifts and translation-invariant weights. Coordinate increments are additive. Use the matched first moment at actual lattice sites.
 - **meter** — A linear one-link difference meter on exactly the stated neighborhood. Require zero transverse response to every point impulse power.
 - **fourier-grid** — Infinite unit cubic lattice with a single unit point loss, the specified 7- and 19-point operators and link gradient. Numerical quadrature and an expansion near zero wave number.
@@ -240,3 +246,4 @@ Inputs list direct assumptions and earlier results used. They are review depende
 - **L-113** — `Universe.Current.difference`, `Universe.Current.history`, `Universe.Current.consistent`, `Universe.Current.reduction`, `Universe.Current.edge_work`
 - **L-118** — `Universe.Stopped.nonpositive`, `Universe.Stopped.unique`, `Universe.Stopped.terminal_field`, `Universe.Stopped.difference`
 - **L-121** — `Universe.Direction.switch`, `Universe.Direction.radial`, `Universe.Direction.direction`
+- **L-124** — `Universe.Reciprocity.universal`, `Universe.Reciprocity.reference`, `Universe.Reciprocity.contrast`, `Universe.Reciprocity.equal_counts`

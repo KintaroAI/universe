@@ -1844,3 +1844,27 @@ momentum balance and weak equivalence together. Reserve
 a second material pair after allowing unequal proton and
 neutron weights. The limits are published benchmarks, known
 before the model comparison.
+
+## 2026-12-29 UTC · U-004a.05 · Twenty-two complete fields
+
+All [38 comparisons](experiments/u004/waves.md#results)
+met their forecasts. One calibration predicted 311 held-out
+walk vectors with maximum relative error 0.00660% on stencil
+19. Stencil 7 missed the 0.1% requirement. All 16 pulse sites
+reversed current. The largest waveform error was 2.10%.
+The 14,352 production readings from the two GPUs matched
+a CPU replay exactly. This checks fixed sources and a prepared
+response law. Mass and orbital motion still require tests.
+
+## 2026-12-29 UTC · U-004b.01 / V-032 · Counting protons misses the mass
+
+With pair reciprocity a [proton-only rate](experiments/u004/composition.md)
+predicts a 13.2% differential response of the MICROSCOPE
+alloys. Allowing a neutron weight to cancel that contrast
+leaves 0.222% for Be and Ti. Even the perturbed two-pair
+test excluded a common set of nonnegative constituent weights.
+Universal passive response alone leaves an active imbalance.
+Equal counts can have different total mass. Keep a proton
+prototype with a rate that must account for its environment.
+The [single coupling test](experiments/u004/exchange.md)
+will check momentum, work and the price of physical absorption.

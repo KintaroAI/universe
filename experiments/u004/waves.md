@@ -188,3 +188,108 @@ and quantity per terminal collision. No source- or radius-
 specific fit. A failure stays in the comparison. Smaller
 cases may run on the two cards and larger ones on an
 available device or CPU. Record each actual assignment.
+
+## Results
+
+[History generator](run_waves.py) · [Separate prediction and scoring code](analyze_waves.py)
+
+All 22 histories finished and all 38 registered groups of
+comparisons passed. This includes the predicted *failures* of
+the 7-point rule's accuracy and the preview rule's neutrality.
+One reading set $\mu=\kappa Q/(4\pi)$ to 0.00124339240469 in
+simulation units. This is 0.999995506 of the continuum value.
+
+| Maximum fractional error or difference | A | B |
+| --- | ---: | ---: |
+| Point vs infinite lattice, both stencils | $4.18\times10^{-8}$ | $1.27\times10^{-9}$ |
+| Point, last vs earlier snapshot | $1.01\times10^{-6}$ | $4.50\times10^{-8}$ |
+| Walk vs point, both stencils | $6.36\times10^{-7}$ | $3.18\times10^{-8}$ |
+| Walk calibrated vs inverse square, 19 | $6.60\times10^{-5}$ | $6.60\times10^{-5}$ |
+| Walk calibrated vs inverse square, 7 | 0.01253 | 0.01253 |
+| Walk transverse, 19 | $1.19\times10^{-9}$ | $3.54\times10^{-11}$ |
+| Preview vs point at 12 | 0.04508 | 0.04508 |
+| Six directions at 12 | 0.01160 | 0.01160 |
+| Round mixture at 12 | 0.000104 | 0.000104 |
+| Pair tide, worse of two strengths | 0.00001866 | 0.00001144 |
+| Pair vector at offsets | 0.00000497 | 0.00001181 |
+| Equal pair midpoint residual | $4.32\times10^{-10}$ | $8.46\times10^{-12}$ |
+
+All 311 held-out 19-point walk vectors passed. The point
+current errors at 16 and 32 were positive on 7, negative
+on 19 as predicted. The [direction test](radial_direction.md)
+explains why the tiny transverse signal alone gives weak
+evidence on isotropy. Rounding the discrete launch directions
+cut worst radial error at 12 by a factor of 112. The stopped
+walk needs no such schedule. The equal and unequal pair
+derivatives each had one stretching and two compressing
+directions. Their symmetrized eigenvalues divided by the
+predicted stretching rate were within 0.000019 of
+$(-1/2,-1/2,1)$. The unequal pair at the midpoint, outside
+the scoring rule, had vector error below $2.59\times10^{-6}$.
+
+| Pulse | Peak-normalized error in $P$ | in $j$ | in $d$ | Speed | Final box shortage |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| A point | 0.00598 | 0.01801 | 0.02096 | 0.99912 | $8.59\times10^{-12}$ |
+| A walk | 0.00485 | 0.01482 | 0.01743 | 0.99864 | $3.70\times10^{-13}$ |
+| B point | 0.00181 | 0.00509 | 0.00640 | 0.99961 | $1.03\times10^{-12}$ |
+| B walk | 0.00165 | 0.00466 | 0.00591 | 0.99905 | $5.29\times10^{-14}$ |
+
+All 16 time series showed current reversal. Total losses
+of 1.0625 in A and 9.625 in B were balanced almost entirely
+by inward transport. The largest relative budget error was
+$2.29\times10^{-16}$. This controls the signed account, while
+the larger waveform errors measure finite resolution.
+
+**Decision.** Local transport on a prepared grid suffices
+for this static test and retarded pulse. The assumed
+conversion of current to acceleration is still indispensable.
+There are no moving probes here. The strength factor of seven
+was an input. Ask which [material law](composition.md)
+could set that strength, and test motion separately.
+
+### Reproduce
+
+The original `experiments/U-004a.05/` under the NAS root
+holds the timing control, logs, raw sensor doubles, CPU replay
+and scores. Use a **fresh** folder. Output files are exclusive.
+Tested with Python 3.12.3, NumPy 2.4.2, GCC 13.3, optional
+CUDA 12.0 with GCC 12 as host compiler. A CPU-only run
+is sufficient. Allow at least 10 GiB RAM for the largest grid.
+
+~~~sh
+mountpoint -q /data || exit 1
+A=$(mktemp -d /data/universe/experiments/U-004a.05/repeat.XXXXXXXX)
+PY="$PWD/.venv/bin/python"
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=8
+cd experiments/u004
+g++ -x c++ -std=c++17 -O3 -ffp-contract=off -Wall -Wextra -Werror -fopenmp waves.cu -o "$A/host"
+"$PY" check_waves.py "$A/host"
+"$PY" check_waves.py "$A/host" --timing "$A/validate-host.bin"
+OMP_NUM_THREADS=28 "$PY" run_waves.py --binary "$A/host" --out "$A"
+"$PY" analyze_waves.py "$A"
+~~~
+
+For an optional cross-check select the card by UUID using
+`CUDA_VISIBLE_DEVICES`. Repeat on each available card with
+separate output directories and controls.
+
+~~~sh
+nvcc -ccbin g++-12 -std=c++17 -arch=sm_86 -O3 --fmad=false -Xcompiler=-Wall,-Wextra,-ffp-contract=off waves.cu -o "$A/gpu"
+D=$(mktemp -d "$A/card.XXXXXXXX")
+"$PY" check_waves.py "$A/gpu"
+"$PY" check_waves.py "$A/gpu" --timing "$D/timing.bin"
+cmp "$A/validate-host.bin" "$D/timing.bin"
+"$PY" run_waves.py --binary "$A/gpu" --out "$D" A-7-point A-19-point A-7-walk A-19-walk
+for f in "$D"/A-*.bin; do cmp "$f" "$A/$(basename "$f")"; done
+~~~
+
+Production used the RTX 3090 for A point (3.18 and 8.64 s
+for 7 and 19) and RTX 4090 for A walk (2.10 and 4.87 s).
+Both cards had other workloads. The seven remaining A runs
+took 276 s on 16 CPU threads and all eleven B runs took
+855 s on 28. Those are batch wall times with concurrent
+work. The 22 histories contain 1,793,152,911,558 cell
+updates and 2,270,288 sensor samples. All margins were
+positive. A further replay of all four GPU histories on
+12 CPU threads took 75 s. All 14,352 samples matched
+the device outputs byte for byte.

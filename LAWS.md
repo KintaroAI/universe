@@ -1286,6 +1286,30 @@ one-dimensional null space of meter weights. The matched
 meter spans it. Interpolating between sites need not
 preserve radial direction. [Exact rank and interpolation](experiments/u004/radial_direction.md#tests).
 
+## L-123 · A single calibration predicts separated sources on a local grid
+
+With one calibration the 19-point [local simulation](experiments/u004/waves.md#results)
+predicted 311 exterior vectors within 0.00660% and the
+two-source gradient within 0.00187%. Current reversed on
+turn-off at all measured sites. The 7-point stencil missed
+the prescribed accuracy.
+
+## L-124 · Pair balance fixes the ratio of passive and active coefficients
+
+A shared positive response gives pair balance precisely
+for common loss per inertia. More generally the passive,
+active and pair contrasts obey $h(4-pa)=4(p-a)$.
+[Derivation and formal scope](experiments/u004/composition.md#what-has-to-agree).
+
+## L-125 · Two constituent weights fail two material contrasts
+
+Proportional response to fixed nonnegative proton and
+neutron weights cannot keep both tested differential
+accelerations below $10^{-3}$, even with the specified
+$10^{-4}$ changes in specific counts. Equal counts at
+different masses also preclude exact proportionality.
+[Composition tests](experiments/u004/composition.md).
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)
