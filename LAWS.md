@@ -676,6 +676,17 @@ have probability at most $3^{-j}$ by $j$ separate ticks.
 The [two instruments](experiments/u005/strip_relay.md)
 change no votes. Neither follows from adjacency alone.
 
+## L-076 · The shortest observable loop depends on the source
+
+In a signed graph let $d_v$ be distance from the source
+and $p_v$ the parity of a shortest path to $v$. The
+minimum odd return length equals the least $d_u+1+d_v$
+over links $uv$ where the sum $p_u+a_{uv}+p_v$ is odd.
+An empty minimum gives infinity. [The proof](verification/Universe/Return.lean)
+checks every finite threshold. [A square with a tail](experiments/u005/return_length.md)
+shows why limiting the search to simple cycles through
+the source can fail.
+
 ## Replicated observations in finite graphs
 
 **L-007 · Dependence on initial separation.** At $2^{20}$ sites under

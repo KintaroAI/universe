@@ -555,6 +555,14 @@
       "assumes": ["graph", "distinct", "inverse", "loops", "single-start", "relay", "broadcast", "fit"],
       "uses": ["L-066", "L-074"],
       "scope": "Paired passive sign measurements at the same site on the same events. Requires an eligible local square and two surviving signs. The geometry of the two assignments differs."
+    },
+    "L-076": {
+      "status": "Formal",
+      "source": "experiments/u005/return_length.md",
+      "assumes": ["graph", "hops", "loops"],
+      "uses": ["L-066"],
+      "scope": "For symmetric signs and a certificate of shortest paths, every odd return threshold and the effect of vertex flips on any route. Counts and the simple cycle formula are written.",
+      "proofs": ["Universe.Return.certificate", "Universe.Return.transform"]
     }
   }
 }

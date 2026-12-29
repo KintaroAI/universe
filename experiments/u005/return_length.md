@@ -95,3 +95,92 @@ $$
    erasures, waiting and the two observation rules
    explicit. The static length calculation alone has
    no implied unit of elapsed time.
+
+## What a snapshot can tell us
+
+The lift is a bookkeeping device for paths. Given any
+walk from $h$, there is exactly one walk upstairs starting
+at $(h,0)$ with that projection. Its second coordinate
+is the sum so far. Thus the endpoint $(h,1)$ tests
+odd return. Flipping a subset of sites, with indicator
+$f$, changes an open sum by $f(\mathrm{start})\oplus
+f(\mathrm{end})$. For closed walks the two terms cancel.
+The shortest length and its multiplicity are unchanged.
+Use the number of shortest directed routes to the other
+copy, including a route and its reverse separately.
+They cannot coincide because a walk equal to its reverse
+would have even sum on a loopless graph. A shortest
+route cannot repeat a lifted vertex. When finite it
+therefore takes at most $2n-1$ links.
+
+### A certificate on the original graph
+
+The path to $u$, link $uv$ and reversed path from $v$
+provide an odd walk of length $d_u+1+d_v$ whenever
+the tree sums disagree across that link. Conversely,
+an odd walk contains a mismatching link. If all links
+agreed, their sums would telescope. For a mismatch
+traversed from $u$ to $v$, the two remaining segments
+of the walk cost at least $d_u$ and $d_v$. This proves
+the tree formula for every choice of shortest paths.
+The proof never requires path uniqueness or a triangle
+condition. It also tests equivalence of two assignments.
+Use their sum as the label. No mismatch means they
+differ by vertex flips alone. Since every mismatch
+witnesses a difference on some loop, the converse holds.
+
+[V-018](../../verification/Universe/Return.lean)
+proves the result as an equivalence for **every** finite
+threshold, covering absence of any odd return. Its
+hypotheses require symmetric labels, a zero root depth,
+depth increasing by at most one across any link and
+one actual path of the declared depth and parity to
+each site. A breadth-first tree supplies these data.
+The additional flip theorem maps a path to another
+of the same length in the relabeled graph. The first
+Lean draft left the precedence of binary XOR implicit
+in several equalities. Its types did not express the
+intended test. Parentheses in the definitions and
+[independent contracts](../../verification/Contracts.lean)
+make the parity comparisons explicit.
+
+### Cycles, tails and one marked link
+
+For any odd simple cycle $C$, take a shortest route
+to it, go around once and retrace the approach. This
+gives the upper bound $2d(h,C)+|C|$. Conversely, take
+a shortest odd walk and split out the segment between
+a first repeated vertex and its previous occurrence.
+That segment is a simple cycle or a two-step reversal.
+An even segment could be removed, so it is an odd
+simple cycle. Both remaining segments cost at least
+the distance to the cycle. Hence
+
+$$
+L_h=\min_{C\ \mathrm{odd\ simple}} (2d(h,C)+|C|).
+$$
+
+For a square with a one-link tail whose free end is
+$h$, the answer is six. There is no simple cycle through
+the source. This is the smallest such example when
+triangles are even. With only $hx$ marked, every odd
+simple cycle contains $hx$, hence contains the root.
+Its best cost is one plus the shortest alternate route
+from $h$ to $x$ with that link deleted. A bridge there
+gives no signal. An incident link with a common neighbor
+would put a one on a triangle and is excluded when
+choosing a fresh sign.
+
+### Checks through five
+
+[The test](check_return_length.py) uses one representative
+per assignment after setting a spanning tree to zero
+by vertex flips. It enumerates the remaining bits subject
+to the triangle equations. On 728 labeled graphs of
+size five, 4,600 source and assignment cases passed
+every check, including 60 finite cases with no simple
+odd cycle through the source and 180 with more than
+one pair of shortest routes. The direct enumeration
+omits immediate reversals since removing one preserves
+parity. The zero assignment needs no search. No prediction
+changed. Reserve the full six-site set and fixtures.

@@ -83,6 +83,7 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-073](../experiments/u005/loop_read.md) | Numerical | Causal return at one source versus a pooled archive. Unlimited message paths and passive linear response across allowed labels. | L-066, graph, distinct, single-start, relay, broadcast, loops, fit |
 | [L-074](../experiments/u005/loop_bit.md) | Numerical | Single assigned sign, fixed per-site flags, probes at different ages and two size-matched growth intervals. | L-066, graph, distinct, inverse, loops, single-start, relay, broadcast, fit |
 | [L-075](../experiments/u005/same_record.md) | Numerical | Paired passive sign measurements at the same site on the same events. Requires an eligible local square and two surviving signs. The geometry of the two assignments differs. | L-066, L-074, graph, distinct, inverse, loops, single-start, relay, broadcast, fit |
+| [L-076](../experiments/u005/return_length.md) | Formal | For symmetric signs and a certificate of shortest paths, every odd return threshold and the effect of vertex flips on any route. Counts and the simple cycle formula are written. | L-066, graph, hops, loops |
 
 ## Assumptions
 
@@ -156,3 +157,4 @@ Inputs list direct assumptions and earlier results used. They are review depende
 - **L-061** — `Universe.Strip.next`, `Universe.Strip.finite`, `Universe.Strip.exposure`
 - **L-069** — `Universe.Core.end_step`, `Universe.Core.optimal`, `Universe.Core.risk`, `Universe.Core.run_length`
 - **L-071** — `Universe.Relay.ends`, `Universe.Relay.discount`, `Universe.Relay.initial`, `Universe.Relay.decay`, `Universe.Relay.example_bound`
+- **L-076** — `Universe.Return.certificate`, `Universe.Return.transform`

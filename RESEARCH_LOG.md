@@ -1236,3 +1236,13 @@ up to flips from a match of different loop measurements.
 One independent reviewer will challenge the transmission
 bound. Start with exact geometry before measuring the
 available overlap or testing any new return frequency.
+
+## 2026-12-29 UTC · U-005a.25 / V-018 · The root matters
+
+A square with one extra leaf requires six links from the
+leaf. No simple cycle contains that record. The [shortest
+path certificate](experiments/u005/return_length.md)
+passed an exhaustive check through five sites. Lean
+checks arbitrary thresholds and the gauge transformation
+after correcting the grouping of XOR comparisons. Freeze
+before six sites, the long stem and multiple-route fixtures.

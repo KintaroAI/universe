@@ -363,3 +363,19 @@ open Universe.Relay in
 example (p : Rat) (risk : p ≤ 4*(r^199+7681*(5/6)^100)) :
     p < 1/1000 :=
   Relay.example_bound p risk
+
+section ReturnChecks
+open Universe.Return
+variable {X : Type} {g : Graph X} {a : X → X → Bool}
+variable {h v : X} {b c : Bool} {n : Nat} {d : X → Nat} {p : X → Bool}
+
+example (f : X → Bool) (r : Route g a h b v c n) :
+    Route g (gauge a f) h (b ^^ f h) v (c ^^ f v) n :=
+  Return.transform f r
+
+example (sym : Return.Symmetric g a) (t : Return.Tree g a h d p) (k : Nat) :
+    (∃ m, m ≤ k ∧ Route g a h false h true m) ↔
+    (∃ x y, y ∈ g.nbr x ∧ (p x ^^ a x y) ≠ p y ∧ d x + 1 + d y ≤ k) :=
+  Return.certificate sym t k
+
+end ReturnChecks

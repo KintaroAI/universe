@@ -136,6 +136,7 @@ def replay():
         ("u002/check_scar.py 5", "5 728 480 7300 2540 1630 400 0"),
         ("u005/check_face_clock.py 5", "5 480 4940 5300 500"),
         ("u005/check_strip_relay.py 7", "7 128 2048 144 804 24936"),
+        ("u005/check_return_length.py 5", "5 728 920 4600 4600 1600 1000 60 180 6"),
         ("u005/check_charge.py", "degree, unknowns, ordinary rank, with fallback 12 79 78 79"),
         ("u005/check_orientation.py", "7 33000 1350 0 119040 106800"),
         ("u005/check_arrow_paths.py", "6 mutual False links"),
