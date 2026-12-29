@@ -1750,6 +1750,15 @@ $\mathbf n^tD\mathbf n$ for detector tensor $D$.
 There is only one network direction at a fixed sky
 and speed.
 
+## L-175 · GW170817 differential response check
+
+In the [GW170817 fixed-sky test](experiments/u007/event.md),
+normalized residuals outside the scalar line were
+5.42 and 6.20 in separate bands, above all controls.
+The primary band missed the threshold of 6. The
+two tensor-plane residuals were 0.43 and 0.33.
+This run did not meet its joint decision criterion.
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)

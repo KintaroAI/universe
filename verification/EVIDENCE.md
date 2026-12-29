@@ -182,9 +182,11 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-172](../experiments/u004/moving_metric.md) | Derived | First post-Newtonian metric under perfect-fluid and field assumptions. Observational values used for scale. No refit for preferred motion. | L-144, L-147, L-165, weak-fluid |
 | [L-173](../experiments/u004/binary.md) | Derived | Normalizes the Green function to static gravity. Applies to weakly self-bound circular or eccentric binaries only. No inference of neutron-star mass or published-timing likelihood. | L-147, L-165, binary-weak |
 | [L-174](../experiments/u007/polarization.md) | Derived | Linear metric tides and ideal round-trip light. Does not model detector control or calibration. Long-wavelength reduction requires small transit phases. | L-144, L-145, mirror-wave |
+| [L-175](../experiments/u007/event.md) | Numerical | One known event and 115 overlapping comparison times. Detector calibration, sky, phase choice, noise and glitch treatment limit inference. The registered two-band threshold failed. | L-174, gw-event |
 
 ## Assumptions
 
+- **gw-event** — Cleaned GWOSC GW170817 H1/L1/V1 strain version 2 at 4096 Hz. Fixed optical sky, fixed common propagation speed and frozen antenna geometry. Same linear chirp filter and time search in each data segment.
 - **mirror-wave** — Weak plane wave of the single scalar with speed c_s on a flat background. Test mirrors and rays follow the same metric. Equal arms and ideal differential readout.
 - **binary-weak** — Two weak masses in the preferred center-of-mass frame with negligible sensitivities, Newtonian relative orbit, common signal speed, outgoing scalar, weak slow-motion expansion. No external drive at the order of energy balance.
 - **weak-fluid** — Isolated weak slow perfect fluid, standard PPN gauge and Newtonian matter continuity. Scalar speed may differ by a constant in local units. General relativistic gyroscope motion in the model metric.

@@ -2297,3 +2297,18 @@ All 144 transit comparisons passed. Prepare
 [a fixed-sky strain test](experiments/u007/event.md)
 before considering extra gravitational degrees of
 freedom.
+
+## 2026-12-29 UTC · U-007a.03 · Mixed public event result
+
+[Fixed-sky GW170817 test](experiments/u007/event.md)
+on the three cleaned GWOSC streams. The complex
+scalar residual exceeded every control in each
+band. The primary value 5.42 missed the threshold
+6 and the reserved value 6.20 passed. The combined
+decision therefore failed. Both tensor residuals
+were below 0.44. The joint 8.35 scalar residual
+fell to a 5.81 lower bound in a response stress
+test. The event has four Livingston seconds with
+reduced burst flags. Continue with [power without
+a phase template](experiments/u007/track.md) including
+a time cut. Files stored on the NAS.

@@ -1,5 +1,6 @@
 {
   "assumptions": {
+    "gw-event": "Cleaned GWOSC GW170817 H1/L1/V1 strain version 2 at 4096 Hz. Fixed optical sky, fixed common propagation speed and frozen antenna geometry. Same linear chirp filter and time search in each data segment.",
     "mirror-wave": "Weak plane wave of the single scalar with speed c_s on a flat background. Test mirrors and rays follow the same metric. Equal arms and ideal differential readout.",
     "binary-weak": "Two weak masses in the preferred center-of-mass frame with negligible sensitivities, Newtonian relative orbit, common signal speed, outgoing scalar, weak slow-motion expansion. No external drive at the order of energy balance.",
     "weak-fluid": "Isolated weak slow perfect fluid, standard PPN gauge and Newtonian matter continuity. Scalar speed may differ by a constant in local units. General relativistic gyroscope motion in the model metric.",
@@ -1346,6 +1347,13 @@
       "assumes": ["mirror-wave"],
       "uses": ["L-144", "L-145"],
       "scope": "Linear metric tides and ideal round-trip light. Does not model detector control or calibration. Long-wavelength reduction requires small transit phases."
+    },
+    "L-175": {
+      "status": "Numerical",
+      "source": "experiments/u007/event.md",
+      "assumes": ["gw-event"],
+      "uses": ["L-174"],
+      "scope": "One known event and 115 overlapping comparison times. Detector calibration, sky, phase choice, noise and glitch treatment limit inference. The registered two-band threshold failed."
     }
   }
 }
