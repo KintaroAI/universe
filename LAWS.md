@@ -1555,6 +1555,18 @@ so period and energy increase by the same Lorentz factor.
 A nearest-neighbor shift reproduces the integrated yields
 on polygonal cells.
 
+## L-155 · Transport and consumption on an unlabelled cycle
+
+[Legal transfers and terminal mergers](experiments/u002/crossing_graph.md)
+gave cyclic word registers with exactly one net ordinary
+loss per dispatched mark. The core returned to identical
+edges after each turn. A path of 6,513 changes from one
+site produced the square preparation. Under any permitted
+asynchronous exclusion order, the mean requested yield
+per word hop tends to $Y/(3N^2)$ for total crossing
+yield $Y$. Uniform sampling has probability at most
+$1/211$ of starting a designated change from that preparation.
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)

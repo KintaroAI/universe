@@ -124,6 +124,8 @@ def replay():
     # Each script checks its own identities. Check a coverage marker too,
     # so that silently dropping a size or a case fails the replay.
     controls = [
+        ("u002/crossing_graph.py prepare", "square 212 212 216 6513"),
+        ("u002/crossing_graph.py reserve", "word graphs and terminal controls passed"),
         ("u002/crossings.py reserve", "regular boost and length checks passed"),
         ("u002/check_loop_modes.py", "phase rotation, tilt and trace checked"),
         ("u002/enclose_loop.py reserve", "certified bounded growth"),

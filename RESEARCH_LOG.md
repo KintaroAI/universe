@@ -2106,3 +2106,15 @@ without such segments. A constant yield misses the
 motion term. Keep the local count rule. Test [actual
 legal graph changes](experiments/u002/crossing_graph.md)
 and a physical charged interpretation separately.
+
+## 2026-12-29 UTC · U-002c.03b · Legal preparation, transfer and absorption
+
+The [graph source](experiments/u002/crossing_graph.md)
+is reachable in a selected history from a single site.
+Two cycles in each of three prepared examples consumed
+32, 40 and 72 ordinary vertices. Omitting terminal
+collisions consumed none. The cores reset. The finite
+supply blocked as predicted. Arbitrary forward delivery
+order retains a mean demand per hop. Uniform changes
+very rarely start the exact prescribed action.
+Test the [actual erasures as field inputs](experiments/u004/ring_field.md).

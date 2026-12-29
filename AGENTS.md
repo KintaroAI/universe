@@ -64,9 +64,9 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-002c.03b · Test the graph implementation.**
-[Carry and absorb existing marks](experiments/u002/crossing_graph.md)
-then check [spin, charge and radiation](experiments/u002/moments.md).
+**U-004c.01 · Drive the local field by graph collisions.**
+[Compare ordered terminal streams](experiments/u004/ring_field.md)
+with the mean. Then check [spin, charge and radiation](experiments/u002/moments.md).
 Keep [U-002b.09](experiments/u002/competition.md) pending.
 [Inverse plan](RESEARCH_PLAN.md#inverse-problem--a-proton-as-input).
 
@@ -633,6 +633,12 @@ L-154 gave a local step rule. Two cyclic words
 meeting once per pair yield the target motion factor
 and a mass bound. Many integer examples are singular
 as smooth lines. Regular rational boosts passed too.
+
+L-155 realized the words as graph structure. Deliberate
+legal changes from one site prepared a working source.
+Three examples consumed 32, 40 and 72 ordinary vertices
+in two turns while restoring their cores. Finite
+supply and an imposed dispatcher remain costs.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)
