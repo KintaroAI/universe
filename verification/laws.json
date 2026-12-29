@@ -385,6 +385,28 @@
       "uses": ["L-045", "L-046", "L-049"],
       "scope": "Census inequalities to drift, finite stopped budgets and boundary step. Local graph classification, mapping to budgets and infinite limits are written.",
       "proofs": ["Universe.Descendants.census", "Universe.Descendants.clock", "Universe.Descendants.depth", "Universe.Descendants.spend", "Universe.Descendants.ticks", "Universe.Descendants.generations", "Universe.Descendants.boundary"]
+    },
+    "L-053": {
+      "status": "Formal",
+      "source": "experiments/u005/unbounded.md",
+      "assumes": ["graph", "inverse", "distinct", "paired-moves", "uncapped"],
+      "uses": ["L-018", "L-045", "L-049"],
+      "scope": "Complete and distinct considered separately. Finite scalar charge, drift combination and Cauchy–Schwarz budget. Graph sums and divergence proved in writing.",
+      "proofs": ["Universe.Unbounded.discount", "Universe.Unbounded.charge", "Universe.Unbounded.drift", "Universe.Unbounded.cauchy", "Universe.Unbounded.waiting"]
+    },
+    "L-054": {
+      "status": "Derived",
+      "source": "experiments/u005/unbounded.md",
+      "assumes": ["graph", "inverse", "distinct", "paired-moves", "uncapped"],
+      "uses": ["L-053"],
+      "scope": "Ratio limit for a specified pair with pathwise common conditional expectation and bounded nonnegative increments. Each comparison uses a single sampler."
+    },
+    "L-055": {
+      "status": "Derived",
+      "source": "experiments/u005/unbounded.md",
+      "assumes": ["graph", "inverse", "distinct", "uncapped", "triangle"],
+      "uses": ["L-046", "L-052", "L-053"],
+      "scope": "All births and finite starts, using the L-052 family rule. No migration to a different triangle while the marked links persist."
     }
   }
 }

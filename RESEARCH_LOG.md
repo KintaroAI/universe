@@ -994,3 +994,23 @@ the census reduction and finite budget inequalities.
 A family could still wait forever under an observed clock
 that stalls. Test [the rate sum](experiments/u005/unbounded.md)
 before measuring the remaining lifetimes.
+
+## 2026-12-29 UTC · U-005a.19 / V-013 · Clocks, agreement and extinction
+
+The expected next increase of the sum of squared degrees
+is unbounded across finite starts. A [harmonic link
+weight](experiments/u005/unbounded.md) compensates for the
+cost of high degrees. The resulting bound on mean vote
+growth forces an unbounded supply of observations on
+every continually renewed calibrated channel almost surely,
+under either vote convention. Specified readings agree in
+ratio at long times. This also removes the silent-clock
+loophole from U-002a.05. In the distinct model all triangle
+families eventually end almost surely. The finite scalar
+and waiting inequalities are checked in Lean. The graph
+count and asymptotic arguments are written. The exact
+controls passed through six and on larger fixtures. NAS
+`experiments/U-005a.19/`. The remaining question is how
+to protect a structure without naming it. Try [one local
+restriction](experiments/u002/face_rule.md) and compare
+[the two kinds of record](experiments/u002/family_trials.md).

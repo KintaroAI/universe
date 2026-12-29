@@ -135,6 +135,7 @@ def replay():
         ("u001/check_distinct.py 5", "5 728 14200 1920 10840 1500 180 323 225 13/17"),
         ("u005/check_distinct_contact.py", "total 772 8588 14604 11157 2208 1565 435 1728 210 8312"),
         ("u005/check_local_odds.py", "degree-filtered roles 27476 41184 11520"),
+        ("u005/check_unbounded.py 5", "5 5 728 distinct 12340 18 39136/1379"),
     ]
     for command, expected_line in controls:
         script, *args = command.split()

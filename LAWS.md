@@ -509,6 +509,37 @@ the joint event of reaching the threshold and being alive
 there. The weight reduction and finite probability budget
 are checked in Lean given the local counts.
 
+## L-053 · Continually renewed clocks tick without end
+
+With either complete or distinct sampling and any fixed
+finite start, the [weighted degree estimate](experiments/u005/unbounded.md)
+gives $\mathbb E Z_t=O((t+1)\log(t+2))$ for total votes
+$Z_t$ after $t$ changes. A watch with conditional credit
+$1/Z_t$ above one site and bounded increments in $[0,1]$
+ticks without bound almost surely. This includes fractional
+credit. Lean checks the harmonic and finite waiting
+inequalities. Passage to infinite observation is a written
+argument.
+
+## L-054 · Agreement of calibrated watches at long times
+
+For either of the two rules in L-053, any two specified
+watches with the same stated conditional calibration satisfy
+$X_t/Y_t\to1$ almost surely. Their motions, renewals and
+ticks can be dependent. This [relative agreement](experiments/u005/unbounded.md#do-two-observers-eventually-agree)
+uses comparison at common changes. It leaves open the
+absolute error, communication and physical meaning of time.
+
+## L-055 · Every triangle family ends
+
+With distinct changes each triangle [eventually loses
+all its descendants](experiments/u005/unbounded.md#consequence-for-a-family-of-triangles)
+almost surely, including both possible daughters and every
+compatible carrier of an erased corner. Visits to three
+sites are allowed. This excludes permanent persistence
+by that substitution rule, with no bound here on mean
+lifetime in changes. It does not exclude other structures.
+
 ## Replicated observations in finite graphs
 
 **L-007 · Dependence on initial separation.** At $2^{20}$ sites under

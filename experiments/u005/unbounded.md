@@ -251,3 +251,40 @@ even allowing returns to small sizes.** No conditioning on
 the unknown last visit is required. Fresh triangles can
 continue to form. Other definitions of a persisting object
 still require separate tests.
+
+## Checks and scope
+
+The [full-output controls](check_unbounded.py) used integer
+multiples of $1/L!$ and exact rational comparisons. The
+held-out code and proof were fixed at `f048650`. The maximum
+potential change below is the *conditional mean* divided by
+$D$. These are controls on the arithmetic and the local
+cases. They cannot verify a claim at infinite time.
+
+| Input | Graphs | Distinct votes | Complete votes | Max. ratio distinct / complete |
+| --- | ---: | ---: | ---: | ---: |
+| 1–5 | 772 | 12,722 | 16,605 | 28.38 / 28.21 |
+| 6 | 26,704 | 754,680 | 997,440 | 30.14 / 30.14 |
+| Star, 32 sites | 1 | 961 | 961 | 34.72 / 34.72 |
+| Prism | 1 | 42 | 48 | 11.49 / 13.90 |
+| Mixed, 20 sites | 1 | 255 | 360 | 32.11 / 31.06 |
+
+The additional cliques and balanced bipartite graphs of
+sizes 8, 12 and 16 passed all inequalities. The expected
+unadjusted square-degree gains were 24, 32, 40 for the
+cliques and 18, 22, 26 for the bipartite graphs.
+
+[V-013](../../verification/Universe/Unbounded.lean) checks
+the harmonic increment, higher-neighbor charge, combination
+of the three drift bounds and finite Cauchy–Schwarz waiting
+bound in Lean. Graph counting, summation over histories,
+the stopped clock argument, all infinite limits, relative
+agreement and extinction are written proofs.
+
+~~~sh
+python3 experiments/u005/check_unbounded.py 6
+.venv/bin/python tools/verify.py
+~~~
+
+Standard Python 3 and [Lean environment](../../verification/README.md).
+NAS `experiments/U-005a.19/`.

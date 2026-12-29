@@ -238,3 +238,32 @@ open Universe.Descendants in
 example (b c : Rat) (total : b+c = 1) (bias : 5*c ≤ 2*b) :
     b*(2/5)^2+c ≤ 2/5 :=
   Descendants.boundary b c total bias
+
+open Universe.Unbounded in
+example (L i : Nat) :
+    weight L (i+1) - weight L i = harmonic L - harmonic i ∧
+    weight L i - i*(harmonic L - harmonic i) = i :=
+  Unbounded.discount L i
+
+open Universe.Unbounded in
+example (a i Q R : Rat) (lo : 0 ≤ a) (hi : a ≤ i)
+    (tall : a*i ≤ Q) (all : R ≤ Q+(i-a)*i) : a*R ≤ i*Q :=
+  Unbounded.charge a i Q R lo hi tall all
+
+open Universe.Unbounded in
+example (z b s d a ds born died : Rat)
+    (nz : 0 < z) (dh : 1 ≤ d) (births : b ≤ z) (degrees : s ≤ 4*b)
+    (gain : ds ≤ 10*z+8*a)
+    (up : born ≤ 9*d*b-a) (down : died ≤ 2*d*s) :
+    ds + 8*(born+died) ≤ 146*d*z :=
+  Unbounded.drift z b s d a ds born died nz dh births degrees gain up down
+
+open Universe.Unbounded in
+example {p u v : Rat} (sample : Observation p u v) (pos : 0 < u) :
+    p*p*(1/u) ≤ v :=
+  Unbounded.cauchy sample pos
+
+open Universe.Unbounded in
+example {p d cost j : Rat} (t : Pairs p d cost) (cap : cost ≤ j) :
+    p^2*d ≤ j :=
+  Unbounded.waiting t cap

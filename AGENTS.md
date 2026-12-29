@@ -66,11 +66,11 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-005a.19 · Can a local clock freeze forever?**
-Check the [degree potential](experiments/u005/unbounded.md)
-against the exact changes. If it succeeds, combine it with
-L-052. Otherwise report which high-degree structure defeats
-the estimate and keep the finite clock bound.
+**U-002b.02 · Does a purely local restriction protect triangles?**
+Check the [one-neighborhood rule](experiments/u002/face_rule.md)
+before [finite family comparisons](experiments/u002/family_trials.md).
+Test the component reached from one separately from a bare
+triangle. Keep the unrestricted run even if feedback stalls.
 
 ## What we know
 
@@ -249,6 +249,18 @@ to see the required change by the deadline.
 L-052 bounds all compatible descendants of a triangle
 together. Each further one-channel tick reduces the bound
 by a factor of 7/9 before a return to three sites.
+
+L-053 shows that growing hubs cannot silence a continuously
+renewed one-channel watch forever. Both count rules permit
+unbounded readings almost surely.
+
+L-054 shows that two such calibrated readings have ratio
+tending to one almost surely. There is no bound here on
+their absolute difference or time to exchange readings.
+
+L-055 removes the clock and small-size qualifications for
+eventual extinction of any given triangle family under
+distinct sampling. New triangles may keep forming.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)
