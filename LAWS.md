@@ -385,6 +385,17 @@ This includes all site sums depending only on degree.
 Restoring the leaf fallback removes that last direction.
 This is a signed count in the model.
 
+## L-041 · Optimal capacity of a static link field
+
+For a [neutral graph](experiments/u005/flux.md) with charge
+$4-k$, the minimum maximum absolute link flux equals the
+largest absolute enclosed charge per boundary link over all
+nontrivial cuts. Unit capacity is equivalent to orienting
+exactly two links out of each site. Every ordinary split
+preserves that possibility. A single inverse can raise the
+required capacity from one to three. No finite bound covers
+all shapes, even without leaves.
+
 ## Replicated observations in finite graphs
 
 **L-007 · Dependence on initial separation.** At $2^{20}$ sites under

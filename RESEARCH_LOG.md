@@ -805,3 +805,16 @@ criterion. Every neutral graph at 1,048,576 had at least one
 leaf, ruling out unit flux there. NAS `experiments/U-001g.13/`.
 Test what capacity would suffice and whether leaves are needed
 for a failure.
+
+## 2026-12-29 UTC · U-005b.02 · Static fields require a separate test
+
+**A local conserved current does not ensure a unit field.**
+[The capacity test](experiments/u005/flux.md) checked over
+14 million cuts and 116,631 small neutral graphs. A single
+inverse can triple the needed capacity. A cycle attached by
+one bridge needs arbitrarily large flux with no leaves.
+On mixed histories 53 of 64 graphs failed at 65,536 in each
+cohort, including leafless cases. Pure controls all passed.
+NAS `experiments/U-005b.02/`. Do not introduce a force from
+this count. Use the independent diffusion probe to compare
+the surviving geometries.

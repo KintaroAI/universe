@@ -64,11 +64,11 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-005b.02 · Does a conserved count imply a bounded link field?**
-Use [the flux protocol](experiments/u005/flux.md). Compare
-feasible flows and obstructing cuts on neutral graphs. Preserve
-the split-only control. A failure concerns representing a
-snapshot, separate from the exact time-dependent transfer.
+**U-001e.06 · Test diffusion on the inverse graphs.**
+Use [the calibrated return test](experiments/u001/inverse_diffusion.md)
+unchanged. Compare four samplers on two independent cohorts.
+Test the contact and message implications independently of
+diffusion before preferring a new model.
 
 ## What we know
 
@@ -199,6 +199,10 @@ terms. No field or force has been established.
 L-040 preserved two finite growth forecasts after requiring
 sharing. The rule cannot start at one site, and every neutral
 million-site graph had leaves.
+
+L-041 characterizes a static field for neutral charge by
+all cuts. A unit field exists after pure growth from five
+fully linked sites. Allowing inverses destroys this guarantee.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)
