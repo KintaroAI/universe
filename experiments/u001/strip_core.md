@@ -278,3 +278,60 @@ four CPU workers. Quadrature uses midpoint sums on
 $[0,512]$ with two mesh sizes. The discarded gamma tail
 at $j\le64$ is at most $2^{64}e^{-256}$ by integrating
 $e^{t/2}w_j(t)$ and applying Markov's inequality.
+
+## Results
+
+**The diameter expanded while old hub distances barely
+changed.** All 4,096 worlds from a triangle were eligible.
+No monitored interval reached an end in either preparation.
+Zero events in a finite test cannot establish permanence.
+The mean initial upper bounds on exposure from tick 32
+were 2.64% and 2.85%.
+
+| First ID | Ticks | Mean diameter | Mean old distance |
+| --- | ---: | ---: | ---: |
+| 48000 | 32 | 37.64 ± .18 | 18.74 ± .09 |
+| 48000 | 64 | 76.56 ± .25 | 19.16 ± .09 |
+| 48000 | 128 | 155.41 ± .37 | 19.35 ± .09 |
+| 50048 | 32 | 37.35 ± .18 | 18.62 ± .09 |
+| 50048 | 64 | 76.44 ± .26 | 19.09 ± .09 |
+| 50048 | 128 | 155.12 ± .37 | 19.25 ± .09 |
+
+The mean paired margins in confirmation were 43.07 ± .49
+above three times starting diameter and 8.69 ± .05 below
+1.5 times starting separation. Errors use 2,048 histories
+per cohort. All readings were reached.
+
+In the alternating preparation the separation rose from
+8 to 15.77 ± .01 and 15.76 ± .01 of its maximum 16.
+At 64 ticks the middle run had length 64.53 ± 1.41 and
+65.01 ± 1.49 with standard deviations 63.75 and 67.41.
+The fractions above 64 were .365 ± .011 and .369 ± .011
+against .368 from the integral. At 16 the fractions were
+.360 ± .011 and .372 ± .011 against .369. All forecasts
+passed, including the additional .00436 tolerance for
+the probability of buffer exposure.
+
+### Reproduction
+
+[Simulator](strip_core.cpp), [analysis](analyze_strip_core.py),
+g++-12 and Python 3.12.3. Integer changes and float64
+analysis. Production code `ec72aa6`. NAS
+`experiments/U-001g.17/`. The groups ran concurrently in
+5.49 s each. Triangle histories used 1,862,292,393 and
+1,825,248,446 changes. Alternating histories used
+588,110,988 and 589,028,539. All tickets were accepted.
+From `experiments/u001` run
+
+~~~sh
+mountpoint -q /data || exit 1
+w=/data/universe/experiments/U-001g.17
+mkdir -p "$w"/{bin,validation}
+python3 check_strip_core.py 10
+g++-12 -std=c++17 -Wall -Wextra -Werror -O3 -fopenmp strip_core.cpp -o "$w/bin/strip_core"
+OMP_NUM_THREADS=4 "$w/bin/strip_core" 3156 3164 > "$w/validation/test.csv"
+for first in 48000 50048; do
+  time OMP_NUM_THREADS=36 "$w/bin/strip_core" "$first" "$((first+2048))" > "$w/$first.csv"
+  python3 analyze_strip_core.py "$w/$first.csv" "$first" 2048
+done
+~~~

@@ -1095,3 +1095,65 @@ ticks in confirmation, the mean count multiplied by
 spatial dimension. NAS `experiments/U-001g.16/`. Next
 [damage a single edge](experiments/u002/scar.md) and
 distinguish recovered local records from a global repair.
+
+## 2026-12-29 UTC · U-002b.05 · What would count as a repair?
+
+The [unfilled loop count](experiments/u002/scar.md) is
+invariant under face protection. Breaking an edge outside
+the rule raised that count in every case tested. The
+number of incident triangles predicted the increase in
+the closed class but overestimated it on a four-clique.
+A local triangle could still reappear in four moves from
+a square. All smaller searches through six sites failed.
+NAS `experiments/U-002b.05/`.
+
+## 2026-12-29 UTC · U-002b.06 · Matched injuries
+
+[Two groups of 4,096 worlds](experiments/u002/repair.md)
+showed a strong difference between two interventions.
+Protection helped recover three roles after an allowed
+subdivision and hindered recovery after omitting the
+shared link. Just one sampled recovery after external
+damage in development and none in confirmation. The
+positive prediction failed. The gap persisted at equal
+local readings. No repair of the global deficit occurred.
+NAS `experiments/U-002b.06/`. Return to the simpler rule
+and seek evidence for persistence beyond triangles.
+
+## 2026-12-29 UTC · U-002a.07 · Carrying an old loop measurement
+
+[Binary sums on closed walks](experiments/u002/holes.md)
+gave a way to ask which old distinctions remain available.
+Fixed missing shared-neighbor data in the measurement,
+a Python trace reader and missing positive coverage for
+replacement. Direct enumeration then agreed. At 256 times
+the initial count in confirmation, 98.00% of rank survived,
+93.91% was detectable on new sites alone and only .46%
+within eight links. This uses history and passive data.
+It supplies no local memory mechanism. NAS
+`experiments/U-002a.07/`.
+
+## 2026-12-29 UTC · U-002a.08 · How long must the loop be?
+
+[Every-source searches](experiments/u002/loop_scale.md)
+agreed on CPU, RTX 3090 and RTX 4090. At 16,128 sites
+in confirmation, the shortest detecting loop averaged
+11.04 links. Half the rank needed 21.55. The old distance
+multiplier predicted the latter to within 10% in both
+groups. No final-interval losses in either group. A
+finite erasure bound postpones loss and cannot establish
+permanence. NAS `experiments/U-002a.08/`.
+
+## 2026-12-29 UTC · U-001g.17 / V-016 · Old distances in a strip
+
+The first [graph check](experiments/u001/strip_core.md)
+selected zero cases. Corrected its filter and added
+coverage assertions. Longer words then confirmed the
+hub mapping. The two end risks decay geometrically with
+depth. Lean checks the scalar and finite stopping bounds.
+In confirmation the diameter grew by a factor of 4.15
+while the same interior pairs separated by just 3.4%.
+The local degree spread agreed with the calculated tail.
+NAS `experiments/U-001g.17/`. Next compare [two ways of
+exchanging signals](experiments/u005/strip_relay.md)
+between old neighbors.

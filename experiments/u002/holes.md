@@ -173,3 +173,73 @@ worlds at full sizes took .25 s together on four CPU
 workers. Reserve IDs 3118–3149 for the same exhaustive
 assignment comparison, including all possible parent
 maps. Retain the two production cohorts from the protocol.
+
+## Results
+
+The reserved assignment checks passed on 190 states and
+156 changes including 24 ties, 12 losses of rank and the
+positive new-site fixture. Every production world had
+positive initial rank. All 512 reached every size. The
+initial means were 32.16 ± .18 and 32.41 ± .15 independent
+bits. All four predictions passed separately in each cohort.
+
+Each number below is a percentage of the initial rank,
+with one standard error over 256 worlds. The within-eight
+column allows all sites. The new-only column allows all
+walk lengths after excluding every site present at detection.
+The last column deletes the same number of sites uniformly.
+
+| First ID | Size multiple | Rank retained | Within eight | New only | Random deletion |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 46000 | 1 | 100 | 98.66 ± .13 | 0 | 0 |
+| 46000 | 4 | 98.40 ± .15 | 72.08 ± .51 | 2.74 ± .20 | 43.95 ± .64 |
+| 46000 | 16 | 98.32 ± .16 | 23.51 ± .49 | 53.09 ± .63 | 91.73 ± .31 |
+| 46000 | 64 | 98.30 ± .16 | 4.06 ± .24 | 84.42 ± .41 | 97.42 ± .19 |
+| 46000 | 256 | 98.30 ± .16 | .46 ± .08 | 94.28 ± .26 | 98.25 ± .16 |
+| 46256 | 1 | 100 | 98.69 ± .13 | 0 | 0 |
+| 46256 | 4 | 98.07 ± .17 | 73.38 ± .51 | 2.45 ± .18 | 43.90 ± .63 |
+| 46256 | 16 | 98.00 ± .18 | 24.08 ± .49 | 52.24 ± .59 | 91.17 ± .36 |
+| 46256 | 64 | 98.00 ± .18 | 3.83 ± .22 | 83.91 ± .41 | 97.34 ± .19 |
+| 46256 | 256 | 98.00 ± .18 | .46 ± .08 | 93.91 ± .28 | 97.87 ± .18 |
+
+In confirmation 59.63 of the 63 old sites remained on
+average. Their removal cost 3.96 ± .22 percentage points
+of rank more than deleting the same number uniformly.
+No old sum was detectable on a four-link loop in either
+cohort at the end. All-new walks of length at most eight
+could detect only .17% and .12% respectively. Earlier
+rank was still accessible, but required longer routes.
+A history of passive assignments was needed to identify
+those old distinctions on the final graph. An observer
+without that history has no such identification for free.
+
+### Reproduction
+
+Use g++-12 and Python 3.12.3 inside `experiments/u002`.
+[The driver](holes.cpp) uses exact binary vectors and
+integer votes. The [analysis](analyze_holes.py) uses
+float64. Frozen code `a3cf5e0`, NAS `experiments/U-002a.07/`.
+The two cohorts ran in 1.87 and 1.67 seconds with 32 workers
+each. They took 4,587,038 and 4,584,992 changes, including
+229,263 and 228,240 erasures, and 1,474,192 and 1,472,449
+internal redraws.
+
+~~~sh
+mountpoint -q /data || exit 1
+w=/data/universe/experiments/U-002a.07
+b=$w/bin
+v=$w/validation
+mkdir -p "$b" "$v"
+g++-12 -std=c++17 -Wall -Wextra -Werror -O3 -fopenmp holes.cpp -o "$b/holes"
+"$b/holes" 3110 3118 0 > "$v/trace.txt"
+"$b/holes" 3118 3150 0 > "$v/check.txt"
+python3 check_holes.py "$v/trace.txt"
+python3 check_holes.py "$v/check.txt"
+OMP_NUM_THREADS=4 "$b/holes" 3110 3118 256 > "$v/val.csv"
+for first in 46000 46256; do
+  time OMP_NUM_THREADS=32 "$b/holes" "$first" "$((first+256))" 256 > "$w/$first.csv"
+  python3 analyze_holes.py "$w/$first.csv" "$first" 256
+done
+~~~
+
+Resolve the full [length dependence](loop_scale.md) next.

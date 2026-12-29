@@ -66,11 +66,11 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-002b.05 · Can a protected family repair a missing link?**
-Test the [global defect and the local records](experiments/u002/scar.md)
-separately. Look for a recovery path first. Preserve any
-impossibility and test a reversible perturbation as a
-control before drawing conclusions about repair.
+**U-005a.21 · Can adjacent hubs fail to communicate?**
+Try [the selected-edge relay](experiments/u005/strip_relay.md)
+and compare broadcast to the shared site. Require a
+finite-graph argument and matched histories. Preserve
+the distinction between static adjacency and interactions.
 
 ## What we know
 
@@ -293,6 +293,32 @@ At tick j of one watch the second has mean j and variance
 L-063 gives linear mean diameter growth in the same ticks.
 Both cohorts passed the count, diameter and second-clock
 screens. The extreme separation differs from random pairs.
+
+L-064 shows that an unfilled loop can remain after three
+records form a triangle again. Local repair is weaker than
+restoration of the original graph structure.
+
+L-065 saw over 70% local recovery of an admitted split,
+against one observed instance in 8,192 external subdivisions
+under protection by 512 sites.
+
+L-066 transports binary distinctions between walks without
+choosing an acting parent. Death can destroy information.
+A global test can ask what remains visible on new sites.
+
+L-067 retained about 94% of old rank on new sites alone.
+Short walks lost almost all access to it.
+
+L-068 delays the next possible loss when the shortest
+detecting loop is long. No loss occurred in the last
+measured quadrupling of the two GPU cohorts.
+
+L-069 shows that growing diameter can hide old distances
+that stay bounded forever. Permanent chains occur almost
+surely in the prepared strip.
+
+L-070 predicts large local degree fluctuations even when
+the hub identities remain and old distances barely change.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

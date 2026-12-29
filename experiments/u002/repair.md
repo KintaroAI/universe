@@ -128,3 +128,97 @@ single history, visible ticks agreed with nominations
 and the integer test passed after every protected change.
 Both builds gave identical files. Four workers took .095 s
 and 3.82 s respectively.
+
+## Results
+
+**The response depends on the missing third connection.**
+In confirmation 71.26% of admitted substitutions recovered
+the three roles under protection by size 512. No external
+subdivision in that cohort recovered them on the sampled
+carrier path. Removing protection produced 4.25% and .39%
+respectively. Both cohorts passed the admitted advantage.
+The external contrast went significantly the other way.
+All 8,192 worlds were eligible and met all deadlines.
+No protected copy changed its post-intervention $J$.
+
+Each row has 4,096 worlds at size 512. Single is recovery
+on the sampled record, possible allows any compatible
+history, original requires exactly the starting identities.
+A coalescence disqualifies the single history. Undo counts
+recovery on the first natural change by erasing the inserted
+site. It is included in the other counts.
+
+| First ID | Protected | Intervention | Single | Possible | Original | Coalesced | Undo |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 37000 | Yes | Admitted | 2,889 | 3,320 | 1,168 | 62 | 13 |
+| 37000 | Yes | External | 1 | 5 | 0 | 914 | 0 |
+| 37000 | No | Admitted | 181 | 214 | 99 | 53 | 2 |
+| 37000 | No | External | 18 | 18 | 15 | 118 | 0 |
+| 41096 | Yes | Admitted | 2,919 | 3,360 | 1,183 | 58 | 21 |
+| 41096 | Yes | External | 0 | 3 | 0 | 903 | 0 |
+| 41096 | No | Admitted | 174 | 204 | 100 | 61 | 1 |
+| 41096 | No | External | 16 | 16 | 14 | 153 | 0 |
+
+The paired protection advantage in percentage points
+was 66.11 ± .78 and 67.02 ± .77 for admitted moves,
+−.415 ± .106 and −.391 ± .097 for external damage.
+Errors are one graph standard error. The prediction
+of a sampled local repair in each protected external
+cohort **failed**. The single hit on ID 37254 in the
+first cohort had $J=-1$ and did not retain all original
+identities. Both cohorts had possible repairs under
+alternative choices. No sampled restoration of all the
+original identities occurred under protected external
+damage. No impossibility follows from this zero.
+
+At equal observed ticks the gap remained. The protected
+admitted minus external single recovery differences
+were 43.16 ± .77 and 41.99 ± .77 percentage points at
+one tick, then 67.97 ± .73 and 68.65 ± .72 at four.
+In confirmation the mean populations at four ticks
+were 505.7 and 605.1 respectively. Only the two
+protected copies enter this clock comparison.
+
+### Cost and reproduction
+
+Each path includes the shared preparation to 127.
+Those prefixes contained 1,872,222 and 1,866,164 changes
+across the two cohorts. The steps below exclude the one
+external intervention and the prefix. Erasures and
+redraws include the prefix in each arm. Protected paths
+run through both deadlines.
+
+| First ID | Protection | Intervention | Steps after | Total erasures | Internal redraws |
+| --- | --- | --- | ---: | ---: | ---: |
+| 37000 | Yes | Admitted | 13,696,582 | 6,520,549 | 214,108,513 |
+| 37000 | Yes | External | 14,266,823 | 6,655,189 | 217,895,385 |
+| 37000 | No | Admitted | 1,729,666 | 756,464 | 17,983,534 |
+| 37000 | No | External | 1,730,046 | 756,654 | 17,985,148 |
+| 41096 | Yes | Admitted | 14,031,643 | 6,671,744 | 219,468,587 |
+| 41096 | Yes | External | 14,395,823 | 6,706,075 | 220,130,722 |
+| 41096 | No | Admitted | 1,730,056 | 753,630 | 17,914,164 |
+| 41096 | No | External | 1,730,274 | 753,739 | 17,916,132 |
+
+[Integer trajectories](repair.cpp) and [analysis](analyze_repair.py)
+in float64. g++-12, Python 3.12.3, code `a21d563`. Wall
+times 10.99 and 10.98 s with 40 workers per group. NAS
+`experiments/U-002b.06/`. From `experiments/u002` run
+
+~~~sh
+mountpoint -q /data || exit 1
+w=/data/universe/experiments/U-002b.06
+b=$w/bin
+v=$w/validation
+mkdir -p "$b" "$v"
+for name in repair inspect; do
+  opt=""
+  if [ "$name" = inspect ]; then opt=-DCHECK_TRACKS; fi
+  g++-12 -std=c++17 -O3 -Wall -Wextra -Werror -fopenmp $opt repair.cpp -o "$b/$name"
+  OMP_NUM_THREADS=4 "$b/$name" 3098 3106 > "$v/$name.csv"
+done
+cmp "$v/repair.csv" "$v/inspect.csv"
+for first in 37000 41096; do
+  time OMP_NUM_THREADS=40 "$b/repair" "$first" "$((first+4096))" > "$w/$first.csv"
+  python3 analyze_repair.py "$w/$first.csv" "$first" 4096
+done
+~~~

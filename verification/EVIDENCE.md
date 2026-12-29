@@ -71,9 +71,17 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-061](../experiments/u002/strip.md) | Formal | Finite budget inequalities and propagation under the score constraints. The graph reduction and convergence at the actual tick time are written. | L-056, L-058, graph, inverse, distinct, faces, strip, uncapped |
 | [L-062](../experiments/u005/face_clock.md) | Derived | Forest contact choice and divergent activity in the closed class. The disjoint vote calculation needs equal conditional rates and eventual hits only. | L-053, L-054, L-056, L-057, graph, inverse, distinct, faces, uncapped |
 | [L-063](../experiments/u001/strip_geometry.md) | Derived | Mean diameter of the current graph at a tick. Numerical checks on two cohorts of 2,048 worlds through 128 ticks. | L-061, L-062, graph, inverse, distinct, faces, strip, uncapped, hops |
+| [L-064](../experiments/u002/scar.md) | Derived | Global invariance on protected moves. Exact defect size in the closed class. Local recovery allows erased records to move. | L-056, graph, inverse, distinct, faces |
+| [L-065](../experiments/u002/repair.md) | Numerical | Marked sites selected at 127 with one common neighbor. Same histories through intervention. Distinguish original sites, sampled carriers and possible carriers. | L-062, L-064, graph, inverse, distinct, faces, triangle, fit |
+| [L-066](../experiments/u002/holes.md) | Derived | Linear transport on a known history of legal graph changes. The passive labels and observer memory have no effect on votes. | L-018, graph, inverse, loops |
+| [L-067](../experiments/u002/holes.md) | Numerical | Two cohorts of 256, unrestricted distinct rule. A history-dependent correspondence of walks, not localized material. | L-066, graph, inverse, distinct, single-start, loops, fit |
+| [L-068](../experiments/u002/loop_scale.md) | Derived | Deterministic lower bound on erasure count on any legal history. Separate finite measurement with the unrestricted distinct sampler. | L-066, graph, inverse, loops, hops |
+| [L-069](../experiments/u001/strip_core.md) | Formal | Scalar inequalities, optimality for the stated two weights, and finite risk with a linked budget. Word geometry and the infinite union argument are written. | L-061, L-063, graph, inverse, strip, faces, distinct, uncapped, hops |
+| [L-070](../experiments/u001/strip_core.md) | Derived | Reference distribution and a probability coupling, not a bound on the change in moments under exposure. Tested with an end clock separate from the interior. | L-061, L-069, graph, inverse, strip, faces, distinct, uncapped |
 
 ## Assumptions
 
+- **loops** — Binary link sums vanish on triangles. Identify assignments agreeing on all closed walks. Carry old distinctions only when every intermediate move is consistent.
 - **strip** — Start at a bare triangle and retain both boundary actions under face protection. Observe a prospectively chosen boundary subdivision.
 - **faces** — A distinct change is allowed exactly when every common neighbor on the subdivided edge is the shared site on the smaller graph.
 - **distinct** — Give every distinct next adjacency on live identities the same weight. Use one fixed fresh identity for all candidate births.
@@ -140,3 +148,4 @@ Inputs list direct assumptions and earlier results used. They are review depende
 - **L-053** — `Universe.Unbounded.discount`, `Universe.Unbounded.charge`, `Universe.Unbounded.drift`, `Universe.Unbounded.cauchy`, `Universe.Unbounded.waiting`
 - **L-057** — `Universe.Faces.keep`, `Universe.Faces.surplus`, `Universe.Faces.step`, `Universe.Faces.elapsed`, `Universe.Faces.returning`
 - **L-061** — `Universe.Strip.next`, `Universe.Strip.finite`, `Universe.Strip.exposure`
+- **L-069** — `Universe.Core.end_step`, `Universe.Core.optimal`, `Universe.Core.risk`, `Universe.Core.run_length`

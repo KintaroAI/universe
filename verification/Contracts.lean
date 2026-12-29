@@ -316,3 +316,23 @@ example (n s t d newN newS : Rat)
     (runs : newS-s ≤ 2*d) :
     newN+(newS+2)*(t-d)+(t-d)^2+d^2 ≤ n+(s+2)*t+t^2 :=
   Strip.exposure n s t d newN newS remain growth runs
+
+open Universe.Core in
+example (next : Rat) (cap : next ≤ 1/rho) :
+    rho+next+2*u ≤ 4 ∧ rho+2 ≤ 3*u ∧ rho ≤ u :=
+  Core.end_step next cap
+
+open Universe.Core in
+example (r v : Rat) (pos : 0 < r)
+    (one : r+1/r+2*v ≤ 4) (many : r+2 ≤ 3*v) : rho ≤ r :=
+  Core.optimal r v pos one many
+
+open Universe.Core in
+example (l r : Nat) (a b : Rat) (left : a ≤ 1) (right : b ≤ 1)
+    (t : Descendants.Test 1 (a*rho^l+b*rho^r)) :
+    t.chance ≤ (3/5:Rat)^l+(3/5:Rat)^r :=
+  Core.risk l r a b left right t
+
+open Universe.Core in
+example (k : Rat) : k*(k+1)+(k-1)*(k-1) = (2*k-1)*k+1 :=
+  Core.run_length k

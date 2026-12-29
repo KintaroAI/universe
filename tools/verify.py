@@ -132,6 +132,8 @@ def replay():
         ("u002/check_face.py 5", "5 728 480 15 12340 6160 1140 11 0"),
         ("u002/check_strip.py 6", "6 64 640 288 16 32 16 4"),
         ("u001/check_strip_geometry.py 10", "10 1024 0 438 0"),
+        ("u001/check_strip_core.py 6", "6 64 928 196 156"),
+        ("u002/check_scar.py 5", "5 728 480 7300 2540 1630 400 0"),
         ("u005/check_face_clock.py 5", "5 480 4940 5300 500"),
         ("u005/check_charge.py", "degree, unknowns, ordinary rank, with fallback 12 79 78 79"),
         ("u005/check_orientation.py", "7 33000 1350 0 119040 106800"),

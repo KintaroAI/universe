@@ -20,8 +20,10 @@ replays small-graph checks for inverse eligibility, the growth
 bounds, temporary expansion, triangle replacement, charge and
 field orientations. Both run on CPU without data from the NAS.
 [Continuous integration](../.github/workflows/verify.yml)
-also runs unit tests and [eleven C++ controls](../tools/check_simulations.sh)
-for graph dynamics, sampling, flux, directed paths and first entry.
+also runs unit tests and [C++ controls](../tools/check_simulations.sh)
+for graph dynamics, sampling, flux, directed paths, strip growth
+and transport of binary loop measurements. The latter compares
+linear reconstruction with direct assignment lists on small graphs.
 Run these locally with a C++17 compiler supporting OpenMP.
 
 ~~~sh

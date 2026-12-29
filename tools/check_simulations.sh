@@ -30,3 +30,10 @@ done
 grep -Fxq '3050,0,16384,17843,732,3894,36,74,16300,265673744' "$bin/arrow_paths.csv"
 grep -Fxq '3050,0,65536,71189,2829,15541,155,322,65157,4245369922' "$bin/arrow_paths.csv"
 grep -q '^3050,65536,71189,2829,15541,36,15,21\.3626122' "$bin/arrow_wait.csv"
+
+echo "u002/holes"
+"${CXX:-g++}" -std=c++17 -O2 -fopenmp -Wall -Wextra -Werror \
+    experiments/u002/holes.cpp -o "$bin/check"
+OMP_NUM_THREADS=1 "$bin/check" 3110 3118 0 > "$bin/holes.txt"
+python3 experiments/u002/check_holes.py "$bin/holes.txt" |
+    grep -Fx 'states changes ambiguous losses new-only 44 34 6 2 1'

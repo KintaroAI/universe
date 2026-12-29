@@ -604,6 +604,55 @@ roughly doubled mean diameter and quadrupled mean size
 in both cohorts. Uniform pairs were closer. This does
 not determine the dimension of a metric ball.
 
+## L-064 · Disturbance can outlive local repair
+
+In the protected model, the [binary cycle rank after
+filling triangles](experiments/u002/scar.md) is invariant.
+On the closed class from one it is zero. External
+subdivision of an edge in $c$ triangles without sharing
+raises it by $c$. The old records can still form a
+triangle elsewhere. A four-change example from a
+damaged triangle does so with seven sites at peak.
+
+## L-066 · Transport of binary sums on closed walks
+
+For [sums of bits modulo two](experiments/u002/holes.md)
+that vanish on triangles, old assignments up to equality
+on all closed walks inject under any split. An erasure
+requires only testing the equations through the restored
+link. Parent ties have the same action on classes.
+Restricting the surviving classes to loops on new sites
+measures their detectable rank without any original site.
+
+## L-068 · Shortest detection length limits future loss
+
+If the shortest walk detecting any surviving old distinction
+has length $L$, at least $L-3$ erasures are required before
+the first further rank loss, including that loss. This
+follows by [lifting a four-link test](experiments/u002/loop_scale.md).
+In two cohorts of 128 worlds a multiplier near 1.486
+predicted the length needed to see half the rank in the
+last measured quadrupling within the 10% screen.
+
+## L-069 · Old neighboring sites can remain permanently close
+
+In a [prepared strip](experiments/u001/strip_core.md),
+a consecutive hub interval with $l,r$ other runs to its
+sides has probability at most $(3/5)^l+(3/5)^r$ of ever
+reaching either end. Almost surely arbitrarily long
+permanent chains arise. Their old distances are bounded
+by the number of steps along the chain. Lean checks the
+end weights and finite hitting budget.
+
+## L-070 · Local degree can fluctuate on the scale of its mean
+
+For an internal run initially of length one, keep its
+interior vote counts in an auxiliary process. At boundary
+tick $j$ the length has [mean $1+j$ and variance $j^2+3j$](experiments/u001/strip_core.md#a-local-distribution-without-an-extra-physical-time).
+Event probabilities in the strip can differ by at most
+the exposure bound before a buffer is lost. The hub
+degree is the run length plus three.
+
 ## Replicated observations in finite graphs
 
 **L-007 · Dependence on initial separation.** At $2^{20}$ sites under
@@ -699,6 +748,19 @@ singleton cohort through 65,536 sites. Only 5.79% and
 5.48% achieved full turnover. A bare triangle guaranteed
 survival and gave under .4% turnover. The original cost
 cap failed. Both enlarged cohorts completed.
+
+**L-065 · The missing third link changes recovery.**
+[Two matched cohorts](experiments/u002/repair.md) each
+gave over 70% sampled recovery at 512 sites for an admitted
+subdivision under protection. Omitting the third link
+gave one recovery in 4,096 and zero in confirmation.
+The admitted advantage persisted by actual ticks.
+
+**L-067 · Old distinctions move to longer walks.**
+From 63 to 16,128 sites [about 98%](experiments/u002/holes.md)
+of the old rank remained. About 94% was detectable by
+closed walks restricted to new sites. Under half a percent
+was visible within eight links even including all old sites.
 
 ## Mechanisms ruled out under stated assumptions
 

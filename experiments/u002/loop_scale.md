@@ -107,3 +107,80 @@ All files matched. Freeze **128 histories per cohort**,
 IDs 47000–47127 and 47128–47255. No match on rank required
 between different histories. Compare only positive rank
 at both endpoints of a length contrast.
+
+## Results
+
+All predictions passed. The old-distance forecast gave
+a useful scale for the length needed to see half the old
+rank. In confirmation it overpredicted that threshold by
+.69 ± .10 links. The registered score was 4.58%. By the
+last quadrupling, 116/128 confirmation graphs required
+more than eight links to see **any** old distinction.
+No old rank was lost across that interval. The finite
+bound cannot rule out later losses.
+
+Lengths and mean current distances are in unit hops.
+Each entry is the mean ± one graph standard error.
+Loss counts are worlds with a drop since the preceding
+crossing. All 128 graphs per cohort had positive rank
+throughout. Every world started the final interval
+with a nonzero rank.
+
+| First ID | Age | Shortest | Half | Full | Current | Losses |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 47000 | 1 | 4.00 ± .00 | 4.63 ± .04 | 8.15 ± .08 | 3.78 ± .02 | — |
+| 47000 | 4 | 4.19 ± .03 | 7.07 ± .05 | 11.80 ± .11 | 6.06 ± .03 | 53 |
+| 47000 | 16 | 5.52 ± .08 | 10.31 ± .07 | 17.09 ± .13 | 9.44 ± .05 | 7 |
+| 47000 | 64 | 7.80 ± .12 | 15.01 ± .10 | 24.80 ± .21 | 14.40 ± .07 | 1 |
+| 47000 | 256 | 10.93 ± .21 | 21.53 ± .15 | 35.32 ± .32 | 21.55 ± .10 | 0 |
+| 47128 | 1 | 4.00 ± .00 | 4.69 ± .04 | 8.21 ± .08 | 3.76 ± .02 | — |
+| 47128 | 4 | 4.20 ± .04 | 7.09 ± .05 | 11.85 ± .13 | 6.03 ± .03 | 43 |
+| 47128 | 16 | 5.40 ± .08 | 10.44 ± .07 | 17.05 ± .17 | 9.42 ± .04 | 3 |
+| 47128 | 64 | 7.62 ± .12 | 14.97 ± .10 | 24.63 ± .23 | 14.33 ± .06 | 0 |
+| 47128 | 256 | 11.04 ± .18 | 21.55 ± .13 | 35.23 ± .31 | 21.42 ± .09 | 0 |
+
+Development had 107/128 shortest lengths over eight and
+a half-rank forecast score of 4.83%. Current distance
+scores were 1.05% and .94%. The nearly equal final
+means of half-rank length and current separation were
+not forecast. No equality law follows.
+
+### Reproduction
+
+Code `bac802d`, [analysis](analyze_loop_scale.py) and
+[GPU environment](../u001/fair.md#reproduction) with
+Python 3.12.3. NAS `experiments/U-002a.08/`. The RTX
+3090 handled 54 then 55 IDs and the RTX 4090 handled
+74 then 73. The groups took 64.82 and 65.46 s. There
+were 2,293,448 and 2,292,288 changes including 114,596
+and 114,016 erasures, with 738,737 and 737,346 redraws.
+Use fresh cohort directories from `experiments/u002`.
+
+~~~sh
+mountpoint -q /data || exit 1
+w=/data/universe/experiments/U-002a.08
+b=$w/bin
+v=$w/validation
+mkdir -p "$b" "$v"/{cpu,3090,4090,longcpu,long4090}
+nvcc -std=c++17 -O3 -arch=sm_86 -ccbin g++-12 -Xcompiler=-fopenmp,-Wall,-Wextra \
+  loop_scale.cu -o "$b/loop_scale"
+export OMP_NUM_THREADS=4
+"$b/loop_scale" 3150 3154 12 "$v/cpu" cpu
+for card in 3090 4090; do
+  export CUDA_VISIBLE_DEVICES=$(nvidia-smi --query-gpu=uuid,name --format=csv,noheader |
+    awk -F, -v card="$card" '$2 ~ card {print $1}')
+  "$b/loop_scale" 3150 3154 12 "$v/$card" gpu
+  diff -rq "$v/cpu" "$v/$card"
+done
+bash ../u001/run_fair.sh "$b/loop_scale" "$v/bench" 3154 2 14
+OMP_NUM_THREADS=2 "$b/loop_scale" 3154 3156 14 "$v/longcpu" cpu
+OMP_NUM_THREADS=2 "$b/loop_scale" 3154 3156 14 "$v/long4090" gpu
+for i in 3154 3155; do
+  diff -rq "$v/longcpu/$i" "$v/bench/$i"
+  diff -rq "$v/longcpu/$i" "$v/long4090/$i"
+done
+for first in 47000 47128; do
+  time bash ../u001/run_fair.sh "$b/loop_scale" "$w/$first" "$first" 128 14
+  python3 analyze_loop_scale.py "$w/$first" "$first" 128
+done
+~~~
