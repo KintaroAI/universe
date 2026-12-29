@@ -140,3 +140,141 @@ Corrected the filter to $T=n-2$ and added minimum coverage
 assertions. Through length six all nontrivial one-end
 inequalities then passed including tight cases. Keep
 the empty result as a failed coverage check.
+
+## Numerical protocol after graph verification
+
+Rebuild the graph at each reading and check the exact
+distance of the marked hub pair by breadth-first search.
+Share the transition implementation of [the strip test](strip_clock.cpp).
+Use one fixed boundary watch at the first ear as before.
+A buffer failure is any visit to zero before or on the
+reading. Do not restart or replace the sample.
+
+1. From a bare triangle at tick 32 require at least eight
+   runs and leave $\lfloor r/4\rfloor$ on either side of
+   the interval. Record old distance at 32, 64, 128 and
+   the current diameter including failed records. Predict
+   coverage over 95%, intact buffers over 95% of eligible
+   records at 128, mean diameter over three times the
+   starting value and mean intact old separation below
+   1.5 times its own initial value. Evaluate the last
+   two by paired differences, the last on surviving
+   intervals only. Also report the original mean upper
+   bound on exposure from the initial buffers.
+2. As an independent test of what happens **inside**
+   a protected region, prepare 41 alternating letters
+   (starting with zero) with one letter per run.
+   Mark the 13th through 29th hubs with 12 runs at
+   either side. Compare at 16 and 64 actual ticks.
+   Predict initial separation eight and eventual
+   separation at most 16 on protected trials. Expect
+   intact mean separation above 14 by tick 64.
+   Inspect the middle run with hub 21. For a run of
+   initial length one that cannot reach an end, predict
+   a broad distribution. At tick $j$, its length $K$
+   should obey
+
+$$
+\Pr(K>j)=\int_0^\infty
+   \left(\frac{t}{1+t}\right)^j
+   \frac{t^{j-1}e^{-t}}{(j-1)!}\,dt.
+$$
+
+Count a failure of either buffer as false on the left.
+The resulting probability can be lower by at most
+$2(3/5)^{12}$. Require agreement within that bound plus
+four sample errors and the exposure bound plus four
+errors for buffer loss. Record measured length spread.
+This test concerns degrees. A deterministic local density
+law would require more.
+
+Use keys `(75, ID, preparation)` with 0 for a triangle,
+1 for the alternating word. Validate on IDs 3156–3163.
+Use two independent groups of 2,048 histories per
+preparation, IDs 48000–50047 and 50048–52095. Keep
+the 32 million change cap. Require all readings.
+Use three graph errors for one-sided mean comparisons
+and observed coverage for eligibility. No fitting
+or conditioning the tail test on continued protection.
+
+## A local distribution without an extra physical time
+
+Until a marked run reaches an end, let $q=K-1$. The
+votes affecting length upward, downward and the nominated
+end tick are $q+1,q,1$ respectively. The chosen tick
+and the local change are disjoint. Other moves can
+change all the waiting times. Couple the record to
+a reference chain that keeps these odds even after
+exposure. One can first decide if any of the three
+types occurs and only then sample the type with those
+relative weights. A tick that exposes the interval
+still counts. Until exposure the chains agree.
+Differences on recorded events are bounded by the
+exposure probability.
+
+For clarity, derive the distribution using an integral
+as a calculation device. No new clock enters any vote.
+Start the reference chain at $q=0$. At its $j$th tick
+the mass at $q$ is
+
+$$
+p_j(q)=\int_0^\infty
+  f_q(t)w_j(t)\,dt,\quad
+f_q(t)=\frac{t^q}{(1+t)^{q+1}},\qquad
+w_j(t)=\frac{e^{-t}t^{j-1}}{(j-1)!}.
+$$
+
+Here is a direct discrete verification. With
+$p_0(q)=\mathbf 1_{q=0}$ the expected visits to each
+state between ticks equal $2(q+1)$ times the probability
+of ticking there. The arrivals consist of the starting
+mass and the two incoming transitions. Hence the recursion
+
+$$
+2(q+1)p_j(q)=p_{j-1}(q)+q\,p_j(q-1)+(q+1)p_j(q+1).
+$$
+
+At zero omit the negative subscript. Differentiate
+$f_q$ to obtain
+$f'_q=qf_{q-1}+(q+1)f_{q+1}-(2q+1)f_q$.
+Integrate by parts against $w_j$. At $j=1$ the lower
+endpoint contributes the initial mass. At later steps
+$w'_j=w_{j-1}-w_j$. This verifies the recursion.
+The proposed distribution sums to one by the geometric
+sum and repeated integration by parts. Expanding the
+recursion over paths of bounded length gives a lower
+bound on every nonnegative solution from the actual
+paths that have ticked. The chain eventually ticks
+almost surely since $q$ grows at most one per step
+and the tick probability is $1/(2q+2)$. The path
+probabilities also sum to one. Hence the formula is exact.
+
+Summing the geometric tail gives the protocol integral.
+The reference mean and variance of $K$ are $1+j$ and
+$j^2+3j$, by the first two moments of these same densities.
+The integral tends to $e^{-1}$, since under $w_j$ the
+ratio $t/j$ has mean one and variance $1/j$. Mean length
+can grow substantially even while the old separation
+is bounded.
+
+### Verification details
+
+[Reading the graph after every move](check_strip_core.py)
+confirmed all hub identities, degrees, adjacency and
+one-sided inequalities. The held-out inputs at lengths
+7–10 supplied 37,248 changes, 12,048 tested ends and
+7,920 equalities. Code and proof frozen at `5b9543b`.
+[V-016](../../verification/Universe/Core.lean) checks
+the two scalar comparisons, the best worst-case factor
+for the two given weights, and the finite stopping bound.
+The local graph mapping, occurrence of long chains,
+coupling, integral and infinite-time limits are written.
+
+The shared [word sampler](strip_clock.hpp) reproduced
+the previous eight validation IDs exactly after extraction.
+Breadth-first search matched the hub distance recurrence
+on both new preparations on IDs 3156–3163, .18 s on
+four CPU workers. Quadrature uses midpoint sums on
+$[0,512]$ with two mesh sizes. The discarded gamma tail
+at $j\le64$ is at most $2^{64}e^{-256}$ by integrating
+$e^{t/2}w_j(t)$ and applying Markov's inequality.
