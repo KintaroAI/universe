@@ -1105,3 +1105,30 @@ example (d n : α → Rat) (xs : List α)
   forceFlat d n xs hd hn same
 
 end InertiaChecks
+
+section ShiftChecks
+open Universe.Shift
+
+example (a b s p q : Rat) :
+    coefficientMatch a b s p q ↔ p = 2*a-8 ∧ q = s+a-b-1 :=
+  coefficients a b s p q
+
+example (a b s p q : Rat) (h : coefficientMatch a b s p q) :
+    24+2*(s-1)-2*(2*a+b) = -3*p+2*q :=
+  binding a b s p q h
+
+example (a b s : Rat) :
+    coefficientMatch a b s 0 0 ↔ a = 4 ∧ b = s+3 :=
+  repaired a b s
+
+example (a s : Rat) :
+    coefficientMatch a a s 0 0 ↔ a = 4 ∧ s = 1 :=
+  staticChoice a s
+
+example (a stored current : Rat)
+    (solution : a*current + stored = 0)
+    (positive : 0 ≤ stored) (unit : 0 < current) :
+    a ≤ 0 :=
+  stableCost a stored current solution positive unit
+
+end ShiftChecks

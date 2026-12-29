@@ -124,6 +124,7 @@ def replay():
     # Each script checks its own identities. Check a coverage marker too,
     # so that silently dropping a size or a case fails the replay.
     controls = [
+        ("u004/check_current_response.py reserve", "conserved compact perturbation has instantaneous tide"),
         ("u007/check_polarization.py reserve", "finite-arm checks 120"),
         ("u004/check_binary.py", "binary normalization 1/6 and both eccentric averages verified"),
         ("u004/check_moving_metric.py reserve", "independent slope and speed checks 15"),

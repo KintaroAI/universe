@@ -1775,6 +1775,25 @@ control maximum 5.21. The tensor value was 2.18
 against 3.96. All 64 gain corners kept the scalar
 excess. The early time cut missed the criterion.
 
+## L-178 · Weak current coefficient and sign implications
+
+[V-045](verification/Universe/Shift.lean)
+checks $\alpha_1=2a-8$, $\alpha_2=s+a-b-1$,
+the equivalent weak binding match, and uniqueness
+$a=b=4,s=1$ with a common strength and zero preferred
+coefficients. A nonnegative mode cost with the
+given stationarity sign forces $a\le0$.
+
+## L-179 · The current response required by motion
+
+At shared speed a [shift of four times the
+current potential](experiments/u004/current_response.md)
+restores the spin response and cancels the anomalous
+weak inertia, even for nonspherical bodies. An
+unconstrained stable wave with the same static
+coupling has the wrong sign. A literal instantaneous
+shift permits an acausal tide.
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)

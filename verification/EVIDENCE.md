@@ -185,9 +185,13 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-175](../experiments/u007/event.md) | Numerical | One known event and 115 overlapping comparison times. Detector calibration, sky, phase choice, noise and glitch treatment limit inference. The registered two-band threshold failed. | L-174, gw-event |
 | [L-176](../experiments/u007/track.md) | Numerical | Same event as L-175, new statistic. Overlapping windows and segments. Identifies excess raw power, insufficient for the registered scalar decision. | L-174, gw-track |
 | [L-177](../experiments/u007/correlation.md) | Numerical | Post hoc test design on the same event, fixed before this calculation. Full-track decision only. Limited sensitivity at early times and for distinguishing alternative polarizations. | L-176, conditional-gw |
+| [L-178](../experiments/u004/current_response.md) | Formal | Finite rational weak-parameter and stiffness equations only. Does not analyze a field, causality or positive energy in a gauge theory. | shift-match |
+| [L-179](../experiments/u004/current_response.md) | Derived | The common shift is adequate at first post-Newtonian order. The instantaneous curvature counterexample assumes this shift is exact at all distances, with no compensating fields. | L-171, L-172, L-178, mass-current |
 
 ## Assumptions
 
+- **shift-match** — Rational doubled coefficient matches for g=1, transverse and longitudinal current strengths a,b and scalar inverse speed ratio squared s. The separate sign test supplies stationarity and nonnegative static cost.
+- **mass-current** — Additional weak metric shift driven by mass current through transverse and longitudinal inverse Laplacians. Linear matter coupling, no other change at first post-Newtonian order. Unconstrained mode sign test assumes positive definite stiffness.
 - **conditional-gw** — Use event pixels retained by the tested response as a common reference for residual correlations, with orthogonal projections before time selection. Gain stresses are fixed complex detector constants.
 - **gw-track** — Same cleaned event release and known optical sky, per-detector spectral whitening followed by projection and summed power in the specified leading inspiral time-frequency windows.
 - **gw-event** — Cleaned GWOSC GW170817 H1/L1/V1 strain version 2 at 4096 Hz. Fixed optical sky, fixed common propagation speed and frozen antenna geometry. Same linear chirp filter and time search in each data segment.
@@ -358,3 +362,4 @@ Inputs list direct assumptions and earlier results used. They are review depende
 - **L-163** — `Universe.Site.strength`, `Universe.Site.storage`, `Universe.Site.capacity`, `Universe.Site.inlet`
 - **L-168** — `Universe.Binding.residual`, `Universe.Binding.mass`, `Universe.Binding.shell`, `Universe.Binding.source`
 - **L-170** — `Universe.Inertia.mono`, `Universe.Inertia.strict`, `Universe.Inertia.forceFlat`
+- **L-178** — `Universe.Shift.coefficients`, `Universe.Shift.binding`, `Universe.Shift.repaired`, `Universe.Shift.staticChoice`, `Universe.Shift.stableCost`

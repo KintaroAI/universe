@@ -2336,3 +2336,17 @@ two failed decisions. It is evidence for a mismatch
 on the full track with limited early sensitivity.
 End the event study. Return to [the field response
 to current](experiments/u004/current_response.md).
+
+## 2026-12-29 UTC · U-004d.01 · A needed shift and two failed completions
+
+[The coefficient four](experiments/u004/current_response.md)
+of a weak vector potential repairs spin dragging,
+preferred motion and slow inertia at common speed.
+Two independent shape integrals agreed, including
+three nonspherical tests. V-045 checks the parameter
+relations. An independent propagating vector with
+the selected sign needs negative energy or becomes
+unstable. A literal instantaneous shift responds
+outside the signal cone even for conserved sources.
+Keep the near-zone target and derive a [joint
+retarded response](experiments/u004/stress_response.md).
