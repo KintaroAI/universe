@@ -1157,3 +1157,20 @@ The local degree spread agreed with the calculated tail.
 NAS `experiments/U-001g.17/`. Next compare [two ways of
 exchanging signals](experiments/u005/strip_relay.md)
 between old neighbors.
+
+## 2026-12-29 UTC · U-005a.21 / V-017 · Adjacent and out of contact
+
+In the [strip experiment](experiments/u005/strip_relay.md)
+a proof using the age of every gap since preparation
+failed for newly created gaps. Restarting on successively
+longer intervals fixed it. With 240 runs on each side
+the written argument gives over 99.9% probability of
+permanent adjacency without receipt by the selected
+links. Lean checks scalar parts of the proof. The 1,792
+longer words passed. At 16 ticks in both deeper groups
+the selected relay delivered to zero protected receivers
+and broadcast to all of them. The shallow positive
+control gave 529 and 521 deliveries in 1,024 starts.
+NAS `experiments/U-005a.21/`. Next ask how much [loop
+information can return](experiments/u005/loop_read.md)
+to a single record on the unprotected graphs.

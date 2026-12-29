@@ -312,3 +312,70 @@ No virtual waits enter the experiment.
   and its original seed keys. Expose the common neighbor
   in its erasure record as in the slower sampler. The
   bit, its receipt and the clock do not affect the votes.
+
+## Matched results
+
+**Both cohorts passed.** Deep pairs stayed protected
+and only the broadcast delivered by tick 16. Even at
+depth 16 the selected signal often reached an ear
+without getting back to the target by then. The shallow
+control had many deliveries by both instruments.
+
+All entries count joint events out of 1,024 starts in
+each group. Exposed counts the first visit through the
+deadline. The other columns require no exposure through
+that deadline. Ear and selected refer to the selected
+relay. Broadcast is receipt by the same target.
+
+| First ID | Depth | Ticks | Exposed | Ear | Selected | Broadcast |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 53000 | 2 | 1 | 301 | 269 | 23 | 449 |
+| 53000 | 2 | 16 | 454 | 567 | 529 | 570 |
+| 53000 | 16 | 1 | 0 | 0 | 0 | 691 |
+| 53000 | 16 | 16 | 0 | 61 | 0 | 1,024 |
+| 53000 | 240 | 1 | 0 | 0 | 0 | 675 |
+| 53000 | 240 | 16 | 0 | 0 | 0 | 1,024 |
+| 54024 | 2 | 1 | 322 | 250 | 19 | 441 |
+| 54024 | 2 | 16 | 457 | 561 | 521 | 567 |
+| 54024 | 16 | 1 | 0 | 0 | 0 | 677 |
+| 54024 | 16 | 16 | 0 | 58 | 0 | 1,024 |
+| 54024 | 240 | 1 | 0 | 0 | 0 | 681 |
+| 54024 | 240 | 16 | 0 | 0 | 0 | 1,024 |
+
+Shallow joint receipt by the selected relay was
+51.66% ± 1.56% and 50.88% ± 1.56% at tick 16. In
+confirmation at depth 240 the joint broadcast silence
+counts at ticks 1, 2, 4, 8 and 16 were 343, 118, 14,
+0 and 0. Every joint silence count was inside the
+specified tolerance. With 1,024 independent trials, a
+true .3% event has chance below 5% of leaving zero hits.
+Use the written bound for the long future. No finite
+observation of zero deliveries proves it.
+
+### Reproduction
+
+[Full graph experiment](strip_relay.cpp) and
+[analysis](analyze_strip_relay.py), g++-12, Python
+3.12.3, code `9bab278`. Exact integer trials, float64
+uncertainty. Serial and parallel timing outputs matched.
+The groups took 6.87 and 7.11 seconds. Excluding the
+preparations, they used 155,887,903 and 159,136,215
+changes, 73,498,349 and 75,078,787 of them erasures,
+with 338,062,810 and 344,842,733 redraws. NAS
+`experiments/U-005a.21/`. From `experiments/u005` run
+
+~~~sh
+mountpoint -q /data || exit 1
+w=/data/universe/experiments/U-005a.21
+mkdir -p "$w"/{bin,validation}
+python3 check_strip_relay.py 10
+g++-12 -std=c++17 -Wall -Wextra -O3 -fopenmp -Werror strip_relay.cpp -o "$w/bin/strip_relay"
+for workers in 1 4; do
+  OMP_NUM_THREADS=$workers "$w/bin/strip_relay" 3164 3172 > "$w/validation/$workers.csv"
+done
+cmp "$w/validation/1.csv" "$w/validation/4.csv"
+for first in 53000 54024; do
+  time OMP_NUM_THREADS=36 "$w/bin/strip_relay" "$first" "$((first+1024))" > "$w/$first.csv"
+  python3 analyze_strip_relay.py "$w/$first.csv" "$first" 1024
+done
+~~~

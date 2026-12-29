@@ -66,11 +66,11 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-005a.21 · Can adjacent hubs fail to communicate?**
-Try [the selected-edge relay](experiments/u005/strip_relay.md)
-and compare broadcast to the shared site. Require a
-finite-graph argument and matched histories. Preserve
-the distinction between static adjacency and interactions.
+**U-005a.22 · Reading a loop during growth.**
+Compare a [local return and a pooled archive](experiments/u005/loop_read.md)
+on the same histories. Check against full route sets before
+using compression. If the mechanism fails, keep global
+loop persistence separate from a localized record.
 
 ## What we know
 
