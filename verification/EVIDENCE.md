@@ -159,9 +159,11 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-149](../experiments/u004/local_budget.md) | Derived | Local first-derivative balance for arbitrary initial data. Additional independent variables or history need separate tests. | L-114, L-144, L-147, L-148, inventory, action-source |
 | [L-150](../experiments/u002/loop_action.md) | Formal | Rational implications. Existence and dynamics are outside the Lean statements. | radial |
 | [L-151](../experiments/u002/loop_action.md) | Derived | Local thin-line action in a prescribed background. The phase profile, cone and tension are supplied. Arbitrary transverse stability and a microscopic emission rule are open. | L-144, L-145, L-147, L-150, line |
+| [L-152](../experiments/u002/loop_shape.md) | Derived | Linear normal sector only. Rational enclosures of two cases rely on the transfer argument and program. Chiral neutrality does not cover nonlinear or other perturbations. | L-151, normal-modes |
 
 ## Assumptions
 
+- **normal-modes** — Induced thin-line action under uniform external conditions. Allow a conserved temporal phase component and small out-of-plane perturbations about an exact circular motion. Fixed external background, no self interaction.
 - **line** — Prescribed thin loop at constant external field, positive tension and compact phase stiffness. World-sheet action uses the local Minkowski metric, no self field. Pure winding, circular radial dynamics and infinitesimal test signals on the induced cone for the clock.
 - **radial** — Prepared three-dimensional Euclidean shells, steady radial volume flux, fixed volume per ordinary quantum and external time.
 - **action-source** — Set c_s=c. Matter follows the relativistic probe action in a smooth field. Resolved sources use the same variation for the field and the energy exchange. Ignore singular self interactions.

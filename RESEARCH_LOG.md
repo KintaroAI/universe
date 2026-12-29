@@ -2083,3 +2083,14 @@ amplitude, checked over 36 cases. The shape at fixed
 length is free and the consumption per cycle depends
 on energy. Test [distortions](experiments/u002/loop_shape.md)
 before using the clock.
+
+## 2026-12-29 UTC · U-002c.02 · Which distortions grow?
+
+The [second normal harmonic](experiments/u002/loop_shape.md)
+of the breathing pure winding grows by about 7.34 per
+cycle at amplitude 0.2. Rational intervals confirmed
+growth and a bounded control at 0.1. At null current
+all nonzero normal harmonics recur exactly under
+linearization. The 224 maps and 84 independent
+complex comparisons passed. Try [local crossings](experiments/u002/crossings.md)
+then [charge and spin](experiments/u002/moments.md).

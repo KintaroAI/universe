@@ -64,12 +64,11 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-002c.02 · Test a distortion of the wrapped line.**
-[Measure transverse growth](experiments/u002/loop_shape.md).
-Then compare simple spin and charge assignments to the
-proton and test what a discrete loop can supply.
-[Inverse plan](RESEARCH_PLAN.md#inverse-problem--a-proton-as-input).
-Keep [U-002b.09](experiments/u002/competition.md) pending.
+**U-002c.03 · Replace smooth winding by local steps.**
+[Check emission at crossings](experiments/u002/crossings.md).
+Then compare [simple charge assignments](experiments/u002/moments.md)
+to the proton. Keep [U-002b.09](experiments/u002/competition.md)
+pending. [Inverse plan](RESEARCH_PLAN.md#inverse-problem--a-proton-as-input).
 
 ## What we know
 
@@ -622,6 +621,11 @@ and a wound phase set a length. A radial period is
 one null lap at all amplitudes. The action gives
 positive strength averaging to the total energy.
 Fixed length still leaves shape free.
+
+L-152 found exponential growth of a shape perturbation
+at 20% radial amplitude. A phase traveling one way
+at the local signal speed removes this growth in
+the linear normal sector.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

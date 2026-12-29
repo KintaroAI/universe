@@ -1524,6 +1524,16 @@ $H(1-s\cos(2acT/E))$ with $s=\sqrt{1-4ab/E^2}$.
 It averages to $H$ and gives a count per cycle proportional
 to $E^2$ with the assumed conversion.
 
+## L-152 · Normal stability of a breathing line
+
+For [angle mode](experiments/u002/loop_shape.md) $m$,
+remove a phase to get $X''+m^2[1-(1-\chi^2)d^2]X/4=0$,
+where $d=b/(a r^2)$ and $\chi=2nl/(n^2+l^2)$.
+Pure spatial winding gives an unstable second mode at
+$s=1/5$ and a bounded second mode at $s=1/10$ by rational
+enclosure. For null current $|\chi|=1$, every nonzero
+normal mode returns exactly after one cycle.
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)
