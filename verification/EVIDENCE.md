@@ -92,9 +92,11 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-082](../experiments/u002/parts.md) | Derived | Static rank of the neighborhood tests and a necessary dense subgraph. The two-erasure corollary starts at one. | L-081, graph, loops, transfer, inverse, single-start |
 | [L-083](../experiments/u002/part_trials.md) | Numerical | Two cohorts of 512 histories. Static existence and rank. Individual recognition requires the entrance and exit neighbors of a given circuit. | L-081, L-082, graph, hops, distinct, inverse, single-start, fit |
 | [L-084](../experiments/u002/circumference.md) | Formal | Conditional finite arithmetic given the vote and charge bounds. Excludes graph enumeration and limiting probability arguments. | graph, distinct, inverse |
+| [L-085](../experiments/u002/circumference.md) | Derived | One specified material circuit, no chords or common hub, stopping at failure. Includes finite expected clock to exit and almost sure escape conditional in the sense of a joint event. | L-053, L-084, graph, distinct, inverse, uncapped, contact, perimeter |
 
 ## Assumptions
 
+- **perimeter** — Track a simple rim of at least four sites without chord or common hub. Insert on subdivisions, slide across a new rim triangle and contract on erasure. Stop on failure.
 - **broadcast** — A diagnostic bit passes among every participant including the common neighbor and all neighbors of an erased site.
 - **loops** — Binary link sums vanish on triangles. Identify assignments agreeing on all closed walks. Carry old distinctions only when every intermediate move is consistent.
 - **strip** — Start at a bare triangle and retain both boundary actions under face protection. Observe a prospectively chosen boundary subdivision.

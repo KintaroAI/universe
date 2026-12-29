@@ -1,5 +1,6 @@
 {
   "assumptions": {
+    "perimeter": "Track a simple rim of at least four sites without chord or common hub. Insert on subdivisions, slide across a new rim triangle and contract on erasure. Stop on failure.",
     "broadcast": "A diagnostic bit passes among every participant including the common neighbor and all neighbors of an erased site.",
     "loops": "Binary link sums vanish on triangles. Identify assignments agreeing on all closed walks. Carry old distinctions only when every intermediate move is consistent.",
     "strip": "Start at a bare triangle and retain both boundary actions under face protection. Observe a prospectively chosen boundary subdivision.",
@@ -621,6 +622,13 @@
       "uses": [],
       "scope": "Conditional finite arithmetic given the vote and charge bounds. Excludes graph enumeration and limiting probability arguments.",
       "proofs": ["Universe.Perimeter.exposure", "Universe.Perimeter.return_price", "Universe.Perimeter.increments", "Universe.Perimeter.necessary", "Universe.Perimeter.compare", "Universe.Perimeter.risk"]
+    },
+    "L-085": {
+      "status": "Derived",
+      "source": "experiments/u002/circumference.md",
+      "assumes": ["graph", "distinct", "inverse", "uncapped", "contact", "perimeter"],
+      "uses": ["L-053", "L-084"],
+      "scope": "One specified material circuit, no chords or common hub, stopping at failure. Includes finite expected clock to exit and almost sure escape conditional in the sense of a joint event."
     }
   }
 }

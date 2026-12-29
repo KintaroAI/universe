@@ -1348,3 +1348,17 @@ using only length, with separate equality cases on
 either side of length fourteen. Freeze these and the
 initial forecast before six, seven and larger circuits.
 NAS `experiments/U-002a.10/`.
+
+## 2026-12-29 UTC · U-002a.10 · Either lose the circuit or leave every fixed length
+
+The [new price](experiments/u002/circumference.md#consequences)
+passed all 652,140 changes from eligible six-site
+tracks and 75,697 from seven-site shapes. The original
+correction also passed but was unnecessary. Ears
+and paired fans make the stronger length-only bound
+optimal in its class. Survival and infinitely many
+returns to any fixed perimeter have joint probability
+zero. After reaching 16, return to four before loss
+has probability at most 1.104%. Test [actual spatial
+spread](experiments/u002/perimeter_trials.md) separately.
+NAS `experiments/U-002a.10/`.

@@ -743,6 +743,21 @@ the price recurrence, finite spending and the
 comparison of two prices. The move counts, their
 scope and limiting arguments remain separate.
 
+## L-085 · A surviving individual perimeter leaves every bounded interval
+
+Follow one chordless circuit without a common hub by
+the specified insertions, triangle replacements and
+contractions. Under uniform distinct changes, almost
+surely the track ends or its length tends to infinity.
+The chance of returning from $k$ links to four before
+loss is bounded by a function of order $k^{-5}$.
+From 16 links it is at most 1.104%. The
+[return bound](experiments/u002/circumference.md#consequences)
+is optimal among universal nonnegative decreasing
+supermartingale prices using only length and zero at
+loss. Perimeter does not bound diameter from below
+when outside shortcuts exist.
+
 ## Replicated observations in finite graphs
 
 **L-007 · Dependence on initial separation.** At $2^{20}$ sites under

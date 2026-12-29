@@ -64,12 +64,12 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-002a.10 · Can one circuit stay small?**
-Follow the [variable perimeter](experiments/u002/circumference.md)
-through every distinct change. Check the conditional
-drift, lifetime within a size limit, and return
-probability after expansion. Try to break each
-bound before measuring survival and turnover.
+**U-002a.10 · Perimeter and spatial spread.**
+The [length bound](experiments/u002/circumference.md)
+passed. Measure [membership and whole-graph distances](experiments/u002/perimeter_trials.md).
+Use the specified spatial controls before deciding
+whether surviving circuits are localized. Consider
+alternative representatives separately.
 
 ## What we know
 
@@ -369,6 +369,11 @@ all unfilled dimensions in 4,096 measured graphs.
 L-084 checks the finite inequalities behind the
 perimeter exit and return forecasts, conditional
 on counts of extensions, shortenings and deaths.
+
+L-085 shows that every continuously surviving perimeter
+under the stated insertions and replacements grows
+beyond each fixed length almost surely. A return
+from 16 to four has probability at most 1.104%.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)
