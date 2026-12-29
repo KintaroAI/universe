@@ -112,6 +112,23 @@ the probabilities of detector outcomes.
 
 ## What we have learned
 
+**[Second iteration report with figures](docs/second-iteration.md)** · 28–29 December 2026 UTC
+
+We removed the preset preference for splitting. Sampling
+complete legal moves from a one-site start produced about
+**95.17% splits** by a million sites. Changing which mergers
+succeeded had a large effect even with the same population
+at every step. Neither neighborhood growth nor random walks
+gave a sustained three-dimensional interval.
+
+[Every connected shape is reachable](experiments/u001/reachability.md)
+with at most four spare sites. Requiring a shared neighbor at
+every split gives an [exact local conservation law](experiments/u005/charge.md)
+for four minus the number of neighbors, but that rule needs
+a prepared beginning. The [next test](experiments/u001/distinct_moves.md)
+asks how growth changes if two choices that produce identical
+links count only once.
+
 **[First iteration report with figures](docs/first-iteration.md)** · 28 December 2026
 
 We derived a way to predict average expansion from the links of
@@ -119,9 +136,8 @@ a graph and tested where it fails. We also found limits on
 [local clocks](experiments/u005/race.md) and
 [message exchange](experiments/u005/echo.md). The tests have
 yet to recover a physical law, persistent matter or a gravitational
-source. The [next test](experiments/u001/fair.md) asks whether
-a fair choice between splitting and merging can replace the bias
-toward splitting.
+source. This led to the [fair proposal test](experiments/u001/fair.md)
+in the second iteration.
 
 In the [U-001 pilot](experiments/u001/README.md) at 60% split probability,
 both graphs grew from 63 to about 75 nodes on average. Across identical

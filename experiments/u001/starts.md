@@ -129,6 +129,17 @@ remain valid for those histories.
 
 ### Spatial memory
 
+![Split fractions stay near 95% while current distances vary from 48 to 289 hops across starting shapes.](preparation.png)
+
+The [figure generator](plot_preparation.py) adds the
+[one-site control](balanced_growth.md) for context. Rebuild
+from this directory with Matplotlib 3.11.2 and the two sets
+of confirmation summaries on the NAS.
+
+~~~sh
+python3 plot_preparation.py /data/universe/experiments preparation.png
+~~~
+
 Confirmation means at 1,048,576. The final column refers to
 coincidences of distinct original marks.
 

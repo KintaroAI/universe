@@ -20,9 +20,9 @@ replays small-graph checks for inverse eligibility, the growth
 bounds, temporary expansion, triangle replacement, charge and
 field orientations. Both run on CPU without data from the NAS.
 [Continuous integration](../.github/workflows/verify.yml)
-also runs unit tests and [five C++ controls](../tools/check_simulations.sh)
-for the graph dynamics, samplers and flux solver. To run those
-checks locally with a C++17 compiler, use
+also runs unit tests and [seven C++ controls](../tools/check_simulations.sh)
+for graph dynamics, sampling, flux, directed paths and first entry.
+Run these locally with a C++17 compiler supporting OpenMP.
 
 ~~~sh
 .venv/bin/python -m unittest discover -s tools

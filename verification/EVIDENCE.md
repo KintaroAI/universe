@@ -51,6 +51,7 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-041](../experiments/u005/flux.md) | Derived | Existence of an auxiliary static field. No implied dynamics or unique assignment. Exact cut and flow checks through seven sites and on sampled histories. | L-038, flux |
 | [L-042](../experiments/u005/orientation.md) | Derived | Unique extension and a seven-site counterexample to exact projection. Uniform choice of complete directed actions. No field evolution follows in the unmarked model. | L-018, L-041, arrows, inverse |
 | [L-043](../experiments/u005/arrow_paths.md) | Derived | Strong connectivity under splits and the minimum peak for loss from the five-site seed. The pair fractions are numerical. No temporal delivery claim. | L-042, arrows |
+| [L-044](../experiments/u005/arrow_wait.md) | Derived | First entry from zero incoming links with uniform complete splits at a given parent. No assurance of unlimited exposure or end-to-end transmission. | L-042, arrows, sharing, parent-draw |
 
 ## Assumptions
 
@@ -90,6 +91,7 @@ Inputs list direct assumptions and earlier results used. They are review depende
 - **additive** — Allow any symmetric function of the two endpoint degrees summed over links, plus fixed multiples of triangle and bridge counts.
 - **flux** — On a neutral graph seek an antisymmetric static link field with divergence 4 minus degree at each site.
 - **arrows** — Keep a two-outgoing orientation on the neutral graph. Require directed path replacement and exact local recovery of arrows.
+- **parent-draw** — Given a splitting parent, choose its transferred neighbor uniformly before sharing.
 - **identity** — Credit a split to its parent and charge the whole loss to the removed site.
 - **two-channels** — The local instrument can identify two unit-weight directed transfer channels before a step. It is silent at one site.
 - **fair** — Propose a split or a contraction with equal probability, independently of the choice of oriented link.

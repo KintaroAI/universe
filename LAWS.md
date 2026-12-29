@@ -416,6 +416,15 @@ seven is necessary. In two mixed cohorts about 1.3% of pairs
 at a million sites lacked a path in at least one direction.
 This is a statement about fixed snapshots.
 
+## L-044 · Waiting for the first incoming arrow
+
+A [site with no incoming arrow](experiments/u005/arrow_wait.md)
+cannot be removed until it gains one. Conditional on a
+neighbor of degree $k$ splitting under uniform directed
+moves, the chance of first entry is $1/k$. The probability
+of reaching exposure $a$ while still waiting is at most
+$\exp(-a)$. A first arrow alone cannot ensure a reply.
+
 ## Replicated observations in finite graphs
 
 **L-007 · Dependence on initial separation.** At $2^{20}$ sites under
@@ -487,6 +496,17 @@ crossing. A singleton cannot grow under the restricted rule.
 
 ## Mechanisms ruled out under stated assumptions
 
+- **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)
+  preserves the entire count history but changes the mean old distance ratio from 3.522 to 1.162.
+- **An inverse move ensures detailed balance.** The original fair sampler has a [cycle ratio of 6/5](experiments/u001/balance.md).
+- **The full graph can carry a nonconstant exact invariant of its current unmarked shape.**
+  [Temporary growth connects all shapes](experiments/u001/reachability.md).
+  Requiring sharing changes this conclusion.
+- **A locally conserved count guarantees a bounded static field.**
+  [Neutral graphs without leaves](experiments/u005/flux.md) can require arbitrarily large link capacity.
+- **A single transfer clock always detects a round trip.** A [reply from any initial distance](experiments/u005/fair_echo.md)
+  can arrive before the first tick.
+
 - **Growth alone guarantees expansion.** A leaf-only split preserves all
   old distances. Adding contractions can shorten them. See L-002.
 - **Creating loops is enough.** Sharing a neighbor while retaining every
@@ -501,10 +521,10 @@ crossing. A singleton cannot grow under the restricted rule.
 
 | Target | What we have | Evidence still needed |
 | --- | --- | --- |
-| Three-dimensional expansion | [Expansion with cycles](experiments/u001/dynamics.md#results) replicated in finite graphs. The rate varies with geometry and separation. | A widening range of three-dimensional scaling, directional checks and common fractional growth across separations. |
-| Matter, inertia and gravity | [Triangles can replace sites](experiments/u002/support.md#result) but showed no matched protection. [Conditional flow profiles](docs/derivations.md#working-backward-from-gravity) start from Newtonian gravity. | Persistent formations, direct probes, separate flux and inertia measurements, and blind predictions across masses. |
-| Time dilation | A [velocity variance identity](docs/derivations.md#a-clock-needs-a-physical-process) if microscopic speed is fixed. | Different internal clocks must give consistent ratios with a separately measured propagation speed. |
-| Mass and energy | A [photon comparison](docs/derivations.md#a-direction-distribution-can-carry-invariant-mass) assumes relativistic kinematics. | Identify conserved quantities independently, then predict energy and momentum of moving patterns. |
+| Three-dimensional expansion | Expansion survives without a fitted split coin. [Both dimension tests](experiments/u001/inverse_diffusion.md) failed. | A widening range of three-dimensional scaling, directional checks and common fractional growth across separations. |
+| Matter, inertia and gravity | [Triangle protection](experiments/u002/inverse_support.md) failed. The [local ledger](experiments/u003/lineage.md) gives positive mean sources for the three inverse samplers above three sites. | Persistent formations, direct probes, separate flux and inertia measurements, and blind predictions across masses. |
+| Time dilation | [Ensemble clocks](experiments/u005/branch_clock.md) have useful forecasts. [Single-sender echo rulers](experiments/u005/size_echo.md) failed. | Different internal clocks must give consistent ratios with a separately measured propagation speed. |
+| Mass and energy | [A signed count](experiments/u005/charge.md) is conserved in a restricted model. A [photon comparison](docs/derivations.md#a-direction-distribution-can-carry-invariant-mass) assumes relativistic kinematics. | Find persistent moving structures and independently predict the energy and momentum exchanged in collisions. |
 | Other interactions and new phenomena | Open questions in the [plan](RESEARCH_PLAN.md). | Distinct, falsifiable predictions and independent tests. |
 
 ## Recording a new relation

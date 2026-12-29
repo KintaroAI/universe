@@ -92,6 +92,12 @@ shapes is an allowed path under each sampler.
 
 ### 1. Move one end of a link
 
+![A split adds w and moves x to w. Absorbing w into y leaves x linked to y and the original star becomes a path.](slide.png)
+
+Each site shows its [local signed count](../u005/charge.md).
+[Rebuild the example](plot_slide.py) with Matplotlib 3.11.2
+by running `python3 plot_slide.py slide.png` in this directory.
+
 If links $vx,vy$ exist but $yx$ is absent, split at $v$,
 moving $x$ and sharing $y$. The new site $w$ has neighbors
 $v,x,y$. It can be erased into $y$ because their only common

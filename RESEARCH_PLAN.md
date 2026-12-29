@@ -256,3 +256,24 @@ boundary cases. Require independent size, distance, dimension,
 contact, source and message tests before preferring a new model.
 Keep the original uniform rule as a control. A local inverse alone
 does not imply a reversible probability law.
+
+### Decision after round two · 29 December 2026 UTC
+
+The [second report](docs/second-iteration.md) compares the
+samplers at fixed size, fixed event history and fixed clock
+readings. Expansion survived removal of a fitted event coin.
+Geometry, material protection, consumption and echo tests
+still block a physical interpretation. Requiring sharing
+gives a local conservation law and sacrifices the single-site
+start. Retain that case as a control. The extra oriented field
+has yet to justify its cost.
+
+Next run [U-001g.14](experiments/u001/distinct_moves.md).
+Count an identical change of live identities and adjacency
+only once, even when two parents could initiate it. Test
+the density bound, reversibility and local implementation.
+Only after the exact checks should new simulations compare
+geometry and the clocks available without a parent label.
+If the change has little predictive value, return to U-002b
+and test one local feedback rule against the full baseline.
+Keep the rate of time and dimension independent observables.

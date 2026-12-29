@@ -36,6 +36,7 @@
     "additive": "Allow any symmetric function of the two endpoint degrees summed over links, plus fixed multiples of triangle and bridge counts.",
     "flux": "On a neutral graph seek an antisymmetric static link field with divergence 4 minus degree at each site.",
     "arrows": "Keep a two-outgoing orientation on the neutral graph. Require directed path replacement and exact local recovery of arrows.",
+    "parent-draw": "Given a splitting parent, choose its transferred neighbor uniformly before sharing.",
     "identity": "Credit a split to its parent and charge the whole loss to the removed site.",
     "two-channels": "The local instrument can identify two unit-weight directed transfer channels before a step. It is silent at one site.",
     "fair": "Propose a split or a contraction with equal probability, independently of the choice of oriented link.",
@@ -317,6 +318,13 @@
       "assumes": ["arrows"],
       "uses": ["L-042"],
       "scope": "Strong connectivity under splits and the minimum peak for loss from the five-site seed. The pair fractions are numerical. No temporal delivery claim."
+    },
+    "L-044": {
+      "status": "Derived",
+      "source": "experiments/u005/arrow_wait.md",
+      "assumes": ["arrows", "sharing", "parent-draw"],
+      "uses": ["L-042"],
+      "scope": "First entry from zero incoming links with uniform complete splits at a given parent. No assurance of unlimited exposure or end-to-end transmission."
     }
   }
 }

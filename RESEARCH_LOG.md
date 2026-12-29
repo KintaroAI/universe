@@ -864,3 +864,43 @@ In confirmation 1.306% of ordered pairs lacked mutual paths.
 Component counts agreed with exhaustive searches at 127.
 NAS `experiments/U-005a.15/`. Test how much waiting restores
 by measuring the first incoming link on the same identity.
+
+## 2026-12-29 UTC · U-005a.16 · The first incoming link
+
+**Many waiting sites regained an incoming link.** [Conditioned
+on a neighboring split](experiments/u005/arrow_wait.md), first
+entry has probability $1/k$ at parent degree $k$. Across 128
+histories the two cohorts began with 2,887 and 2,794 sites with
+no incoming link. After growth from 16,384 to 1,048,576,
+10.72% and 12.98% were still waiting by graph mean. All
+forecasts passed. This is a necessary condition only. NAS
+`experiments/U-005a.16/`. Keep the arrows as an optional
+comparison. Return to the unmarked dynamics and [test
+redundant choices](experiments/u001/distinct_moves.md) before
+adding any more state.
+
+## 2026-12-29 UTC · Second iteration review
+
+[Report and figures](docs/second-iteration.md) cover L-020
+through L-044. Two bounded reviews covered boundary growth
+and a search for counterexamples. The original 128 paired
+IDs and a separate replication were kept distinct. Both GPUs
+were useful after CPU checks. Dividing the work by trial
+instead of assuming equal throughput gave different device
+allocations on graph growth and diffusion.
+
+The [verification register](verification/EVIDENCE.md) now has
+44 entries with 34 Lean declarations across 13 entries. Formal
+coverage ends at each registered statement. Local checks passed
+the axiom and signature audits, symbolic controls, exhaustive
+small-graph replays, 12 unit tests, seven C++ controls, original
+pilot tables and documentation links. Added first-entry and
+mutual-path regressions using a validation history. The old
+orientation comparison needed its analysis command to recreate
+three summary files after the shared code was extracted. The
+complete records then matched exactly.
+
+The [next question](experiments/u001/distinct_moves.md) returns
+to unmarked geometry. Does counting indistinguishable parent
+choices once alter the bias toward splitting? This protocol
+has no trial results yet.

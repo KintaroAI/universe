@@ -45,15 +45,30 @@ As a rough allocation, spend 70% of research effort on the active question,
 20% on criticism and simplification, and 10% on promising alternatives.
 Adjust the balance to the evidence and time left.
 
-## Next run after the pilot
+## What we learned in round two
 
-Keep the registered [U-001g.04 comparison](../experiments/u001/fair.md)
-intact. Start with the smallest tests that can disprove the mechanism.
+The [second iteration](second-iteration.md) used two bounded
+assignments. The proof covered repeated returns to small
+populations. The independent review supplied a graph with
+negative distance drift despite positive count growth.
+Both changed the interpretation of the simulation. Keep the
+usual one-agent limit for future sessions pending review.
+
+The registered [U-001g.04 comparison](../experiments/u001/fair.md)
+and the separate 128-ID replication both completed. The
+4090 handled 20 of 32 IDs per diffusion cohort and the 3090
+handled 12. In the growth comparison the counts were 34 and
+30 of 64. Benchmark each kernel before assigning work.
+
+## Before the next sweep
+
+Start from [the active test](../AGENTS.md#current-step).
+Try the smallest counterexample before opening a new sweep.
 
 1. Recheck [the formal statements](../verification/README.md).
-   Review `python3 tools/verify.py --without accepted`. Have the bounded
-   reviewer independently try to break inverse acceptance, the choice
-   of survivor or the clock denominator. Keep the confirmation results
+   Use `python3 tools/verify.py --without paired-moves` when
+   revising choice weights. Ask the reviewer to try to break
+   the most consequential claim. Keep the confirmation results
    hidden until code, parameters and predictions are frozen.
 2. Benchmark CPU and GPU work with separate validation IDs before
    estimating the affordable sweep. Record wall times, card, completed
@@ -64,13 +79,12 @@ intact. Start with the smallest tests that can disprove the mechanism.
    [existing driver](../experiments/u001/run_diffusion.sh) shows how
    to assign work dynamically and verify completion. This division
    of work is specific to that kernel.
-3. The planned cohorts give 128 graphs per arm. Complete them before
-   widening the search. If extra precision is worth the cost, freeze
-   a separate replication before seeing those outcomes. A second
-   128 independent graphs per arm would reduce the standard error of
-   a pooled mean by about 29% at equal variance. Show the original
-   result separately. Extra runs cannot turn an earlier failed
-   decision into a pass retroactively.
+3. Complete the registered cohorts before widening the search.
+   If extra precision matters, freeze a separate replication.
+   Doubling the independent sample size reduces the standard
+   error of a pooled mean by about 29% at equal variance. Show
+   the original decision separately. Extra runs cannot turn
+   an earlier failed decision into a pass retroactively.
 4. While graphs run, verify one relevant implication or attack the
    most consequential assumption. Work from concise trial summaries
    and the current step. Reserve time for reproducing the decision
@@ -97,8 +111,10 @@ If a question is blocked, work on an independent check or a simpler case.
 Allow time to finish or checkpoint jobs, collect the review, rerun relevant
 checks, and leave one actionable next test. Run
 `.venv/bin/python tools/verify.py --replay`, including the graph controls.
-Verify the pushed commit against
-`origin/master`. In the same lead thread run `python3 tools/iteration_usage.py finish`
+Run `bash tools/check_simulations.sh` and the [unit tests](../verification/README.md#run-the-checks).
+Allow several minutes for the push and continuous integration.
+Verify the pushed commit against `origin/master`. In the same
+lead thread run `python3 tools/iteration_usage.py finish`
 once, close to the end of the session. Include these details in the
 closing chat response.
 

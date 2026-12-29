@@ -109,6 +109,18 @@ with scores of .295% and .569%. Development slopes at time
 spectral slope near two on this finite range does not
 establish a two-dimensional underlying space.
 
+![Neighborhood slopes cross three at isolated radii. Return slopes stay near two across the displayed steps.](inverse_diffusion.png)
+
+The [figure](plot_inverse_diffusion.py) compares confirmation
+at the largest size. The shaded interval is only one part of
+each test. The radius test also requires at least 75% of
+interior slopes within half a unit of three. Rebuild with
+Matplotlib 3.11.2 from this directory.
+
+~~~sh
+python3 plot_inverse_diffusion.py /data/universe/experiments/U-001e.06/7432 inverse_diffusion.png
+~~~
+
 ### Cost
 
 Frozen analysis and device code `1da397f`. Each cohort used
