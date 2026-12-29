@@ -211,3 +211,26 @@ standard library. All arithmetic is integral.
 python3 experiments/u005/check_return_bound.py 5
 python3 experiments/u005/check_return_bound.py 6
 ~~~
+
+## Reserved results
+
+The proof and program were frozen at `f4a5782`. The
+six-site inputs supplied 787 degree-ordered labeled
+graphs, 953 nontrivial assignments, 29,416 split
+instructions and **11,457,420** additional endpoint
+comparisons. Degree ties can include more than one
+labeling of a shape. There were 696 two-link erasure
+transitions with an attainable decrease of three for
+at least one choice of target. Every inequality passed,
+including the passive-endpoint comparison. The four
+longer history groups passed. The largest repeated
+example attains $L_h=100$ using 24 ordinary erasures
+and 14 broadcast births. The remote example starts
+at $L_h=34$ and needs only five broadcast births after
+24 erasures away from the waiting witness.
+
+On one CPU worker the development replay took .90 s.
+The full command with argument 6, including the smaller
+checks, took 10.226 s elapsed, 10.208 s user CPU and
+.005 s system CPU. The saved transcript is at NAS
+`experiments/U-005a.25/bound/check6.txt`.

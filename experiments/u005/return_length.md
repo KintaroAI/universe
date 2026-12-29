@@ -253,3 +253,58 @@ IDs the measurements passed at all three delays.
 Eight worlds offered a distinct equal-length match
 at delay 4, five at 16 and two at 64. This group is
 excluded from coverage and delivery frequencies.
+
+## Measured overlap
+
+The 64 reserved validation IDs passed. After the freeze
+at `7b88a9b` the 1,024 survey histories gave the following
+counts, including erasures and lack of a fresh candidate
+in the denominator. Different links can yield the same
+labeling up to vertex flips. A world can satisfy both
+the equivalent and the distinct columns. The last three
+columns require a distinct match.
+
+| Launch multiple | Live old | Any finite new | Same length | Equivalent | Distinct | Distinct above four | Length and count |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 4 | 955 | 933 | 515 | 368 | 259 | 183 | 149 |
+| 16 | 952 | 972 | 242 | 138 | 130 | 122 | 67 |
+| 64 | 951 | 984 | 73 | 35 | 41 | 41 | 27 |
+
+Distinct matching frequencies were 25.29 ± 1.36%,
+12.70 ± 1.04% and 4.00 ± .61%, one standard error
+across histories. Both coverage predictions passed by
+the registered observed fraction test. Mean finite
+old lengths were 6.18, 9.17 and 13.58. Each row below
+lists the counts for successive lengths **4, 5, 6, …**
+through the last nonzero entry. The last column counts
+each carrier once per available fresh length. There
+was one uncovered bridge at delays 4 and 16 and none
+at 64.
+
+| Delay | Old assignment | Records offering the fresh length |
+| --- | --- | --- |
+| 4 | 98, 244, 260, 183, 99, 59, 9, 2, 1 | 592, 432, 235, 107, 38, 19, 2 |
+| 16 | 8, 37, 58, 139, 156, 173, 128, 96, 70, 43, 24, 11, 6, 3 | 663, 433, 215, 153, 107, 67, 33, 17, 13, 3, 2, 1, 1 |
+| 64 | 0, 0, 9, 10, 37, 55, 78, 91, 111, 97, 106, 94, 74, 60, 43, 27, 24, 18, 9, 7, 1 | 762, 463, 244, 109, 79, 57, 30, 25, 18, 13, 6, 8, 3, 0, 2, 1, 1 |
+
+[Coverage driver](return_survey.cpp) and [analysis](analyze_return_survey.py)
+also list the number of candidate links per length.
+The production survey took .30 s, with 4,750,720
+changes, 243,968 erasures and 1,546,528 internal redraws.
+Integer histories and float64 summaries with g++-12,
+Python 3.12.3. NAS `experiments/U-005a.25/`.
+From `experiments/u005` run
+
+~~~sh
+mountpoint -q /data || exit 1
+w=/data/universe/experiments/U-005a.25
+mkdir -p "$w"/{bin,validation}
+g++-12 -std=c++17 -Wall -Wextra -O3 -fopenmp -Werror return_survey.cpp -o "$w/bin/return_survey"
+OMP_NUM_THREADS=8 "$w/bin/return_survey" 3300 3332 check > "$w/validation/survey.csv"
+OMP_NUM_THREADS=16 "$w/bin/return_survey" 3332 3396 check > "$w/validation/held.csv"
+OMP_NUM_THREADS=40 "$w/bin/return_survey" 66000 67024 > "$w/survey.csv"
+python3 analyze_return_survey.py "$w/survey.csv" 66000 1024
+~~~
+
+See the independent [transmission bounds](return_bound.md)
+and [matched readout test](paired_returns.md).

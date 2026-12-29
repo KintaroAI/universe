@@ -64,15 +64,12 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-005a.25 · What sets the length of a return?**
-Start with [a square and a tail](experiments/u005/return_length.md).
-Compare the shortest odd walk from the actual source to
-the transmissions needed for a return on the changing graph.
-Try to match old and fresh signs by length at one record.
-If the lengths do not overlap, move the delayed launch
-earlier and report the missing coverage. Read the
-[third report](docs/third-iteration.md) for the limits on
-persistence, clocks and geometry.
+**U-005a.25 · Equal-length comparisons.**
+Complete [paired returns](experiments/u005/paired_returns.md)
+with one sign of each age, identical transmissions and
+separate observation windows. Test distinct assignments.
+Separate rare outcomes and agreement caused by shared
+shortest walks. Keep the age-64 coverage limitation.
 
 ## What we know
 
@@ -341,6 +338,10 @@ readout even with the same carrier, launch and changes.
 L-076 computes the shortest odd return at the actual
 observer by checking disagreement across links after
 a single breadth-first search.
+
+L-077 bounds the cost of an odd return, allowing for
+erasures away from the record. A local clock alone
+cannot set a deterministic speed.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

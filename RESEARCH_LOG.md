@@ -1254,3 +1254,17 @@ and three new fixtures passed. NAS `experiments/U-005a.25/`.
 Check how often equal lengths correspond to *different*
 assignments before testing return rates. Prespecify
 earlier launches to cope with missing overlap.
+
+## 2026-12-29 UTC · U-005a.25 · Remote erasures and overlap
+
+The [independent causal check](experiments/u005/return_bound.md)
+passed 11,457,420 withheld comparisons. Allowing only
+two units of progress for a broadcast at erasure failed.
+Even five transmitting broadcasts can be enough after
+distant erasures on an arbitrarily long approach. A
+nominated clock can read zero or an arbitrarily large
+number. The [coverage study](experiments/u005/return_length.md)
+found distinct equal-length matches in 259, 130 and 41
+of 1,024 worlds at delays 4, 16 and 64. Both thresholds
+passed. NAS `experiments/U-005a.25/`. Test the same
+size and two local readings in [matched trials](experiments/u005/paired_returns.md).

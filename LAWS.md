@@ -687,6 +687,18 @@ checks every finite threshold. [A square with a tail](experiments/u005/return_le
 shows why limiting the search to simple cycles through
 the source can fail.
 
+## L-077 · A causal cost bound with moving sites
+
+On a returning path with parity opposite the carried
+record let $B$ count transmissions at births, $D$ all
+erasures up to receipt and $X$ the specified two-link
+broadcasts during erasure. For selected links
+$L_h\le B+2D$. For broadcast $L_h\le 2B+2D+X$.
+[Sharp examples](experiments/u005/return_bound.md)
+include long initial walks made short by erasures
+far from the observer. No deterministic speed in
+a nominated clock follows.
+
 ## Replicated observations in finite graphs
 
 **L-007 · Dependence on initial separation.** At $2^{20}$ sites under

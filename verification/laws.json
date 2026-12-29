@@ -563,6 +563,13 @@
       "uses": ["L-066"],
       "scope": "For symmetric signs and a certificate of shortest paths, every odd return threshold and the effect of vertex flips on any route. Counts and the simple cycle formula are written.",
       "proofs": ["Universe.Return.certificate", "Universe.Return.transform"]
+    },
+    "L-077": {
+      "status": "Derived",
+      "source": "experiments/u005/return_bound.md",
+      "assumes": ["graph", "hops", "loops", "relay", "broadcast", "inverse", "inherit"],
+      "uses": ["L-066", "L-076"],
+      "scope": "Arbitrary legal histories with surviving sign and a carried record. Birth transmissions concern one witness, while all erasures are counted."
     }
   }
 }
