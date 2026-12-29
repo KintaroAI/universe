@@ -76,3 +76,5 @@ import Universe.Inertia
 import Universe.Shift
 
 import Universe.Tide
+
+import Universe.WaveWork

@@ -1156,3 +1156,21 @@ example (s : Rat) (pos : 0 < s) (r : Response)
   Tide.common s pos r flow tide trace
 
 end TideChecks
+
+section WorkChecks
+open Universe.WaveWork
+
+example (m jx jy jz xx yy zz xy xz yz : Rat)
+    (e : m = jz) (u : jx = xz) (v : jy = yz) (w : jz = zz) :
+    exchange m jx jy jz xx yy zz xy xz yz = (xx-yy)*(xx-yy)+4*xy*xy :=
+  onCone m jx jy jz xx yy zz xy xz yz e u v w
+
+example (m jx jy jz xx yy zz xy xz yz : Rat)
+    (e : m = jz) (u : jx = xz) (v : jy = yz) (w : jz = zz) :
+    0 ≤ exchange m jx jy jz xx yy zz xy xz yz :=
+  WaveWork.positive m jx jy jz xx yy zz xy xz yz e u v w
+
+example : exchange 0 1 0 0 0 0 0 0 0 0 = -4 :=
+  notConserved
+
+end WorkChecks

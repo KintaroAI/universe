@@ -1,5 +1,7 @@
 {
   "assumptions": {
+    "work-cone": "Ten real rational components of a symmetric source amplitude, four axial conservation equations and a prescribed trace-reversed bilinear form.",
+    "metric-work": "Metric variation fixes coupling. Weak retarded solution, conserved localized stress including confining forces, cycle averages and no incoming waves. The quadrupole reduction separately assumes a slow source.",
     "tidal-matrix": "Five rational source coefficients, normalized density coefficient, positive squared inverse speed ratio and the stated transverse and trace equations after choosing an axis.",
     "retarded-stress": "Linear metric response to an arbitrary conserved symmetric source. One flat retarded 1/r kernel, local algebraic rotation and reflection invariant couplings. Require radiative curvature transverse and trace free, or use the stated reciprocal alternative.",
     "shift-match": "Rational doubled coefficient matches for g=1, transverse and longitudinal current strengths a,b and scalar inverse speed ratio squared s. The separate sign test supplies stationarity and nonnegative static cost.",
@@ -1404,6 +1406,21 @@
       "assumes": ["retarded-stress"],
       "uses": ["L-174", "L-180"],
       "scope": "Conditional linearized result under a common local metric and specified source and wave class. No nonlinear exterior or emergence of a metric from graph motion."
+    },
+    "L-182": {
+      "status": "Formal",
+      "source": "experiments/u004/stress_energy.md",
+      "assumes": ["work-cone"],
+      "uses": [],
+      "scope": "Rational real amplitudes with propagation along the third axis. Checks the sign and an unconserved counterexample.",
+      "proofs": ["Universe.WaveWork.onCone", "Universe.WaveWork.positive", "Universe.WaveWork.notConserved"]
+    },
+    "L-183": {
+      "status": "Derived",
+      "source": "experiments/u004/stress_energy.md",
+      "assumes": ["metric-work"],
+      "uses": ["L-181", "L-182"],
+      "scope": "Conserved weak sources only. Binding stress is needed for prescribed point orbits. The calculation supplies neither a nonlinear binary solution nor an invariant local field energy."
     }
   }
 }

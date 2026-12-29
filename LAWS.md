@@ -1811,6 +1811,22 @@ This gives the energy-plus-stress count as the lapse
 source, ruler slope one, current coefficient four
 and two transverse shear modes.
 
+## L-182 · Radiative work contraction on the cone
+
+[V-047](verification/Universe/WaveWork.lean)
+checks $2C=(S_{xx}-S_{yy})^2+4S_{xy}^2\ge0$ for
+conserved real amplitudes. Unconserved components
+can make the form negative.
+
+## L-183 · Calibrated work and flux of the shear field
+
+[Matter work](experiments/u004/stress_energy.md)
+and outgoing wave flux give the same leading
+$G\langle\dddot Q:\dddot Q\rangle/(5c^5)$.
+Using only kinetic stresses of circular point
+masses would give a quarter of the power. Direct
+work and flux agreed for four finite-size sources.
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)

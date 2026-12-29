@@ -64,10 +64,11 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-004d.03 · Work on matter and wave energy.**
-[Check normalization and conservation](experiments/u004/stress_energy.md)
-including internal forces, then test operational
-meaning of the count. Keep [U-002b.09](experiments/u002/competition.md)
+**U-003c.01 · What does volume loss measure?**
+[Derive a local measurement](experiments/u003/focusing.md)
+and compare moving observers. Then return to the
+count and the directional emitter. Keep
+[U-002b.09](experiments/u002/competition.md)
 pending. [Inverse plan](RESEARCH_PLAN.md#inverse-problem--a-proton-as-input).
 
 ## What we know
@@ -748,6 +749,14 @@ L-181 One retarded kernel with isotropic local
 driving and the selected tides gives linearized GR
 at common speed. Energy plus pressure trace drives
 the temporal component.
+
+L-182 V-047 checks the physical work sign
+on the cone given the four conservation equations.
+
+L-183 Conserved weak sources give the tensor
+quadrupole coefficient. Standalone kinetic emission
+from prescribed circular orbits misses binding
+stress and gives only a quarter of the power.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

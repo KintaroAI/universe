@@ -189,9 +189,13 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-179](../experiments/u004/current_response.md) | Derived | The common shift is adequate at first post-Newtonian order. The instantaneous curvature counterexample assumes this shift is exact at all distances, with no compensating fields. | L-171, L-172, L-178, mass-current |
 | [L-180](../experiments/u004/stress_response.md) | Formal | Finite matching over rationals. No tensor calculus, measurement of waves or classification of other possible kernels. | tidal-matrix |
 | [L-181](../experiments/u004/stress_response.md) | Derived | Conditional linearized result under a common local metric and specified source and wave class. No nonlinear exterior or emergence of a metric from graph motion. | L-174, L-180, retarded-stress |
+| [L-182](../experiments/u004/stress_energy.md) | Formal | Rational real amplitudes with propagation along the third axis. Checks the sign and an unconserved counterexample. | work-cone |
+| [L-183](../experiments/u004/stress_energy.md) | Derived | Conserved weak sources only. Binding stress is needed for prescribed point orbits. The calculation supplies neither a nonlinear binary solution nor an invariant local field energy. | L-181, L-182, metric-work |
 
 ## Assumptions
 
+- **work-cone** — Ten real rational components of a symmetric source amplitude, four axial conservation equations and a prescribed trace-reversed bilinear form.
+- **metric-work** — Metric variation fixes coupling. Weak retarded solution, conserved localized stress including confining forces, cycle averages and no incoming waves. The quadrupole reduction separately assumes a slow source.
 - **tidal-matrix** — Five rational source coefficients, normalized density coefficient, positive squared inverse speed ratio and the stated transverse and trace equations after choosing an axis.
 - **retarded-stress** — Linear metric response to an arbitrary conserved symmetric source. One flat retarded 1/r kernel, local algebraic rotation and reflection invariant couplings. Require radiative curvature transverse and trace free, or use the stated reciprocal alternative.
 - **shift-match** — Rational doubled coefficient matches for g=1, transverse and longitudinal current strengths a,b and scalar inverse speed ratio squared s. The separate sign test supplies stationarity and nonnegative static cost.
@@ -368,3 +372,4 @@ Inputs list direct assumptions and earlier results used. They are review depende
 - **L-170** — `Universe.Inertia.mono`, `Universe.Inertia.strict`, `Universe.Inertia.forceFlat`
 - **L-178** — `Universe.Shift.coefficients`, `Universe.Shift.binding`, `Universe.Shift.repaired`, `Universe.Shift.staticChoice`, `Universe.Shift.stableCost`
 - **L-180** — `Universe.Tide.partialMatch`, `Universe.Tide.unique`, `Universe.Tide.reciprocal`, `Universe.Tide.common`
+- **L-182** — `Universe.WaveWork.onCone`, `Universe.WaveWork.positive`, `Universe.WaveWork.notConserved`

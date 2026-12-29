@@ -2364,3 +2364,15 @@ and the metric and conserved source are inputs.
 This result recovers known linear theory. It leaves
 the physical loss interpretation open. Test
 [work and radiation](experiments/u004/stress_energy.md).
+
+## 2026-12-29 UTC · U-004d.03 · Energy carried by shear
+
+[Work on smooth extended sources](experiments/u004/stress_energy.md)
+matches outgoing power to better than $8\times10^{-12}$
+relative in four radiating cases. Two controls were
+consistent with zero. Conservation cancels the
+negative vector contraction. V-047 checks this on
+the cone. The leading quadrupole coefficient follows.
+Omitting force stress on a circular binary would
+give only a quarter of that power. Continue with
+[an operational volume test](experiments/u003/focusing.md).
