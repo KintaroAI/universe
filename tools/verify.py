@@ -124,6 +124,8 @@ def replay():
     # Each script checks its own identities. Check a coverage marker too,
     # so that silently dropping a size or a case fails the replay.
     controls = [
+        ("u004/diamond.py reserve", "exact grid checks 4"),
+        ("u002/observer_marks.py reserve", "crossing projections 780"),
         ("u003/check_focusing.py reserve", "observer reconstructions 35"),
         ("u004/check_wave_work.py", "quadrupole and binding checks passed"),
         ("u004/check_stress_response.py reserve", "conservation and tilted wave tests 81"),

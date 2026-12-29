@@ -64,11 +64,12 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-003c.02 · Measure the volume of finite clouds.**
-[Integrate free trajectories](experiments/u003/clouds.md)
-and challenge the pressure and vacuum predictions.
-Then test the directional content of actual crossings.
-Keep [U-002b.09](experiments/u002/competition.md)
+**U-004d.05 · Do the source and wave grid agree?**
+[Measure the grid tide](experiments/u004/grid_tides.md)
+and test convergence. If exact matching fails, find
+the scale where continuum comparisons hold. Preserve
+the [directional crossing](experiments/u002/observer_marks.md)
+and the supply bound. Keep [U-002b.09](experiments/u002/competition.md)
 pending. [Inverse plan](RESEARCH_PLAN.md#inverse-problem--a-proton-as-input).
 
 ## What we know
@@ -766,6 +767,18 @@ L-185 The shift-corrected balance measures
 linearized curvature. A volume-acceleration rule
 for all freely released observers is equivalent to
 Einstein's equation with the stated assumptions.
+
+L-186 Finite clouds recover the local pressure
+target and show false apparent losses from vacuum shear.
+
+L-187 The two stored directions supply the
+stress and nonnegative moving readings. Some cells
+with no scalar output still carry tension.
+
+L-188 Directional placement on a grid conserves
+the source exactly. Integer weights cost at least
+32 under this edge rule, or 2048 with collapsed
+pairs. Field propagation remains open.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

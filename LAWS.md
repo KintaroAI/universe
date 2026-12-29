@@ -1844,6 +1844,28 @@ the known small-ball form of Einstein's equation.
 A single count per proper spacetime volume cannot
 in general supply those readings.
 
+## L-186 · Volume readings in specified spacetimes
+
+[Free cloud extrapolation](experiments/u003/clouds.md)
+recovered four volume accelerations to within
+$6\times10^{-12}$. Finite intervals mistook the
+fourth-order volume change of vacuum shear for loss.
+
+## L-187 · Observer readings and stress of a crossing
+
+For [future crossing vectors](experiments/u002/observer_marks.md)
+$p,q$, $Y(u)=2(p\cdot u)(q\cdot u)+p\cdot q\ge0$.
+The symmetric product gives conserved stress over
+polygonal cells. Zero yield can coexist with tension.
+
+## L-188 · Positive deposition with exact discrete conservation
+
+[Directional grid weights](experiments/u004/diamond.md)
+preserve the centered divergence of the full source.
+The minimum positive integer weight is 32 for the
+regular axial rule, 2048 with all repeated pairs.
+Four exact histories passed.
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)

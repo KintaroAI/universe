@@ -2391,3 +2391,39 @@ readings suffice and proves a single positive
 observer-invariant deletion density cannot supply
 them. All 35 extra-frame checks passed. Next measure
 [finite clouds](experiments/u003/clouds.md).
+
+## 2026-12-29 UTC · U-003c.02 · Finite free clouds
+
+[Geodesic measurements](experiments/u003/clouds.md)
+recovered the predicted local volume acceleration
+in two stellar interiors, flat space and a de Sitter
+patch to below $6\times10^{-12}$ absolute. Omitting
+pressure or measuring in distant time missed the
+stellar values. Tangential and radial free fall
+in a vacuum and a plane wave produced a fourth-order
+volume decrease with zero initial focusing. Finite
+windows can misread shear as a loss. Return to
+[directional crossings](experiments/u002/observer_marks.md).
+
+## 2026-12-29 UTC · U-002c.07 · Directional readings on the loop
+
+[Two characteristic directions](experiments/u002/observer_marks.md)
+give a nonnegative effective yield for every observer,
+including information missing from a scalar pulse.
+All 780 exact projections passed. Mean stress is
+that of translating dust. Shared world-sheet edges
+cancel on four closed histories. A zero-yield
+crossing can have nonzero tension. Continue to
+the [grid source](experiments/u004/diamond.md).
+
+## 2026-12-29 UTC · U-004d.04 · Conserved grid deposition
+
+[Direction-dependent footprints](experiments/u004/diamond.md)
+gave zero discrete divergence on all four histories.
+Both point and common footprints failed. In the
+tested cancellation class the minimum integer
+multiplicity is 32 for the regular axial alphabet
+or 2048 if collapsed pairs are admitted. These
+are source weights. Their supply as actual erasures
+and the [grid wave compatibility](experiments/u004/grid_tides.md)
+remain open.

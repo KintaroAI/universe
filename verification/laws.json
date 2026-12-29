@@ -1,5 +1,8 @@
 {
   "assumptions": {
+    "finite-cloud": "Specific prescribed interior, de Sitter, flat, vacuum radial and plane-wave geometries. Symmetric local release and proper time. Short-time and small-radius extrapolations.",
+    "directional-pulse": "Prepared polygonal or smooth chiral words with two future causal directions per crossing. Their symmetric product is the supplied metric source. Collapsed pairs only formal.",
+    "grid-source": "Two axial characteristics, optional rest for the second, centered full-step divergence, nonnegative integer translation weights applied to every component. Independent edge cancellation prescribed on the whole allowed pair graph.",
     "ten-clouds": "Rational symmetric forms in an orthonormal frame. Ten supplied timelike directions. For the invariant-rate test the emission form is twice stress minus metric times its trace.",
     "volume-release": "Infinitesimal geodesic cloud with zero initial relative velocity gradient. Smooth four-dimensional Lorentzian geometry and same pressure-weighted curvature reading postulated for every moving frame.",
     "work-cone": "Ten real rational components of a symmetric source amplitude, four axial conservation equations and a prescribed trace-reversed bilinear form.",
@@ -1438,6 +1441,27 @@
       "assumes": ["volume-release"],
       "uses": ["L-181", "L-184"],
       "scope": "Weak balance uses a redefined coordinate density and shift current. The exact all-frame law is a postulate equivalent to Einstein's equation, with zero uniform extra term. No count-to-metric derivation."
+    },
+    "L-186": {
+      "status": "Numerical",
+      "source": "experiments/u003/clouds.md",
+      "assumes": ["finite-cloud"],
+      "uses": ["L-185"],
+      "scope": "Tests on known geometries only. The geodesic equations and time convention are supplied."
+    },
+    "L-187": {
+      "status": "Derived",
+      "source": "experiments/u002/observer_marks.md",
+      "assumes": ["directional-pulse"],
+      "uses": ["L-154", "L-181", "L-185"],
+      "scope": "Uses both directions and a world-sheet measure. Real graph deletions alone cannot provide the moving readings."
+    },
+    "L-188": {
+      "status": "Derived",
+      "source": "experiments/u004/diamond.md",
+      "assumes": ["grid-source"],
+      "uses": ["L-187"],
+      "scope": "Minimum within the stated common tensor and edge cancellation prescription only. Periodic source histories, without solving for the metric or executing additional graph operations."
     }
   }
 }
