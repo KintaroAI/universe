@@ -82,7 +82,7 @@ struct FastFace {
 
     Event step(FastFilter &f, bool feedback) {
         if (!feedback) throw std::logic_error("restricted sampler only");
-        f.other=-1;
+        f.other=f.erased_share=-1;
         f.doubled=false;
         ++attempts;
         if (!net.edges()) {
@@ -117,6 +117,7 @@ struct FastFace {
                 if (!f.keep(d,f.rejected_deaths,f.doubled_deaths)) continue;
                 f.doubled=d;
                 f.other=x;
+                f.erased_share=y;
                 ++merges;
                 return update(v,x,y,w,[&]{return net.propose(false,true,i,flip,share);});
             }

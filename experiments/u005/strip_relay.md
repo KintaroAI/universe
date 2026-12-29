@@ -273,3 +273,42 @@ example bound. The graph coupling, conditional expectations,
 integration and infinite sequence of intervals are written.
 Use exact integers for the census and both carrier choices
 for every ambiguous outcome. Reserve lengths 8–10.
+
+### Matched trial after the census
+
+The held-out 1,792 words passed on 35,200 graph votes,
+4,028 adjacent pairs and 761,864 direction and frontier
+choices. Proof and local checks frozen at `78fe7de`.
+Now compare actual full graphs with two passive instruments.
+No virtual waits enter the experiment.
+
+- Start a triangle, make a diamond and alternate sides
+  at the right ear until there are $2M+1$ singleton runs.
+  Send from the middle hub to the next on the right.
+  Test $M=2,16,240$. Use the left ear's smaller-ID
+  neighbor to nominate one separate subdivision before
+  every change. Stop on first exposure of either marked
+  hub to an end, detected by adjacency to an ear.
+  Read at 1, 2, 4, 8 and 16 ticks. Score all joint
+  frequencies over **all** starts including stopped ones.
+- Check that selected-edge receipt always follows an ear
+  receipt and entails broadcast receipt. Allow the
+  broadcast silence bound four binomial standard errors
+  at the bound. At 16 ticks predict joint protection and
+  selected-edge receipt over 10% for depth two, protection
+  and selected-edge silence over 95% for 16 and over
+  99% for 240. Require the joint receipt advantage of
+  broadcast over selected links to exceed 95 percentage
+  points in both deeper groups. Use observed fractions.
+  These finite checks cannot test an infinite horizon.
+- Exclude IDs 3164–3171 used for implementation and
+  timing. The shallow control gave five deliveries,
+  both deeper controls none. The largest start already
+  took up to 283,649 changes. Increase the cap to four
+  million changes per preparation for complete coverage.
+  Freeze IDs 53000–54023 and 54024–55047. Share random
+  keys across depths and instruments, with independent
+  IDs. Use the [fast sampler](../u002/fast_face.hpp)
+  and its original seed keys. Expose the common neighbor
+  in its erasure record as in the slower sampler. The
+  bit, its receipt and the clock do not affect the votes.
