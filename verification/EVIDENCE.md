@@ -105,6 +105,9 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-095](../experiments/u002/family_size.md) | Formal | Conditional arithmetic and finite binary trees of conditional averages. The interpretation of an incidence or a clock is separate. | graph, distinct, inverse |
 | [L-096](../experiments/u002/family_size.md) | Derived | Any fixed nonanticipating policy using the common birth lifts and keeping unaffected pieces until stopping. Bounds peak membership. The number of returns and spatial diameter remain open. | L-053, L-092, L-095, graph, distinct, inverse, uncapped, contact, fan |
 | [L-097](../experiments/u002/fan_trials.md) | Numerical | Three passive policies on identical changes, two groups of 4,096. A response is evaluated against all transported sign assignments consistent at that crossing. | L-086, L-092, graph, hops, fit, distinct, inverse, single-start, fan |
+| [L-098](../experiments/u002/reselect.md) | Formal | Conditional rational score inequalities and induction on the exponent. Excludes graph counts and limiting arguments. | graph, distinct |
+| [L-099](../experiments/u002/reselect.md) | Derived | The birth projection in L-093 is used move by move, with erasures now allowed. No claim that length alone diverges or the sign survives forever. | L-053, L-066, L-068, L-098, graph, distinct, inverse, loops, contact, uncapped, hops |
+| [L-100](../experiments/u002/ball.md) | Formal | Existence of walks for symmetric binary labels with a shortest-path certificate for the ball center. The endpoints formula needs only symmetry. | L-076, graph, loops, hops |
 
 ## Assumptions
 
@@ -188,3 +191,5 @@ Inputs list direct assumptions and earlier results used. They are review depende
 - **L-087** — `Universe.Alarm.rates`, `Universe.Alarm.closure`, `Universe.Alarm.cost`, `Universe.Alarm.discount`, `Universe.Alarm.large`, `Universe.Alarm.remote`
 - **L-091** — `Universe.Lifetime.fraction`, `Universe.Lifetime.packing`, `Universe.Lifetime.window`, `Universe.Lifetime.ratio`, `Universe.Lifetime.repeat_bound`, `Universe.Lifetime.renewal`
 - **L-095** — `Universe.Footprint.charges`, `Universe.Footprint.gain`, `Universe.Footprint.bare`, `Universe.Footprint.price`, `Universe.Footprint.ticks`
+- **L-098** — `Universe.Reselect.ratio`, `Universe.Reselect.power`, `Universe.Reselect.jump`, `Universe.Reselect.gain`, `Universe.Reselect.average`
+- **L-100** — `Universe.Ball.read`, `Universe.Ball.ends`

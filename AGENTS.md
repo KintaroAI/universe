@@ -64,11 +64,11 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-002a.14 · The cost of arbitrary reselection.**
-[Try the near-minimum bound](experiments/u002/reselect.md)
-for all allowed circuits in the full growth rule. Check
-the reserve results and derive the implication for
-what can still be detected within a fixed radius.
+**U-002a.15 · How local could any reading be?**
+[Check the minimum radius and diameter](experiments/u002/ball.md)
+and the [multiple-response extension](experiments/u002/reselect.md#extension-to-any-surviving-old-response).
+If valid, test arbitrary regions against one
+moving family and its observer in fresh worlds.
 
 ## What we know
 
@@ -420,6 +420,17 @@ L-097 recovered about 42 percentage points of
 finite survival by following shortcuts. Nearly
 all retained families had a single piece able
 to carry their old nonzero response.
+
+L-098 verifies the finite price inequalities
+for choosing a new shortest circuit at every move.
+
+L-099 forces unbounded peaks of the number of
+places where a surviving sign could be seen
+within one link of the best current length.
+
+L-100 gives the exact radius test for an odd
+walk anywhere in a ball and a way to compute
+all reading lengths from marked edges alone.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

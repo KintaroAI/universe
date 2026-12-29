@@ -132,6 +132,7 @@ def replay():
         ("u002/check_parts.py 5", "5 728 21360 680 2404 182 182 182 0 0 0"),
         ("u002/check_fan.py 5", "5 728 4140 180 0 0 0 10080 4740 2940"),
         ("u002/check_family_size.py small", "'families': 292, 'changes': 5640, 'mixed': 360"),
+        ("u002/check_reselect.py small", "'assignments': 192, 'prices': 768, 'lost': 300"),
         ("u002/check_minimum.py", "92 14 510 0 60 -2/17"),
         ("u002/check_circumference.py 5", "5 728 222 4140 660 300 480 120 0 0 12 0 12"),
         ("u002/check_extinction.py 5", "5 728 7200 3380 900 222 4140 1800 1860 240 360"),

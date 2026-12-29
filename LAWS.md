@@ -866,6 +866,37 @@ peaks of simultaneous membership almost surely.
 The liminf of peak size divided by $\log_3 j$ at
 tick $j$ is at least one. [Proof and scope](experiments/u002/family_size.md).
 
+## L-098 · A price for losing some of many equally short circuits
+
+[Lean](verification/Universe/Reselect.lean)
+checks the relative gain from reducing the count
+of shortest witnesses, including the case of
+a length increase. It combines the summed gains
+and possible loss count into the score bound.
+
+## L-099 · Arbitrary reselection still requires growth in length or reach
+
+Consider any transported nonzero sign. Let
+$g$ be the minimum detecting length and $h$ the
+number of sites on detecting circuits of length
+at most $g+1$. Even with erasures, on indefinite
+survival $h$ almost surely reaches unbounded
+peaks. The expected nominated ticks to loss or
+$h>M$ are finite from every start. Either $g$
+is unbounded or arbitrarily many sites are within
+one link of optimal cost at once. [Proof and
+counterexamples](experiments/u002/reselect.md).
+
+## L-100 · Reading inside a ball and using only marked endpoints
+
+A ball around $x$ of radius $r$ contains an odd
+closed walk exactly if there is an odd return to
+$x$ of length at most $2r+1$. Every odd return
+splits at a marked edge into two even walks from
+its endpoints to the observer. The converse holds
+with the same total length, so searches from
+the marked endpoints suffice. [Lean proof](verification/Universe/Ball.lean).
+
 ## Replicated observations in finite graphs
 
 **L-007 · Dependence on initial separation.** At $2^{20}$ sites under

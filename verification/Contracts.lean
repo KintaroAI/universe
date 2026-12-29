@@ -544,3 +544,50 @@ example (cap before afterSum next z credit : Rat)
 open Universe.Footprint in
 example (w : Rat) (t : Trial w) : 2*t.expected ≤ w :=
   Footprint.ticks w t
+
+open Universe.Reselect in
+example (m n q x : Rat) (left : 0 < n) (reduced : n ≤ m)
+    (inverse : q*n = m) (drop : x*m = m-n) (nonnegative : 0 ≤ x) :
+    1+x ≤ q :=
+  Reselect.ratio m n q x left reduced inverse drop nonnegative
+
+open Universe.Reselect in
+example (q x : Rat) (c : Nat) (nonnegative : 0 ≤ x)
+    (factor : 1+x ≤ q) : 1+(c:Rat)*x ≤ q^c :=
+  Reselect.power q x c nonnegative factor
+
+open Universe.Reselect in
+example (x c p r : Rat) (full : x ≤ 1) (pos : 0 ≤ c)
+    (budget : (c+1)*p ≤ r) (one : 0 ≤ p) :
+    c*x*p ≤ r-p :=
+  Reselect.jump x c p r full pos budget one
+
+open Universe.Reselect in
+example (drop cost h c : Rat) (births : 2 ≤ drop)
+    (deaths : cost ≤ 2*h) (exponent : h+1 ≤ c) (sites : 0 ≤ h) :
+    2 ≤ c*drop-cost :=
+  Reselect.gain drop cost h c births deaths exponent sites
+
+open Universe.Reselect in
+example (p z endSum : Rat) (floor : 1/2 ≤ p)
+    (relative : (z+2)*p ≤ endSum) : z*p+1 ≤ endSum :=
+  Reselect.average p z endSum floor relative
+
+section BallContracts
+open Universe.Ball Universe.Return
+variable {V : Type} {g : Graph V} {a : V → V → Bool}
+variable {d : V → Nat} {p : V → Bool} {h : V}
+
+example (sym : Symmetric g a) (t : Tree g a h d p) (r : Nat) :
+    (∃ x m, Inside g a d r x false x true m) ↔
+    (∃ m, m ≤ 2*r+1 ∧ Route g a h false h true m) :=
+  Ball.read sym t r
+
+example (sym : Symmetric g a) (root : V) (n : Nat) :
+    Route g a root false root true n ↔
+    (∃ u v j k, v ∈ g.nbr u ∧ a u v = true ∧
+      Route g a u false root false j ∧ Route g a v false root false k ∧
+      n = j+1+k) :=
+  Ball.ends sym root n
+
+end BallContracts

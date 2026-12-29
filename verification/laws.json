@@ -719,6 +719,29 @@
       "assumes": ["graph", "hops", "fit", "distinct", "inverse", "single-start", "fan"],
       "uses": ["L-086", "L-092"],
       "scope": "Three passive policies on identical changes, two groups of 4,096. A response is evaluated against all transported sign assignments consistent at that crossing."
+    },
+    "L-098": {
+      "status": "Formal",
+      "source": "experiments/u002/reselect.md",
+      "assumes": ["graph", "distinct"],
+      "uses": [],
+      "scope": "Conditional rational score inequalities and induction on the exponent. Excludes graph counts and limiting arguments.",
+      "proofs": ["Universe.Reselect.ratio", "Universe.Reselect.power", "Universe.Reselect.jump", "Universe.Reselect.gain", "Universe.Reselect.average"]
+    },
+    "L-099": {
+      "status": "Derived",
+      "source": "experiments/u002/reselect.md",
+      "assumes": ["graph", "distinct", "inverse", "loops", "contact", "uncapped", "hops"],
+      "uses": ["L-053", "L-066", "L-068", "L-098"],
+      "scope": "The birth projection in L-093 is used move by move, with erasures now allowed. No claim that length alone diverges or the sign survives forever."
+    },
+    "L-100": {
+      "status": "Formal",
+      "source": "experiments/u002/ball.md",
+      "assumes": ["graph", "loops", "hops"],
+      "uses": ["L-076"],
+      "scope": "Existence of walks for symmetric binary labels with a shortest-path certificate for the ball center. The endpoints formula needs only symmetry.",
+      "proofs": ["Universe.Ball.read", "Universe.Ball.ends"]
     }
   }
 }

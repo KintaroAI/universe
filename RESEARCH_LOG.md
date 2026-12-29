@@ -1499,3 +1499,18 @@ Four worlds required combining old responses.
 The family occupied about 70 sites. Continue the
 comparison with arbitrary reselection.
 NAS `experiments/U-002a.12/`.
+
+## 2026-12-29 UTC · U-002a.14 / V-024 · Choosing a new circuit anywhere
+
+[Near-minimum support](experiments/u002/reselect.md)
+cannot stay bounded forever on indefinite
+survival. All 51,002 reserved seven-site votes
+passed. Four lengthening votes and arbitrarily
+many additions to the shortest set show why
+counting only exact minima is difficult. The
+bound uses the single-birth projection from
+L-093 and permits erasures. Proceed to multiple
+assignments and to [actual ball radii](experiments/u002/ball.md).
+Lean checks the price inequalities and both
+walk characterizations (V-025).
+NAS `experiments/U-002a.14/`.
