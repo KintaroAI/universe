@@ -21,7 +21,7 @@ struct Oriented {
         assert(points(v,old) && !points(v,fresh));
         arrows[v][arrows[v][0]!=old]=fresh;
     }
-    void step(bool pure=false) {
+    Event step(bool pure=false) {
         int x=-1, y=-1;
         auto e=pure ? grow_only(s) : s.step_if([&](int v, int w, int shared) {
             assert(shared>=0);
@@ -49,6 +49,7 @@ struct Oriented {
             arrows[w]={-1,-1};
         }
         check(v); check(x); check(y);
+        return e;
     }
 };
 }  // namespace universe
