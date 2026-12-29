@@ -1475,6 +1475,34 @@ within 0.094%. The fundamental and the ray correction had
 opposite signs in both directions. With fixed coordinate
 length the uniform rate scales as $A^2$.
 
+## L-147 · The active rate of moving matter
+
+The source is $J=-\partial_U H=H(1+g\beta^2)$ at local
+speed $\beta c$. Energy gained by the field balances matter
+work. With $Q=qJ/c^2$, a fixed loss per proper clock works
+at all speeds only at $g=-1$. At $g=1$ [radiation as
+matter](experiments/u004/local_budget.md) carries twice
+its energy in source units.
+
+## L-148 · Inventory slopes and signs
+
+If $2f'=\sigma f$ and $2(\tau-\sigma)f+2f'=\tau f$
+then $(\tau-\sigma)f=0$. At nonzero $f$ the exponential
+family requires $g=-1$. For $v,w\ge0$ the cost
+$(2+b)v-bw$ is always nonnegative exactly on $[-2,0]$.
+At $v=w$ it is $2v$. See [V-038](verification/Universe/Ledger.lean).
+
+## L-149 · Cost of a field-dependent speed
+
+In the smooth [single-scalar account](experiments/u004/local_budget.md),
+a nonzero static flux with no vacuum loss requires
+constant $K_t/K_s$. The conserved field energy has zero
+static flux. At $g=1$, keeping the original current gives
+$d=e^{4U}U_t/\kappa$ and an extra **positive**
+$2e^{4U}U_t^2/\kappa$ in the consumption rate beyond
+$qJ_m/c^2$. At zero field and equal gradient and time
+contributions this costs $2q\mathcal E_f/c^2$.
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)

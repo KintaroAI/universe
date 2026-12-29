@@ -64,9 +64,9 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-004b.03 · Test the nonlinear count and energy budgets.**
-[Check for a local inventory](experiments/u004/local_budget.md)
-and the effect of motion. Next try a [self-adjusting loop](experiments/u002/loop_action.md).
+**U-002c.01 · Test a wrapped line as an emitter.**
+[Derive the radial balance](experiments/u002/loop_action.md),
+measure the clock rate and test the [required source](experiments/u004/local_budget.md).
 [Inverse plan](RESEARCH_PLAN.md#inverse-problem--a-proton-as-input).
 Keep [U-002b.09](experiments/u002/competition.md) pending.
 
@@ -602,6 +602,17 @@ L-146 tested a small supported field clock in a
 prescribed field. It approaches the echo rate. The sign
 of the first finite-size correction depends on mode
 and orientation.
+
+L-147 derived the active rate including speed. At
+reciprocal clock and length factors, a massless
+particle has twice its energy in source units.
+
+L-148 checked the slope and sign constraints in Lean.
+
+L-149 showed the reciprocal scalar needs extra vacuum
+consumption or a different inventory. No isotropic
+first-derivative count can keep its static flux and
+have only terminal losses for arbitrary waves.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

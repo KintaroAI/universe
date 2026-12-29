@@ -154,9 +154,15 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-144](../experiments/u005/shell_units.md) | Derived | Conditional continuum reduction. Covers rest release and matter to second order in speed, without deriving microscopic clocks or imposing the full relativistic action. | L-115, L-126, L-143, units, offset |
 | [L-145](../experiments/u005/echo_motion.md) | Derived | Additional kinematic assumptions about ideal coasting standards. No proof of their mechanical stability or universal clock behavior. | L-144, ray-clock, units |
 | [L-146](../experiments/u005/cavity.md) | Numerical | Two potentials and orientations, three lengths and modes. Extrapolated frequencies checked by shooting at length one. Does not model atomic clocks. | L-144, cavity |
+| [L-147](../experiments/u004/local_budget.md) | Derived | Variation at fixed momentum. Energy balance in resolved interactions. Count conversion is an extra assumption. | L-126, L-144, L-145, action-source |
+| [L-148](../experiments/u004/local_budget.md) | Formal | Pointwise rational implications for matched coefficients and positive cost. No PDE or isotropic classification in Lean. | slope-match |
+| [L-149](../experiments/u004/local_budget.md) | Derived | Local first-derivative balance for arbitrary initial data. Additional independent variables or history need separate tests. | L-114, L-144, L-147, L-148, inventory, action-source |
 
 ## Assumptions
 
+- **action-source** — Set c_s=c. Matter follows the relativistic probe action in a smooth field. Resolved sources use the same variation for the field and the energy exchange. Ignore singular self interactions.
+- **inventory** — Local isotropic scalar shortage and polar vector flux use a single field and first derivatives. Smooth dependence on an open set of freely variable data, dimension at least two, unit weak static response.
+- **slope-match** — Scalar coefficients obey the two indicated lower-order matches. In the sign test the two quadratic terms vary independently over nonnegative values.
 - **cavity** — Stationary ideal guide of fixed coordinate cross section, two Dirichlet ends and longitudinal scalar modes linearized in a prescribed stationary field. Equal integrated length on either side of the center. Ignore the guide’s own field.
 - **ray-clock** — Straight rays of common local speed c between uniformly translating supports. Equal echo times, reciprocal transverse comparisons and reversal symmetry. A fixed amount of free action per circuit for the matter completion.
 - **units** — Positive clock and length factors A,B normalize to one at U=0. Same relative field and matter action in local coordinates on each uniform offset. Static and temporal quadratic coefficients K_s,K_t in three spatial dimensions.
@@ -291,3 +297,4 @@ Inputs list direct assumptions and earlier results used. They are review depende
 - **L-137** — `Universe.Sheet.plus`, `Universe.Sheet.times`, `Universe.Sheet.identity`, `Universe.Sheet.plane`, `Universe.Sheet.reduce`, `Universe.Sheet.obstruction`
 - **L-139** — `Universe.Width.sector`, `Universe.Width.parity`, `Universe.Width.aggregates`
 - **L-143** — `Universe.Shell.scales`, `Universe.Shell.unchangedSpace`, `Universe.Shell.sameSpeed`, `Universe.Shell.fixed`
+- **L-148** — `Universe.Ledger.matchSlope`, `Universe.Ledger.equalSlope`, `Universe.Ledger.conformal`, `Universe.Ledger.allowed`, `Universe.Ledger.equalPowers`

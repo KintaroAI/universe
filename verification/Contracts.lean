@@ -910,3 +910,32 @@ example (a b : Rat) (pa : 0 < a) (pb : 0 < b)
   fixed a b pa pb space time
 
 end ScaleProofs
+
+section LocalInventoryProofs
+open Universe.Ledger
+
+example (f df s t : Rat)
+    (space : 2*df = s*f) (time : 2*(t-s)*f + 2*df = t*f) :
+    (t-s)*f = 0 :=
+  matchSlope f df s t space time
+
+example (f df s t : Rat) (nz : f ≠ 0)
+    (space : 2*df = s*f) (time : 2*(t-s)*f + 2*df = t*f) :
+    t = s :=
+  equalSlope f df s t nz space time
+
+example (f df g : Rat) (nz : f ≠ 0)
+    (space : 2*df = (g-1)*f)
+    (time : 2*(3*g+1-(g-1))*f + 2*df = (3*g+1)*f) :
+    g = -1 :=
+  conformal f df g nz space time
+
+example (b : Rat) :
+    (∀ v w : Rat, 0 ≤ v → 0 ≤ w → 0 ≤ cost b v w) ↔
+    -2 ≤ b ∧ b ≤ 0 :=
+  allowed b
+
+example (b v : Rat) : cost b v v = 2*v :=
+  equalPowers b v
+
+end LocalInventoryProofs

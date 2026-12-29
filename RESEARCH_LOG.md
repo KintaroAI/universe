@@ -2057,3 +2057,17 @@ Holding the coordinate length fixed doubled the leading
 stationary redshift coefficient. Check [count compatibility](experiments/u004/local_budget.md)
 then test a [self-adjusting wrapped line](experiments/u002/loop_action.md)
 as a possible source and ruler.
+
+## 2026-12-29 UTC · U-004b.03 and V-038 · Moving and distributed consumption
+
+The [energy and inventory check](experiments/u004/local_budget.md)
+ruled out terminal loss alone for a smooth first-derivative
+reciprocal scalar account. Keeping the static current
+requires distributed consumption when the field changes.
+Massless matter and a traveling field disturbance both
+contribute twice their energy in weak source units.
+Fixed consumption per proper clock fails for a moving
+mass. The first search exposed an invalid shortcut at
+one field value. Matching in a neighborhood resolved it.
+Return to the [wrapped core](experiments/u002/loop_action.md)
+with the corrected source target.
