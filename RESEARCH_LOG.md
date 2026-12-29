@@ -1514,3 +1514,11 @@ assignments and to [actual ball radii](experiments/u002/ball.md).
 Lean checks the price inequalities and both
 walk characterizations (V-025).
 NAS `experiments/U-002a.14/`.
+
+## 2026-12-29 UTC · U-002a.15 · Readable balls
+
+After fixing a table key in the checker,
+1,844 root and 820 readable set tests passed.
+Reserve [larger cases](experiments/u002/ball.md)
+with partial assignment loss and alternate routes.
+NAS `experiments/U-002a.15/`.

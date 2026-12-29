@@ -56,3 +56,14 @@ $$
    old information at the final crossing. Keep
    static access separate from receipt of a message.
    Freeze thresholds and allocation before starting.
+
+## Small checks
+
+The reused distance table indexes roots by site,
+with starting copy zero implicit. Corrected a
+key error in the new reader and repeated. At
+four and five sites there were 1,844 checks of
+the rooted prediction, 820 readable sets and
+3,024 changes with all old responses at once.
+No partial losses in that last test, so require
+a positive control at six.
