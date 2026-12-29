@@ -367,6 +367,24 @@ cannot first appear at the necessary density and peak size.
 Together with L-036 this fixes the least peak for complete
 targets at $n+4$.
 
+## L-038 · Conserved count with mandatory sharing
+
+[Under ordinary moves](experiments/u005/charge.md) the exact
+component label is $D=2n-m$. Every invariant of present
+unmarked shape is a function of it. The local signed count
+$4-k_v$ sums to $2D$. A split sends one unit from the
+shared neighbor to the child and its inverse sends it back.
+A fallback or singleton split introduces two units.
+
+## L-039 · Uniqueness of an additive charge
+
+Among symmetric degree-dependent link sums plus triangle
+and bridge counts, [the only conserved direction](experiments/u005/charge.md#why-this-local-expression)
+for ordinary moves is proportional to $\sum_v(4-k_v)$.
+This includes all site sums depending only on degree.
+Restoring the leaf fallback removes that last direction.
+This is a signed count in the model.
+
 ## Replicated observations in finite graphs
 
 **L-007 · Dependence on initial separation.** At $2^{20}$ sites under

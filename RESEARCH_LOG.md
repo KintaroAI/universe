@@ -778,3 +778,18 @@ arrival. A nonconstant exact invariant of current unmarked
 shape alone is impossible. NAS `experiments/U-001g.12/`.
 Ask which quantities could still be conserved away from
 the small-degree boundary.
+
+## 2026-12-29 UTC · U-005b.01 / V-009 · A conserved count and a local current
+
+**An exact continuity law survives inside the model.**
+[With sharing required](experiments/u005/charge.md), $2n-m$
+classifies all connected shapes under the moves. The site
+count $4-k$ moves one unit along the link between a shared
+neighbor and a new child. Linear witnesses uniquely fix
+this form, even allowing degree-pair, bridge and triangle
+weights. Lean checked the rational reduction and Python
+verified every one of 14,605 small transitions including
+the exceptions. Restoring a fallback removes the invariant.
+NAS `experiments/U-005b.01/`. Compare growth with and
+without those exceptions before supposing an additional
+degree of freedom is needed.

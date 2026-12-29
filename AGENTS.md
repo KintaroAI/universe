@@ -64,12 +64,12 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-005b.01 · What can ordinary moves conserve?**
-Use [the conservation protocol](experiments/u005/charge.md).
-Classify the components without the leaf boundary moves and
-check which local counts can represent the invariant. Preserve
-the obstruction for the full model. If a conserved count exists,
-test the simpler relation separately.
+**U-001g.13 · Growth with an exact local conservation law.**
+Use [the ordinary-move protocol](experiments/u001/ordinary.md).
+Check whether removing the leaf and singleton exceptions
+keeps the observed growth and whether neutral graphs can
+carry the signed count on their links. Record what must be
+supplied at initialization.
 
 ## What we know
 
@@ -188,6 +188,14 @@ the instantaneous unmarked graph alone is constant.
 L-037 shows complete graphs need all four spare sites
 in that construction. Even a bare triangle first becomes
 accessible at a ceiling of seven.
+
+L-038 classifies ordinary moves by the deficit 2n−m. At a
+shared split one unit of 4−degree moves from the shared
+neighbor to the new child. A fallback creates two units.
+
+L-039 makes this the unique additive direction even allowing
+arbitrary endpoint-degree weights and triangle and bridge
+terms. No field or force has been established.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

@@ -123,3 +123,20 @@ example {n j m : Nat} {p : Bool} (size : 3 ≤ n) (h : Ceiling.Reach n j m p) :
 example {n j m : Nat} {p : Bool} (size : 3 ≤ n)
     (last : j+3 = n) (complete : 2*m = n*(n-1)) : ¬ Ceiling.Reach n j m p :=
   Ceiling.obstruction size last complete
+
+example (h : Nat → Nat → Rat) (symm : ∀ i j, h i j = h j i)
+    (flat : ∀ c d, 2 ≤ c → 1 ≤ d → h (c+1) d-h c d = h (c+1) 2-h c 2)
+    (i j : Nat) (hi : 2 ≤ i) (hj : 1 ≤ j) :
+    h i j = Charge.site h i + Charge.site h j :=
+  Charge.separate h symm flat i j hi hj
+
+example (f : Nat → Rat) (tri bridge : Rat)
+    (tree : ∀ c, 1 ≤ c → f 3+f (c+1)-f c+tri-bridge = 0)
+    (cycle : f 3+f 3-f 2+tri = 0)
+    (broken : f 3+f 2-f 1-bridge = 0) :
+    tri = 0 ∧ bridge = 0 ∧ ∀ k, 1 ≤ k → f k = (4-(k : Rat))*f 3 :=
+  Charge.unique f tri bridge tree cycle broken
+
+example (f : Nat → Rat) (form : ∀ k, 1 ≤ k → f k = (4-(k : Rat))*f 3)
+    (leaf : f 2 = 0) (k : Nat) (hk : 1 ≤ k) : f k = 0 :=
+  Charge.fallback f form leaf k hk

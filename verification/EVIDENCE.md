@@ -45,6 +45,8 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-035](../experiments/u002/inverse_turnover.md) | Formal | Rational finite histories under rate bounds, including the probability of a boundary visit. The graph application is for uniform legal choices. Local counts and infinite limit are written. | L-005, L-018, L-028, triangle, uncapped, two-channels |
 | [L-036](../experiments/u001/reachability.md) | Derived | Constructive reachability of graph shapes and constancy of move-by-move shape invariants. No statement about first arrival, labels or typical probabilities. | L-018, single-start, unmarked, move-support, uncapped |
 | [L-037](../experiments/u001/reachability.md) | Formal | Impossibility in an enlarged family of count histories below the required peak. Graph-to-count reduction and the matching upper construction are written. | L-018, single-start, move-support, graph, inverse |
+| [L-038](../experiments/u005/charge.md) | Derived | The ordinary subsystem only. Equal deficit is sufficient via a constructive path requiring one extra vertex. Full moves have boundary sources. | L-018, graph, ordinary, uncapped, inverse |
+| [L-039](../experiments/u005/charge.md) | Formal | Rational separation and uniqueness from local linear equations. The graph fixtures, real generalization and continuity interpretation are written. | L-038, additive, ordinary |
 
 ## Assumptions
 
@@ -80,6 +82,8 @@ Inputs list direct assumptions and earlier results used. They are review depende
 - **uncapped** — Do not reject splits at an artificial population ceiling.
 - **move-support** — Every transfer with sharing, leaf fallback, singleton boundary move and legal inverse has positive probability below any stated ceiling.
 - **unit-weight** — Each site has at least degree in birth weight and at most its exact inverse count in death weight. Use the stated pair and singleton laws.
+- **ordinary** — On connected graphs of at least three sites allow exactly the splits with sharing and their directed inverses.
+- **additive** — Allow any symmetric function of the two endpoint degrees summed over links, plus fixed multiples of triangle and bridge counts.
 - **identity** — Credit a split to its parent and charge the whole loss to the removed site.
 - **two-channels** — The local instrument can identify two unit-weight directed transfer channels before a step. It is silent at one site.
 - **fair** — Propose a split or a contraction with equal probability, independently of the choice of oriented link.
@@ -99,3 +103,4 @@ Inputs list direct assumptions and earlier results used. They are review depende
 - **L-033** — `Universe.Graph.birth_bound`, `Universe.Graph.split_floor`
 - **L-035** — `Universe.Turnover.bound`, `Universe.Turnover.three`, `Universe.Turnover.visit`
 - **L-037** — `Universe.Ceiling.gap`, `Universe.Ceiling.obstruction`
+- **L-039** — `Universe.Charge.separate`, `Universe.Charge.unique`, `Universe.Charge.fallback`
