@@ -64,10 +64,9 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-004c.02 · Resolve the two harmonic failures.**
-[Test later times](experiments/u004/ring_tail.md) by
-direct recurrence in elapsed steps. Then check
-[spin, charge and radiation](experiments/u002/moments.md).
+**U-004c.03 · Silence a coherent endpoint shift.**
+[Derive the count bound](experiments/u004/quiet_fold.md),
+then check [spin, charge and radiation](experiments/u002/moments.md).
 Keep [U-002b.09](experiments/u002/competition.md) pending.
 [Inverse plan](RESEARCH_PLAN.md#inverse-problem--a-proton-as-input).
 
@@ -645,6 +644,10 @@ L-156 found 768 and 1,152 graph losses produced
 the expected mean strengths on supplied grids. Two
 harmonic tests failed. The instantaneous signal can
 be far larger than the mean.
+
+L-157 separated startup from continuing wave cost
+with an exact integer impulse recurrence. Only the
+folded drives kept adding substantial field energy.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

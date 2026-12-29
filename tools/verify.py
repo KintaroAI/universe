@@ -124,6 +124,7 @@ def replay():
     # Each script checks its own identities. Check a coverage marker too,
     # so that silently dropping a size or a case fails the replay.
     controls = [
+        ("u004/check_impulse.py", "integer impulse checks 11308 sites 514"),
         ("u002/crossing_graph.py prepare", "square 212 212 216 6513"),
         ("u002/crossing_graph.py reserve", "word graphs and terminal controls passed"),
         ("u002/crossings.py reserve", "regular boost and length checks passed"),

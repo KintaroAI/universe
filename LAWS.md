@@ -1577,6 +1577,15 @@ failed. Alternating the endpoints by one cell can make
 the 7-point field energy grow while leaving the mean
 nearly unchanged.
 
+## L-157 · Late signal of the terminal stream
+
+An [eight-component recurrence](experiments/u004/ring_tail.md)
+computes fixed-offset responses without a growing spatial
+box. At 6,144 steps both earlier failed meter ratios fell
+below 0.00014 under the fixed drives. The final doubling
+multiplied energy by 1.000003 and 1.000001 for those drives,
+1.998 and 2.016 for alternating addresses.
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)

@@ -2131,3 +2131,12 @@ runs. Test the [startup transient](experiments/u004/ring_tail.md).
 The preceding checkpoint used an incomplete law ID.
 It was corrected to L-036 and the evidence index
 regenerated at 50fb1c0.
+
+## 2026-12-29 UTC · U-004c.02 · Transient and persistent harmonics
+
+An [integer recurrence](experiments/u004/ring_tail.md)
+reproduced the earlier field and extended it sixteenfold
+in time. Both prior misses decayed below the ceiling at
+the later comparison. With shifting endpoints the work
+kept increasing. Try [integer redistribution](experiments/u004/quiet_fold.md)
+on the same grid.

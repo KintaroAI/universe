@@ -164,9 +164,11 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-154](../experiments/u002/crossings.md) | Derived | Prescribed chiral line. The count law is integrated over each cell. Degenerate axial words test only the discrete identities. Supplied boosts and phase normalization. | L-147, L-152, L-153, chiral, words |
 | [L-155](../experiments/u002/crossing_graph.md) | Derived | Existence construction and exact replay with supplied topology and move choice. No typical formation, self-repair, physical rate or sustained supply follows. | L-036, L-109, L-154, directed-circuit |
 | [L-156](../experiments/u004/ring_field.md) | Numerical | Two prepared shapes, two placements, two grids, one time window. Fixed-placement 7-point cases failed the harmonic ceiling. | L-123, L-138, L-155, ring-field |
+| [L-157](../experiments/u004/ring_tail.md) | Numerical | Extends the two recorded drives on the 7-point grid, including selected worst sites. Exact integer kernel, floating convolution and projected signals. | L-156, axial-kernel |
 
 ## Assumptions
 
+- **axial-kernel** — Unbounded uniform axial grid, c_s=1, half time steps, from rest. Extrapolate the measured period-four sequence indefinitely with replenishment. Work measured by the quadratic leapfrog energy.
 - **ring-field** — Terminal vertex stream at prescribed external positions and time from two stationary ground-state word pairs. Unit-spacing undamped linear evolution from rest and finite reservoirs. Specified time averages, no back reaction.
 - **directed-circuit** — Two prepared cyclic words are encoded by pendant stars. Only designated graph slides and terminal erasures are performed. Finite supply branches, reusable pulse stars and a dispatcher. The asynchronous bound counts legal forward word hops, without servicing the outlets.
 - **chiral** — Free one-way phase on a prepared thin line in a uniform field, piecewise smooth generating paths. Kinematics, phase stiffness, tension and reciprocal metric variation supplied. Geometry of a regular surface requires a·b greater than −1.
