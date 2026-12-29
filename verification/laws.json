@@ -333,6 +333,50 @@
       "assumes": ["distinct", "inverse", "unmarked", "single-start"],
       "uses": ["L-018"],
       "scope": "Count equal labeled changes before summing transition probabilities on shapes. Detailed balance on shapes excludes observers and historical labels."
+    },
+    "L-046": {
+      "status": "Formal",
+      "source": "verification/distinct.md",
+      "assumes": ["graph", "distinct", "size"],
+      "uses": ["L-045"],
+      "scope": "Density and global bounds for the local census. Connected sharpness and counterexample checked in Lean. Identification with the labeled outputs is written.",
+      "proofs": ["Universe.Graph.distinct_bound", "Universe.Graph.distinct_floor", "Universe.Graph.distinct_ratio", "Universe.Graph.distinct_connected_bound", "Universe.Graph.distinct_connected_floor", "Universe.Graph.distinct_counterexample", "Universe.Graph.distinct_connected_sharp"]
+    },
+    "L-047": {
+      "status": "Formal",
+      "source": "verification/two_steps.md",
+      "assumes": ["single-start", "uncapped", "distinct"],
+      "uses": ["L-046"],
+      "scope": "Conditional two-step products, block mean and terminal tail on finite rational trees. Odd horizon, graph interpretation and first-passage inclusion are written.",
+      "proofs": ["Universe.TwoSteps.block_probs", "Universe.TwoSteps.mean_bound", "Universe.TwoSteps.tail", "Universe.TwoSteps.budget"]
+    },
+    "L-048": {
+      "status": "Numerical",
+      "source": "experiments/u001/distinct_growth.md",
+      "assumes": ["graph", "single-start", "inverse", "distinct", "hops", "fit"],
+      "uses": ["L-034", "L-045", "L-047"],
+      "scope": "Two independent 64-ID cohorts per arm through a million sites. Surviving pairs and explicit inheritance compared."
+    },
+    "L-049": {
+      "status": "Derived",
+      "source": "experiments/u005/distinct_contact.md",
+      "assumes": ["graph", "inverse", "distinct", "transfer-clock"],
+      "uses": ["L-045"],
+      "scope": "One contact selected in advance, observing both endpoints and the nominated option. One erased record has an explicit tie rule."
+    },
+    "L-050": {
+      "status": "Derived",
+      "source": "experiments/u005/distinct_contact.md",
+      "assumes": ["graph", "inverse", "distinct", "uncapped"],
+      "uses": ["L-045", "L-049"],
+      "scope": "Site ledger at three or more sites. Expected tick bound includes one and two with the stated boundary actions."
+    },
+    "L-051": {
+      "status": "Derived",
+      "source": "experiments/u005/local_odds.md",
+      "assumes": ["graph", "inverse", "distinct", "paired-moves"],
+      "uses": ["L-045"],
+      "scope": "Comparison to uniform complete sampling. A degree report or birth observation rules out mergers. Conditional on receiving a response."
     }
   }
 }

@@ -930,3 +930,53 @@ attained $5/7$ at lower density. NAS `experiments/U-001g.14/`.
 Proceed to [a matched growth test](experiments/u001/distinct_growth.md)
 with two mark conventions. Check the mathematical bounds
 separately in V-010 and V-011.
+
+## 2026-12-29 UTC · V-010 and V-011 · Sharp lower bounds
+
+The [connected graph proof](verification/distinct.md) gives
+$5/7$ for at least three sites and $453/527$ at mean degree
+at least four. The prism and a 138-site graph respectively
+attain the bounds. Even ten sites suffice to break the old
+$10/11$ bound. A pair favors shrinking. By grouping
+[two changes at a time](verification/two_steps.md), the
+expected count from one still gains at least one per three
+changes. The probability of missing $h$ by $8h$ changes is
+at most $(3/4)^h$. The Lean statements and their scopes
+are in L-046 and L-047. Proceed without raising the cap.
+
+## 2026-12-29 UTC · U-001g.15 · Expansion and a failed forecast
+
+[Both cohorts](experiments/u001/distinct_growth.md) of
+64 pairs reached 1,048,576 sites. The .9517 prediction
+failed twice for distinct changes, near .95082. Old
+distances still passed the late growth test. The 5%
+current-distance comparison missed once. CPU and both cards
+agreed on validation. A shell exited 143 after writing all
+records. Verified all assignments and completions and ran
+the frozen analysis separately. NAS `experiments/U-001g.15/`.
+Test which differences are visible to an internal observer.
+
+## 2026-12-29 UTC · U-005a.17 · Clock, record and local production
+
+[Direct grouping](experiments/u005/distinct_contact.md)
+confirmed a single nominated outcome on 14,604 choices.
+No common fixed positive-rate transfer score works for
+both samplers. Blind handoff allowed a distance increase.
+Two prior nominations always sufficed to choose a compatible
+carrier. Even the minimum local birth credit precludes an
+expected sink above two sites. Mean one-channel ticks to
+a crossing admit a harmonic bound. Written derivations
+with exact small-graph controls. Test conditional odds
+without reading the clock.
+
+## 2026-12-29 UTC · U-005a.18 · Which change will one site see?
+
+The [degree filter](experiments/u005/local_odds.md) had
+zero coverage through five sites. Added the six-site
+control before history trials. It gave 11,520 active roles.
+Without the filter, mergers can imitate both bits. Independent
+confirmation gave 443/665 versus 290/593, agreeing with
+$2/3$ and $1/2$. Most detectors were censored. NAS
+`experiments/U-005a.18/`. With neither sampling nor local
+accounting supplying a stable object, test [the entire family
+of a triangle](experiments/u002/descendants.md).

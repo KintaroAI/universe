@@ -53,6 +53,12 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-043](../experiments/u005/arrow_paths.md) | Derived | Strong connectivity under splits and the minimum peak for loss from the five-site seed. The pair fractions are numerical. No temporal delivery claim. | L-042, arrows |
 | [L-044](../experiments/u005/arrow_wait.md) | Derived | First entry from zero incoming links with uniform complete splits at a given parent. No assurance of unlimited exposure or end-to-end transmission. | L-042, arrows, sharing, parent-draw |
 | [L-045](../experiments/u001/distinct_moves.md) | Derived | Count equal labeled changes before summing transition probabilities on shapes. Detailed balance on shapes excludes observers and historical labels. | L-018, distinct, inverse, unmarked, single-start |
+| [L-046](../verification/distinct.md) | Formal | Density and global bounds for the local census. Connected sharpness and counterexample checked in Lean. Identification with the labeled outputs is written. | L-045, graph, distinct, size |
+| [L-047](../verification/two_steps.md) | Formal | Conditional two-step products, block mean and terminal tail on finite rational trees. Odd horizon, graph interpretation and first-passage inclusion are written. | L-046, single-start, uncapped, distinct |
+| [L-048](../experiments/u001/distinct_growth.md) | Numerical | Two independent 64-ID cohorts per arm through a million sites. Surviving pairs and explicit inheritance compared. | L-034, L-045, L-047, graph, single-start, inverse, distinct, hops, fit |
+| [L-049](../experiments/u005/distinct_contact.md) | Derived | One contact selected in advance, observing both endpoints and the nominated option. One erased record has an explicit tie rule. | L-045, graph, inverse, distinct, transfer-clock |
+| [L-050](../experiments/u005/distinct_contact.md) | Derived | Site ledger at three or more sites. Expected tick bound includes one and two with the stated boundary actions. | L-045, L-049, graph, inverse, distinct, uncapped |
+| [L-051](../experiments/u005/local_odds.md) | Derived | Comparison to uniform complete sampling. A degree report or birth observation rules out mergers. Conditional on receiving a response. | L-045, graph, inverse, distinct, paired-moves |
 
 ## Assumptions
 
@@ -114,3 +120,5 @@ Inputs list direct assumptions and earlier results used. They are review depende
 - **L-035** — `Universe.Turnover.bound`, `Universe.Turnover.three`, `Universe.Turnover.visit`
 - **L-037** — `Universe.Ceiling.gap`, `Universe.Ceiling.obstruction`
 - **L-039** — `Universe.Charge.separate`, `Universe.Charge.unique`, `Universe.Charge.fallback`
+- **L-046** — `Universe.Graph.distinct_bound`, `Universe.Graph.distinct_floor`, `Universe.Graph.distinct_ratio`, `Universe.Graph.distinct_connected_bound`, `Universe.Graph.distinct_connected_floor`, `Universe.Graph.distinct_counterexample`, `Universe.Graph.distinct_connected_sharp`
+- **L-047** — `Universe.TwoSteps.block_probs`, `Universe.TwoSteps.mean_bound`, `Universe.TwoSteps.tail`, `Universe.TwoSteps.budget`

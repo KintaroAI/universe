@@ -131,9 +131,13 @@ def replay():
         ("u005/check_charge.py", "degree, unknowns, ordinary rank, with fallback 12 79 78 79"),
         ("u005/check_orientation.py", "7 33000 1350 0 119040 106800"),
         ("u005/check_arrow_paths.py", "6 mutual False links"),
+        ("u001/check_distinct.py 5", "5 728 14200 1920 10840 1500 180 323 225 13/17"),
+        ("u005/check_distinct_contact.py", "total 772 8588 14604 11157 2208 1565 435 1728 210 8312"),
+        ("u005/check_local_odds.py", "degree-filtered roles 27476 41184 11520"),
     ]
-    for script, expected_line in controls:
-        result = subprocess.check_output([sys.executable, str(ROOT / "experiments" / script)],
+    for command, expected_line in controls:
+        script, *args = command.split()
+        result = subprocess.check_output([sys.executable, str(ROOT / "experiments" / script), *args],
                                          cwd=ROOT, text=True)
         require(expected_line in result, f"Changed coverage in {script}")
         print(f"Passed {script}", flush=True)

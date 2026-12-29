@@ -66,11 +66,11 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-001g.15 · Does a duplicate parent change expansion?**
-Check the [distinct change protocol](experiments/u001/distinct_growth.md).
-Use surviving sites as the parent-free primary measurement
-and retain explicit mark transport as a comparison. If
-sampler controls fail, resolve them before interpreting growth.
+**U-002a.05 · Can any descendant of a triangle last?**
+Follow [all compatible replacements](experiments/u002/descendants.md)
+under distinct changes. Check the proposed weighted count and
+clock bound first. If either fails, preserve the smallest
+counterexample and isolate the offending local event.
 
 ## What we know
 
@@ -222,6 +222,29 @@ L-045 removes the parent designation from each possible
 link change. Both directions remain locally recognizable.
 On some graphs the split probability rises and on others
 it falls.
+
+L-046 proves sharp split floors of 5/7 from three sites
+and 453/527 at mean degree at least four with connectedness.
+A 138-site construction attains the latter.
+
+L-047 restores a mean gain of at least one site per three
+changes from a singleton despite negative drift at the pair.
+
+L-048 retained the old distance forecast with distinct
+changes despite a measurable miss on split frequency.
+One comparison of current distances missed its 5% test.
+
+L-049 keeps a uniform clock in expectation by counting one
+nominated result. A different sampler can require a different
+calibration even with the same visible changes.
+
+L-050 rules out an expected local sink even when every
+ambiguous birth goes elsewhere. The upper bound on mean
+one-channel ticks per quadrupling approaches log 4.
+
+L-051 distinguishes the rules using one center's conditional
+odds. Both independent cohorts passed. Most detectors failed
+to see the required change by the deadline.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

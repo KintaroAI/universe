@@ -8,9 +8,9 @@ can rule out a mechanism even while the relation to physical space is open.
 
 See the [verification index](verification/EVIDENCE.md) for the status
 and assumptions of every law. [V-001](verification/pilot.md) checks
-specific statements of L-001, L-018 and L-019 in Lean. Other analytic
-entries below remain written derivations. The fitted observations have
-their own section.
+specific statements of L-001, L-018 and L-019 in Lean. Follow
+each formal entry to see which steps are checked and which
+are written arguments. The fitted observations have their own section.
 
 ## Exact results in the model
 
@@ -438,6 +438,64 @@ is restored. On unmarked shapes the detailed-balance mass
 is $(B'+C')/|\operatorname{Aut}G|$. The singleton and pair
 have $(B',C')=(1,0)$ and $(1,2)$ respectively.
 
+## L-046 · Sharp birth bounds for distinct changes
+
+For [distinct sampling](verification/distinct.md) on a
+connected graph of at least three sites,
+$2B'\ge5C'$. The triangular prism attains the resulting
+$5/7$ birth probability. If $C'>0$, the stronger inequality
+$74B'+1072(2n-m)\ge453C'$ holds. At mean degree at least
+four the birth probability is therefore at least $453/527$,
+including when $C'=0$. A connected graph with 138 sites
+attains equality. The earlier $10/11$ bound fails already
+on a ten-site graph at mean degree four.
+
+## L-047 · Population growth through a shrinking pair
+
+On the pair distinct moves have negative expected gain.
+Nevertheless, [from one site](verification/two_steps.md)
+the unstopped mean after $t$ changes is at least $1+t/3$.
+Equality holds at two changes. In the ideal random process
+the probability of missing $h$ through $8h$ changes is at most
+$(3/4)^h$. The proof uses the odd counts at even times.
+
+## L-049 · A clock can count a particular outcome
+
+Nominating one possible third neighbor of a watched
+link, including the blank option, gives one observable
+transfer with conditional probability $1/Z'$ on any
+nonsingleton. $Z'$ counts distinct changes. Crediting
+each visible transfer by the inverse number of possible
+outcomes on the link has the same mean and no larger
+second moment. No single positive-rate transfer score
+works on all contacts under both sampling rules. A
+[second nomination](experiments/u005/distinct_contact.md)
+also permits a compatible route for one record if its
+carrier disappears.
+
+## L-050 · Site production needs no parent tie rule
+
+At three or more sites, degree $k$ and incident triangle
+count $T$ give $k\max(1,k-1)-2T$ distinct births with
+that site as the only possible parent. This is at least
+twice its erasure count. Splitting ambiguous credit equally
+also gives a surplus of at least one before normalization.
+A [harmonic bound](experiments/u005/distinct_contact.md#upper-bound-to-a-size-crossing)
+on mean one-channel ticks per population quadrupling
+approaches $\log 4$.
+
+## L-051 · An observer can distinguish the sampling rules
+
+At a center with three neighbors and only one link among
+them, watch for a replacement at either end of that link.
+Require a departing neighbor of degree at least four.
+When its replacement joins exactly one of the other neighbors,
+the common choice wins with probability $2/3$ under complete
+moves and $1/2$ under distinct changes. This holds even for
+the first qualifying response under [prospective
+censoring](experiments/u005/local_odds.md). The detector
+requires neither a parent label nor elapsed time.
+
 ## Replicated observations in finite graphs
 
 **L-007 · Dependence on initial separation.** At $2^{20}$ sites under
@@ -506,6 +564,17 @@ late distance tests in two cohorts. The old distance ratio
 from a three-site path agreed with full moves within the
 5% criterion. All neutral graphs acquired leaves by the final
 crossing. A singleton cannot grow under the restricted rule.
+
+**L-048 · Expansion survives removing a parent choice.**
+With [one vote per changed adjacency](experiments/u001/distinct_growth.md),
+old distances among surviving pairs grew by 12.82 and 12.84
+from 127 sites to 1,048,576. Both cohorts of 64 histories
+passed the late factor near 1.486, including with optional
+mark inheritance. Complete sampling passed the cumulative
+.9517 split forecast. Distinct sampling missed it twice
+at .95082. The separate 5% comparison of current distances
+missed in one cohort. No tested scale qualified for dimension
+three.
 
 ## Mechanisms ruled out under stated assumptions
 

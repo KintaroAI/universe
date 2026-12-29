@@ -88,3 +88,101 @@ Extend the same direct-output check to every six-site input
 and require positive coverage. Do not change the local rule
 or response thresholds. The earlier six-site census concerned
 the total number of graph changes.
+
+## Derivation
+
+**The same local observation distinguishes the two rules.**
+A birth replacing $x$ at the center must subdivide $vx$.
+Exactly two outcomes pass. Choosing $y$ uses a common
+neighbor. Both $v$ and $x$ could initiate it. Choosing $z$
+is possible only from $v$. Other third sites qualify for
+neither. Thus the odds of the common option against the
+private one are $2:1$ under complete instructions and $1:1$
+under distinct outputs. This also applies to the other
+contact $vy$. The two transfers remove different links.
+
+To drop knowledge of births, require that the departing
+neighbor had degree at least four. Only erasing a contact's
+endpoint could remove it in a merger. The center must persist
+and a neighbor of that degree cannot be erased. Thus the
+restricted observations have the same odds. The detector
+needs a one-bit degree report from each candidate neighbor.
+It observes only changes of its own neighborhood.
+
+Let $p$ be the predicted probability. In every history still
+waiting, the conditional probability of a common response on
+the next change is $p$ times the probability of any response.
+This includes changes with no eligible contact. Multiply by
+the indicator that the detector is still waiting, take the
+expectation and sum to the deadline. First responses are
+disjoint, hence $\Pr(\text{common first})=p\Pr(\text{response})$.
+Censoring may depend on the past. Never select on a later result.
+
+**A change of neighbors alone is ambiguous.** In the five-site
+examples both the birth and merger leave 0 with neighbors
+2, 3 and one newly visible identity. The latter links only
+to 2 or only to 3 among those old neighbors. Either apparent
+bit can be a merger.
+
+## Confirmation
+
+[Exhaustive testing](check_local_odds.py) covered 27,476
+labeled graphs, 41,184 ordered tests and 11,520 eligible
+high-degree cases. All exact weight checks passed. The
+unfiltered test admitted 5,160 imitations of each bit.
+
+Each row starts with 4,096 independent graphs. All had a
+center at placement. Report common bits divided by responses.
+Censored includes erasures before any response. Errors use
+the generating probability and the number of responses.
+The last column is the absolute discrepancy in standard
+errors under the *other* rule.
+
+| First ID | Rule | Observation | Common / responses | Censored | Erased before response | Fraction ± SE | Other |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 19000 | Complete | Birth | 590 / 893 | 3,203 | 327 | .661 ± .016 | 9.60 |
+| 19000 | Distinct | Birth | 335 / 659 | 3,437 | 341 | .508 ± .019 | 8.62 |
+| 19000 | Complete | Degree | 477 / 731 | 3,365 | 348 | .653 ± .017 | 8.25 |
+| 19000 | Distinct | Degree | 270 / 536 | 3,560 | 363 | .504 ± .022 | 8.00 |
+| 23096 | Complete | Birth | 552 / 826 | 3,270 | 324 | .668 ± .016 | 9.67 |
+| 23096 | Distinct | Birth | 371 / 732 | 3,364 | 332 | .507 ± .018 | 9.17 |
+| 23096 | Complete | Degree | 443 / 665 | 3,431 | 338 | .666 ± .018 | 8.57 |
+| 23096 | Distinct | Degree | 290 / 593 | 3,503 | 350 | .489 ± .021 | 9.18 |
+
+Both tests passed in both cohorts. Without either the
+degree report or the birth observation, 32 of 913 and 18
+of 675 responses were mergers in development, 27 of 847
+and 22 of 753 in confirmation. The observed overall fractions
+were still close. The sign of a bit does not reveal whether
+its interpretation was correct.
+
+## Reproduction
+
+[The local view](local_odds.cpp) and the direct event test
+agreed at every measured step. In the four excluded validation
+IDs no eligible birth response occurred. The exact small
+graph controls and direct comparisons on all production
+histories therefore matter here. [The analysis](analyze_local_odds.py)
+uses integers for counts and float64 for tests. From
+`experiments/u005` with the [same compiler](../u001/fair.md#reproduction)
+run
+
+~~~sh
+mountpoint -q /data || exit 1
+w=/data/universe/experiments/U-005a.18
+mkdir -p "$w"/{bin,validation}
+python3 check_local_odds.py
+g++-12 -std=c++17 -O3 -fopenmp -Wall -Wextra -Werror local_odds.cpp -o "$w/bin/local_odds"
+OMP_NUM_THREADS=4 "$w/bin/local_odds" 3062 3066 > "$w/validation/test.csv"
+for first in 19000 23096; do
+  time OMP_NUM_THREADS=40 "$w/bin/local_odds" "$first" "$((first+4096))" > "$w/$first.csv"
+  python3 analyze_local_odds.py "$w/$first.csv" "$first" 4096
+done
+~~~
+
+CPU times 4.54 and 4.04 s before analysis. Frozen code
+`1918424`. All histories reached the target. The complete
+arm took 74,390,856 and 74,386,108 changes with 15,290,273
+and 15,300,072 redraws. Distinct took 74,545,880 and
+74,538,118 changes with 23,979,053 and 23,977,032 redraws.
+NAS `experiments/U-005a.18/`.

@@ -140,3 +140,53 @@ example (f : Nat → Rat) (tri bridge : Rat)
 example (f : Nat → Rat) (form : ∀ k, 1 ≤ k → f k = (4-(k : Rat))*f 3)
     (leaf : f 2 = 0) (k : Nat) (hk : 1 ≤ k) : f k = 0 :=
   Charge.fallback f form leaf k hk
+
+example [DecidableEq V] :
+    6*g.distinctDeaths + 7*g.directions ≤ g.distinctBirths + 28*g.sites.length :=
+  g.distinct_bound
+
+example [DecidableEq V] (n : 3 ≤ g.sites.length) (h : 4*g.sites.length ≤ g.directions) :
+    6/7 ≤ (g.distinctBirths : Rat)/(g.distinctBirths+g.distinctDeaths) :=
+  g.distinct_floor n h
+
+example [DecidableEq V] : 5*g.distinctDeaths ≤ 2*g.distinctBirths :=
+  g.distinct_ratio
+
+example (k : Nat) (p b a : Rat)
+    (hp : (if k = 0 then 1 else if k = 1 then 4/5 else 5/7) ≤ p)
+    (hq : p ≤ 1)
+    (hb : (if k = 0 then 1/3 else 5/7) ≤ b)
+    (ha : (if k ≤ 1 then 1/3 else 5/7) ≤ a) :
+    TwoSteps.minUp k ≤ p*b ∧ (1-p)*(1-a) ≤ TwoSteps.maxDown k :=
+  TwoSteps.block_probs k p b a hp hq hb ha
+
+example {k t : Nat} (s : TwoSteps.Run k t) :
+    (TwoSteps.sites k : Rat) + 2*(t : Rat)/3 ≤ s.mean (fun n => n) :=
+  TwoSteps.mean_bound s
+
+example {k t : Nat} (s : TwoSteps.Run k t) (h : Nat) :
+    (4/5:Rat)^h * s.mean (fun n => if n < h then 1 else 0) ≤
+    (4/5:Rat)^(TwoSteps.sites k) * (22/25:Rat)^t :=
+  TwoSteps.tail s h
+
+example {h : Nat} (s : TwoSteps.Run 0 (4*h)) :
+    s.mean (fun n => if n < h then 1 else 0) ≤ (3/4:Rat)^h := TwoSteps.budget s
+
+example [DecidableEq V] (conn : g.Connected) (death : 0 < g.distinctDeaths) :
+    453*g.distinctDeaths + 536*g.directions ≤ 74*g.distinctBirths + 2144*g.sites.length :=
+  g.distinct_connected_bound conn death
+
+example [DecidableEq V] (conn : g.Connected) (n : 3 ≤ g.sites.length)
+    (dense : 4*g.sites.length ≤ g.directions) :
+    453/527 ≤ (g.distinctBirths : Rat)/(g.distinctBirths+g.distinctDeaths) :=
+  g.distinct_connected_floor conn n dense
+
+example : ∃ h : Graph (Fin 10), h.Connected ∧ h.sites.length = 10 ∧ h.directions = 40 ∧
+    h.distinctBirths = 91 ∧ h.distinctDeaths = 10 ∧
+    (h.distinctBirths : Rat)/(h.distinctBirths+h.distinctDeaths) < 10/11 :=
+  Graph.distinct_counterexample
+
+example : ∃ h : Graph (Fin 138), h.Connected ∧ h.sites.length = 138 ∧ h.directions = 552 ∧
+    h.distinctBirths = 1359 ∧ h.distinctDeaths = 222 ∧
+    (h.distinctBirths : Rat)/(h.distinctBirths+h.distinctDeaths) = 453/527 :=
+  Graph.distinct_connected_sharp
