@@ -64,11 +64,13 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-002b.08 · Can the square advance in any graph?**
-[Remove the prepared strip](experiments/u002/continuation.md)
-from the continuation proof. If there are multiple
-eligible moves, test whether another move can
-interrupt the specified trajectory.
+**U-002b.09 · Does a moving square arise and persist amid competition?**
+[Start with competition on small graphs](experiments/u002/competition.md).
+Separate losing one named tuple from losing all
+representatives of the old square. Then check supply
+in ordinary growth from one before any intervention.
+If only forced continuation works, retain the strip
+as a control. [Fourth report](docs/fourth-iteration.md).
 
 ## What we know
 
@@ -461,6 +463,10 @@ L-107 constructs a prepared strip with a uniquely
 selected square replacing all corners every four
 moves. It suppresses competing growth and fails
 under a single leaf at the active end.
+
+L-108 replaces the prepared strip by one local
+condition for the existence of a continuation.
+Two eligible choices can interfere at five sites.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

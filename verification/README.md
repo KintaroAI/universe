@@ -17,8 +17,9 @@ This workstation already has the dependencies. From the repository root run
 The first command checks the register, builds Lean, checks the exact
 [contracts](Contracts.lean) and runs Z3 and SymPy. The second also
 replays small-graph checks for inverse eligibility, the growth
-bounds, temporary expansion, triangle replacement, charge and
-field orientations. Both run on CPU without data from the NAS.
+bounds, temporary expansion, triangle replacement, charge,
+field orientations, rooted measurements, circuit repair and
+local replacement. Both run on CPU without data from the NAS.
 [Continuous integration](../.github/workflows/verify.yml)
 also runs unit tests and [C++ controls](../tools/check_simulations.sh)
 for graph dynamics, sampling, flux, directed paths, strip growth

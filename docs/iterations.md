@@ -78,6 +78,27 @@ Use the previous executable to verify unchanged columns when
 adding a passive observer. In the loop searches the 4090
 completed 147 and the 3090 completed 109 of 256 histories.
 
+## What we learned in round four
+
+The [fourth iteration](fourth-iteration.md) used
+one bounded independent check of the signal bound.
+It exposed the effect of erasures away from the
+record. Restricting agent count still permitted
+several linked questions and both GPUs. Keep the
+default delegation budget.
+
+For an evolving structure, record the first time
+an outcome occurs and whether it is still present
+at the endpoint. Also record the number of different
+places and routes that could realize it. A change
+in tracking policy can alter apparent survival by
+tens of percentage points on identical histories.
+Use replay from earlier software and slow checks
+on rare successes. Check analytic denominators
+before treating counts of possible events as
+probabilities. On large NAS batches measure file
+verification separately from the device kernels.
+
 ## Before the next sweep
 
 Start from [the active test](../AGENTS.md#current-step).

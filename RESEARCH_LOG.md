@@ -1613,3 +1613,36 @@ four events. A leaf at the active site stalls
 it. Two strips give competing choices. Test
 [a simpler local continuation](experiments/u002/continuation.md).
 NAS `experiments/U-002b.07/`.
+
+## 2026-12-29 UTC · U-002b.08 · Remove the global preparation from the proof
+
+[Four-step turnover](experiments/u002/continuation.md)
+requires only a local starting occurrence once
+the specified successors can be chosen. Both
+rules passed through seven-site shapes. Dropping
+the triangle count opened two choices even in
+the prepared strip. A five-site competitor can
+disable a particular tuple. Natural formation,
+alternative representatives and competition remain
+open. [Next protocol](experiments/u002/competition.md).
+NAS `experiments/U-002b.08/`.
+
+## 2026-12-29 UTC · End of the fourth iteration
+
+[Report and figures](docs/fourth-iteration.md).
+U-005a.25–26 and U-002a.09–16 separate signal
+delivery, local recognition, identity, spatial
+extent and recovery. U-002b.07–08 compare a
+class of rate changes with a deliberately
+restricted moving square. No physical source
+identified. Continue at [U-002b.09](experiments/u002/competition.md)
+with the competing moves, then test supply from
+one. Keep the prepared strip as a control.
+
+The local register and replay passed through
+L-108 and 115 Lean declarations including V-018
+through V-026. The tools and pilot unit tests
+and the compiled CPU controls passed. GPU
+comparisons and rare positive replays are
+documented with each experiment. Generated
+histories and executables remain outside Git.

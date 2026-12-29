@@ -954,6 +954,16 @@ A leaf at the active end stalls the rule. The
 preparation and the prohibition of competing
 changes are essential qualifications.
 
+## L-108 · An advancing square only needs a local starting configuration
+
+A degree-three tip with one triangle and a
+suitable common neighbor has an admitted birth
+that recreates the required roles. Following
+the specified successors replaces all four
+corners in four changes while preserving the
+closed response. A competing choice can disable
+another tuple on just five sites. [Local proof](experiments/u002/continuation.md).
+
 ## Replicated observations in finite graphs
 
 **L-007 · Dependence on initial separation.** At $2^{20}$ sites under

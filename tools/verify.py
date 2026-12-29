@@ -137,6 +137,7 @@ def replay():
         ("u002/check_stretch.py small", "'pairs': 240, 'extra': 240, 'reversal': 0"),
         ("u002/check_weights.py small", "'change': 5760, 'negative': 480, 'bound': 384"),
         ("u002/check_tip.py small", "(8, 4): 249"),
+        ("u002/check_continuation.py small", "'strong': 120, 'competitors': 240, 'interrupted': 240"),
         ("u002/check_minimum.py", "92 14 510 0 60 -2/17"),
         ("u002/check_circumference.py 5", "5 728 222 4140 660 300 480 120 0 0 12 0 12"),
         ("u002/check_extinction.py 5", "5 728 7200 3380 900 222 4140 1800 1860 240 360"),

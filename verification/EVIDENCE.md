@@ -115,6 +115,7 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-105](../experiments/u002/weights.md) | Formal | Arithmetic only. The association of weights with graph moves and the longer-time conclusions are written arguments. | graph |
 | [L-106](../experiments/u002/weights.md) | Derived | Distinct changes with adaptive weights, including zero on any subset of erasures. Uses the deterministic counts of L-099 and, for unit births, the exposure proof of L-053 with changed constants. | L-066, L-098, L-105, weight-cap, uncapped, graph, inverse, loops, hops, transfer |
 | [L-107](../experiments/u002/weights.md) | Derived | A deterministic prepared family. No requirement for an acting sign, no competing changes, no general claim of stability or natural production. | L-066, L-105, graph, tip, transfer, loops, hops |
+| [L-108](../experiments/u002/continuation.md) | Derived | Conditional on the specified local tuple and choosing its successor repeatedly. No global preparation needed for existence. No claim of natural formation or survival under other changes. | L-066, graph, transfer, loops |
 
 ## Assumptions
 

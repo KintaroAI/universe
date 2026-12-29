@@ -296,3 +296,28 @@ whether route length predicts what reaches the same observer
 when the labels, ages and growth windows vary. Prioritize
 a small counterexample and matched opportunities. Then ask
 which behavior remains without the added passive label.
+
+### Decision after round four · 29 December 2026 UTC
+
+The [fourth report](docs/fourth-iteration.md)
+separates survival of a distinction, replacement
+of its carriers, size of the smallest possible
+reading, and an actual message arriving in time.
+Even renewed readings can occupy a growing region.
+A matched intervention helped short-term recovery
+and increased loss of the old distinction. Keep
+the material source stage closed.
+
+Ordinary changes and several bounded rate changes
+cannot indefinitely confine and continually replace
+the best witnesses with bounded near-optimal support.
+A different local restriction admits a square that
+replaces all sites every four changes. It requires
+a starting configuration and can lose its active
+choice after a single perturbation. Begin
+[U-002b.09](experiments/u002/competition.md)
+by asking whether competitors can remove all
+representatives, then measure natural supply from
+one. Retain ordinary distinct changes as reference.
+No new space, time or volume convention has been
+introduced.

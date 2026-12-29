@@ -794,6 +794,13 @@
       "assumes": ["graph", "tip", "transfer", "loops", "hops"],
       "uses": ["L-066", "L-105"],
       "scope": "A deterministic prepared family. No requirement for an acting sign, no competing changes, no general claim of stability or natural production."
+    },
+    "L-108": {
+      "status": "Derived",
+      "source": "experiments/u002/continuation.md",
+      "assumes": ["graph", "transfer", "loops"],
+      "uses": ["L-066"],
+      "scope": "Conditional on the specified local tuple and choosing its successor repeatedly. No global preparation needed for existence. No claim of natural formation or survival under other changes."
     }
   }
 }

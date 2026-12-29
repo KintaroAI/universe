@@ -112,6 +112,25 @@ the probabilities of detector outcomes.
 
 ## What we have learned
 
+**[Fourth iteration report with figures](docs/fourth-iteration.md)** · 29 December 2026 UTC
+
+A [local rule](experiments/u002/continuation.md) can replace
+all four corners of a square in four changes while keeping
+the same loop reading. A competing choice can interrupt it.
+The next test asks [how often this begins naturally and
+whether it can continue](experiments/u002/competition.md).
+
+![A prepared square replaces all its corners over four local changes.](experiments/u002/tip.png)
+
+Under ordinary growth the distinction can last even
+as its smallest possible reading region expands. After
+1,024-fold growth, [3,809 of 3,848 surviving signals](experiments/u002/ball_trials.md#results)
+could still be read using entirely new sites. Just ten
+could be read anywhere within four links of a center.
+A [matched perturbation](experiments/u002/stretch_trials.md#results)
+helped early recovery and reduced later survival.
+The moving square remains a controlled construction.
+
 **[Third iteration report with figures](docs/third-iteration.md)** · 29 December 2026 UTC
 
 A growing network can keep information in its loops while
@@ -125,8 +144,8 @@ Counting each possible change once gave [sharp growth bounds](verification/disti
 [Local clocks](experiments/u005/unbounded.md) can keep ticking
 and agree in the long run. Yet in a [prepared geometry](experiments/u005/strip_relay.md)
 two sites can remain neighbors without exchanging a message.
-The [next experiment](experiments/u005/return_length.md) asks what
-a route on a snapshot predicts about actual communication.
+The [following experiment](experiments/u005/return_length.md)
+tested how well routes on a snapshot predict communication.
 
 **[Second iteration report with figures](docs/second-iteration.md)** · 28–29 December 2026 UTC
 
