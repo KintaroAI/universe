@@ -801,6 +801,13 @@ broadcast returned the difference in 969. A fresh probe
 at size multiple 64 read it by 256 in four worlds.
 Each experiment supplies one passive sign per link.
 
+**L-075 · Fresh and old signs at the same source.**
+[Simultaneous probes](experiments/u005/same_record.md)
+on the same changes read a fresh local sign 670 times
+and an older one four times in 1,395 eligible confirmation
+worlds with both signs intact. A shortage of local contact
+alone cannot explain the gap.
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)

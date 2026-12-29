@@ -112,6 +112,22 @@ the probabilities of detector outcomes.
 
 ## What we have learned
 
+**[Third iteration report with figures](docs/third-iteration.md)** · 29 December 2026 UTC
+
+A growing network can keep information in its loops while
+making it hard to measure locally. In [1,395 matched trials](experiments/u005/same_record.md)
+with two surviving test labels, the same observer read the
+fresh local one **670 times** and the old one **four times**.
+The experiment supplied the labels. We still need to explain
+how matter could form and maintain its own structure.
+
+Counting each possible change once gave [sharp growth bounds](verification/distinct.md).
+[Local clocks](experiments/u005/unbounded.md) can keep ticking
+and agree in the long run. Yet in a [prepared geometry](experiments/u005/strip_relay.md)
+two sites can remain neighbors without exchanging a message.
+The [next experiment](experiments/u005/return_length.md) asks what
+a route on a snapshot predicts about actual communication.
+
 **[Second iteration report with figures](docs/second-iteration.md)** · 28–29 December 2026 UTC
 
 We removed the preset preference for splitting. Sampling
@@ -125,8 +141,8 @@ gave a sustained three-dimensional interval.
 with at most four spare sites. Requiring a shared neighbor at
 every split gives an [exact local conservation law](experiments/u005/charge.md)
 for four minus the number of neighbors, but that rule needs
-a prepared beginning. The [next test](experiments/u001/distinct_moves.md)
-asks how growth changes if two choices that produce identical
+a prepared beginning. This motivated the [third round's test](experiments/u001/distinct_moves.md)
+of how growth changes if two choices that produce identical
 links count only once.
 
 **[First iteration report with figures](docs/first-iteration.md)** · 28 December 2026

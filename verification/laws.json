@@ -548,6 +548,13 @@
       "assumes": ["graph", "distinct", "inverse", "loops", "single-start", "relay", "broadcast", "fit"],
       "uses": ["L-066"],
       "scope": "Single assigned sign, fixed per-site flags, probes at different ages and two size-matched growth intervals."
+    },
+    "L-075": {
+      "status": "Numerical",
+      "source": "experiments/u005/same_record.md",
+      "assumes": ["graph", "distinct", "inverse", "loops", "single-start", "relay", "broadcast", "fit"],
+      "uses": ["L-066", "L-074"],
+      "scope": "Paired passive sign measurements at the same site on the same events. Requires an eligible local square and two surviving signs. The geometry of the two assignments differs."
     }
   }
 }

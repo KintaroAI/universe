@@ -1197,3 +1197,30 @@ only four. The one sign was supplied by the experiment.
 NAS `experiments/U-005a.23/`. Try a [simultaneous local
 control](experiments/u005/same_record.md) to test whether
 the later record has lost communication opportunities.
+
+## 2026-12-29 UTC · U-005a.24 · Matched signs on the same changes
+
+[Two simultaneous launches](experiments/u005/same_record.md)
+showed that enough communication opportunities remained
+to read many fresh signs at the same late record. Of
+1,395 intact confirmation pairs the fresh broadcast
+read 670 and the old broadcast four. Only one old sign
+had an eligible odd witness square at launch in either
+cohort considered separately. The 32 additional control
+IDs passed. NAS `experiments/U-005a.24/`. Do not assign
+the difference to age without checking support length.
+Next run [U-005a.25](experiments/u005/return_length.md).
+
+## 2026-12-29 UTC · End of the third iteration
+
+The [report and figures](docs/third-iteration.md) cover
+the independent graph enumeration, sharp counting proof,
+local observer review, both GPU campaigns, all CPU controls
+and the follow-up tests. Added L-045 through L-075.
+The full local replay passed with 75 registered claims,
+74 checked Lean declarations, Z3, SymPy, graph replays,
+12 unit tests and the C++ controls. New controls include
+direct comparison of causal routes, gauge changes and the
+shallow and deep communication experiments. Kept large
+data and executables outside Git. Resume at [the current
+step](AGENTS.md#current-step).

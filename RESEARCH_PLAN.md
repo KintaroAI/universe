@@ -277,3 +277,22 @@ geometry and the clocks available without a parent label.
 If the change has little predictive value, return to U-002b
 and test one local feedback rule against the full baseline.
 Keep the rate of time and dimension independent observables.
+
+### Decision after round three · 29 December 2026 UTC
+
+The [third report](docs/third-iteration.md) retains uniform
+distinct changes from one as the control. The graph can
+expand and renewed clocks can agree even while all triangle
+families die. The protected rule preserves a prepared strip
+with poor turnover. Keep that component for exact controls
+on geometry and signaling. No physical matter or gravitational
+source has been established.
+
+Unprotected growth preserves many binary loop measurements
+even as their local accessibility falls. A positive result
+on surviving rank alone cannot advance U-002 to U-003.
+[U-005a.25](experiments/u005/return_length.md) will test
+whether route length predicts what reaches the same observer
+when the labels, ages and growth windows vary. Prioritize
+a small counterexample and matched opportunities. Then ask
+which behavior remains without the added passive label.

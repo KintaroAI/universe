@@ -23,7 +23,7 @@ It runs once and leaves a specific next step for a future session.
 The lead directs the work, derives predictions, runs experiments and
 integrates evidence. The default limit is **at most one subagent
 total**, even if several experiments finish. The owner approved two
-total for the second round only. Give each agent one focused
+subagents in round two and three in round three. Give each agent one focused
 assignment such as independently checking the strongest result against
 a counterexample. Supply the assumptions and test, let it form its own
 judgment, and request a concise report. No further delegation. If no
@@ -59,6 +59,24 @@ and the separate 128-ID replication both completed. The
 4090 handled 20 of 32 IDs per diffusion cohort and the 3090
 handled 12. In the growth comparison the counts were 34 and
 30 of 64. Benchmark each kernel before assigning work.
+
+## What we learned in round three
+
+The [third iteration](third-iteration.md) used four agents
+including the lead. One independently grouped graph changes,
+one proved the sharp counting bounds and one designed and
+challenged the local observer. This division worked because
+the same definition could be checked in three ways. Keep
+the usual default until the owner specifies a budget.
+
+For every observer distinguish information still present
+in a final graph, information that could reach one site
+over the actual history and comparisons pooled by an outside
+archive. Require positive controls for rare outcomes, and
+minimum coverage assertions before accepting a clean census.
+Use the previous executable to verify unchanged columns when
+adding a passive observer. In the loop searches the 4090
+completed 147 and the 3090 completed 109 of 256 histories.
 
 ## Before the next sweep
 

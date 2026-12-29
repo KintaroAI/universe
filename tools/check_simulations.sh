@@ -42,3 +42,15 @@ echo "u005/loop_read"
 "${CXX:-g++}" -std=c++17 -O2 -fopenmp -Wall -Wextra -Werror \
     experiments/u005/loop_read.cpp -o "$bin/check"
 "$bin/check" 3172 3180 test | grep -Fx 'changes positive losses 518 5511 2'
+
+echo "u005/loop_bit"
+"${CXX:-g++}" -std=c++17 -O2 -fopenmp -Wall -Wextra -Werror \
+    experiments/u005/loop_bit.cpp -o "$bin/check"
+OMP_NUM_THREADS=2 "$bin/check" 3252 3254 validate > "$bin/sign.csv"
+grep -Fxq '3252,256,64,97,18291,954,5950,1,1,3,0,12,6,0,0,1,2' "$bin/sign.csv"
+
+echo "u005/strip_relay"
+"${CXX:-g++}" -std=c++17 -O2 -fopenmp -Wall -Wextra -Werror \
+    experiments/u005/strip_relay.cpp -o "$bin/check"
+OMP_NUM_THREADS=2 "$bin/check" 3164 3166 > "$bin/relay.csv"
+grep -Fxq '3165,2,16,16,0,312,4815,2256,10278,20,256,3' "$bin/relay.csv"

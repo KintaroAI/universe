@@ -18,14 +18,12 @@ start a run. Resume from [Current step](#current-step).
 
 **Current delegation budget.** By default, one lead plus at most
 **one subagent total** for one bounded task. The owner approved
-two subagents for round two and a team of **four agents including
-the lead for round three**. The third round separates exact graph
-enumeration, mathematical proof, and independent clock criticism
-from the lead's own research. No nested delegation or replacement agents.
-Keep the default for future runs pending review. Take usage readings at
-the start, midpoint and finish. Report changes privately. This cap
-applies across the whole timed session, including all experiments
-and any context resets.
+two subagents in round two and four agents including the lead
+in round three. Those sessions are complete. Keep the default
+unless the owner specifies another budget. No nested delegation
+or replacement agents. Take usage readings at the start, midpoint
+and finish. Report changes privately. The budget applies across
+the whole timed session, including any context resets.
 
 ## Research objective
 
@@ -66,11 +64,15 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-005a.24 · Simultaneous readout.**
-Test [a fresh and an old sign at one site](experiments/u005/same_record.md)
-with identical communication opportunities. Keep counts
-for ineligible sites and erasures. If few sites qualify,
-avoid drawing a conclusion about all sites.
+**U-005a.25 · What sets the length of a return?**
+Start with [a square and a tail](experiments/u005/return_length.md).
+Compare the shortest odd walk from the actual source to
+the transmissions needed for a return on the changing graph.
+Try to match old and fresh signs by length at one record.
+If the lengths do not overlap, move the delayed launch
+earlier and report the missing coverage. Read the
+[third report](docs/third-iteration.md) for the limits on
+persistence, clocks and geometry.
 
 ## What we know
 
@@ -332,6 +334,9 @@ by broadcast and under 7% on selected links by a fixed size.
 
 L-074 uses two flags per probe per site. Most assigned
 signs survived. A delayed readout rarely succeeded.
+
+L-075 found a strong difference between old and new loop
+readout even with the same carrier, launch and changes.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)
