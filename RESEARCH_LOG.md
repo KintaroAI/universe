@@ -1590,3 +1590,12 @@ squares remained at 64, verified by direct replay.
 No evidence to advance to a material source.
 Check a [class of feedback rules](experiments/u002/weights.md)
 before tuning weights. NAS `experiments/U-002a.16/`.
+
+## 2026-12-29 UTC · U-002b.07 / V-026 · Weight pressure and its removal
+
+After a set-key correction, the [rate test](experiments/u002/weights.md)
+passed through five sites. A prepared graph with
+only one allowed slide retained an odd square
+through 256 and replaced all its sites. Freeze
+permutations, attachments and the larger price
+checks. NAS `experiments/U-002b.07/`.
