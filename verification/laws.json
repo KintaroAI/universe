@@ -1,5 +1,6 @@
 {
   "assumptions": {
+    "opposed-covers": "Allow a signed phase current on identical overlapping strands, a repeated first curve and piecewise smooth second path. Direct coupling of the mechanical source to the weak outgoing massless scalar. Ignore self forces.",
     "outgoing-line": "Free chiral solution with nonzero mean magnetic moment. Finite preimages on the first path. Bounded one-sign charge density of full support, outgoing Maxwell field, no incoming power or other currents. Test leading radiation on the prescribed source.",
     "charged-line": "Electric charge proportional to the phase current of the prescribed line. Classical spin projection, loop charge second moment and magnetic dipole compared with proton benchmarks. Supplied mass, charge and spin, no electromagnetic back reaction.",
     "axial-divisor": "Integers in increasing powers, with vanishing two-component remainder after reduction by z²+6z+1. Positive total for the lower bound.",
@@ -1240,6 +1241,13 @@
       "assumes": ["outgoing-line"],
       "uses": ["L-160"],
       "scope": "Thin prescribed chiral currents. Uses exterior uniqueness, Fourier analysis and the finite-fiber support argument. No electromagnetic self-energy calculation or quantum inference."
+    },
+    "L-162": {
+      "status": "Derived",
+      "source": "experiments/u002/opposite_streams.md",
+      "assumes": ["opposed-covers"],
+      "uses": ["L-147", "L-154", "L-160", "L-161"],
+      "scope": "Exact cancellation for the specified covered currents. Scalar obstruction for positive thin planar periodic sources with changing supports. SI costs conditional on the assigned mass, clock, geometry and direct emission."
     }
   }
 }

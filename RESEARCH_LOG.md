@@ -2171,3 +2171,15 @@ rest energy per cycle. Direct integration, Bessel
 controls and a repeated first path passed. Try
 [opposite streams](experiments/u002/opposite_streams.md)
 and inspect scalar power as well.
+
+## 2026-12-29 UTC · U-002c.06 · Electric cancellation leaves the mechanical source visible
+
+[Repeated paths with opposite currents](experiments/u002/opposite_streams.md)
+bypass L-161 by violating its one-sign condition.
+Five covers fit the static data and cancel electrically
+without a center offset. The positive scalar still
+radiates. A plane support argument rules out a quiet
+varying source there. The fitted first harmonic costs
+4.28 W/kg if powers add. Leave the charged model as
+a failed persistence test. Examine [count and length
+normalization](experiments/u004/site_scale.md).

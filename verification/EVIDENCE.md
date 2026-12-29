@@ -169,9 +169,11 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-159](../experiments/u004/quiet_fold.md) | Derived | Specific stencil, clock and common translation of a finite footprint. No minimum on other grids or for compensating displacements. | L-119, L-137, L-138, L-156, L-158, coherent-fold |
 | [L-160](../experiments/u002/moments.md) | Derived | Stationary uniform coefficients and cycle averages in a prescribed moving chiral family. No quantum spin prediction or measured form factor calculation. | L-152, L-154, charged-line |
 | [L-161](../experiments/u002/loop_light.md) | Derived | Thin prescribed chiral currents. Uses exterior uniqueness, Fourier analysis and the finite-fiber support argument. No electromagnetic self-energy calculation or quantum inference. | L-160, outgoing-line |
+| [L-162](../experiments/u002/opposite_streams.md) | Derived | Exact cancellation for the specified covered currents. Scalar obstruction for positive thin planar periodic sources with changing supports. SI costs conditional on the assigned mass, clock, geometry and direct emission. | L-147, L-154, L-160, L-161, opposed-covers |
 
 ## Assumptions
 
+- **opposed-covers** — Allow a signed phase current on identical overlapping strands, a repeated first curve and piecewise smooth second path. Direct coupling of the mechanical source to the weak outgoing massless scalar. Ignore self forces.
 - **outgoing-line** — Free chiral solution with nonzero mean magnetic moment. Finite preimages on the first path. Bounded one-sign charge density of full support, outgoing Maxwell field, no incoming power or other currents. Test leading radiation on the prescribed source.
 - **charged-line** — Electric charge proportional to the phase current of the prescribed line. Classical spin projection, loop charge second moment and magnetic dipole compared with proton benchmarks. Supplied mass, charge and spin, no electromagnetic back reaction.
 - **axial-divisor** — Integers in increasing powers, with vanishing two-component remainder after reduction by z²+6z+1. Positive total for the lower bound.

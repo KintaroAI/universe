@@ -64,10 +64,10 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-002c.06 · Test the opposite-charge exception.**
-[Check overlapping streams](experiments/u002/opposite_streams.md)
-and scalar power. Then compare common light and
-orbit predictions. Keep [U-002b.09](experiments/u002/competition.md)
+**U-004c.04 · Quantify microscopic count requirements.**
+[Separate site, signal and volume scales](experiments/u004/site_scale.md)
+then compare common light and orbit predictions.
+Keep [U-002b.09](experiments/u002/competition.md)
 pending. [Inverse plan](RESEARCH_PLAN.md#inverse-problem--a-proton-as-input).
 
 ## What we know
@@ -666,6 +666,11 @@ L-161 showed that quiet full-support charge of
 one sign needs a stationary second path on the
 chiral branch. The two-parameter fit radiates at
 least 0.117% per cycle at leading order.
+
+L-162 constructed coincident opposite currents that
+cancel electrically. A five-cover fit has no electric
+dipole offset. It still emits scalar waves because
+the positive mechanical source moves in a plane.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

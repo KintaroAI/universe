@@ -1621,6 +1621,17 @@ The stationary magnetic factor is then two. The first
 four harmonics of the two-parameter proton fit radiate
 0.117% of the assigned energy per period at leading order.
 
+## L-162 · Coincident currents and the positive planar source
+
+[Five covers](experiments/u002/opposite_streams.md)
+give an electrically stationary signed current that can
+fit the magnetic factor and charge radius. The positive
+scalar source still changes. A nonstationary thin planar
+source cannot have all outgoing scalar harmonics zero
+since transverse wave numbers fill a disk. For this fit
+the first scalar harmonic alone would cost 4.28 W/kg
+at the initial rate if powers add.
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)
