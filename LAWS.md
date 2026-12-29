@@ -711,6 +711,26 @@ the union of the shortest odd simple cycles. Distance
 to this set gives an upper bound that can be strict.
 [Derivation and controls](experiments/u005/observer_map.md#middle-of-a-shortest-return).
 
+## L-081 · Recognition at one site
+
+A sign supported on links at one site is even on
+triangles exactly when constant within each connected
+part of its neighborhood. Such a sign can have a
+nonzero closed sum exactly when two different parts
+connect after removing the site. [Lean](verification/Universe/Parts.lean)
+checks validity, the vertex potential and existence
+of a distinguishing pair. [Interpretation](experiments/u002/parts.md#one-site).
+
+## L-082 · Density needed to escape every part test
+
+Splitting each site into its neighborhood parts
+retains exactly the unfilled dimension missed by all
+the tests together. Any positive missed dimension
+requires a subgraph with at least twice as many
+links as sites. From one this is impossible under
+splits with sharing and up to two legal erasures.
+[Rank and density proof](experiments/u002/parts.md#what-pooling-misses).
+
 ## Replicated observations in finite graphs
 
 **L-007 · Dependence on initial separation.** At $2^{20}$ sites under

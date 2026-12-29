@@ -591,6 +591,21 @@
       "assumes": ["graph", "distinct", "inverse", "loops", "single-start", "relay", "broadcast", "fit", "hops"],
       "uses": ["L-074", "L-079"],
       "scope": "Fresh all-site launches on the same history. Conditional on survival at launch. Delayed receipt is possible."
+    },
+    "L-081": {
+      "status": "Formal",
+      "source": "experiments/u002/parts.md",
+      "assumes": ["graph", "loops"],
+      "uses": ["L-066"],
+      "scope": "Triangle validity of a star sign, potential extension and existence of two neighbors connected away from the site but separated within its neighborhood.",
+      "proofs": ["Universe.Parts.valid", "Universe.Parts.trivial", "Universe.Parts.extend", "Universe.Parts.witness"]
+    },
+    "L-082": {
+      "status": "Derived",
+      "source": "experiments/u002/parts.md",
+      "assumes": ["graph", "loops", "transfer", "inverse", "single-start"],
+      "uses": ["L-081"],
+      "scope": "Static rank of the neighborhood tests and a necessary dense subgraph. The two-erasure corollary starts at one."
     }
   }
 }

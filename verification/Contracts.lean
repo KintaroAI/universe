@@ -379,3 +379,28 @@ example (sym : Return.Symmetric g a) (t : Return.Tree g a h d p) (k : Nat) :
   Return.certificate sym t k
 
 end ReturnChecks
+
+section PartChecks
+open Universe.Parts
+variable {X : Type}
+
+example [DecidableEq X] (g : Graph X) (h : X) (f : X → Bool) :
+    EvenFaces g (star h f) ↔ Compatible g h f :=
+  Parts.valid g h f
+
+example [DecidableEq X] (g : Graph X) (h : X) (f : X → Bool) :
+    Cut g (star h f) ↔ Extension g h f :=
+  Parts.trivial g h f
+
+example (g : Graph X) (h : X) (f : X → Bool) :
+    Extension g h f ↔ ∀ x y, x ∈ g.nbr h → y ∈ g.nbr h →
+      Parts.Path g (fun u => u ≠ h) x y → f x = f y :=
+  Parts.extend g h f
+
+example [DecidableEq X] (g : Graph X) (h : X) :
+    (∃ f, EvenFaces g (star h f) ∧ ¬ Cut g (star h f)) ↔
+    (∃ x y, x ∈ g.nbr h ∧ y ∈ g.nbr h ∧ Parts.Path g (fun u => u ≠ h) x y ∧
+      ¬ Parts.Path g (fun u => u ∈ g.nbr h) x y) :=
+  Parts.witness g h
+
+end PartChecks

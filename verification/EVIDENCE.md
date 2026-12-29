@@ -88,6 +88,8 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-078](../experiments/u005/paired_returns.md) | Numerical | Two groups of 32,768 paired histories at matched source and launch. The multiplicity contrast is at delay four in the broadcast size window. The match is selective. | L-066, L-076, graph, distinct, inverse, loops, single-start, relay, broadcast, fit, hops |
 | [L-079](../experiments/u005/observer_map.md) | Derived | Static midpoint count, stripping and upper bound from the union of shortest odd cycles. | L-076, graph, hops, loops |
 | [L-080](../experiments/u005/observer_map.md) | Numerical | Fresh all-site launches on the same history. Conditional on survival at launch. Delayed receipt is possible. | L-074, L-079, graph, distinct, inverse, loops, single-start, relay, broadcast, fit, hops |
+| [L-081](../experiments/u002/parts.md) | Formal | Triangle validity of a star sign, potential extension and existence of two neighbors connected away from the site but separated within its neighborhood. | L-066, graph, loops |
+| [L-082](../experiments/u002/parts.md) | Derived | Static rank of the neighborhood tests and a necessary dense subgraph. The two-erasure corollary starts at one. | L-081, graph, loops, transfer, inverse, single-start |
 
 ## Assumptions
 
@@ -162,3 +164,4 @@ Inputs list direct assumptions and earlier results used. They are review depende
 - **L-069** — `Universe.Core.end_step`, `Universe.Core.optimal`, `Universe.Core.risk`, `Universe.Core.run_length`
 - **L-071** — `Universe.Relay.ends`, `Universe.Relay.discount`, `Universe.Relay.initial`, `Universe.Relay.decay`, `Universe.Relay.example_bound`
 - **L-076** — `Universe.Return.certificate`, `Universe.Return.transform`
+- **L-081** — `Universe.Parts.valid`, `Universe.Parts.trivial`, `Universe.Parts.extend`, `Universe.Parts.witness`

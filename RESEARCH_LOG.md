@@ -1303,3 +1303,15 @@ of distance-bound equality failed too. Seven other
 forecasts passed. NAS `experiments/U-005a.26/`.
 Test a [structural witness](experiments/u002/parts.md)
 without choosing an external sign.
+
+## 2026-12-29 UTC · U-002a.09 / V-019 · Remove the chosen sign
+
+A circuit can be recognized using just its two links
+at a site and adjacency among that site's neighbors.
+Lean checks the local equivalence and extension through
+the graph with the site removed. [Separating the parts](experiments/u002/parts.md)
+identifies exactly what the family misses. A shortest
+odd chain of triangular faces forces a dense subgraph.
+Every unfilled circuit from one is witnessed somewhere
+through at least two erasures. All checks through five
+passed. Freeze before six and seven. NAS `experiments/U-002a.09/`.

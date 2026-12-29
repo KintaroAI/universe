@@ -355,6 +355,14 @@ L-080 saw five worlds with a broadcast reader anywhere
 among 978 with a live sign at 256. The deadline was
 one further quadrupling.
 
+L-081 recognizes an unfilled circuit at a site when
+its two neighbors on the circuit are disconnected
+within that site's neighborhood.
+
+L-082 finds the exact dimension missed by all such
+observations. Any miss needs a subgraph with at least
+two links per site and at least three erasures from one.
+
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)
 start from extra assumptions. The gravity profile, a value of the speed
