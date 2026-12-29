@@ -1349,48 +1349,50 @@ either side of length fourteen. Freeze these and the
 initial forecast before six, seven and larger circuits.
 NAS `experiments/U-002a.10/`.
 
-## 2026-12-29 UTC · U-002a.12 · An unrelated new square
+## 2026-12-29 UTC · U-002a.10 · Either lose the circuit or leave every fixed length
 
-A five-change recipe produces two unfilled pieces,
-but one responds to no old measurement. Both are
-needed on a [fresh measurement just before erasure](experiments/u002/fan_trials.md#controls-and-allocation).
-The 56 earlier-control rows and all CPU and GPU files
-matched. Freeze two groups of 4,096 through 1,024-fold
-growth. NAS `experiments/U-002a.12/`.
+The [new price](experiments/u002/circumference.md#consequences)
+passed all 652,140 changes from eligible six-site
+tracks and 75,697 from seven-site shapes. The original
+correction also passed but was unnecessary. Ears
+and paired fans make the stronger length-only bound
+optimal in its class. Survival and infinitely many
+returns to any fixed perimeter have joint probability
+zero. After reaching 16, return to four before loss
+has probability at most 1.104%. Test [actual spatial
+spread](experiments/u002/perimeter_trials.md) separately.
+NAS `experiments/U-002a.10/`.
 
-## 2026-12-29 UTC · U-002a.12 · A single choice can lose an old response
+## 2026-12-29 UTC · U-002a.10 · A long circuit can fit near one site
 
-The six-site family census gave 2,067,840 sign
-comparisons. At seven sites two erasures required
-both daughters. The corrected shared-link prediction
-passed. A single marked link can have a shortest
-odd length that cannot grow on the next move but
-can shrink. A length-only price therefore fails
-for that minimum. Freeze [matched family trials](experiments/u002/fan_trials.md).
-NAS `experiments/U-002a.12/`.
+Two fans keep the entire perimeter within two links
+of one vertex at arbitrary length. An intact sign
+nonetheless gives a metric lower bound from a rooted
+odd walk. All scalar replay and [CPU/GPU distance
+controls](experiments/u002/perimeter_trials.md) passed.
+Freeze two independent groups of 1,024 to measure
+perimeter, pair distances, spread and turnover.
 
-## 2026-12-29 UTC · U-002a.12 · A loop can become several
+## 2026-12-29 UTC · U-002a.10 · Chords account for most losses
 
-The [fan rule](experiments/u002/fan_repair.md) passed
-10,080 sign checks at five sites. Shortest old
-circuits cannot multiply at constant minimum in a
-birth. This gives divergence of the old minimum for
-pure growth. Counting votes for an extension with
-one shared marked link first missed the slide along
-a selected arm. Freeze the corrected forecast and
-the branching examples before the larger tests.
-NAS `experiments/U-002a.12/`.
+Both [GPU groups](experiments/u002/perimeter_trials.md#results)
+reached every size. The 1.486 ratio forecast passed
+for diameter and failed low for perimeter. The majority
+survival prediction was inconclusive. Among 973 lost
+tracks, 880 acquired a chord. This motivates a separate
+[extinction argument](experiments/u002/extinction.md)
+using a recipe for a fatal chord and a bound on rapid
+neighbor changes. Freeze before exact local checks.
+NAS `experiments/U-002a.10/`.
 
-## 2026-12-29 UTC · U-002a.11 / V-022 · Uniform tick tail
+## 2026-12-29 UTC · U-002a.11 / V-021 · Hold out high degrees
 
-The [auxiliary exposure proof](experiments/u002/extinction.md#repeated-opportunities)
-also bounds the expected ticks of any one-vote watch
-uniformly over finite starts. The huge constants serve
-only to distinguish finite and infinite expectation.
-Lean checks the finite combination. Now remove the
-decision to stop at a chord. Freeze a
-[shortcut test](experiments/u002/fan_repair.md)
-that leaves the dynamics alone.
+The five-site [local tests](experiments/u002/extinction.md#controls-through-five)
+passed 7,200 degree and rate comparisons, 1,800
+oriented recipes and 360 permitted interleavings.
+Lean verifies the rate charges and the two irregular
+regimes. Freeze larger graphs and engineered hubs.
+NAS `experiments/U-002a.11/`.
 
 ## 2026-12-29 UTC · U-002a.11 · Every material circuit eventually ends
 
@@ -1407,47 +1409,53 @@ concerns individual circuits with the specified
 correspondence. Check for a uniform bound on mean
 calibrated ticks. NAS `experiments/U-002a.11/`.
 
-## 2026-12-29 UTC · U-002a.11 / V-021 · Hold out high degrees
+## 2026-12-29 UTC · U-002a.11 / V-022 · Uniform tick tail
 
-The five-site [local tests](experiments/u002/extinction.md#controls-through-five)
-passed 7,200 degree and rate comparisons, 1,800
-oriented recipes and 360 permitted interleavings.
-Lean verifies the rate charges and the two irregular
-regimes. Freeze larger graphs and engineered hubs.
-NAS `experiments/U-002a.11/`.
+The [auxiliary exposure proof](experiments/u002/extinction.md#repeated-opportunities)
+also bounds the expected ticks of any one-vote watch
+uniformly over finite starts. The huge constants serve
+only to distinguish finite and infinite expectation.
+Lean checks the finite combination. Now remove the
+decision to stop at a chord. Freeze a
+[shortcut test](experiments/u002/fan_repair.md)
+that leaves the dynamics alone.
 
-## 2026-12-29 UTC · U-002a.10 · Chords account for most losses
+## 2026-12-29 UTC · U-002a.12 · A loop can become several
 
-Both [GPU groups](experiments/u002/perimeter_trials.md#results)
-reached every size. The 1.486 ratio forecast passed
-for diameter and failed low for perimeter. The majority
-survival prediction was inconclusive. Among 973 lost
-tracks, 880 acquired a chord. This motivates a separate
-[extinction argument](experiments/u002/extinction.md)
-using a recipe for a fatal chord and a bound on rapid
-neighbor changes. Freeze before exact local checks.
-NAS `experiments/U-002a.10/`.
+The [fan rule](experiments/u002/fan_repair.md) passed
+10,080 sign checks at five sites. Shortest old
+circuits cannot multiply at constant minimum in a
+birth. This gives divergence of the old minimum for
+pure growth. Counting votes for an extension with
+one shared marked link first missed the slide along
+a selected arm. Freeze the corrected forecast and
+the branching examples before the larger tests.
+NAS `experiments/U-002a.12/`.
 
-## 2026-12-29 UTC · U-002a.10 · A long circuit can fit near one site
+## 2026-12-29 UTC · U-002a.12 · A single choice can lose an old response
 
-Two fans keep the entire perimeter within two links
-of one vertex at arbitrary length. An intact sign
-nonetheless gives a metric lower bound from a rooted
-odd walk. All scalar replay and [CPU/GPU distance
-controls](experiments/u002/perimeter_trials.md) passed.
-Freeze two independent groups of 1,024 to measure
-perimeter, pair distances, spread and turnover.
+The six-site family census gave 2,067,840 sign
+comparisons. At seven sites two erasures required
+both daughters. The corrected shared-link prediction
+passed. A single marked link can have a shortest
+odd length that cannot grow on the next move but
+can shrink. A length-only price therefore fails
+for that minimum. Freeze [matched family trials](experiments/u002/fan_trials.md).
+NAS `experiments/U-002a.12/`.
 
-## 2026-12-29 UTC · U-002a.10 · Either lose the circuit or leave every fixed length
+## 2026-12-29 UTC · U-002a.12 · An unrelated new square
 
-The [new price](experiments/u002/circumference.md#consequences)
-passed all 652,140 changes from eligible six-site
-tracks and 75,697 from seven-site shapes. The original
-correction also passed but was unnecessary. Ears
-and paired fans make the stronger length-only bound
-optimal in its class. Survival and infinitely many
-returns to any fixed perimeter have joint probability
-zero. After reaching 16, return to four before loss
-has probability at most 1.104%. Test [actual spatial
-spread](experiments/u002/perimeter_trials.md) separately.
-NAS `experiments/U-002a.10/`.
+A five-change recipe produces two unfilled pieces,
+but one responds to no old measurement. Both are
+needed on a [fresh measurement just before erasure](experiments/u002/fan_trials.md#controls-and-allocation).
+The 56 earlier-control rows and all CPU and GPU files
+matched. Freeze two groups of 4,096 through 1,024-fold
+growth. NAS `experiments/U-002a.12/`.
+
+## 2026-12-29 UTC · U-002a.13 / V-023 · How big is a family?
+
+While the frozen paired trials run, count distinct
+sites in any moving family. Freeze the [exit test](experiments/u002/family_size.md)
+and a stronger vote comparison for overlapping
+circuits. Restored chronological order in the
+previous nine entries after an insertion error.

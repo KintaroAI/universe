@@ -64,11 +64,11 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-002a.12 · Lifetime and information after repair.**
-[Compare the three policies](experiments/u002/fan_trials.md).
-Require exact perimeter and parity checks. Separate
-the count of surviving pieces from the question of
-which ones can reveal an old distinction.
+**U-002a.13 · How large must a family become?**
+Complete the frozen [paired trials](experiments/u002/fan_trials.md).
+Test the [distinct membership bound](experiments/u002/family_size.md)
+including overlapping circuits. If it fails, preserve
+the first counterexample and test single circuits separately.
 
 ## What we know
 
