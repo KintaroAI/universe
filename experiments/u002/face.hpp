@@ -15,12 +15,12 @@ inline bool allowed_face(const Network &g, int v, int x, int y, int removed=-1) 
 
 struct FaceFilter : DistinctFilter {
     int64_t forbidden_births=0, forbidden_deaths=0;
-    int other=-1;
+    int other=-1, erased_share=-1;
     bool doubled=false;
     explicit FaceFilter(unsigned id): DistinctFilter(id) {}
 
     Event step(UniformMoves &s, bool restrict_faces) {
-        other=-1;
+        other=erased_share=-1;
         doubled=false;
         return s.step_when(
             [&](int v,int x,int y) {
@@ -32,6 +32,7 @@ struct FaceFilter : DistinctFilter {
                 return keep(doubled,rejected_births,doubled_births);
             },
             [&](int v,int w,int y) {
+                erased_share=y;
                 other=restored_end(s.net,v,w,y);
                 if (restrict_faces && other>=0 && !allowed_face(s.net,v,other,y,w)) {
                     ++forbidden_deaths;
