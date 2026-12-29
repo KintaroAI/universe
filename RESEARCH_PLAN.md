@@ -324,6 +324,10 @@ introduced.
 
 ## Inverse problem · A proton as input
 
+[Round five](docs/fifth-iteration.md) traces the path from a prescribed
+source to a prepared loop and a conserved grid source. Continue at the
+[wave and tide test](experiments/u004/grid_tides.md).
+
 **29 December 2026 UTC.** Work down from a prescribed source in
 parallel with the original aim of building matter out of space.
 The [concept article](https://kintaroai.com/blog/2026/02/06/universe-2.0-concept/)

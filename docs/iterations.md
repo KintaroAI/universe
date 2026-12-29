@@ -129,6 +129,15 @@ Try the smallest counterexample before opening a new sweep.
    and the current step. Reserve time for reproducing the decision
    and documenting the next unresolved test.
 
+## What we learned in round five
+
+The [inverse study](fifth-iteration.md) compared explicit assumptions
+against observations before trying to generate a source. Keep both
+the original threshold and the result when a later statistic works
+better. For field measurements record fluctuations as well as means.
+Check the conservation rule against the evolution grid before running
+a large sweep.
+
 ## Advance and checkpoint
 
 Follow the [research cycle](../RESEARCH_PLAN.md#how-an-attempt-advances-the-project)

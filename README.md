@@ -28,6 +28,12 @@ proposal and pilot. See the [derivations](docs/derivations.md) for the
 hourglass, gravity and clock arguments. Contributors can pick up the
 next experiment from [AGENTS.md](AGENTS.md).
 
+## Can a wrapped source produce gravity?
+
+[The fifth study](docs/fifth-iteration.md) starts with an emitter, tests its
+inflow against free fall and gravitational waves, and works back to a loop
+that can remove sites. It includes the field and detector measurements.
+
 ## Continue the research
 
 In a Codex session opened in this repository, say **iterate for the next

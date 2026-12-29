@@ -64,6 +64,9 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
+Read the [inverse study summary](docs/fifth-iteration.md) for the
+assumptions, two measured comparisons and failed tests.
+
 **U-004d.05 · Do the source and wave grid agree?**
 [Measure the grid tide](experiments/u004/grid_tides.md)
 and test convergence. If exact matching fails, find

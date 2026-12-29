@@ -2427,3 +2427,10 @@ or 2048 if collapsed pairs are admitted. These
 are source weights. Their supply as actual erasures
 and the [grid wave compatibility](experiments/u004/grid_tides.md)
 remain open.
+
+## 2026-12-29 UTC · Inverse study recap
+
+[Results, failures and figures](docs/fifth-iteration.md) cover L-109 through L-188.
+The prepared loop generates real site losses. The one-field gravity model
+fails dynamical tests. Next, evolve the conserved directional source in
+[U-004d.05](experiments/u004/grid_tides.md).

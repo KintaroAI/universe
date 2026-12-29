@@ -1891,6 +1891,10 @@ Four exact histories passed.
 
 ## What still needs explaining
 
+The table tracks what follows directly from the graph. The
+[inverse study](docs/fifth-iteration.md) separately supplies geometry,
+a prepared source and probe laws to identify further requirements.
+
 | Target | What we have | Evidence still needed |
 | --- | --- | --- |
 | Three-dimensional expansion | Expansion survives without a fitted split coin. [Both dimension tests](experiments/u001/inverse_diffusion.md) failed. | A widening range of three-dimensional scaling, directional checks and common fractional growth across separations. |
