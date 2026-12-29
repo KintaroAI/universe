@@ -285,6 +285,19 @@ public:
         return apply(Both,true,i,v,x,share,y);
     }
 
+    // An already chosen legal instruction. Locate the dense edge
+    // using its smaller adjacency list, then preserve its orientation.
+    Event split_chosen(int v, int x, int y, Random &share) {
+        assert(linked(v,x) && ((y<0 && degree(v)==1) ||
+               (y>=0 && y!=x && linked(v,y))));
+        int a=degree(v)<degree(x) ? v : x;
+        for (int i : adj[a]) {
+            if (links[i].other(a)==(a==v ? x : v))
+                return apply(Both,true,i,v,x,share,y);
+        }
+        throw std::logic_error("missing chosen edge");
+    }
+
     Event split_at(int v, int index, Random &share) {
         int i = adj[v].at(index);
         return apply(Both, true, i, v, links[i].other(v), share);

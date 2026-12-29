@@ -1,6 +1,9 @@
 // U-002a.06. Existential family detector. No choices of the detector
 // affect the graph. A second implementation inspects actual outputs.
 #include "face.hpp"
+#ifdef FAST_FACE
+#include "fast_face.hpp"
+#endif
 #ifdef CHECK_FAMILY
 #define CHECK_TRACKS
 #endif
@@ -155,13 +158,23 @@ struct Families {
     }
 };
 
+#ifdef FAST_FACE
+using Model = FastFace;
+static Event advance(Model &s,FaceFilter &f,bool feedback) { return s.step(f,feedback); }
+static int cap(int target,int start) { return (start==3 ? 1024 : 256)*target; }
+#else
+using Model = UniformMoves;
+static Event advance(Model &s,FaceFilter &f,bool feedback) { return f.step(s,feedback); }
+static int cap(int target,int) { return 8*target; }
+#endif
+
 static void observe(std::ostringstream &out,unsigned id,int target,const char *arm,
-                    UniformMoves s,FaceFilter f,bool feedback) {
+                    Model s,FaceFilter f,bool feedback) {
     Families family(s.net,id);
-    int n0=s.net.size(), limit=8*target;
+    int n0=s.net.size(), limit=cap(target,s.start);
     for (int n=4*n0;n<=target;n*=4) {
         while (s.net.size()<n && s.attempts<limit) {
-            auto e=f.step(s,feedback);
+            auto e=advance(s,f,feedback);
             family.step(s.net,e,f);
         }
         s.check();
@@ -194,9 +207,9 @@ static void observe(std::ostringstream &out,unsigned id,int target,const char *a
 }
 
 static std::string run(unsigned id,int target,int mode) {
-    UniformMoves s(id,mode==2 ? Cycle : Path,mode==2 ? 3 : 1);
+    Model s(id,mode==2 ? Cycle : Path,mode==2 ? 3 : 1);
     FaceFilter f(id);
-    while (s.net.size()<1024 && s.attempts<8*target) f.step(s,mode!=0);
+    while (s.net.size()<1024 && s.attempts<cap(target,s.start)) advance(s,f,mode!=0);
     if (s.net.size()<1024) throw std::runtime_error("detection cap");
     std::ostringstream out;
     if (!mode) {
@@ -211,6 +224,9 @@ int main(int argc,char **argv) {
     int start=std::stoi(argv[1]), end=std::stoi(argv[2]);
     int power=std::stoi(argv[3]), mode=std::stoi(argv[4]);
     assert(0<start && end>start && power>=12 && power<=24 && power%2==0 && mode>=0 && mode<=2);
+#ifdef FAST_FACE
+    if (!mode || power>20) return 1;
+#endif
     std::cout<<"id,arm,target,n,steps,merges,redraws,rejectB,rejectC,m,T,selected,one,"
              <<"one_full,live,ever,weak,present,keys,branches,rescues,deaths,joins\n";
     #pragma omp parallel for schedule(dynamic) ordered

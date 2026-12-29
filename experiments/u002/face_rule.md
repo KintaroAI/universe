@@ -243,3 +243,36 @@ Hence the rim length follows a symmetric nearest-neighbor
 walk with forced reflection at four. Every tracked family
 survives, yet no descendant can ever lose the hub. Perfect
 survival here fails even the weakest full turnover test.
+
+## Direct checks
+
+[Every labeled output](check_face.py) satisfied the local
+criterion, invariant, activity after unrestricted births
+and component tests. Zero $J$ outside $\mathcal C$ and
+absorbing states were both observed. Equal positive counts
+first appeared at six sites, including the five-site rim
+with one hub. The extra cost of the restriction is thus
+substantial even when the integer agrees.
+
+| Sites | Inputs | In class | Zero $J$ outside | Old votes | Births kept | Deaths kept | Stuck | $B=C>0$ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 1 | 1 | 0 | 1 | 1 | 0 | 0 | 0 |
+| 2 | 1 | 1 | 0 | 3 | 1 | 2 | 0 | 0 |
+| 3 | 4 | 4 | 0 | 18 | 15 | 3 | 0 | 0 |
+| 4 | 38 | 34 | 0 | 360 | 228 | 60 | 1 | 0 |
+| 5 | 728 | 480 | 15 | 12,340 | 6,160 | 1,140 | 11 | 0 |
+| 6 | 26,704 | 9,831 | 2,112 | 754,680 | 293,640 | 36,960 | 381 | 72 |
+
+Fans and wheels of rim lengths 4, 5, 7, 16 and 31 matched
+the counts. At 17 sites the book had 30 births and zero
+deaths, the strip had 17 and two, and the unfilled ring
+had 34 and zero. The four-clique was stuck.
+
+~~~sh
+python3 experiments/u002/check_face.py 6
+~~~
+
+Python 3 standard library, code and argument frozen at
+`ed7b878`. NAS `experiments/U-002b.02/`. Continue with the
+[same starting worlds under two rules](family_trials.md)
+and a [separate test from the beginning](prepared.md).

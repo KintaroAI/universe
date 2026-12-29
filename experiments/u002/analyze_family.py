@@ -29,7 +29,8 @@ def main(path, first, count, mode):
             i, n = r["id"], r["target"]
             assert arm in arms and i in ids and n in CROSSINGS and i not in data[arm, n]
             assert r["n"] == (3 if mode == 2 else 1)+r["steps"]-2*r["merges"]
-            assert r["steps"] <= 8*65536 and r["redraws"] >= r["rejectB"]+r["rejectC"]
+            assert r["steps"] <= (8, 256, 1024)[mode]*65536
+            assert r["redraws"] >= r["rejectB"]+r["rejectC"]
             assert 0 <= r["one"] <= r["live"] <= r["selected"] <= 32
             assert 0 <= r["one_full"] <= r["ever"] <= r["weak"] <= r["selected"]
             assert 0 <= r["present"] <= min(r["ever"], r["live"])
