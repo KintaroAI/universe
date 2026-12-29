@@ -1804,3 +1804,12 @@ orders for the axial current were 2.00107 and 3.99909.
 The result is numerical support for an asymptotic expansion.
 Use [independent time evolution](experiments/u004/waves.md)
 without these field values in the dynamics.
+
+## 2026-12-29 UTC · U-004a.05 · The local solver matches bond updates
+
+The [small control](experiments/u004/waves.md#validation)
+matched all 39,312 readings on CPU and both cards separately.
+The timing pulse matched byte for byte. Freeze two geometries,
+crossed emission and propagation rules, separated pairs,
+pulses, the single calibration and rejection margins. Use CPU
+capacity for larger tests if other work is occupying the cards.

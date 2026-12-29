@@ -73,3 +73,10 @@ echo "u002/stretch_trials"
     experiments/u002/stretch_trials.cpp -o "$bin/check"
 OMP_NUM_THREADS=2 "$bin/check" 3662 3666 validate > "$bin/stretch.csv"
 grep -Fxq '3662,65,86,11,18,4,1,2,752,50,2,0,1,1,0,1,1,1,0,1,1,0,0,1,1,0,0,1,4572,207,1437,3,763,0,0,0,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,4640,241,1516' "$bin/stretch.csv"
+
+# Independent staggered bond dynamics against the compiled local field update.
+echo "u004/waves"
+"${CXX:-g++}" -x c++ -std=c++17 -O2 -ffp-contract=off -fopenmp -Wall -Wextra -Werror \
+    experiments/u004/waves.cu -o "$bin/waves"
+OMP_NUM_THREADS=2 python3 experiments/u004/check_waves.py "$bin/waves" |
+    grep -F 'direct comparisons 39312'
