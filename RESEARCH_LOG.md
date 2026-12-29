@@ -2312,3 +2312,14 @@ test. The event has four Livingston seconds with
 reduced burst flags. Continue with [power without
 a phase template](experiments/u007/track.md) including
 a time cut. Files stored on the NAS.
+
+## 2026-12-29 UTC · U-007a.04 · Power along a chirp
+
+[Removing the matched phase](experiments/u007/track.md)
+retained a large event excess, including the
+time-cut early segment. Scalar residual energy did
+not pass. Thirteen of 115 controls were at least
+as high. Deliberately wrong detector timing would
+have passed. Keep the physical delays. Test
+[correlations with the allowed part](experiments/u007/correlation.md)
+once and return to the field model.

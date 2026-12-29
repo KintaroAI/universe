@@ -1759,6 +1759,14 @@ The primary band missed the threshold of 6. The
 two tensor-plane residuals were 0.43 and 0.33.
 This run did not meet its joint decision criterion.
 
+## L-176 · Power remaining after polarization projection
+
+[Windowed power](experiments/u007/track.md)
+found GW170817 even after dropping the flagged
+Livingston seconds. On the full track the scalar
+residual power was below 13 of 115 controls. Wrong
+delay inputs could reverse the decision.
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)

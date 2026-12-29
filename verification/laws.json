@@ -1,5 +1,6 @@
 {
   "assumptions": {
+    "gw-track": "Same cleaned event release and known optical sky, per-detector spectral whitening followed by projection and summed power in the specified leading inspiral time-frequency windows.",
     "gw-event": "Cleaned GWOSC GW170817 H1/L1/V1 strain version 2 at 4096 Hz. Fixed optical sky, fixed common propagation speed and frozen antenna geometry. Same linear chirp filter and time search in each data segment.",
     "mirror-wave": "Weak plane wave of the single scalar with speed c_s on a flat background. Test mirrors and rays follow the same metric. Equal arms and ideal differential readout.",
     "binary-weak": "Two weak masses in the preferred center-of-mass frame with negligible sensitivities, Newtonian relative orbit, common signal speed, outgoing scalar, weak slow-motion expansion. No external drive at the order of energy balance.",
@@ -1354,6 +1355,13 @@
       "assumes": ["gw-event"],
       "uses": ["L-174"],
       "scope": "One known event and 115 overlapping comparison times. Detector calibration, sky, phase choice, noise and glitch treatment limit inference. The registered two-band threshold failed."
+    },
+    "L-176": {
+      "status": "Numerical",
+      "source": "experiments/u007/track.md",
+      "assumes": ["gw-track"],
+      "uses": ["L-174"],
+      "scope": "Same event as L-175, new statistic. Overlapping windows and segments. Identifies excess raw power, insufficient for the registered scalar decision."
     }
   }
 }

@@ -143,7 +143,7 @@ do
 done
 ~~~
 
-The three HDF5 input files and four small compressed
+The three HDF5 input files and four small
 trial tables stay under `experiments/U-007a.03/` on
 the NAS. The synthetic checks use no event data.
 LALSuite 8.0.2 provided the detector geometry,

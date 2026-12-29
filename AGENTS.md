@@ -64,11 +64,11 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-007a.04 · Test public strain without a phase template.**
-[Measure residual energy](experiments/u007/track.md)
-with and without the flagged time interval.
-Then compare a separate response to current.
-Keep [U-002b.09](experiments/u002/competition.md)
+**U-007a.05 · Correlation after projection.**
+[Check residual correlations](experiments/u007/correlation.md)
+with the existing event protocol, then return to
+the source model and current response. Keep
+[U-002b.09](experiments/u002/competition.md)
 pending. [Inverse plan](RESEARCH_PLAN.md#inverse-problem--a-proton-as-input).
 
 ## What we know
@@ -725,6 +725,10 @@ trace-free projection.
 L-175 The GW170817 primary scalar residual
 5.42 missed the required 6. Both scalar residuals
 exceeded all control values. Preserve the failure.
+
+L-176 The phase-free energy test found the
+event but failed to reject the scalar response.
+Wrong timing could reverse that result.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)
