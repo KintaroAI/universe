@@ -1827,6 +1827,23 @@ Using only kinetic stresses of circular point
 masses would give a quarter of the power. Direct
 work and flux agreed for four finite-size sources.
 
+## L-184 · Ten timelike measurements of a symmetric form
+
+[V-048](verification/Universe/Cloud.lean)
+checks equality of symmetric forms from ten readings.
+A common value $k$ of the normalized emission form
+forces rest energy density $-k/2$.
+
+## L-185 · The volume meaning of an inflow ledger
+
+[Including the shift](experiments/u003/focusing.md)
+gives $\dot d-\nabla\cdot j=c^2 R^{(1)}_{00}/\kappa$.
+For freely released balls, imposing
+$-V''/V=4\pi G(2T_{uu}+T)/c^2$ in every frame is
+the known small-ball form of Einstein's equation.
+A single count per proper spacetime volume cannot
+in general supply those readings.
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)

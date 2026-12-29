@@ -191,9 +191,13 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-181](../experiments/u004/stress_response.md) | Derived | Conditional linearized result under a common local metric and specified source and wave class. No nonlinear exterior or emergence of a metric from graph motion. | L-174, L-180, retarded-stress |
 | [L-182](../experiments/u004/stress_energy.md) | Formal | Rational real amplitudes with propagation along the third axis. Checks the sign and an unconserved counterexample. | work-cone |
 | [L-183](../experiments/u004/stress_energy.md) | Derived | Conserved weak sources only. Binding stress is needed for prescribed point orbits. The calculation supplies neither a nonlinear binary solution nor an invariant local field energy. | L-181, L-182, metric-work |
+| [L-184](../experiments/u003/focusing.md) | Formal | Rational evaluation and constant-rate contradiction. Observer normalization, pressure law and geodesic deviation are outside the proof. | ten-clouds |
+| [L-185](../experiments/u003/focusing.md) | Derived | Weak balance uses a redefined coordinate density and shift current. The exact all-frame law is a postulate equivalent to Einstein's equation, with zero uniform extra term. No count-to-metric derivation. | L-181, L-184, volume-release |
 
 ## Assumptions
 
+- **ten-clouds** — Rational symmetric forms in an orthonormal frame. Ten supplied timelike directions. For the invariant-rate test the emission form is twice stress minus metric times its trace.
+- **volume-release** — Infinitesimal geodesic cloud with zero initial relative velocity gradient. Smooth four-dimensional Lorentzian geometry and same pressure-weighted curvature reading postulated for every moving frame.
 - **work-cone** — Ten real rational components of a symmetric source amplitude, four axial conservation equations and a prescribed trace-reversed bilinear form.
 - **metric-work** — Metric variation fixes coupling. Weak retarded solution, conserved localized stress including confining forces, cycle averages and no incoming waves. The quadrupole reduction separately assumes a slow source.
 - **tidal-matrix** — Five rational source coefficients, normalized density coefficient, positive squared inverse speed ratio and the stated transverse and trace equations after choosing an axis.
@@ -373,3 +377,4 @@ Inputs list direct assumptions and earlier results used. They are review depende
 - **L-178** — `Universe.Shift.coefficients`, `Universe.Shift.binding`, `Universe.Shift.repaired`, `Universe.Shift.staticChoice`, `Universe.Shift.stableCost`
 - **L-180** — `Universe.Tide.partialMatch`, `Universe.Tide.unique`, `Universe.Tide.reciprocal`, `Universe.Tide.common`
 - **L-182** — `Universe.WaveWork.onCone`, `Universe.WaveWork.positive`, `Universe.WaveWork.notConserved`
+- **L-184** — `Universe.Cloud.ten`, `Universe.Cloud.uniform`, `Universe.Cloud.incompatible`

@@ -1174,3 +1174,19 @@ example : exchange 0 1 0 0 0 0 0 0 0 0 = -4 :=
   notConserved
 
 end WorkChecks
+
+section CloudChecks
+open Universe.Cloud
+
+example (p q : Form) : agree p q ↔ p = q :=
+  ten p q
+
+example (p : Form) (k : Rat) (h : agree (emission p) (level k)) :
+    2*p.tt = -k :=
+  uniform p k h
+
+example (p : Form) (k : Rat) (density : 0 ≤ p.tt) (loss : 0 < k) :
+    ¬ agree (emission p) (level k) :=
+  incompatible p k density loss
+
+end CloudChecks

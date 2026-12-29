@@ -2376,3 +2376,18 @@ the cone. The leading quadrupole coefficient follows.
 Omitting force stress on a circular binary would
 give only a quarter of that power. Continue with
 [an operational volume test](experiments/u003/focusing.md).
+
+## 2026-12-29 UTC · U-003c.01 · What loss can mean for an observer
+
+[The divergence balance](experiments/u003/focusing.md)
+becomes the linearized Ricci component after including
+the shift and changing the density variable. If
+every initially stationary infinitesimal ball obeys
+the same pressure-weighted focusing law, this is
+the known small-ball form of Einstein's equation.
+It supplies a conditional target with significant
+geometric assumptions. V-048 verifies ten directional
+readings suffice and proves a single positive
+observer-invariant deletion density cannot supply
+them. All 35 extra-frame checks passed. Next measure
+[finite clouds](experiments/u003/clouds.md).

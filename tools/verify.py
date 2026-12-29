@@ -124,6 +124,7 @@ def replay():
     # Each script checks its own identities. Check a coverage marker too,
     # so that silently dropping a size or a case fails the replay.
     controls = [
+        ("u003/check_focusing.py reserve", "observer reconstructions 35"),
         ("u004/check_wave_work.py", "quadrupole and binding checks passed"),
         ("u004/check_stress_response.py reserve", "conservation and tilted wave tests 81"),
         ("u004/check_current_response.py reserve", "conserved compact perturbation has instantaneous tide"),

@@ -64,11 +64,11 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-003c.01 · What does volume loss measure?**
-[Derive a local measurement](experiments/u003/focusing.md)
-and compare moving observers. Then return to the
-count and the directional emitter. Keep
-[U-002b.09](experiments/u002/competition.md)
+**U-003c.02 · Measure the volume of finite clouds.**
+[Integrate free trajectories](experiments/u003/clouds.md)
+and challenge the pressure and vacuum predictions.
+Then test the directional content of actual crossings.
+Keep [U-002b.09](experiments/u002/competition.md)
 pending. [Inverse plan](RESEARCH_PLAN.md#inverse-problem--a-proton-as-input).
 
 ## What we know
@@ -757,6 +757,15 @@ L-183 Conserved weak sources give the tensor
 quadrupole coefficient. Standalone kinetic emission
 from prescribed circular orbits misses binding
 stress and gives only a quarter of the power.
+
+L-184 V-048 checks ten moving-frame readings
+and excludes a single positive invariant yield at
+nonnegative rest density.
+
+L-185 The shift-corrected balance measures
+linearized curvature. A volume-acceleration rule
+for all freely released observers is equivalent to
+Einstein's equation with the stated assumptions.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)
