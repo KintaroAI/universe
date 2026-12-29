@@ -83,16 +83,23 @@ struct UniformMoves {
     // Optional extra inverse test after the ordinary local criterion.
     template<class Allow>
     Event step_if(Allow allow) {
+        return step_when([](int,int,int){return true;},allow);
+    }
+
+    // The predicates see the full proposed local change on the old graph.
+    // Rejecting either side redraws the entire proposal.
+    template<class Birth, class Death>
+    Event step_when(Birth birth, Death death) {
         if (ordinary && net.size()<3) throw std::logic_error("no ordinary move");
-        Event e=draw_action(allow);
+        Event e=draw_action(birth,death);
         if (ordinary && (2*net.size()-net.edges()!=deficit || net.fallback || undo_fallback))
             throw std::logic_error("changed charge");
         return e;
     }
 
 private:
-    template<class Allow>
-    Event draw_action(Allow allow) {
+    template<class Birth, class Death>
+    Event draw_action(Birth birth, Death death) {
         ++attempts;
         if (!net.edges()) {
             int v=net.live_ids().front();
@@ -107,7 +114,8 @@ private:
             int64_t total=choices.total();
             if (events.draw64(total+2*net.edges()) < uint64_t(total)) {
                 int v=choices.parent(sites.draw64(total));
-                Event e=net.split_at(v,sites.draw(net.degree(v)),share);
+                Event e=net.split_if(v,sites.draw(net.degree(v)),share,birth);
+                if (e.v<0) { ++redraws; continue; }
                 if (e.y>=0) index(e.y);
                 index(net.births()-1);
                 return e;
@@ -116,7 +124,7 @@ private:
             bool flip=sites.draw(2);
             auto [v,x]=net.direction(i,flip);
             int y=net.inverse_share(v,x);
-            if (y==-2 || (ordinary && y<0) || !allow(v,x,y)) { ++redraws; continue; }
+            if (y==-2 || (ordinary && y<0) || !death(v,x,y)) { ++redraws; continue; }
             Event e=net.propose(false,true,i,flip,share);
             assert(e.v==v && e.x==x);
             ++merges;

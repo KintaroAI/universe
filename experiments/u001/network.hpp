@@ -148,7 +148,7 @@ class Network {
         return n;
     }
 
-    Event apply(Rule rule, bool split, int i, int v, int x, Random &share) {
+    Event apply(Rule rule, bool split, int i, int v, int x, Random &share, int chosen=-1) {
         int y = -1;
         if (!split) {
             contract(v, x);
@@ -158,8 +158,10 @@ class Network {
             if (rule == Transfer || rule == Both) erase(i);
             if (rule == Share) y = x;
             if (rule == Both) {
-                if (degree(v)) y = links[adj[v][share.draw(degree(v))]].other(v);
-                else ++fallback;
+                if (degree(v)) {
+                    y = chosen<0 ? neighbor(v,share.draw(degree(v))) : chosen;
+                    assert(y!=x && linked(v,y));
+                } else ++fallback;
             }
             connect(v, w);
             if (rule == Transfer || rule == Both) connect(w, x);
@@ -268,6 +270,19 @@ public:
     std::pair<int,int> direction(int i, bool flip) const {
         const Link &e = links.at(i);
         return flip ? std::make_pair(e.b, e.a) : std::make_pair(e.a, e.b);
+    }
+
+    // Preview the same neighbor draw as split_at before changing the graph.
+    // Erasing index moves the last neighbor into that slot.
+    template<class Allow>
+    Event split_if(int v, int index, Random &share, Allow allow) {
+        int i=adj[v].at(index), x=links[i].other(v), y=-1;
+        if (degree(v)>1) {
+            int j=share.draw(degree(v)-1);
+            y=neighbor(v,j==index ? degree(v)-1 : j);
+        }
+        if (!allow(v,x,y)) return {true,-1,-1,-1};
+        return apply(Both,true,i,v,x,share,y);
     }
 
     Event split_at(int v, int index, Random &share) {
