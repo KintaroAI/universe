@@ -904,3 +904,14 @@ The [next question](experiments/u001/distinct_moves.md) returns
 to unmarked geometry. Does counting indistinguishable parent
 choices once alter the bias toward splitting? This protocol
 has no trial results yet.
+
+## 2026-12-29 UTC · Round three · U-001g.14 / V-010–011
+
+Return to [distinct changes](experiments/u001/distinct_moves.md).
+The dependency audit for `paired-moves` flags L-028, L-029,
+L-032, L-034 and L-035. Check the counting and balance first.
+Freeze both replacement inequalities and the two-step population
+predictions before the six-site check. Use three independent
+assignments for full-output enumeration, density bounds and
+observable clocks. Keep simulation design, population bounds
+and integration with the lead.

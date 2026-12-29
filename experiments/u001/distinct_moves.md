@@ -54,3 +54,26 @@ before running large trials. If the local description fails,
 test whether graph changes or records carry the missing
 information. A new instrument cannot be assumed to identify
 a parent if two choices are indistinguishable to it.
+
+### Additional predictions before six
+
+The earlier [20-site construction](branch_bias.md) should
+break the $10/11$ bound with 255 distinct births and 30
+deaths. For $n\ge3$ test
+$B'+14(2n-m)\ge 6C'$ and $2B'\ge5C'$. At the pair, two
+possible erasures remain but only one birth, giving negative
+one-step drift. At three sites there are at least four births
+per death. The only three-site possibilities are a path
+and a triangle.
+
+For the unstopped population from one site predict
+$\mathbb E N_t\ge1+t/3$, sharp at two changes. Group changes
+in pairs beginning at odd population. At one site the next
+pair grows by two with probability $1/3$ and otherwise
+returns. At three sites predict growth by two with probability
+at least $4/7$ and loss by two with probability at most $2/15$.
+Above three odd sites use $25/49$ and $4/49$. Try the weight
+$(4/5)^{N_t}$ for a two-step decay factor of $22/25$, then
+test the probability of missing $h$ by $8h$ changes against
+$(3/4)^h$. Any violation under the ideal draws defeats that
+bound. The expected gain would be a population result only.

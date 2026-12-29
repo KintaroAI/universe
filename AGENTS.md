@@ -18,8 +18,10 @@ start a run. Resume from [Current step](#current-step).
 
 **Current delegation budget.** By default, one lead plus at most
 **one subagent total** for one bounded task. The owner approved
-**two total for round two** to split formal proof and independent
-criticism. No nested delegation or replacement agents.
+two subagents for round two and a team of **four agents including
+the lead for round three**. The third round separates exact graph
+enumeration, mathematical proof, and independent clock criticism
+from the lead's own research. No nested delegation or replacement agents.
 Keep the default for future runs pending review. Take usage readings at
 the start, midpoint and finish. Report changes privately. This cap
 applies across the whole timed session, including all experiments
