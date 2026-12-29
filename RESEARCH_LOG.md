@@ -1349,6 +1349,18 @@ either side of length fourteen. Freeze these and the
 initial forecast before six, seven and larger circuits.
 NAS `experiments/U-002a.10/`.
 
+## 2026-12-29 UTC · U-002a.12 · A loop can become several
+
+The [fan rule](experiments/u002/fan_repair.md) passed
+10,080 sign checks at five sites. Shortest old
+circuits cannot multiply at constant minimum in a
+birth. This gives divergence of the old minimum for
+pure growth. Counting votes for an extension with
+one shared marked link first missed the slide along
+a selected arm. Freeze the corrected forecast and
+the branching examples before the larger tests.
+NAS `experiments/U-002a.12/`.
+
 ## 2026-12-29 UTC · U-002a.11 / V-022 · Uniform tick tail
 
 The [auxiliary exposure proof](experiments/u002/extinction.md#repeated-opportunities)
