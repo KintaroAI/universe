@@ -1,5 +1,7 @@
 {
   "assumptions": {
+    "kinetic-weights": "A finite list with nonnegative rational weights d and multipliers n at least one. Strict case requires at least one positive weight with multiplier greater than one.",
+    "translate": "Stationary elastic matter with no circulation or other first-order induced variables. Conservative regular comoving profiles even in velocity, scalar and matter cones coincide. Weak reduction assumes small net stresses.",
     "static-stress": "Stationary solution for all matter including supports, local metric action, finite energy and no outer stress term. Flat translation symmetry of the coupled action. Optional spherical shell with positive radial stiffness.",
     "stress-match": "Rational shell or integrated balance equations. Matter energy, scalar gradient energy and integrated pressure trace use the same units.",
     "turning-tests": "Bound test motion with two prescribed turning radii or a perturbation at fixed circular angular momentum. Coordinate time at infinity. No companions, rotation or orbital fit.",
@@ -1305,6 +1307,21 @@
       "assumes": ["static-stress"],
       "uses": ["L-144", "L-147", "L-168"],
       "scope": "Isolated equilibrium in the exponential family. A held object with a missing support can fail. This conclusion concerns distant strength and static energy."
+    },
+    "L-170": {
+      "status": "Formal",
+      "source": "experiments/u004/inertia.md",
+      "assumes": ["kinetic-weights"],
+      "uses": [],
+      "scope": "Finite weighted sums with the reduction to nonnegative weights supplied. No continuum or dynamics in the proof.",
+      "proofs": ["Universe.Inertia.mono", "Universe.Inertia.strict", "Universe.Inertia.forceFlat"]
+    },
+    "L-171": {
+      "status": "Derived",
+      "source": "experiments/u004/inertia.md",
+      "assumes": ["translate"],
+      "uses": ["L-169", "L-170"],
+      "scope": "Conservative material model with no independent first-order induced fields. The lunar comparison is a scale test. Does not cover a current response beyond one scalar."
     }
   }
 }

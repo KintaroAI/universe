@@ -70,3 +70,5 @@ import Universe.Divisor
 import Universe.Site
 
 import Universe.Binding
+
+import Universe.Inertia

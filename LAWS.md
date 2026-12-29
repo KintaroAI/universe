@@ -1702,6 +1702,25 @@ first correction $-GM_0^2/(2R_0)$ to the energy.
 A nonnegative local matter yield needs a separate
 stress inequality.
 
+## L-170 · Strict inequality for weighted inertia
+
+[V-044](verification/Universe/Inertia.lean)
+checks $\sum_i n_i d_i\ge\sum_i d_i$ when $n_i\ge1$
+and $d_i\ge0$. Equality requires $n_i=1$ whenever
+$d_i>0$. Here $n_i$ already represents a squared
+index.
+
+## L-171 · Slow inertia of an isolated elastic body
+
+[Translation](experiments/u004/inertia.md)
+gives inertial energy in direction $e$ of
+$I_e=\int n^2(\mathcal E+\sigma_{ee})d^3x$.
+The corresponding unweighted integral is total
+energy $Y$. For weak ordinary bodies $I_e-Y$ starts
+at $4(1+g)$ times the magnitude of the gravitational
+binding energy. The reciprocal model fails the
+lunar comparison by orders of magnitude.
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)

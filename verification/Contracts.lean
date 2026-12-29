@@ -1083,3 +1083,25 @@ example (m f p y g w : Rat)
   source m f p y g w force far nz balance
 
 end BindingChecks
+
+section InertiaChecks
+open Universe.Inertia
+
+example (d n : α → Rat) (xs : List α)
+    (hd : ∀ i ∈ xs, 0 ≤ d i) (hn : ∀ i ∈ xs, 1 ≤ n i) :
+    amount d xs ≤ amount (fun i => n i*d i) xs :=
+  Inertia.mono d n xs hd hn
+
+example (d n : α → Rat) (xs : List α)
+    (hd : ∀ i ∈ xs, 0 ≤ d i) (hn : ∀ i ∈ xs, 1 ≤ n i)
+    (hit : ∃ i ∈ xs, 0 < d i ∧ 1 < n i) :
+    amount d xs < amount (fun i => n i*d i) xs :=
+  Inertia.strict d n xs hd hn hit
+
+example (d n : α → Rat) (xs : List α)
+    (hd : ∀ i ∈ xs, 0 ≤ d i) (hn : ∀ i ∈ xs, 1 ≤ n i)
+    (same : amount d xs = amount (fun i => n i*d i) xs) :
+    ∀ i ∈ xs, 0 < d i → n i = 1 :=
+  forceFlat d n xs hd hn same
+
+end InertiaChecks

@@ -124,6 +124,7 @@ def replay():
     # Each script checks its own identities. Check a coverage marker too,
     # so that silently dropping a size or a case fails the replay.
     controls = [
+        ("u004/check_inertia.py primary", "translational tests 3"),
         ("u004/check_binding.py reserve", "stationary binding checks 24"),
         ("u006/check_exterior.py", "circular rotations 153*x**3/2"),
         ("u004/check_scale.py", "site-scale controls passed"),

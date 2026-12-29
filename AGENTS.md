@@ -64,11 +64,11 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-004b.05 · Is active strength also inertia?**
-[Translate the relaxed bodies](experiments/u004/inertia.md)
-and reserve a post-Newtonian calculation for moving
-sources. Check rotation and radiation. Keep
-[U-002b.09](experiments/u002/competition.md)
+**U-004b.06 · Moving metric and source rotation.**
+[Derive all weak motion coefficients](experiments/u004/moving_metric.md)
+and compare with the binding test and gyroscopes.
+Test radiation and a separate response to current.
+Keep [U-002b.09](experiments/u002/competition.md)
 pending. [Inverse plan](RESEARCH_PLAN.md#inverse-problem--a-proton-as-input).
 
 ## What we know
@@ -699,6 +699,14 @@ identities for the active energy.
 L-169 Active strength includes binding in a closed,
 stationary object. Supply pressure and any supports.
 All 27 shell equilibrium tests passed.
+
+L-170 V-044 checks strict excess inertia for
+finite nonnegative weights and delayed sites.
+
+L-171 The single-scalar inertial energy weights
+directional energy plus stress by the squared ray
+index. Weak binding gives a Nordtvedt coefficient
+of 8 when $g=1$, failing the lunar comparison.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

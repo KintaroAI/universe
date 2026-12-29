@@ -2239,3 +2239,19 @@ Forcing the coordinate radius while ignoring the
 support broke equality for every nonzero ruler slope.
 A pure-tension surface still needs local creation or
 compensating stress. Next test [slow inertia](experiments/u004/inertia.md).
+
+## 2026-12-29 UTC · U-004b.05 · A conflict between light delay and self gravity
+
+[Uniform translation](experiments/u004/inertia.md)
+weights directional energy plus stress by the
+squared ray index. In the elastic model inertia
+exceeds the active and passive masses for a positive
+delay and nonnegative weights. V-044 checks the
+finite inequality. All 39 finite-speed controls
+passed, including the conformal equality control.
+Weak reciprocal binding predicts a differential
+Earth–Moon acceleration ratio of order $10^{-9}$
+against a lunar ranging scale of $10^{-13}$.
+Reject full scalar equivalence. Check the result
+via [the moving metric](experiments/u004/moving_metric.md)
+and test whether a separate current term can help.
