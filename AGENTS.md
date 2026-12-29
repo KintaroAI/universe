@@ -64,12 +64,13 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-005a.25 · Equal-length comparisons.**
-Complete [paired returns](experiments/u005/paired_returns.md)
-with one sign of each age, identical transmissions and
-separate observation windows. Test distinct assignments.
-Separate rare outcomes and agreement caused by shared
-shortest walks. Keep the age-64 coverage limitation.
+**U-005a.26 · Every observer of one aging loop.**
+Check the [middle-of-walk count and all-source readout](experiments/u005/observer_map.md).
+Verify the GPU calculations and simultaneous flags against
+serial path searches. Test whether favorable locations
+still reveal a label. Separate an accessible region from
+a localized material pattern. Next ask what remains
+visible without a chosen link sign.
 
 ## What we know
 
@@ -342,6 +343,10 @@ a single breadth-first search.
 L-077 bounds the cost of an odd return, allowing for
 erasures away from the record. A local clock alone
 cannot set a deterministic speed.
+
+L-078 found a residual advantage of more shortest walks
+at fixed length. Equal length and count met the paired
+absolute margin. Individual responses still differed.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

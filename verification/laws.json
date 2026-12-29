@@ -570,6 +570,13 @@
       "assumes": ["graph", "hops", "loops", "relay", "broadcast", "inverse", "inherit"],
       "uses": ["L-066", "L-076"],
       "scope": "Arbitrary legal histories with surviving sign and a carried record. Birth transmissions concern one witness, while all erasures are counted."
+    },
+    "L-078": {
+      "status": "Numerical",
+      "source": "experiments/u005/paired_returns.md",
+      "assumes": ["graph", "distinct", "inverse", "loops", "single-start", "relay", "broadcast", "fit", "hops"],
+      "uses": ["L-066", "L-076"],
+      "scope": "Two groups of 32,768 paired histories at matched source and launch. The multiplicity contrast is at delay four in the broadcast size window. The match is selective."
     }
   }
 }

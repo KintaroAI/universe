@@ -1268,3 +1268,16 @@ found distinct equal-length matches in 259, 130 and 41
 of 1,024 worlds at delays 4, 16 and 64. Both thresholds
 passed. NAS `experiments/U-005a.25/`. Test the same
 size and two local readings in [matched trials](experiments/u005/paired_returns.md).
+
+## 2026-12-29 UTC · U-005a.25 · Count as well as length
+
+The 128 extra controls passed. [Two groups of 32,768](experiments/u005/paired_returns.md)
+reached every size. Equal length alone did not settle
+the five-point equivalence claim at the first launch.
+With equal count as well, the margin passed in both
+groups. When shortest walk counts differed, the sign
+with more won by 7.72 and 8.68 points in the first
+size test. Agreement on all shortest walks still
+left 178 disagreements among 2,449 confirmation pairs.
+NAS `experiments/U-005a.25/`. Test whether an observer
+elsewhere has [better access](experiments/u005/observer_map.md).

@@ -831,6 +831,16 @@ and an older one four times in 1,395 eligible confirmation
 worlds with both signs intact. A shortage of local contact
 alone cannot explain the gap.
 
+**L-078 · Multiplicity matters at fixed return length.**
+In [equal-length comparisons](experiments/u005/paired_returns.md)
+on different binary assignments, after fourfold growth
+before launch the assignment with more shortest walks
+won by 7.72 and 8.68 percentage points over the next
+quadrupling. Equivalence within five points between
+fresh and old labels was inconclusive there. The
+equal-count subsets met that margin. At delay 64 the
+paired subset represented only about 4% of starts.
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)

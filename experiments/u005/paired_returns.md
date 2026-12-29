@@ -126,3 +126,136 @@ paired standard errors across independent histories.
 The descriptive three-error rule does not produce
 a simultaneous confidence guarantee or resolve very
 small differences near zero. Retain raw counts.
+
+## Results
+
+**The gap became much smaller on equal-length pairs,
+but length alone did not pass the entire test.** At
+delay four and the next quadrupling the fresh advantage
+was 4.38 ± .46 and 4.40 ± .46 percentage points.
+In both cases the three-error interval crossed the
+five-point margin. The fourth-interaction test at that
+delay was also inconclusive in the first cohort. Equal
+length and equal shortest walk count passed the margin
+in both groups. Among unequal counts, whichever sign
+had more shortest walks won more often. At the largest
+delay few records qualified, and few probes reached
+the source. No result here establishes exact equality
+or an intrinsic effect of age.
+
+### Coverage
+
+The 128 withheld validation histories passed with
+controls on and off, .278 and .202 s. All production
+crossings completed. Each row starts with 32,768
+independent worlds. Each delay reuses the underlying
+worlds, so rows are not independent of one another.
+Equivalent and distinct candidates can coexist at
+one root. Long denotes a distinct match above four.
+
+| First ID | Delay | Live old | Equivalent | Distinct matches | Long |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 70000 | 4 | 30,989 | 11,860 | 8,530 | 6,132 |
+| 70000 | 16 | 30,898 | 4,221 | 4,038 | 3,853 |
+| 70000 | 64 | 30,892 | 1,384 | 1,305 | 1,290 |
+| 102768 | 4 | 31,013 | 11,955 | 8,473 | 6,062 |
+| 102768 | 16 | 30,924 | 4,283 | 3,894 | 3,683 |
+| 102768 | 64 | 30,915 | 1,367 | 1,268 | 1,260 |
+
+At delay 64 in confirmation, only 3.87% of starts
+had a distinct match. The [previous 47.74-point
+difference](same_record.md) used a different population
+with a fresh square. The new result cannot assign the
+entire reduction to equalizing length.
+
+### Primary windows
+
+Values for E (selected) and B (broadcast) are counts
+for old then fresh among intact pairs. Reached counts
+the deadline even if an assignment was lost. The last
+two columns give the paired broadcast advantage of
+fresh in percentage points with one history standard
+error, then the two broadcast counts including all
+matches with individual loss or missing deadline as
+failure. Use the distinct matches above as denominators
+for the latter. Unreported deadlines are the difference
+between that denominator and reached.
+
+| First ID | Delay | Window | Reached | Intact | E | B | Fresh advantage | All matches B |
+| --- | ---: | --- | ---: | ---: | --- | --- | ---: | --- |
+| 70000 | 4 | Size | 8,530 | 8,427 | 118 / 169 | 2,026 / 2,395 | 4.38 ± .46 | 2,046 / 2,401 |
+| 70000 | 4 | Local | 7,750 | 7,663 | 57 / 65 | 1,107 / 1,419 | 4.07 ± .39 | 1,113 / 1,424 |
+| 70000 | 16 | Size | 4,038 | 4,033 | 18 / 17 | 389 / 486 | 2.41 ± .44 | 389 / 487 |
+| 70000 | 16 | Local | 3,753 | 3,751 | 5 / 5 | 130 / 172 | 1.12 ± .27 | 130 / 172 |
+| 70000 | 64 | Size | 1,305 | 1,305 | 3 / 2 | 54 / 66 | .92 ± .47 | 54 / 66 |
+| 70000 | 64 | Local | 1,214 | 1,214 | 0 / 0 | 7 / 8 | .08 ± .18 | 7 / 8 |
+| 102768 | 4 | Size | 8,473 | 8,383 | 149 / 182 | 2,131 / 2,500 | 4.40 ± .46 | 2,148 / 2,510 |
+| 102768 | 4 | Local | 7,702 | 7,633 | 67 / 69 | 1,176 / 1,370 | 2.54 ± .39 | 1,184 / 1,373 |
+| 102768 | 16 | Size | 3,894 | 3,884 | 21 / 21 | 393 / 470 | 1.98 ± .47 | 396 / 471 |
+| 102768 | 16 | Local | 3,631 | 3,623 | 3 / 3 | 154 / 173 | .52 ± .30 | 154 / 174 |
+| 102768 | 64 | Size | 1,268 | 1,267 | 1 / 1 | 34 / 47 | 1.03 ± .41 | 34 / 47 |
+| 102768 | 64 | Local | 1,197 | 1,196 | 0 / 0 | 4 / 10 | .50 ± .20 | 4 / 10 |
+
+The mean numbers of local interactions at the size
+deadline in confirmation were 6.47, 8.32 and 9.56.
+At the fourth local interaction the comparison has
+exactly four by construction. The extra calibrated
+deadline had very low coverage. In confirmation the
+one-vote watch responded in 1,338, 576 and 182 pairs
+before the cap. Among the 1,324, 574 and 182 intact
+pairs, old and new broadcast counts were 325 / 371,
+60 / 68 and 6 / 7. In development there were 1,311,
+624 and 201 responses, yielding 298 / 347, 60 / 85
+and 9 / 15 on 1,297, 624 and 201 intact pairs. The
+separate clock can tick indefinitely and still be
+unhelpful by a fixed growth deadline.
+
+### Multiple shortest walks
+
+At delay four with equal counts, size-window differences
+were 2.30 ± .64 and 2.13 ± .62 points on 4,051 and
+4,076 pairs. The fourth-interaction differences were
+3.24 ± .57 and 1.44 ± .55 on 3,639 and 3,673 pairs.
+All four comparisons passed. The size-window contrasts
+for having more shortest walks were **7.72 ± .65 and
+8.68 ± .66 points** among 4,376 and 4,307 pairs.
+Both cleared three errors. The extra routes may share
+links and are not independent trials.
+
+Even identical sets of shortest walks do not fix
+individual outcomes. At delay four, broadcast disagreed
+by the size deadline in 224 / 2,461 development cases
+and 178 / 2,449 confirmation cases with identical
+shortest sets. With no shortest walk shared, disagreement
+was 791 / 2,677 and 814 / 2,659. Longer walks and
+ordering matter.
+
+### Reproduction
+
+Code `6919f2e`, g++-12, integer graph changes and
+Python 3.12.3 float64 analysis. The two groups ran
+concurrently in 12.75 and 12.43 s. Counting the main
+history once and each matched continuation once, the
+groups used 244,143,550 and 241,563,166 changes including
+12,370,431 and 12,243,449 erasures and 79,183,949 and
+78,337,039 internal redraws. Some continuation prefixes
+replicate draws on the main history. NAS
+`experiments/U-005a.25/`. From `experiments/u005` run
+
+~~~sh
+mountpoint -q /data || exit 1
+w=/data/universe/experiments/U-005a.25
+mkdir -p "$w"/{bin,validation}
+g++-12 -std=c++17 -Wall -Wextra -O3 -fopenmp -Werror paired_returns.cpp -o "$w/bin/paired_returns"
+for first in 3396 3460; do
+  end=3588
+  if [ "$first" = 3396 ]; then end=3460; fi
+  OMP_NUM_THREADS=16 "$w/bin/paired_returns" "$first" "$end" check > "$w/validation/$first-check.csv"
+  OMP_NUM_THREADS=8 "$w/bin/paired_returns" "$first" "$end" > "$w/validation/$first.csv"
+  cmp "$w/validation/$first-check.csv" "$w/validation/$first.csv"
+done
+for first in 70000 102768; do
+  time OMP_NUM_THREADS=42 "$w/bin/paired_returns" "$first" "$((first+32768))" > "$w/$first.csv"
+  python3 analyze_paired_returns.py "$w/$first.csv" "$first" 32768
+done
+~~~
