@@ -226,3 +226,205 @@ connected by an edge between the two oldest
 sites. Expect two possible moves. The conflict
 would require a scheduler or an explicit choice
 of how to run simultaneous local events.
+
+## Removing the possibility of a frozen list
+
+The active score gets mean gain at least
+$1/(3Z)$ in either regime after the chosen
+normalization. In a nonbare state use $A\ge2/3$
+and $P\ge1/2$. In a bare one each of the $2g$
+slides weighs at least $1/2$. Thus in expectation
+the sum of $1/Z$ up to exit is finite.
+
+For either special case below this sum would
+diverge on an infinite run staying inside, so
+either exit or loss happens almost surely. For
+this argument the process can be continued
+after stopping with the same type of bounds,
+for example by suppressing all erasures. At
+one site use weight one for the boundary birth.
+
+1. If births each weigh one, repeat the
+   [harmonic discount](../u005/unbounded.md#a-discount-for-pairs-of-high-degrees)
+   with $B$ here the erasure weight cap. Write
+   $S$ for degree square sum and $D=1+H_L$
+   as there. For at least two sites the total
+   birth weight lies between $S/4$ and $S$.
+   In the upper bound for the potential, increase
+   the erasure term from $2DS$ to $2BDS$ since
+   no site has more than two erasures and
+   unchanged links only lose weight. The other
+   terms use births alone. Conditional gain of
+   the original potential is at most
+   $(82+64B)D$ per change. Also $Z\le(1+2B)S$
+   off the singleton. The same horizon bound
+   gives $\mathbb E Z_j=O((j+1)\log(j+2))$
+   and the same Cauchy–Schwarz argument gives
+   divergent exposure.
+2. When birth weights are at most the sum of
+   the compatible reciprocal degrees, each
+   site contributes at most $\max(1,k-1)$
+   across all its directed instructions at
+   degree $k$. This is at most $k$ for $k\ge1$.
+   With $e$ links and $n$ sites the total
+   $Z\le 2e+2Bn$ away from the singleton.
+   One step adds at most two links and one
+   site, so this time a deterministic linear
+   upper bound gives divergent exposure.
+
+This permits erasure suppression based on
+the graph, including trying to forbid every
+loss of information. It still does not give
+an indefinitely bounded $h$. Variable weights
+on both directions outside these two cases
+need only satisfy the earlier list result.
+
+### Held-out weights
+
+Both weight caps passed all 5,486 vote tests
+in 89 sign cases on six-site shapes, including
+4,718 changes to the list and 178 negative
+contributions. The three-path shared junction
+passed 182 comparisons including ten negative
+ones. The test extremizes each vote separately
+for the signed linear comparison at fixed score,
+before dividing by the positive normalization.
+The [Lean file](../../verification/Universe/Weights.lean)
+checks the reciprocal-degree inequality, choice
+of exponent, budget for altered lists, product
+estimate and a short-walk integer identity. The
+graph and probability parts remain written proofs.
+
+## A compact moving square when some births are forbidden
+
+Let $G_n$ on indices $0,\ldots,n-1$ have links
+at differences three and four, and three more
+links joining consecutive indices among the
+last four. At $n=4$ this is the original square.
+In a change from $n$ to $n+1$ put
+$u=n-4$, $v=n-3$ and $t=n-1$. Subdivide $uv$
+from $u$ sharing $t$. This removes the oldest
+consecutive link and adds one link of each
+length four, three and one in the index.
+It gives exactly $G_{n+1}$. Index differences
+here describe the construction only. The
+actual distances are counts of graph links.
+
+### The rule can use adjacency alone
+
+For $n\ge11$ the only triangles are
+$\{i-3,i,i+1\}$ for $i=n-4,n-3,n-2$.
+Indeed a triangle needs two allowed positive
+differences adding to a third. Only one plus
+three gives four. The consecutive pair has to
+be at the high end, since there is no index
+four ahead of its lower member. Only $t$ among
+these triangle sites has degree three. Its
+two neighbors in the triangle are $n-2$ in
+two triangles and $n-5$ in one. Its remaining
+neighbor is $u$. The only neighbor of $u$
+lying in two triangles and touching $n-2$ is
+$v$. Thus the proposed observation selects
+one move without any label or external
+schedule. By induction it works forever on
+this preparation.
+
+![One slide replaces A by E. Four slides replace all four vertices. The earlier corners remain in the growing graph.](tip.png)
+
+### Exactly what turns over
+
+As a diagnostic, mark links whose endpoint
+residues modulo four are zero and three in
+either order. This initially marks 03. The
+new site has the same residue as $u$, so
+the assignment is exactly the result of
+transport, including zero on the length-four
+link. Equivalently, project indices modulo
+four onto an ordinary square. A length-three
+link moves one position backward, a length-four
+link stays put, and a consecutive link moves
+one position forward in increasing index order.
+A walk reads odd if it winds around the square
+an odd number of times.
+
+The final four sites give a square reading the
+original sign, renewed by a slide on every move.
+A birth cannot increase the number of minima
+at length four by the [projection argument](fan_repair.md#growth-alone).
+Hence this is always the unique shortest reading.
+**All four sites are replaced after four moves.**
+The earlier active square is no longer complete.
+
+A closed walk of at most five links without a
+consecutive link has equal numbers of steps in
+both directions of each index difference. In
+fact $3a+4c=3b+4d$ requires a nonzero imbalance
+to use at least seven steps. Such a walk has
+zero winding. Thus a short detecting circuit
+touches the last four sites. Every vertex on
+it lies at most two links away along the circuit,
+hence among the final twelve sites. This already
+proves $h\le12$. The induced final twelve sites
+have exactly the form of $G_{12}$. Rotating
+residues preserves closed winding parity, so
+the finite enumeration through twelve proves
+$h=8$ for all $n\ge8$. The four length-five
+circuits, writing sites as positive offsets back
+from $n$, are
+
+~~~text
+8  4  3  2  5
+7  3  2  1  4
+6  2  1  4  3
+5  1  4  3  2
+~~~
+
+The older part of the graph still carries
+longer readings. For example a sequence of four
+steps of size three and three backward steps of
+size four closes with odd winding if all sites
+exist. Shortest-witness turnover is compatible
+with old information in the trail.
+
+### Failure cases and scope
+
+All forty relabeling checks passed. The exact
+counts at each reserved size were eight sites
+and four five-link circuits in addition to
+the square. A single external leaf at $t$ stalled
+the degree test. No other single attachment did
+so at either size 11 or 32. Joining two copies
+at their oldest sites gave two admissible moves.
+Each can recur, but one must specify how competing
+events are scheduled.
+
+This control requires a prepared strip, exclusive
+growth at the selected triangle configuration
+and no erasures. It is outside the lower weight
+condition. The rule uses no parity in choosing
+moves, but it was designed for that preparation.
+Growth extends the tip into new sites. Motion
+through an independently growing space, recovery
+from damage and natural formation remain separate
+tests. There is no evidence for a particle here.
+
+### Reproduction
+
+Python 3.12.3, exact integers and fractions.
+[Weights](check_weights.py) and [strip checks](check_tip.py)
+at `617f735` plus the leaf and double-strip
+checks in the final version. NAS
+`experiments/U-002b.07/validation/`. The reserved
+weights took 2.36 s and permutations and large
+sizes took 2.63 s. From `experiments/u002` run
+
+~~~sh
+python3 check_weights.py small
+python3 check_weights.py held
+python3 check_tip.py small
+python3 check_tip.py held
+~~~
+
+Rebuild the [illustration](plot_tip.py) with
+`python3 plot_tip.py tip.png` and matplotlib 3.11.2.
+Only links among the named sites are shown.

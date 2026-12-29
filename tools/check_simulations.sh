@@ -67,3 +67,9 @@ echo "u002/part_trials"
     experiments/u002/part_trials.cpp -o "$bin/check"
 OMP_NUM_THREADS=2 "$bin/check" 3594 3596 validate > "$bin/parts.csv"
 grep -Fxq '3594,16384,18161,889,5995,32763,6998,9382,9382,9363,15475,9719,15146,9247,14436' "$bin/parts.csv"
+
+echo "u002/stretch_trials"
+"${CXX:-g++}" -std=c++17 -O2 -fopenmp -Wall -Wextra -Werror \
+    experiments/u002/stretch_trials.cpp -o "$bin/check"
+OMP_NUM_THREADS=2 "$bin/check" 3662 3666 validate > "$bin/stretch.csv"
+grep -Fxq '3662,65,86,11,18,4,1,2,752,50,2,0,1,1,0,1,1,1,0,1,1,0,0,1,1,0,0,1,4572,207,1437,3,763,0,0,0,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,4640,241,1516' "$bin/stretch.csv"

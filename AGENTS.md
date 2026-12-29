@@ -64,11 +64,11 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-002b.07 · Can rate feedback prevent the spread?**
-[Check the weighted bound](experiments/u002/weights.md),
-including arbitrary suppression of erasures. Separate
-real changes in the best reading sites from events
-on an unrelated global or local clock.
+**U-002b.08 · Can the square advance in any graph?**
+[Remove the prepared strip](experiments/u002/continuation.md)
+from the continuation proof. If there are multiple
+eligible moves, test whether another move can
+interrupt the specified trajectory.
 
 ## What we know
 
@@ -448,6 +448,19 @@ radius-four reading, even allowing old sites.
 L-104 saw more first recoveries with the shared
 link and less survival of the sign. Only five
 readings on new squares remained at age 64.
+
+L-105 checks finite charges for weighted votes
+and the short-walk balance in the strip.
+
+L-106 extends the obstruction to bounded feedback
+and even complete erasure suppression. With bounded
+near-optimal support the set of shortest witnesses
+would have to freeze.
+
+L-107 constructs a prepared strip with a uniquely
+selected square replacing all corners every four
+moves. It suppresses competing growth and fails
+under a single leaf at the active end.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

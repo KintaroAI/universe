@@ -112,9 +112,14 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-102](../experiments/u002/stretch.md) | Derived | The perturbation is imposed on a particular uncovered link. The extra count is a rate per unit of expected nominated ticks at the first change only. | L-045, L-049, L-068, graph, distinct, inverse, hops, loops |
 | [L-103](../experiments/u002/ball_trials.md) | Numerical | Two groups of 2,048 worlds. The sign is assigned on one uncovered link at detection. Access is a property of each snapshot. | L-048, L-092, L-100, L-101, single-start, fit, graph, hops, loops, distinct, inverse |
 | [L-104](../experiments/u002/stretch_trials.md) | Numerical | Two groups of 65,536 starts with 61,793 and 61,944 eligible. External intervention versus an imposed legal birth on the same link. No automatic identification with a natural repair process. | L-102, graph, distinct, inverse, single-start, loops, fit |
+| [L-105](../experiments/u002/weights.md) | Formal | Arithmetic only. The association of weights with graph moves and the longer-time conclusions are written arguments. | graph |
+| [L-106](../experiments/u002/weights.md) | Derived | Distinct changes with adaptive weights, including zero on any subset of erasures. Uses the deterministic counts of L-099 and, for unit births, the exposure proof of L-053 with changed constants. | L-066, L-098, L-105, weight-cap, uncapped, graph, inverse, loops, hops, transfer |
+| [L-107](../experiments/u002/weights.md) | Derived | A deterministic prepared family. No requirement for an acting sign, no competing changes, no general claim of stability or natural production. | L-066, L-105, graph, tip, transfer, loops, hops |
 
 ## Assumptions
 
+- **tip** — Use the prepared graph G_n from n at least eleven and only the single move selected by the local triangle and degree test.
+- **weight-cap** — Each distinct birth weighs at least the reciprocal degree of each compatible parent. All erasures and all slides on a current minimum weigh at most a fixed cap after a common rescaling. Other births can weigh more.
 - **birth-only** — Sample uniformly among distinct splits with the usual sharing and boundary moves. No erasures.
 - **fan** — At a chord use all pieces of the fan with multiplicity, discarding triangles and circuits with a common hub. No feedback.
 - **exposure** — Embed the graph jump chain in auxiliary continuous exposure with independent exponential holds at the current total vote rate. No physical time identification.
@@ -197,3 +202,4 @@ Inputs list direct assumptions and earlier results used. They are review depende
 - **L-095** — `Universe.Footprint.charges`, `Universe.Footprint.gain`, `Universe.Footprint.bare`, `Universe.Footprint.price`, `Universe.Footprint.ticks`
 - **L-098** — `Universe.Reselect.ratio`, `Universe.Reselect.power`, `Universe.Reselect.jump`, `Universe.Reselect.gain`, `Universe.Reselect.average`
 - **L-100** — `Universe.Ball.read`, `Universe.Ball.ends`
+- **L-105** — `Universe.Weights.opportunity`, `Universe.Weights.price`, `Universe.Weights.changed`, `Universe.Weights.budget`, `Universe.Weights.interior`

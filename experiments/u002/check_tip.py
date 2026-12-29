@@ -91,5 +91,27 @@ def held():
         print("permutations", n, pair, 8, flush=True)
 
 
+def attachments():
+    for n in (11, 32):
+        g = expected(n)
+        move = (n-4, n-3, n-1)
+        stall = []
+        for j in range(n):
+            got = actions(adjacency(n+1, g | {(j, n)}))
+            if not got:
+                stall.append(j)
+            else:
+                assert got == [move]
+        assert n-1 in stall and 0 not in stall
+        pair = g | {(a+n, b+n) for a, b in g} | {(0, n)}
+        moves = actions(adjacency(2*n, pair))
+        assert moves == [move, tuple(u+n for u in move)]
+        print("leaves", n, "stall", stall, "two strips", moves)
+
+
 if __name__ == "__main__":
-    held() if sys.argv[1] == "held" else run()
+    if sys.argv[1] == "held":
+        held()
+        attachments()
+    else:
+        run()

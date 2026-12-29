@@ -1599,3 +1599,17 @@ only one allowed slide retained an odd square
 through 256 and replaced all its sites. Freeze
 permutations, attachments and the larger price
 checks. NAS `experiments/U-002b.07/`.
+
+## 2026-12-29 UTC · U-002b.07 / V-026 · Replacement versus rate bounds
+
+All withheld [weighted tests](experiments/u002/weights.md)
+passed, as did all forty relabelings up to
+16,384. If near-optimal membership remains
+bounded under the stated weights, shortest
+circuits eventually freeze on indefinite
+survival. Removing insertion pressure gives a
+prepared moving square changing all sites every
+four events. A leaf at the active site stalls
+it. Two strips give competing choices. Test
+[a simpler local continuation](experiments/u002/continuation.md).
+NAS `experiments/U-002b.07/`.

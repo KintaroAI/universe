@@ -924,6 +924,36 @@ go from $6/39$ to $7/47$. The sign cannot fail
 before the first return to four. [Proof and
 examples](experiments/u002/stretch.md).
 
+## L-105 · A bound for changing the set of shortest readings
+
+[Lean](verification/Universe/Weights.lean) checks
+the insertion weight, relative gain, charge for
+changed lists, final finite budget inequality
+and balance of short index steps in the strip.
+
+## L-106 · Rate changes that cannot sustain compact turnover
+
+If each birth weighs at least the reciprocal
+degree of each possible parent, with bounded
+weights on slides and erasures, bounded $h$ on
+indefinite survival forces the list of shortest
+reading circuits to stop changing almost surely.
+With unit birth weights, or the stated reciprocal
+upper bound, $h$ itself has unbounded peaks
+on survival even with arbitrary suppression
+of erasures. [Proof and weight tests](experiments/u002/weights.md).
+
+## L-107 · A prepared square with repeated replacement of every corner
+
+In [a growing strip](experiments/u002/weights.md#a-compact-moving-square-when-some-births-are-forbidden)
+a degree and triangle test chooses a unique slide.
+The shortest reading remains one square, all
+four sites change every four moves, and exactly
+eight sites are within one link of optimum length.
+A leaf at the active end stalls the rule. The
+preparation and the prohibition of competing
+changes are essential qualifications.
+
 ## Replicated observations in finite graphs
 
 **L-007 · Dependence on initial separation.** At $2^{20}$ sites under

@@ -1,5 +1,7 @@
 {
   "assumptions": {
+    "tip": "Use the prepared graph G_n from n at least eleven and only the single move selected by the local triangle and degree test.",
+    "weight-cap": "Each distinct birth weighs at least the reciprocal degree of each compatible parent. All erasures and all slides on a current minimum weigh at most a fixed cap after a common rescaling. Other births can weigh more.",
     "birth-only": "Sample uniformly among distinct splits with the usual sharing and boundary moves. No erasures.",
     "fan": "At a chord use all pieces of the fan with multiplicity, discarding triangles and circuits with a common hub. No feedback.",
     "exposure": "Embed the graph jump chain in auxiliary continuous exposure with independent exponential holds at the current total vote rate. No physical time identification.",
@@ -770,6 +772,28 @@
       "assumes": ["graph", "distinct", "inverse", "single-start", "loops", "fit"],
       "uses": ["L-102"],
       "scope": "Two groups of 65,536 starts with 61,793 and 61,944 eligible. External intervention versus an imposed legal birth on the same link. No automatic identification with a natural repair process."
+    },
+    "L-105": {
+      "status": "Formal",
+      "source": "experiments/u002/weights.md",
+      "assumes": ["graph"],
+      "uses": [],
+      "scope": "Arithmetic only. The association of weights with graph moves and the longer-time conclusions are written arguments.",
+      "proofs": ["Universe.Weights.opportunity", "Universe.Weights.price", "Universe.Weights.changed", "Universe.Weights.budget", "Universe.Weights.interior"]
+    },
+    "L-106": {
+      "status": "Derived",
+      "source": "experiments/u002/weights.md",
+      "assumes": ["weight-cap", "uncapped", "graph", "inverse", "loops", "hops", "transfer"],
+      "uses": ["L-066", "L-098", "L-105"],
+      "scope": "Distinct changes with adaptive weights, including zero on any subset of erasures. Uses the deterministic counts of L-099 and, for unit births, the exposure proof of L-053 with changed constants."
+    },
+    "L-107": {
+      "status": "Derived",
+      "source": "experiments/u002/weights.md",
+      "assumes": ["graph", "tip", "transfer", "loops", "hops"],
+      "uses": ["L-066", "L-105"],
+      "scope": "A deterministic prepared family. No requirement for an acting sign, no competing changes, no general claim of stability or natural production."
     }
   }
 }
