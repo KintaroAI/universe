@@ -321,3 +321,45 @@ representatives, then measure natural supply from
 one. Retain ordinary distinct changes as reference.
 No new space, time or volume convention has been
 introduced.
+
+## Inverse problem · A proton as input
+
+**29 December 2026 UTC.** Work down from a prescribed source in
+parallel with the original aim of building matter out of space.
+The [concept article](https://kintaroai.com/blog/2026/02/06/universe-2.0-concept/)
+describes a core whose outgoing disturbances consume ordinary
+space. Supply the core and ask what its behavior would have to be.
+Park [U-002b.09](experiments/u002/competition.md) as a control.
+The previous graph results keep their assumptions. A prepared
+three-dimensional background, rates per external second, a steady
+source and probe kinematics are extra inputs here.
+
+1. **U-003b.** Count creation at launch, conversion, ordinary loss,
+   recycling and replenishment. Separate inward flow from changes
+   in total inventory. Find the smallest closed cycle with a
+   measurable net deficit.
+2. **U-004a.** Predict how that deficit spreads. Test a comoving
+   tracer and then a freely released probe. Calibrate the strength
+   once and challenge it with different radii, masses and two
+   centers. Compare spherical calculations with an independent
+   local simulation without an imposed radial profile.
+3. **U-004b.** Distinguish active emission from passive coupling
+   and inertia. Test a proton-count model against composition,
+   binding, momentum balance and motion of the source. Check
+   energy supply, stochastic recoil and drag where applicable.
+4. **U-005 through U-007.** Ask which response of clocks, rulers
+   and waves the surviving models would require. Use the same
+   source calibration for redshift, orbits and light. Remove
+   assumptions one at a time. Distinguish a benchmark built
+   backward from independent consequences and measurements.
+5. **Return to U-002.** For each survivor list exactly what a
+   localized structure must emit, retain and replace. Try to
+   supply those functions using only changes of space. Report
+   obstacles to doing so, including the properties introduced
+   by hand at larger scales.
+
+Keep the coordinates, microscopic count, physical volume,
+emitter clock and signal clocks distinct. A source imposed by
+hand can test sufficiency and necessity under stated assumptions.
+A result in this branch alone cannot establish that such a
+proton, or even its surrounding geometry, arises spontaneously.

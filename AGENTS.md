@@ -64,13 +64,13 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-002b.09 · Does a moving square arise and persist amid competition?**
-[Start with competition on small graphs](experiments/u002/competition.md).
-Separate losing one named tuple from losing all
-representatives of the old square. Then check supply
-in ordinary growth from one before any intervention.
-If only forced continuation works, retain the strip
-as a control. [Fourth report](docs/fourth-iteration.md).
+**U-003b.01 · Can a proton emit something that makes a net sink?**
+Start with the [count across a closed cycle](experiments/u003/emission.md).
+Assume a source for the [inverse problem](RESEARCH_PLAN.md#inverse-problem--a-proton-as-input).
+Then test [advection](experiments/u004/advection.md) and two centers.
+Geometry and the source are explicit fixtures. Keep
+[U-002b.09](experiments/u002/competition.md) for the return to
+microscopic formation. [Fourth report](docs/fourth-iteration.md).
 
 ## What we know
 

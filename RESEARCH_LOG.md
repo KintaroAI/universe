@@ -1653,3 +1653,20 @@ All [53 exceptional histories](experiments/u002/ball_trials.md#final-cpu-replay-
 reproduced identically on the CPU including the
 four split responses and every radius-four success.
 No decision changed.
+
+## 2026-12-29 UTC · Begin the fifth iteration · Start from a proton
+
+The owner proposed moving up one level. Assume that a proton emits
+a form of space that reduces ordinary space on collision. Infer the
+conditions for known physics and use these to specify what to build
+from space. Open a [separate inverse branch](RESEARCH_PLAN.md#inverse-problem--a-proton-as-input).
+Leave [U-002b.09](experiments/u002/competition.md) pending.
+Removing the graph assumption lists 106 earlier entries for
+review. None supplies the new geometry or emitter. Preserve all
+previous results in their original scopes.
+
+Begin with [U-003b.01](experiments/u003/emission.md) and
+[U-004a.01](experiments/u004/advection.md). Ask an independent
+reviewer to test the two-center case as U-004a.02. This starts
+from the owner's hypothesis and the
+[original derivation](docs/derivations.md).
