@@ -366,6 +366,10 @@ L-083 found an intrinsic square witness at 58.5% of
 sites at 16,384. Pooling the local tests captured
 all unfilled dimensions in 4,096 measured graphs.
 
+L-084 checks the finite inequalities behind the
+perimeter exit and return forecasts, conditional
+on counts of extensions, shortenings and deaths.
+
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)
 start from extra assumptions. The gravity profile, a value of the speed

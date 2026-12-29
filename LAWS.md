@@ -731,6 +731,18 @@ links as sites. From one this is impossible under
 splits with sharing and up to two legal erasures.
 [Rank and density proof](experiments/u002/parts.md#what-pooling-misses).
 
+## L-084 · Perimeter charges and a price for return
+
+For the [tracked circuit](experiments/u002/circumference.md)
+the finite arithmetic of the proposed vote bounds
+implies at least four fifths of a unit of gain summed
+over votes before exit. Given the run and loss
+inequalities, the proposed decreasing price has
+nonpositive drift. Lean checks those implications,
+the price recurrence, finite spending and the
+comparison of two prices. The move counts, their
+scope and limiting arguments remain separate.
+
 ## Replicated observations in finite graphs
 
 **L-007 · Dependence on initial separation.** At $2^{20}$ sites under

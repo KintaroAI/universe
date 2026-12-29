@@ -613,6 +613,14 @@
       "assumes": ["graph", "hops", "distinct", "inverse", "single-start", "fit"],
       "uses": ["L-081", "L-082"],
       "scope": "Two cohorts of 512 histories. Static existence and rank. Individual recognition requires the entrance and exit neighbors of a given circuit."
+    },
+    "L-084": {
+      "status": "Formal",
+      "source": "experiments/u002/circumference.md",
+      "assumes": ["graph", "distinct", "inverse"],
+      "uses": [],
+      "scope": "Conditional finite arithmetic given the vote and charge bounds. Excludes graph enumeration and limiting probability arguments.",
+      "proofs": ["Universe.Perimeter.exposure", "Universe.Perimeter.return_price", "Universe.Perimeter.increments", "Universe.Perimeter.necessary", "Universe.Perimeter.compare", "Universe.Perimeter.risk"]
     }
   }
 }

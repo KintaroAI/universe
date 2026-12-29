@@ -404,3 +404,42 @@ example [DecidableEq X] (g : Graph X) (h : X) :
   Parts.witness g h
 
 end PartChecks
+
+open Universe.Perimeter in
+example (k f s t : Rat)
+    (state : (4 ≤ k ∧ t = -2*k ∧ f = 0 ∧ s = 0) ∨
+      (s+1 ≤ f ∧ t ≤ 2)) :
+    4/5 ≤ f-s-t/10 :=
+  Perimeter.exposure k f s t state
+
+open Universe.Perimeter in
+example (k f s h a : Rat)
+    (shorten : 0 ≤ s ∧ s ≤ k) (fatal : 0 ≤ h)
+    (small : 0 ≤ a ∧ a ≤ 1/2) (large : (k-2)*a ≤ 6)
+    (charges : s ≤ 2*(f-s) ∨ 7 ≤ f-s+3*h ∨
+      (6 ≤ f-s ∧ s ≤ k-2)) :
+    s*(1+a) ≤ f+3*h :=
+  Perimeter.return_price k f s h a shorten fatal small large charges
+
+open Universe.Perimeter in
+example (k d next pivot : Rat) (recurrence : (k+5)*next = (k-1)*d) :
+    wide k d - wide (k+1) next = d ∧
+    near d pivot - near (2*d/3) pivot = d ∧
+    wide 14 d = near d d :=
+  Perimeter.increments k d next pivot recurrence
+
+open Universe.Perimeter in
+example (up down before shorter longer : Rat)
+    (drift : up*longer+down*shorter ≤ (up+down)*before) :
+    down*(shorter-before) ≤ up*(before-longer) :=
+  Perimeter.necessary up down before shorter longer drift
+
+open Universe.Perimeter in
+example (head tail extra rest c : Rat)
+    (pos : 0 ≤ head ∧ 0 ≤ tail)
+    (past : extra ≤ c*head) (future : c*tail ≤ rest) :
+    tail*(extra+rest) ≤ rest*(head+tail) :=
+  Perimeter.compare head tail extra rest c pos past future
+
+example (low now : Rat) (t : Descendants.Test low now) :
+    low*t.chance ≤ now := Perimeter.risk low now t

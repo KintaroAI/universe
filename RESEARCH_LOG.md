@@ -1337,3 +1337,14 @@ witness a square and 92.4% a circuit through eight
 links. Square coverage was stable to two points.
 NAS `experiments/U-002a.09/`. Follow [one individual
 perimeter](experiments/u002/circumference.md) through time.
+
+## 2026-12-29 UTC · U-002a.10 / V-020 · Charge fatal replacements
+
+All direct checks through five passed. The tempting
+almost-wheel counterexample ignores a second type of
+erasure that necessarily adds a chord. This suggests
+a stronger [price for return](experiments/u002/circumference.md#return-to-shorter-length)
+using only length, with separate equality cases on
+either side of length fourteen. Freeze these and the
+initial forecast before six, seven and larger circuits.
+NAS `experiments/U-002a.10/`.

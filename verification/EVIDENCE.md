@@ -91,6 +91,7 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-081](../experiments/u002/parts.md) | Formal | Triangle validity of a star sign, potential extension and existence of two neighbors connected away from the site but separated within its neighborhood. | L-066, graph, loops |
 | [L-082](../experiments/u002/parts.md) | Derived | Static rank of the neighborhood tests and a necessary dense subgraph. The two-erasure corollary starts at one. | L-081, graph, loops, transfer, inverse, single-start |
 | [L-083](../experiments/u002/part_trials.md) | Numerical | Two cohorts of 512 histories. Static existence and rank. Individual recognition requires the entrance and exit neighbors of a given circuit. | L-081, L-082, graph, hops, distinct, inverse, single-start, fit |
+| [L-084](../experiments/u002/circumference.md) | Formal | Conditional finite arithmetic given the vote and charge bounds. Excludes graph enumeration and limiting probability arguments. | graph, distinct, inverse |
 
 ## Assumptions
 
@@ -166,3 +167,4 @@ Inputs list direct assumptions and earlier results used. They are review depende
 - **L-071** — `Universe.Relay.ends`, `Universe.Relay.discount`, `Universe.Relay.initial`, `Universe.Relay.decay`, `Universe.Relay.example_bound`
 - **L-076** — `Universe.Return.certificate`, `Universe.Return.transform`
 - **L-081** — `Universe.Parts.valid`, `Universe.Parts.trivial`, `Universe.Parts.extend`, `Universe.Parts.witness`
+- **L-084** — `Universe.Perimeter.exposure`, `Universe.Perimeter.return_price`, `Universe.Perimeter.increments`, `Universe.Perimeter.necessary`, `Universe.Perimeter.compare`, `Universe.Perimeter.risk`
