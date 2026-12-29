@@ -52,3 +52,28 @@ as a split. Do not discard visits below the detection size.
    sample standard deviations divided by the square root
    of world count, no pooling. No claim of permanent matter,
    recovery after damage, or physical time from these tests.
+
+## Validation and intervention decision
+
+The [activity proof](face_rule.md) guarantees a legal change
+after every detection crossing, even on the unrestricted
+graphs. Keep the intervention. Use the eight-times cap on
+total steps through both periods. No change to the graph at
+detection. Reject an entire proposal when the restriction
+fails. The restricted branch reuses the state of each stream,
+including the thinning stream.
+
+[The global integer check](test_face.cpp) agreed with
+[the local restriction](face.hpp) on 8,666 birth and 2,241
+death proposals. It blocked 4,223 and 407 respectively.
+Disabling the restriction reproduced the existing distinct
+trajectory. The first validation build omitted the earlier
+detector's inspection macro. Enabled it for the reference
+build. [Actual output inspection](family.cpp) then matched
+all indexed updates for 3070–3077 through 4,096 in both
+copies. The full eight-ID timing to 65,536 was 4.92 s with
+four CPU workers. The [analysis](analyze_family.py) checks
+record counts and ledger identities before comparisons.
+The family state consists of the ordered triple and three
+bits recording switches. Only identical states for the
+same initial sample are combined.
