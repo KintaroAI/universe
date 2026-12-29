@@ -1721,6 +1721,16 @@ at $4(1+g)$ times the magnitude of the gravitational
 binding energy. The reciprocal model fails the
 lunar comparison by orders of magnitude.
 
+## L-172 · Preferred motion and the missing rotation term
+
+[Moving sources](experiments/u004/moving_metric.md)
+give $\alpha_1=-4(1+g)$, $\alpha_2=c^2/c_s^2-1$
+and zero remaining parameters beyond the static
+$\beta,\gamma$. The Nordtvedt coefficient is
+$4(1+g)+2\alpha_2/3$. A stationary rotation gives
+zero spin dragging. No positive scalar speed
+restores agreement for the reciprocal case.
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)

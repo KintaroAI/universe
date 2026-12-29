@@ -2255,3 +2255,18 @@ against a lunar ranging scale of $10^{-13}$.
 Reject full scalar equivalence. Check the result
 via [the moving metric](experiments/u004/moving_metric.md)
 and test whether a separate current term can help.
+
+## 2026-12-29 UTC · U-004b.06 · Full weak metric
+
+[The moving-source expansion](experiments/u004/moving_metric.md)
+reproduces the independently predicted self-energy
+coefficient, including the change with scalar speed.
+The ten parameters imply preferred-frame coefficient
+$-8$ and zero spin dragging for the reciprocal branch.
+The geodetic coefficient alone agrees with the
+gyroscope reference. Two symbolic form checks needed
+algebraic cancellation. All 15 reserved speed and
+slope controls then passed. No positive choice of
+the scalar kinetic coefficient restores universal
+fall here. Next check [binary power](experiments/u004/binary.md)
+and the need for independent current response.
