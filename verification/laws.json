@@ -712,6 +712,13 @@
       "assumes": ["graph", "distinct", "inverse", "uncapped", "contact", "fan"],
       "uses": ["L-053", "L-092", "L-095"],
       "scope": "Any fixed nonanticipating policy using the common birth lifts and keeping unaffected pieces until stopping. Bounds peak membership. The number of returns and spatial diameter remain open."
+    },
+    "L-097": {
+      "status": "Numerical",
+      "source": "experiments/u002/fan_trials.md",
+      "assumes": ["graph", "hops", "fit", "distinct", "inverse", "single-start", "fan"],
+      "uses": ["L-086", "L-092"],
+      "scope": "Three passive policies on identical changes, two groups of 4,096. A response is evaluated against all transported sign assignments consistent at that crossing."
     }
   }
 }

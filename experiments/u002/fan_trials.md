@@ -156,3 +156,149 @@ Freeze 4,096 worlds per group, 143000–147095 and
 147096–151191, at power 16 (age 1,024). Use eight
 workers per card. Preserve the 50-world minimum for
 the multiple-piece prediction.
+
+## Results
+
+**Shortcut repair recovers most apparent losses.**
+The same square and graph can look short-lived
+or long-lived depending on which later circuits
+count as continuations. All 8,192 worlds reached
+the final crossing. There were no ledger or binary
+response discrepancies. Percentages use one
+independent graph per observation and ± one
+standard error. All changes to survival are
+paired in percentage points.
+
+| At 1,024 times placement size | 143000 | 147096 |
+| --- | ---: | ---: |
+| Stop at first chord | 2,161 (52.76 ± .78%) | 2,188 (53.42 ± .78%) |
+| Peel triangles only | 3,288 (80.27 ± .62%) | 3,317 (80.98 ± .61%) |
+| All pieces | 3,891 (95.00 ± .34%) | 3,922 (95.75 ± .32%) |
+| Gain over stopping | 42.24 ± .77 | 42.33 ± .77 |
+| Gain over peeling | 14.72 ± .55 | 14.77 ± .55 |
+| Family lives with no old site | 761 (18.58 ± .61%) | 745 (18.19 ± .60%) |
+| Gain in that turnover over stopping | 7.81 ± .42 | 7.59 ± .41 |
+| One chosen sign survives | 3,856 (94.14 ± .37%) | 3,884 (94.82 ± .35%) |
+| Original row nonzero | 3,889 (94.95 ± .34%) | 3,914 (95.56 ± .32%) |
+
+The forecast that the triangle policy alone clears
+80% remains **inconclusive**. The lower limits
+were 78.41% and 79.14%. All other registered
+unconditional survival, gain, turnover and
+nonzero-row margins passed. No policy added
+feedback to the graph. The different measurements
+are visible even on a single history.
+
+### Which piece carries the old information?
+
+In the first group there were 3,889 nonzero
+original responses. In 3,887 at least one piece
+gave that entire response. In 3,871 **every**
+longest piece did. The corresponding figures
+in the second group were 3,914, 3,912 and 3,895.
+Matching rates were 99.949 ± .036% and 99.949 ±
+.036%, respectively. Longest agreement rates
+were 99.54 ± .11% and 99.51 ± .11%. Both
+forecasts passed.
+
+There were four exceptions to a perfect single
+choice, IDs 145489, 145654, 148003 and 148264.
+Each had two independent responses to old
+assignments. Among the 595 and 599 multiple-piece
+families, 595 and 598 had a piece responding to
+**none** of the old assignments. The second
+cohort passed the conditional margin. The first
+had zero sample variance, so under the registered
+rule we report its count without a precision
+claim. At the endpoint two and eight surviving
+families had zero initial response. These are
+different kinds of failure. One can retain a
+circuit without retaining its old information,
+or retain the information only in combination.
+
+### Size
+
+| Age | Live families | Mean distinct sites | Mean whole-graph diameter |
+| ---: | ---: | ---: | ---: |
+| 1 | 4,096 / 4,096 | 4 / 4 | 2 / 2 |
+| 4 | 3,904 / 3,931 | 6.96 / 6.93 | 3.21 / 3.18 |
+| 16 | 3,892 / 3,923 | 12.22 / 12.20 | 5.55 / 5.57 |
+| 64 | 3,891 / 3,923 | 21.73 / 21.70 | 9.21 / 9.19 |
+| 256 | 3,891 / 3,922 | 38.95 / 38.90 | 14.58 / 14.54 |
+| 1,024 | 3,891 / 3,922 | 70.25 / 70.23 | 22.35 / 22.27 |
+
+Means use families alive at the stated age. The final
+site means had errors .51 and .50. Final diameter
+errors were both .10 links. Of these sites 97.74%
+and 97.77% on average were born after placement.
+Mean summed perimeter reached 70.74 ± .52 and
+70.70 ± .51. The paired 1.486 diameter forecast
+missed by −.69 ± .03 and −.66 ± .03 links. Scores
+of 3.44% and 3.33% passed. For perimeter it missed
+by −12.53 ± .16 and −12.58 ± .16, failing with
+scores of 18.36% and 18.45%. The diameter is the
+maximum distance between occupied sites using
+routes anywhere in the full graph.
+
+This survival test allows substantial physical
+spread. A [membership bound](family_size.md)
+rules out permanent confinement to a fixed number
+of moving sites for this policy. Test what changes
+when [choosing again anywhere](reselect.md).
+
+### Reproduction
+
+Frozen code `7844e2a`, CUDA 12.0, g++-12, Python
+3.12.3. Graph, path and response measurements
+use integers. Means and errors use double precision.
+The earlier unmodified executable was from
+[U-002a.10](perimeter_trials.md#reproduction).
+NAS `experiments/U-002a.12/`. The two queues took
+329.64 and 337.42 s including file checks. Separate
+analysis took 13.29 and 6.18 s. The RTX 3090 took
+2,037 and 2,032 histories, the 4090 took 2,059
+and 2,064. Counts were 302,739,454 and 302,696,776
+successful changes, including 14,966,783 and
+14,964,388 erasures, with an additional 96,912,761
+and 96,915,007 internal redraws. Use fresh output
+directories from `experiments/u002`.
+
+~~~sh
+mountpoint -q /data || exit 1
+root=/data/universe/experiments
+w=$root/U-002a.12
+b=$w/bin; v=$w/validation
+mkdir -p "$b" "$v"
+g++-12 -std=c++17 -Wall -Wextra -O3 -Werror -fopenmp test_fan.cpp -o "$b/test_fan"
+"$b/test_fan"
+nvcc -std=c++17 -O3 -arch=sm_86 -ccbin g++-12 -Xcompiler=-fopenmp,-Wall,-Wextra fan_trials.cu -o "$b/fan_trials"
+mkdir "$v/control-small" "$v/control-full"
+old="$root/U-002a.10/bin/perimeter_trials"
+OMP_NUM_THREADS=8 "$old" 3634 3642 12 "$v/control-small" cpu
+OMP_NUM_THREADS=4 "$old" 3642 3646 16 "$v/control-full" cpu
+for tag in small full; do
+  if [ "$tag" = small ]; then
+    opts="3634 3642 12"; export OMP_NUM_THREADS=8
+  else
+    opts="3642 3646 16"; export OMP_NUM_THREADS=4
+  fi
+  for card in cpu 3090 4090; do
+    d="$v/$tag-$card"
+    mkdir "$d"
+    if [ "$card" = cpu ]; then
+      "$b/fan_trials" $opts "$d" cpu
+    else
+      uuid=$(nvidia-smi --query-gpu=uuid,name --format=csv,noheader | awk -F, -v c="$card" '$2 ~ c {print $1}')
+      CUDA_VISIBLE_DEVICES=$uuid "$b/fan_trials" $opts "$d" gpu
+      diff -rq "$v/$tag-cpu" "$d"
+    fi
+  done
+done
+python3 analyze_fan_trials.py check "$v"
+for first in 143000 147096; do
+    date -u
+    time OMP_NUM_THREADS=8 bash ../u001/run_fair.sh "$b/fan_trials" "$w/$first" "$first" 4096 16
+    time python3 analyze_fan_trials.py "$w/$first" "$first" 4096 16 > "$w/$first.txt"
+    date -u
+done
+~~~

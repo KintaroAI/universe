@@ -66,9 +66,9 @@ distinguish a property of the simulator from a physical observation.
 
 **U-002a.14 · The cost of arbitrary reselection.**
 [Try the near-minimum bound](experiments/u002/reselect.md)
-for all allowed circuits in the full growth rule. If it
-fails, test the one-step erasure charge separately.
-Complete the registered [fan comparison](experiments/u002/fan_trials.md).
+for all allowed circuits in the full growth rule. Check
+the reserve results and derive the implication for
+what can still be detected within a fixed radius.
 
 ## What we know
 
@@ -415,6 +415,11 @@ site charges to the mean exit bound.
 L-096 requires unbounded peaks of simultaneous
 membership in any indefinitely surviving family,
 even with a sign to guide the choice of repairs.
+
+L-097 recovered about 42 percentage points of
+finite survival by following shortcuts. Nearly
+all retained families had a single piece able
+to carry their old nonzero response.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

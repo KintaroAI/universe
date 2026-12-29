@@ -104,6 +104,7 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-094](../experiments/u002/fan_repair.md) | Derived | Counterexample at arbitrary minimum length at least five. Applies to reselected shortest circuits, distinct from a single fixed track. | L-066, L-068, graph, distinct, inverse, hops, loops |
 | [L-095](../experiments/u002/family_size.md) | Formal | Conditional arithmetic and finite binary trees of conditional averages. The interpretation of an incidence or a clock is separate. | graph, distinct, inverse |
 | [L-096](../experiments/u002/family_size.md) | Derived | Any fixed nonanticipating policy using the common birth lifts and keeping unaffected pieces until stopping. Bounds peak membership. The number of returns and spatial diameter remain open. | L-053, L-092, L-095, graph, distinct, inverse, uncapped, contact, fan |
+| [L-097](../experiments/u002/fan_trials.md) | Numerical | Three passive policies on identical changes, two groups of 4,096. A response is evaluated against all transported sign assignments consistent at that crossing. | L-086, L-092, graph, hops, fit, distinct, inverse, single-start, fan |
 
 ## Assumptions
 

@@ -1487,3 +1487,15 @@ on four- and five-site cases passed both relative
 [price tests](experiments/u002/reselect.md).
 Freeze larger shapes and bottleneck controls.
 NAS `experiments/U-002a.14/`.
+
+## 2026-12-29 UTC · U-002a.12 · Shortcut recovery replicated
+
+[Two groups of 4,096](experiments/u002/fan_trials.md#results)
+finished. Survival rose from 53% to 95–96% with
+full repair. Complete turnover occurred in 18–19%
+of starts. The triangle-only threshold was
+inconclusive and the perimeter forecast failed.
+Four worlds required combining old responses.
+The family occupied about 70 sites. Continue the
+comparison with arbitrary reselection.
+NAS `experiments/U-002a.12/`.

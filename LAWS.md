@@ -1035,6 +1035,16 @@ Just over half of starts survived to 1,024 times
 placement size, inconclusive at the registered
 margin. [Outcomes](experiments/u002/perimeter_trials.md#results).
 
+**L-097 · Shortcut repair prolongs measured circuit life.**
+Starting at an observed square and expanding 1,024
+times, full repair increased survival over stopping
+at the first chord by 42.24 ± .77 and 42.33 ± .77
+percentage points. Over 99% of nonzero original
+responses were still available from a single
+longest piece. Four of 7,803 needed a combination.
+The mean family occupied about 70 distinct sites.
+[Paired comparison](experiments/u002/fan_trials.md#results).
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)
