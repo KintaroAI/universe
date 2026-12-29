@@ -97,3 +97,46 @@ paired forecast error plus three errors below 10%
 of the final mean. Compare only circuits active at
 both launches. Neither universal size scaling nor a
 local time law follows from these population windows.
+
+## Exact relation and controls
+
+A surviving old sign is odd on the original square.
+On an insertion, summing on the two replacement links
+gives the original value. A slide also removes a
+triangle boundary, with sum zero. Erasures reverse this
+calculation whenever the sign survives. This proves
+oddness on the tracked circuit. It does not guarantee
+that an odd circuit will keep its shape, or that losing
+this one destroys the old sign.
+
+From a member $h$ choose a shortest-path tree. Some
+rim link must have a [discrepancy](../u005/return_length.md)
+because the rim sum is odd. Its two tree depths are
+at most $D$. Thus $L\le2D+1$. The other bound comes
+from the two arcs available on the rim. There is no
+uniform lower bound on $D$ tending to infinity as a
+function of perimeter alone. Take the paired fans
+of [the return bound](circumference.md#optimality-within-a-class-of-bounds).
+Every rim member lies within two steps of the shared
+endpoint. Thus $D\le4$ at arbitrary length. At each
+shared endpoint the two neighboring rim sites belong
+to distinct parts, verifying an unfilled rim.
+
+[Explicit cycles](test_perimeter.cpp) passed 25 changes,
+including a fatal shortening, all four update types
+and their inverse checks. For eight histories through
+age 64 the [tracker](perimeter.hpp) agreed after each
+change with direct candidate generation and checking
+every pair on the rim. All joint signs agreed. The
+[distance program](perimeter_trials.cu) produced
+identical files on CPU, RTX 3090 and RTX 4090. Times
+were .23, .37 and .34 s. On the four full-size
+timing histories both cards matched CPU again, in .47
+and .40 s against .80 s. One of the four lost the rim
+to a chord despite retaining the sign.
+
+Freeze **1,024 worlds per group**, IDs 140000–141023
+and 141024–142047. Use six workers per card and split
+worlds by queue. The timing histories do not enter
+any comparison. Preserve both control comparisons
+even if they fall on the same side of the rim.

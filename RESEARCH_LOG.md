@@ -1349,6 +1349,16 @@ either side of length fourteen. Freeze these and the
 initial forecast before six, seven and larger circuits.
 NAS `experiments/U-002a.10/`.
 
+## 2026-12-29 UTC · U-002a.10 · A long circuit can fit near one site
+
+Two fans keep the entire perimeter within two links
+of one vertex at arbitrary length. An intact sign
+nonetheless gives a metric lower bound from a rooted
+odd walk. All scalar replay and [CPU/GPU distance
+controls](experiments/u002/perimeter_trials.md) passed.
+Freeze two independent groups of 1,024 to measure
+perimeter, pair distances, spread and turnover.
+
 ## 2026-12-29 UTC · U-002a.10 · Either lose the circuit or leave every fixed length
 
 The [new price](experiments/u002/circumference.md#consequences)
