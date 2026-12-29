@@ -77,3 +77,71 @@ $(4/5)^{N_t}$ for a two-step decay factor of $22/25$, then
 test the probability of missing $h$ by $8h$ changes against
 $(3/4)^h$. Any violation under the ideal draws defeats that
 bound. The expected gain would be a population result only.
+
+## A rule stated without a parent
+
+**A birth subdivides an undirected link and connects the new
+site to a third vertex incident to either end.** Count each
+possible third vertex once. Permit no third vertex as an extra
+choice exactly when at least one end is a leaf. At the singleton
+add the first link. An erasure does exactly the reverse. Give
+each resulting labeled adjacency one vote, including the live
+set. This retains the [same possible shapes](reachability.md)
+and removes a choice that a single graph change need not reveal.
+
+### Why the local counts work
+
+A birth identifies its removed link in the old graph and its
+new site by the change in live identities. Any third neighbor
+is then specified. Either endpoint neighboring that third site
+could be the parent. The only double representations are a
+common neighbor or a pair of leaves at size two. For $n\ge3$
+this gives
+
+$$
+B'=B-3T,\qquad
+C'=C-P-\mathbf 1_{\text{three-site path}},
+$$
+
+where $T$ counts triangles and $P$ counts sites of degree three
+whose neighbors span two links. Each triangle supplies one
+double representation on each of its three links.
+
+To verify the second formula, fix the erased identity. With
+degree three, let $t$ be the number of links among its three
+neighbors. Erasure adds a missing link between two of them.
+At least one must touch the third. For $t=0,1,2,3$ this gives
+respectively 0, 2, 1 and 0 distinct outcomes. At $t=2$ the
+same missing link is recovered from both ends. At degree two
+there is one outcome if a neighbor is a leaf. Only a three-site
+path offers both leaf endpoints. A singleton has one birth
+and no erasure. A pair has one birth and two erasures since
+the survivors have different identities.
+
+### Probability of unmarked shapes
+
+Given two neighboring labeled states the reverse change is
+unique on restoring the missing identity. For unmarked shapes
+$G,H$ let $A(G,H)$ count distinct labeled outcomes in class
+$H$ from a fixed representative of $G$. For each outcome one
+can choose any isomorphism of that outcome to a fixed copy of
+$H$. Its restriction identifies the smaller graph after the
+reverse change, so this construction can be run backward.
+It preserves the identity of the added or erased site. Hence
+
+$$
+A(G,H)|\operatorname{Aut}H|=A(H,G)|\operatorname{Aut}G|.
+$$
+
+With $Z'=B'+C'$, mass $Z'/|\operatorname{Aut}G|$ obeys detailed
+balance. At a ceiling count attempted births above it as stays.
+In an unbounded world all paths are accessible, and paths on
+$n\ge3$ sites have $B'=2(n-1)$ and two automorphisms. Their
+mass alone diverges. As in [the earlier proof](balance.md),
+there is no normalized positive detailed-balance measure on
+the unbounded component. An observer's records are outside
+this proof.
+
+See [the full enumeration](distinct_enumeration.md) for the
+replication including every labeling at size six. The old
+$10/11$ result applies only when both parent choices count.

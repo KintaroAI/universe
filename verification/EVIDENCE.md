@@ -52,9 +52,11 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-042](../experiments/u005/orientation.md) | Derived | Unique extension and a seven-site counterexample to exact projection. Uniform choice of complete directed actions. No field evolution follows in the unmarked model. | L-018, L-041, arrows, inverse |
 | [L-043](../experiments/u005/arrow_paths.md) | Derived | Strong connectivity under splits and the minimum peak for loss from the five-site seed. The pair fractions are numerical. No temporal delivery claim. | L-042, arrows |
 | [L-044](../experiments/u005/arrow_wait.md) | Derived | First entry from zero incoming links with uniform complete splits at a given parent. No assurance of unlimited exposure or end-to-end transmission. | L-042, arrows, sharing, parent-draw |
+| [L-045](../experiments/u001/distinct_moves.md) | Derived | Count equal labeled changes before summing transition probabilities on shapes. Detailed balance on shapes excludes observers and historical labels. | L-018, distinct, inverse, unmarked, single-start |
 
 ## Assumptions
 
+- **distinct** — Give every distinct next adjacency on live identities the same weight. Use one fixed fresh identity for all candidate births.
 - **graph** — Finite connected simple graph, with no coordinates.
 - **successful** — Each counted event adds or removes one site. Both event types are available.
 - **oriented** — Choose the acting end of the sampled link with equal probability.

@@ -1,5 +1,6 @@
 {
   "assumptions": {
+    "distinct": "Give every distinct next adjacency on live identities the same weight. Use one fixed fresh identity for all candidate births.",
     "graph": "Finite connected simple graph, with no coordinates.",
     "successful": "Each counted event adds or removes one site. Both event types are available.",
     "oriented": "Choose the acting end of the sampled link with equal probability.",
@@ -325,6 +326,13 @@
       "assumes": ["arrows", "sharing", "parent-draw"],
       "uses": ["L-042"],
       "scope": "First entry from zero incoming links with uniform complete splits at a given parent. No assurance of unlimited exposure or end-to-end transmission."
+    },
+    "L-045": {
+      "status": "Derived",
+      "source": "experiments/u001/distinct_moves.md",
+      "assumes": ["distinct", "inverse", "unmarked", "single-start"],
+      "uses": ["L-018"],
+      "scope": "Count equal labeled changes before summing transition probabilities on shapes. Detailed balance on shapes excludes observers and historical labels."
     }
   }
 }

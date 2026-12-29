@@ -86,11 +86,42 @@ and the extra diagnostic found zero violations on 558 eligible
 inputs. The independent 20-site fixture gave $(B,C)=(300,30)$
 and $(B',C')=(255,30)$, confirming the failure of $10/11$.
 
+## Held-out six-site results
+
+**Both proposed bounds passed.** All 26,704 six-site inputs
+also passed the local counts and reverse checks. The split
+fraction fell on 7,560, stayed equal on 7,987 and rose on
+11,157. Across the 576 inputs with mean degree at least four
+the minimum was $47/48$. The additional inequality had zero
+violations among 20,637 eligible inputs.
+
+| Inputs | Graphs | $B$ | $C$ | $B'$ | $C'$ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Six sites only | 26,704 | 912,240 | 85,200 | 689,640 | 65,040 |
+| One through six | 27,476 | 926,845 | 87,200 | 700,797 | 66,605 |
+
+**The triangular prism attains $5/7$.** Join two triangles by
+a matching. Each site has degree three and a single link among
+its neighbors. There are 30 distinct births and 12 distinct
+deaths. This is the first failure of the old correction with
+the new counts, since $30+28(12-9)=114<120$. Its 60 labelings
+and the complete six-site graph account for all 61 failures.
+The prism has mean degree three. The 20-site control above
+separately rules out $10/11$ at mean degree four.
+
+With the ceiling at six, every one of the 109 adjacent shape
+pairs passed detailed balance. The 143 shapes form 51 components,
+with 58 shapes reachable from a singleton. Excluding stays gives
+$109-143+51=17$ independent cycles. Balance on each pair implies
+equal products in both directions around every cycle.
+
 ## Reproduction
 
 Run from the repository root with Python 3 standard library.
 The CPU development run took 0.69 s with CPython 3.12.3.
-The second command includes the held-out six-site inputs.
+The second command took 44.60 s including confirmation on
+frozen code `cd5d0a2`. The NAS record is
+`experiments/U-001g.14/six.txt`.
 
 ~~~sh
 python3 -B experiments/u001/check_distinct.py 5

@@ -66,14 +66,11 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-001g.14 · Does a hidden parent choice change growth?**
-Read the [second report](docs/second-iteration.md) and
-[test distinct adjacency changes](experiments/u001/distinct_moves.md).
-Try to remove a redundant choice without adding a new state
-variable. Check the small boundaries, balance and density
-bound before scaling up. If the proposed counting formula
-fails, retain the smallest witness and isolate the missing
-information.
+**U-001g.15 · Does a duplicate parent change expansion?**
+Check the [distinct change protocol](experiments/u001/distinct_growth.md).
+Use surviving sites as the parent-free primary measurement
+and retain explicit mark transport as a comparison. If
+sampler controls fail, resolve them before interpreting growth.
 
 ## What we know
 
@@ -220,6 +217,11 @@ mutual paths on the frozen directed graphs at a million.
 L-044 gives the first incoming arrow a chance of 1/k per
 adjacent split of degree k. After 64-fold growth 11–13% of
 the original zero-indegree sites were still waiting.
+
+L-045 removes the parent designation from each possible
+link change. Both directions remain locally recognizable.
+On some graphs the split probability rises and on others
+it falls.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

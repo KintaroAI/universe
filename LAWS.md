@@ -425,6 +425,19 @@ moves, the chance of first entry is $1/k$. The probability
 of reaching exposure $a$ while still waiting is at most
 $\exp(-a)$. A first arrow alone cannot ensure a reply.
 
+## L-045 · An undirected change with one or two names
+
+After grouping [identical labeled outcomes](experiments/u001/distinct_moves.md),
+an ordinary birth subdivides a link and attaches the new site
+to one additional neighbor of either end. For $n\ge3$, if
+$T$ counts triangles and $P$ counts degree-three sites whose
+neighbors span a two-link path, then $B'=B-3T$ and
+$C'=C-P-\mathbf1_{\text{three-site path}}$. Every such
+change has exactly one reverse when the removed identity
+is restored. On unmarked shapes the detailed-balance mass
+is $(B'+C')/|\operatorname{Aut}G|$. The singleton and pair
+have $(B',C')=(1,0)$ and $(1,2)$ respectively.
+
 ## Replicated observations in finite graphs
 
 **L-007 · Dependence on initial separation.** At $2^{20}$ sites under

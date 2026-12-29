@@ -915,3 +915,18 @@ predictions before the six-site check. Use three independent
 assignments for full-output enumeration, density bounds and
 observable clocks. Keep simulation design, population bounds
 and integration with the lead.
+
+## 2026-12-29 UTC · U-001g.14 · A split without naming a parent
+
+**Redundant parent choices are observable in the rates.**
+[Grouping by exact outputs](experiments/u001/distinct_enumeration.md)
+gave 700,797 births and 66,605 deaths on 27,476 connected
+labeled inputs through six. All 109 neighboring shape pairs
+at ceiling six passed detailed balance. The old corrected
+density inequality failed on 61 held-out inputs. At mean
+degree four the original 20-site equality case fell from
+$10/11$ to $17/19$. The new bounds survived. The prism
+attained $5/7$ at lower density. NAS `experiments/U-001g.14/`.
+Proceed to [a matched growth test](experiments/u001/distinct_growth.md)
+with two mark conventions. Check the mathematical bounds
+separately in V-010 and V-011.
