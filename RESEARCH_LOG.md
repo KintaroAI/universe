@@ -1349,6 +1349,18 @@ either side of length fourteen. Freeze these and the
 initial forecast before six, seven and larger circuits.
 NAS `experiments/U-002a.10/`.
 
+## 2026-12-29 UTC · U-002a.10 · Chords account for most losses
+
+Both [GPU groups](experiments/u002/perimeter_trials.md#results)
+reached every size. The 1.486 ratio forecast passed
+for diameter and failed low for perimeter. The majority
+survival prediction was inconclusive. Among 973 lost
+tracks, 880 acquired a chord. This motivates a separate
+[extinction argument](experiments/u002/extinction.md)
+using a recipe for a fatal chord and a bound on rapid
+neighbor changes. Freeze before exact local checks.
+NAS `experiments/U-002a.10/`.
+
 ## 2026-12-29 UTC · U-002a.10 · A long circuit can fit near one site
 
 Two fans keep the entire perimeter within two links

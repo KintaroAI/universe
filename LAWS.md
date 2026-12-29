@@ -919,6 +919,14 @@ all unfilled dimensions in every observed graph.
 [Graph-only census](experiments/u002/part_trials.md#results).
 No time or survival criterion enters this count.
 
+**L-086 · Perimeter and spatial extent can grow at different rates.**
+The 1.486 multiplier passed the last diameter test
+and underpredicted length under the paired 10%
+criterion. Of 973 track losses, 880 involved a chord.
+Just over half of starts survived to 1,024 times
+placement size, inconclusive at the registered
+margin. [Outcomes](experiments/u002/perimeter_trials.md#results).
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)

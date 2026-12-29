@@ -629,6 +629,13 @@
       "assumes": ["graph", "distinct", "inverse", "uncapped", "contact", "perimeter"],
       "uses": ["L-053", "L-084"],
       "scope": "One specified material circuit, no chords or common hub, stopping at failure. Includes finite expected clock to exit and almost sure escape conditional in the sense of a joint event."
+    },
+    "L-086": {
+      "status": "Numerical",
+      "source": "experiments/u002/perimeter_trials.md",
+      "assumes": ["graph", "hops", "fit", "single-start", "loops", "perimeter"],
+      "uses": ["L-066", "L-076", "L-085"],
+      "scope": "Two groups of 1,024 fresh starts. Population horizons, with geometry comparisons on continuing tracks."
     }
   }
 }

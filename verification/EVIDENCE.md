@@ -93,6 +93,7 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-083](../experiments/u002/part_trials.md) | Numerical | Two cohorts of 512 histories. Static existence and rank. Individual recognition requires the entrance and exit neighbors of a given circuit. | L-081, L-082, graph, hops, distinct, inverse, single-start, fit |
 | [L-084](../experiments/u002/circumference.md) | Formal | Conditional finite arithmetic given the vote and charge bounds. Excludes graph enumeration and limiting probability arguments. | graph, distinct, inverse |
 | [L-085](../experiments/u002/circumference.md) | Derived | One specified material circuit, no chords or common hub, stopping at failure. Includes finite expected clock to exit and almost sure escape conditional in the sense of a joint event. | L-053, L-084, graph, distinct, inverse, uncapped, contact, perimeter |
+| [L-086](../experiments/u002/perimeter_trials.md) | Numerical | Two groups of 1,024 fresh starts. Population horizons, with geometry comparisons on continuing tracks. | L-066, L-076, L-085, graph, hops, fit, single-start, loops, perimeter |
 
 ## Assumptions
 

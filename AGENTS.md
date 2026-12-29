@@ -64,12 +64,12 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-002a.10 · Perimeter and spatial spread.**
-The [length bound](experiments/u002/circumference.md)
-passed. Measure [membership and whole-graph distances](experiments/u002/perimeter_trials.md).
-Use the specified spatial controls before deciding
-whether surviving circuits are localized. Consider
-alternative representatives separately.
+**U-002a.11 · Can any perimeter survive indefinitely?**
+Test the proposed [fatal chord and exposure argument](experiments/u002/extinction.md).
+Verify interference, the uniform local change estimate,
+finite charge inequalities and the final conditioning.
+Try to construct counterexamples on large-degree
+graphs. Keep any revised scope explicit.
 
 ## What we know
 
@@ -374,6 +374,10 @@ L-085 shows that every continuously surviving perimeter
 under the stated insertions and replacements grows
 beyond each fixed length almost surely. A return
 from 16 to four has probability at most 1.104%.
+
+L-086 found growth of typical spatial extent slower
+than growth of perimeter. Chords ended 880 of 973 lost
+tracks over 1,024-fold growth.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)
