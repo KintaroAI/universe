@@ -1187,6 +1187,16 @@ square even with a free outer speed. Independent emitters
 scale acceleration as the square of their number.
 [Proof, saturating example and tests](experiments/u004/advection.md).
 
+## L-112 · Two sinks expose a failure of steady advection
+
+In the region outside two cores, the velocity field has a
+zero with nonnegative Jacobian determinant. At that point
+steady consumption implies nonpositive velocity divergence.
+The gradient of the acceleration of a carried probe must
+differ from the Newtonian tide by at least half its operator
+norm. An exact two-center match would require local production
+at the balance point. [Proof, limitations and controls](experiments/u004/pair_review.md).
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)

@@ -119,9 +119,11 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-109](../experiments/u003/emission.md) | Formal | All finite histories of the signed inventory rules, including transfers. No dynamics, energy or reset mechanism. | emitter |
 | [L-110](../experiments/u004/advection.md) | Formal | Rational inequalities after imposing the two shell comparisons or the integrated work and slope bounds. Source scaling is conditional. No calculus in Lean. |  |
 | [L-111](../experiments/u004/advection.md) | Derived | Sharp for the stated slope class. Independent-copy scaling is only needed for the mass test. A delayed peak can evade the shape test. | L-110, radial, tracer, radial-loss, copies |
+| [L-112](../experiments/u004/pair_review.md) | Derived | Single-velocity current with inward boundaries. Error concerns the operator norm of a full derivative at some point. No average or typical trajectory bound. | tracer, pair |
 
 ## Assumptions
 
+- **pair** — Two fixed positive sources in Euclidean space. Smooth steady current directed strictly inward on the outer sphere and toward its own center on each core sphere. Continuous positive density and no net production at stagnation points.
 - **radial** — Prepared three-dimensional Euclidean shells, steady radial volume flux, fixed volume per ordinary quantum and external time.
 - **tracer** — Set the velocity of a probe equal to a single steady local flow velocity.
 - **radial-loss** — The inward volume flux q per solid angle satisfies q > 0 and 0 ≤ r q′ ≤ q in the tested interval. Nonnegative core loss and nonincreasing nonnegative loss per radial interval suffice.

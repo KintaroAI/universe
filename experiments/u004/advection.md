@@ -1,6 +1,6 @@
 # U-004a.01 · Can collisions supply a river carrying free probes?
 
-[Original calculation](../../docs/derivations.md#working-backward-from-gravity) · [Net count](../u003/emission.md)
+[Original calculation](../../docs/derivations.md#working-backward-from-gravity) · [Net count](../u003/emission.md) · [Two centers](pair_review.md)
 
 ## Protocol before calculation
 

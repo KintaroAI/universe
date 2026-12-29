@@ -1704,3 +1704,17 @@ extended the formula beyond the outer boundary. The second
 derivative factors on the actual interval resolve that failure.
 Keep the one-merge emitter, change the relation between probe
 motion and inward transport.
+
+## 2026-12-29 UTC · U-004a.02 · A stronger two-source objection
+
+An [independent check](experiments/u004/pair_review.md) found
+a forced stagnation point with at least half the local tidal
+strength in error, in the full derivative matrix. The hypotheses
+include pointwise inward boundary directions, a steady current
+carrying probes, positive continuous density where it stops and
+no net production there. A crossing stream or a time-dependent
+transient avoids parts of the proof. The first weaker estimate
+missed a sign case. The revised argument checks both signs.
+The lead repeated the SymPy and Z3 controls and reviewed the
+written proof. Keep distinct probe velocities. Next test
+[transport from local loss](experiments/u003/current.md).

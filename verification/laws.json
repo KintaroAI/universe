@@ -1,5 +1,6 @@
 {
   "assumptions": {
+    "pair": "Two fixed positive sources in Euclidean space. Smooth steady current directed strictly inward on the outer sphere and toward its own center on each core sphere. Continuous positive density and no net production at stagnation points.",
     "radial": "Prepared three-dimensional Euclidean shells, steady radial volume flux, fixed volume per ordinary quantum and external time.",
     "tracer": "Set the velocity of a probe equal to a single steady local flow velocity.",
     "radial-loss": "The inward volume flux q per solid angle satisfies q > 0 and 0 ≤ r q′ ≤ q in the tested interval. Nonnegative core loss and nonincreasing nonnegative loss per radial interval suffice.",
@@ -829,6 +830,13 @@
       "assumes": ["radial", "tracer", "radial-loss", "copies"],
       "uses": ["L-110"],
       "scope": "Sharp for the stated slope class. Independent-copy scaling is only needed for the mass test. A delayed peak can evade the shape test."
+    },
+    "L-112": {
+      "status": "Derived",
+      "source": "experiments/u004/pair_review.md",
+      "assumes": ["tracer", "pair"],
+      "uses": [],
+      "scope": "Single-velocity current with inward boundaries. Error concerns the operator norm of a full derivative at some point. No average or typical trajectory bound."
     }
   }
 }

@@ -64,11 +64,10 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-004a.02 · Can two steady currents carry probes?**
-Test the velocity gradient at a vacuum balance point.
-If advection fails, keep the [emitter](experiments/u003/emission.md)
-and test independent probe motion driven by local changes
-in the surrounding space.
+**U-003b.02 · Can a current be built from local losses?**
+[Compare two transport rules](experiments/u003/current.md)
+after the [two-source obstruction](experiments/u004/pair_review.md).
+Separate the current, probe velocity and acceleration.
 [Inverse plan](RESEARCH_PLAN.md#inverse-problem--a-proton-as-input).
 Keep [U-002b.09](experiments/u002/competition.md) pending.
 
@@ -478,6 +477,10 @@ by a steady stream. The continuum conditions are separate.
 L-111 forces at least 45.45% worst error over fourfold
 radius for the tested tracer class. Independent
 identical emissions give quadratic tracer acceleration.
+
+L-112 rules out even approximate steady advection to
+better than half the local tidal strength everywhere
+around two sinks under the stated boundary conditions.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)
