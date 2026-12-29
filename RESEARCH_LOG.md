@@ -1578,3 +1578,15 @@ occurred in only ten. Both shortest length and the
 number of near-optimal sites increased. This
 distinguishes static access from an actual response.
 NAS `experiments/U-002a.15/`.
+
+## 2026-12-29 UTC · U-002a.16 · A short recovery can be temporary
+
+Across 123,737 eligible pairs, the shared link
+helped [first returns](experiments/u002/stretch_trials.md#results)
+and decreased sign survival. Both five-point
+margins failed. The predicted direct majority
+failed. Only five successes entirely on new
+squares remained at 64, verified by direct replay.
+No evidence to advance to a material source.
+Check a [class of feedback rules](experiments/u002/weights.md)
+before tuning weights. NAS `experiments/U-002a.16/`.

@@ -763,6 +763,13 @@
       "assumes": ["single-start", "fit", "graph", "hops", "loops", "distinct", "inverse"],
       "uses": ["L-048", "L-092", "L-100", "L-101"],
       "scope": "Two groups of 2,048 worlds. The sign is assigned on one uncovered link at detection. Access is a property of each snapshot."
+    },
+    "L-104": {
+      "status": "Numerical",
+      "source": "experiments/u002/stretch_trials.md",
+      "assumes": ["graph", "distinct", "inverse", "single-start", "loops", "fit"],
+      "uses": ["L-102"],
+      "scope": "Two groups of 65,536 starts with 61,793 and 61,944 eligible. External intervention versus an imposed legal birth on the same link. No automatic identification with a natural repair process."
     }
   }
 }

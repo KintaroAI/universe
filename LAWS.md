@@ -1112,6 +1112,15 @@ multiplier passed the size forecast for minimum
 radius and near-optimal site count in the last
 quadrupling. [Paired exclusions](experiments/u002/ball_trials.md#results).
 
+**L-104 · A faster return to a square can accompany more loss of its old sign.**
+In two matched injury groups the extra shared
+link added 4.76 ± .16 and 4.50 ± .16 percentage
+points of first returns to four by age four.
+The five-point target was missed. Old sign
+survival at age 64 fell .22 ± .03 and .18 ± .03
+points. No advantage in final access on new
+sites passed. [Paired test](experiments/u002/stretch_trials.md#results).
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)

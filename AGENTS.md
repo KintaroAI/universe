@@ -64,11 +64,11 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-002a.16 · Does a prompt repair last?**
-[Compare matched injuries](experiments/u002/stretch_trials.md).
-Check the first-return test against direct walks,
-then compare survival, local access and turnover.
-If pairs are scarce, keep the registered support.
+**U-002b.07 · Can rate feedback prevent the spread?**
+[Check the weighted bound](experiments/u002/weights.md),
+including arbitrary suppression of erasures. Separate
+real changes in the best reading sites from events
+on an unrelated global or local clock.
 
 ## What we know
 
@@ -444,6 +444,10 @@ chance per global change.
 L-103 found a circuit on new sites in about 99%
 of final survivors. Only ten of 3,848 had any
 radius-four reading, even allowing old sites.
+
+L-104 saw more first recoveries with the shared
+link and less survival of the sign. Only five
+readings on new squares remained at age 64.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)
