@@ -59,3 +59,47 @@ The exponent and split screens are finite predictions carried
 over from other preparations. A hit retains that prediction
 within tolerance. A failure leaves the local conservation
 law intact but refutes portability of the prediction.
+
+## Controls and reproduction
+
+[The ticket audit](test_ordinary.cpp) rebuilt the larger
+graph from each candidate quotient. All 1,420 states, 44,616
+directions and 125,480 split tickets matched. Both inactive
+sizes had zero mass and refused to draw. Rebuilding
+[the full sampler](balanced.hpp) passed its earlier 10,132
+states and reproduced the U-001g.09 CPU validation records
+byte for byte. Across all four new arms the CPU and both
+GPU records were identical. The CPU validation took 6.03 s
+and the GPU batches between 5.53 and 5.63 s including I/O.
+
+Run in `experiments/u001` with the [common compiler and
+Python environment](fair.md#reproduction). Use the
+[integer simulation](ordinary.cu), including charge and
+count checks, and [float64 analysis](analyze_ordinary.py).
+NAS `experiments/U-001g.13/` holds executables, full records
+and validation outputs.
+
+~~~sh
+mountpoint -q /data || exit 1
+w=/data/universe/experiments/U-001g.13
+b=$w/bin
+v=$w/validation
+mkdir -p "$b" "$v"/{cpu,3090,4090}
+for exe in test_balanced test_ordinary; do
+  g++-12 -std=c++17 -O3 -Wall -Wextra "$exe.cpp" -o "$b/$exe"
+  "$b/$exe"
+done
+nvcc -std=c++17 -O3 -arch=sm_86 -ccbin g++-12 -Xcompiler=-fopenmp,-Wall,-Wextra \
+  ordinary.cu -o "$b/ordinary"
+OMP_NUM_THREADS=2 "$b/ordinary" 3020 3022 16 "$v/cpu" cpu
+for card in 3090 4090; do
+  export CUDA_VISIBLE_DEVICES=$(nvidia-smi --query-gpu=uuid,name --format=csv,noheader |
+    awk -F, -v card="$card" '$2 ~ card {print $1}')
+  OMP_NUM_THREADS=2 "$b/ordinary" 3020 3022 16 "$v/$card" gpu
+  diff -rq "$v/cpu" "$v/$card"
+done
+for first in 7100 7132; do
+  time bash run_fair.sh "$b/ordinary" "$w/$first" "$first" 32 20
+  python3 analyze_ordinary.py "$w/$first" "$first" 32 20
+done
+~~~

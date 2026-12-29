@@ -8,11 +8,15 @@
 #include <type_traits>
 
 template<class State>
-void record(std::ostringstream &out, const State &s, bool hit) {
+void record(std::ostringstream &out, const State &s, bool hit, std::ostream *extra=nullptr) {
     s.check();
     auto &g=s.net;
     int idle=0, empty=0, miss=0, redraw=0;
-    if constexpr (std::is_same_v<State,UniformMoves>) redraw=s.redraws;
+    bool ordinary=false;
+    if constexpr (std::is_same_v<State,UniformMoves>) {
+        redraw=s.redraws;
+        ordinary=s.ordinary;
+    }
     else {
         idle=s.rejected;
         miss=s.mismatches;
@@ -24,20 +28,28 @@ void record(std::ostringstream &out, const State &s, bool hit) {
     if (!hit) { out << ",,,,\n"; return; }
 
     int64_t B=0, C=0, total=0;
+    int leaves=0;
+    auto branches=[&](int k){return std::max(ordinary ? 0 : 1,k-1);};
     double squared=0, reverse=0;
     for (int v : g.live_ids()) {
-        int k=g.degree(v), c=std::max(1,k-1);
-        B+=Choices::weight(k);
+        int k=g.degree(v), c=branches(k);
+        B+=int64_t(k)*c;
+        leaves+=k==1;
         g.visit_neighbors(v,[&](int x) {
-            if (g.inverse_eligible(v,x)) { ++C; reverse+=1./c; }
+            if (g.inverse_share(v,x)>=(ordinary ? 0 : -1)) {
+                assert(c>0);
+                ++C;
+                reverse+=1./c;
+            }
             if (v<x) {
-                int sum=c+std::max(1,g.degree(x)-1);
+                int sum=c+branches(g.degree(x));
                 total+=sum;
                 squared+=double(sum)*sum;
             }
         });
     }
-    if (B!=total || 2*C>B || reverse>g.edges()+1e-7)
+    if (extra) *extra << g.size() << ',' << leaves << '\n';
+    if (B!=total || (ordinary ? 3 : 2)*C>B || reverse>g.edges()+1e-7)
         throw std::runtime_error("channel count");
     double cv=0;
     if constexpr (std::is_same_v<State,UniformMoves>) {
@@ -49,7 +61,7 @@ void record(std::ostringstream &out, const State &s, bool hit) {
 
 template<class State>
 void run(State &s, const char *arm, unsigned id, int last, const fs::path &path,
-         Accelerator *gpu) {
+         Accelerator *gpu, std::ostream *extra=nullptr) {
     Log log;
     std::ostringstream counts;
     counts << "hit,n,m,attempts,splits,merges,rejected,empty,mismatch,redraws,fallback,B,C,a,cv\n"
@@ -59,7 +71,7 @@ void run(State &s, const char *arm, unsigned id, int last, const fs::path &path,
         while (s.net.size()<n && s.attempts<8*last) s.step();
         if (s.net.size()!=n) break;
         if (n==initial) marks=s.net.live_ids();
-        record(counts,s,true);
+        record(counts,s,true,extra);
         observe(log,s.net,s.attempts,60,0,id,gpu,marks);
     }
     record(counts,s,false);

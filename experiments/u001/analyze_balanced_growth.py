@@ -10,7 +10,7 @@ from analyze_fair import geometry
 from analyze_scale import MARKS, dimension, longest, mean_se
 
 
-def ledger(path, arm, sizes, start=1):
+def ledger(path, arm, sizes, start=1, ordinary=False):
     with (path/"counts.csv").open() as f:
         rows = [{k: (float(x) if k in ("a", "cv") else int(x)) for k, x in row.items() if x}
                 for row in csv.DictReader(f)]
@@ -28,7 +28,10 @@ def ledger(path, arm, sizes, start=1):
         else:
             assert r["redraws"] == 0
         if r["hit"]:
-            assert r["B"] >= 2*r["m"] and 2*r["C"] <= r["B"]
+            if ordinary:
+                assert r["B"] > 0 and 3*r["C"] <= r["B"] and r["fallback"] == 0
+            else:
+                assert r["B"] >= 2*r["m"] and 2*r["C"] <= r["B"]
             assert 0 <= r["a"] <= r["m"]+1e-7 and 3*r["C"] <= 4*r["m"]
             assert arm == "uniform" or r["cv"] == 0
     if [r["n"] for r in rows[:-1]] != sizes:

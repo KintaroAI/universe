@@ -59,16 +59,35 @@ struct Matched : Process {
 struct UniformMoves {
     Network net;
     const int start;
+    const bool ordinary;
+    const int deficit;
     Random events, sites, share;
     Choices choices;
     int attempts=0, merges=0, redraws=0, undo_fallback=0;
 
-    explicit UniformMoves(unsigned id, Shape shape=Path, int n=1)
-        : net(shape,n), start(n), events{60,id,0}, sites{60,id,4}, share{60,id,8} {
-        for (int i=0;i<n;++i) choices.update(i,net.degree(i));
+    explicit UniformMoves(unsigned id, Shape shape=Path, int n=1, bool shared_only=false)
+        : net(shape,n), start(n), ordinary(shared_only), deficit(2*n-net.edges()),
+          events{60,id,0}, sites{60,id,4}, share{60,id,8} {
+        for (int i=0;i<n;++i) index(i);
     }
 
+    int weight_degree(int v) const {
+        int k=net.degree(v);
+        return ordinary && k==1 ? 0 : k;
+    }
+
+    void index(int v) { choices.update(v,weight_degree(v)); }
+
     Event step() {
+        if (ordinary && net.size()<3) throw std::logic_error("no ordinary move");
+        Event e=draw_action();
+        if (ordinary && (2*net.size()-net.edges()!=deficit || net.fallback || undo_fallback))
+            throw std::logic_error("changed charge");
+        return e;
+    }
+
+private:
+    Event draw_action() {
         ++attempts;
         if (!net.edges()) {
             int v=net.live_ids().front();
@@ -84,32 +103,33 @@ struct UniformMoves {
             if (events.draw64(total+2*net.edges()) < uint64_t(total)) {
                 int v=choices.parent(sites.draw64(total));
                 Event e=net.split_at(v,sites.draw(net.degree(v)),share);
-                if (e.y>=0) choices.update(e.y,net.degree(e.y));
-                choices.update(net.births()-1,net.degree(net.births()-1));
+                if (e.y>=0) index(e.y);
+                index(net.births()-1);
                 return e;
             }
             int i=sites.draw(net.edges());
             bool flip=sites.draw(2);
             auto [v,x]=net.direction(i,flip);
             int y=net.inverse_share(v,x);
-            if (y==-2) { ++redraws; continue; }
+            if (y==-2 || (ordinary && y<0)) { ++redraws; continue; }
             Event e=net.propose(false,true,i,flip,share);
             assert(e.v==v && e.x==x);
             ++merges;
             if (y==-1 && net.size()>1) ++undo_fallback;
             choices.update(x,0);
-            if (y>=0) choices.update(y,net.degree(y));
+            if (y>=0) index(y);
             if (net.size()==1) choices.update(v,0);
             return e;
         }
     }
 
+public:
     void check() const {
         if (attempts!=net.splits+merges || net.size()!=start+net.splits-merges ||
             net.edges()<net.size()-1 || net.births()!=start+net.splits)
             throw std::logic_error("uniform ledger");
         int64_t total=0;
-        for (int v : net.live_ids()) total+=Choices::weight(net.degree(v));
+        for (int v : net.live_ids()) total+=Choices::weight(weight_degree(v));
         if (total!=choices.total()) throw std::logic_error("wrong split mass");
     }
 };
