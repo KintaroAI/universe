@@ -1349,6 +1349,15 @@ either side of length fourteen. Freeze these and the
 initial forecast before six, seven and larger circuits.
 NAS `experiments/U-002a.10/`.
 
+## 2026-12-29 UTC · U-002a.12 · An unrelated new square
+
+A five-change recipe produces two unfilled pieces,
+but one responds to no old measurement. Both are
+needed on a [fresh measurement just before erasure](experiments/u002/fan_trials.md#controls-and-allocation).
+The 56 earlier-control rows and all CPU and GPU files
+matched. Freeze two groups of 4,096 through 1,024-fold
+growth. NAS `experiments/U-002a.12/`.
+
 ## 2026-12-29 UTC · U-002a.12 · A single choice can lose an old response
 
 The six-site family census gave 2,067,840 sign

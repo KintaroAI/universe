@@ -111,3 +111,48 @@ keep the engineering decision distinct from the
 exact impossibility of a general single-piece rule.
 Test any larger size in fresh worlds after recording
 the first results.
+
+## Controls and allocation
+
+[The five-change example](test_fan.cpp) worked at
+lengths 4, 5, 8 and 17. The first two slides leave
+$w$ off the rim touching $a,p,y$. The two insertions
+give the segment $a,c,b,y$. Restoring $ay$ closes
+a fresh square and a rim of the original length.
+The link $by$ is uncovered. The other circuit has
+untouched uncovered links. Yet if an old assignment
+has value $t$ on $ap$, the link $by$ and restored
+$ay$ both have value $t$, while $ac$ and $cb$ have
+zero in the birth gauge. **The square always evaluates
+to zero** against the old assignments. At initial
+length four the two pieces tie. Reinitializing the
+binary observer immediately before the erasure yields
+two independent current responses. The date of the
+measurement matters.
+
+[Branch tracking](fan.hpp) shares the earlier
+single-circuit steps until a loss. Only then are the
+chords extracted and the new members computed. Keep
+an integer excess ledger at every change. Compare
+the entire [linear response](fan_trials.cu) at
+every change for small checks, after every chord
+and at each measurement for production. Check no
+overflow and stop on any invalid dimension. Compute
+distances on the original, unmodified graph.
+
+[All 56 rows](analyze_fan_trials.py) matched on
+the unaffected columns against the previous executable.
+The seven earlier movement and count diagnostics
+and both response and loss timing were checked on
+each, plus membership size, new count, perimeter
+changes and distances whenever the old policy
+continued. Files on CPU, RTX 3090 and RTX 4090
+matched exactly. The small tests took 1.17, .31
+and 3.87 s including startup and I/O. The full-size
+tests took .50, .55 and .51 s. Two of those four
+had repaired a chord, none had multiple live pieces.
+
+Freeze 4,096 worlds per group, 143000–147095 and
+147096–151191, at power 16 (age 1,024). Use eight
+workers per card. Preserve the 50-world minimum for
+the multiple-piece prediction.
