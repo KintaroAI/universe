@@ -64,11 +64,12 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-007a.02 · Measure the polarization.**
-[Derive the tidal and arm response](experiments/u007/polarization.md).
-Then [test public strain](experiments/u007/event.md)
-and compare a separate response to current. Keep
-[U-002b.09](experiments/u002/competition.md)
+**U-007a.03 · A fixed-sky test on GW170817.**
+[Check detector cancellation](experiments/u007/event.md)
+on synthetic data, then the public strain. Preserve
+the two band decisions. Check a phase-independent
+alternative and the need for a current response.
+Keep [U-002b.09](experiments/u002/competition.md)
 pending. [Inverse plan](RESEARCH_PLAN.md#inverse-problem--a-proton-as-input).
 
 ## What we know
@@ -716,6 +717,11 @@ L-173 Circular radiation is one sixth of the
 leading GR power. Eccentric motion adds a variable
 isotropic amplitude. Direct integration confirms
 the weak calculation.
+
+L-174 Tidal mirror response gives only one
+long-wavelength antenna pattern for all scalar
+slopes. A tensor control survives transverse
+trace-free projection.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

@@ -1740,6 +1740,16 @@ the quadrupole reference. Circular power is one
 sixth in all three scalar branches. The reciprocal
 ratio of averages is 0.16772 at eccentricity 0.088.
 
+## L-174 · Polarization and equal-arm response
+
+[Tides](experiments/u007/polarization.md)
+have transverse and longitudinal factors $g$ and
+$g+c^2/c_s^2$. For equal arms the long-wavelength
+differential signal is proportional to
+$\mathbf n^tD\mathbf n$ for detector tensor $D$.
+There is only one network direction at a fixed sky
+and speed.
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)

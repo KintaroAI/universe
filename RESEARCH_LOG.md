@@ -2284,3 +2284,16 @@ is a weak-source comparison, with no strong-star
 calculation. All 33 propagation checks passed.
 Next test [the wave polarization](experiments/u007/polarization.md)
 and [public detector data](experiments/u007/event.md).
+
+## 2026-12-29 UTC · U-007a.02 · A single antenna pattern
+
+[The mirror and ray calculation](experiments/u007/polarization.md)
+gives transverse and longitudinal amplitudes 1 and 2
+for the reciprocal wave. The first is isotropic in
+the transverse plane. Its trace-free projection is
+zero. Equal-arm differential responses reduce to
+one common scalar pattern at long wavelengths.
+All 144 transit comparisons passed. Prepare
+[a fixed-sky strain test](experiments/u007/event.md)
+before considering extra gravitational degrees of
+freedom.

@@ -1,5 +1,6 @@
 {
   "assumptions": {
+    "mirror-wave": "Weak plane wave of the single scalar with speed c_s on a flat background. Test mirrors and rays follow the same metric. Equal arms and ideal differential readout.",
     "binary-weak": "Two weak masses in the preferred center-of-mass frame with negligible sensitivities, Newtonian relative orbit, common signal speed, outgoing scalar, weak slow-motion expansion. No external drive at the order of energy balance.",
     "weak-fluid": "Isolated weak slow perfect fluid, standard PPN gauge and Newtonian matter continuity. Scalar speed may differ by a constant in local units. General relativistic gyroscope motion in the model metric.",
     "kinetic-weights": "A finite list with nonnegative rational weights d and multipliers n at least one. Strict case requires at least one positive weight with multiplier greater than one.",
@@ -1338,6 +1339,13 @@
       "assumes": ["binary-weak"],
       "uses": ["L-147", "L-165"],
       "scope": "Normalizes the Green function to static gravity. Applies to weakly self-bound circular or eccentric binaries only. No inference of neutron-star mass or published-timing likelihood."
+    },
+    "L-174": {
+      "status": "Derived",
+      "source": "experiments/u007/polarization.md",
+      "assumes": ["mirror-wave"],
+      "uses": ["L-144", "L-145"],
+      "scope": "Linear metric tides and ideal round-trip light. Does not model detector control or calibration. Long-wavelength reduction requires small transit phases."
     }
   }
 }
