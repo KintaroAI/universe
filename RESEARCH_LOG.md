@@ -2140,3 +2140,13 @@ in time. Both prior misses decayed below the ceiling at
 the later comparison. With shifting endpoints the work
 kept increasing. Try [integer redistribution](experiments/u004/quiet_fold.md)
 on the same grid.
+
+## 2026-12-29 UTC · U-004c.03 and V-041 · A sharp integer repair on one grid
+
+For a [coherent alternating shift](experiments/u004/quiet_fold.md)
+the number of equal marks must be a multiple of eight
+to keep wave energy bounded. Two central and six axial
+marks suffice. At equal mean volume the energy ratio
+over the final doubling fell from 2.018 to 1.00001.
+Changing the timing, displacements or grid changes the
+question. Return to the [charged loop](experiments/u002/moments.md).

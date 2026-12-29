@@ -1,5 +1,7 @@
 {
   "assumptions": {
+    "axial-divisor": "Integers in increasing powers, with vanishing two-component remainder after reduction by z²+6z+1. Positive total for the lower bound.",
+    "coherent-fold": "Unbounded half-step undamped 7-point grid. Integer footprint with finite support, active every other update, alternating between a shape and its one-cell translate. Repetition indefinitely from rest.",
     "axial-kernel": "Unbounded uniform axial grid, c_s=1, half time steps, from rest. Extrapolate the measured period-four sequence indefinitely with replenishment. Work measured by the quadratic leapfrog energy.",
     "ring-field": "Terminal vertex stream at prescribed external positions and time from two stationary ground-state word pairs. Unit-spacing undamped linear evolution from rest and finite reservoirs. Specified time averages, no back reaction.",
     "directed-circuit": "Two prepared cyclic words are encoded by pendant stars. Only designated graph slides and terminal erasures are performed. Finite supply branches, reusable pulse stars and a dispatcher. The asynchronous bound counts legal forward word hops, without servicing the outlets.",
@@ -1207,6 +1209,21 @@
       "assumes": ["axial-kernel"],
       "uses": ["L-156"],
       "scope": "Extends the two recorded drives on the 7-point grid, including selected worst sites. Exact integer kernel, floating convolution and projected signals."
+    },
+    "L-158": {
+      "status": "Formal",
+      "source": "experiments/u004/quiet_fold.md",
+      "assumes": ["axial-divisor"],
+      "uses": [],
+      "scope": "Rational surface analysis is separate. Lean checks integers after the remainder premise is given.",
+      "proofs": ["Universe.Divisor.reduction", "Universe.Divisor.congruences", "Universe.Divisor.multiple", "Universe.Divisor.minimum", "Universe.Divisor.exampleEight"]
+    },
+    "L-159": {
+      "status": "Derived",
+      "source": "experiments/u004/quiet_fold.md",
+      "assumes": ["coherent-fold"],
+      "uses": ["L-119", "L-137", "L-138", "L-156", "L-158"],
+      "scope": "Specific stencil, clock and common translation of a finite footprint. No minimum on other grids or for compensating displacements."
     }
   }
 }

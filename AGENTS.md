@@ -64,11 +64,12 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-004c.03 · Silence a coherent endpoint shift.**
-[Derive the count bound](experiments/u004/quiet_fold.md),
-then check [spin, charge and radiation](experiments/u002/moments.md).
-Keep [U-002b.09](experiments/u002/competition.md) pending.
-[Inverse plan](RESEARCH_PLAN.md#inverse-problem--a-proton-as-input).
+**U-002c.04 · Test spin, charge and radiation.**
+[Compare the charged loop](experiments/u002/moments.md)
+with proton data. Check the cost of time-dependent
+solutions. Then test the common response against light
+and orbital benchmarks. Keep [U-002b.09](experiments/u002/competition.md)
+pending. [Inverse plan](RESEARCH_PLAN.md#inverse-problem--a-proton-as-input).
 
 ## What we know
 
@@ -648,6 +649,14 @@ be far larger than the mean.
 L-157 separated startup from continuing wave cost
 with an exact integer impulse recurrence. Only the
 folded drives kept adding substantial field energy.
+
+L-158 checked the last integer step of the coherent
+shift obstruction in Lean.
+
+L-159 found a sharp count of eight equal marks for
+the coherent alternating shift on the 7-point grid.
+A local arrangement removed the persistent wave
+cost without changing the mean exterior.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

@@ -998,3 +998,31 @@ example (parallel opposite : Rat) (rest : parallel + opposite = 2)
   rates parallel opposite rest moving
 
 end CrossingProofs
+
+section AxialRemainders
+open Universe.Divisor
+
+example (xs : List Int) (z : Int) :
+    let f := rest xs
+    let g := rest (z::xs)
+    mass (z::xs) - g.1 - g.2 = mass xs - f.1 - f.2 + 8*f.2 ∧
+    moment (z::xs) - g.2 = mass xs - f.1 - f.2 + moment xs - f.2 + 8*f.2 :=
+  reduction xs z
+
+example (xs : List Int) :
+    ∃ h k : Int, mass xs = (rest xs).1 + (rest xs).2 + 8*h ∧
+      moment xs = (rest xs).2 + 8*k :=
+  congruences xs
+
+example (xs : List Int) (zero : rest xs = (0, 0)) :
+    8 ∣ mass xs ∧ 8 ∣ moment xs :=
+  multiple xs zero
+
+example (xs : List Int) (zero : rest xs = (0, 0)) (pos : 0 < mass xs) :
+    8 ≤ mass xs :=
+  Divisor.minimum xs zero pos
+
+example : rest [1,6,1] = (0, 0) ∧ mass [1,6,1] = 8 ∧ moment [1,6,1] = 8 :=
+  exampleEight
+
+end AxialRemainders

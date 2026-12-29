@@ -1586,6 +1586,22 @@ below 0.00014 under the fixed drives. The final doubling
 multiplied energy by 1.000003 and 1.000001 for those drives,
 1.998 and 2.016 for alternating addresses.
 
+## L-158 · Divisibility of an axial remainder
+
+[V-041](verification/Universe/Divisor.lean) verifies
+that zero remainder modulo $z^2+6z+1$ forces both the sum
+of coefficients and their first moment to be multiples
+of eight. The list $(1,6,1)$ attains the positive minimum.
+
+## L-159 · A sharp coherent shift cost
+
+Bounded energy for the [coherent shift](experiments/u004/quiet_fold.md)
+requires a multiple of eight equal marks per active update.
+Two at the center and one per axial neighbor attain eight.
+At fixed total volume they preserve the mean exterior
+potential off the initial source. This does not remove
+the obstruction to steady translation.
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)
