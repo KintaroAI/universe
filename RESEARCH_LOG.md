@@ -818,3 +818,27 @@ cohort, including leafless cases. Pure controls all passed.
 NAS `experiments/U-005b.02/`. Do not introduce a force from
 this count. Use the independent diffusion probe to compare
 the surviving geometries.
+
+## 2026-12-29 UTC · U-001e.06 · An independent test of geometry
+
+**The walk measurement also failed the dimension screen.**
+Across [6,442,450,944 walks](experiments/u001/inverse_diffusion.md)
+no tested time qualified. Despite much greater current
+separations, uniform graphs returned less often at 64 steps
+than original graphs, reversing the prediction. The uniform
+and neutral return probabilities agreed within the 5% test.
+NAS `experiments/U-001e.06/`. Compare passive transmissions
+separately. A frozen random walk is an external measurement.
+
+## 2026-12-29 UTC · U-005a.14 · Compare four rates of message return
+
+**No contact ruler passed.** All four graph dynamics missed
+the [round-trip criteria](experiments/u005/size_echo.md)
+at all four distances and both horizons. At four hops and
+size 16,384 original beat uniform in one-way receipt by
+19.70 ± 1.04 percentage points on confirmation. Uniform
+and neutral receipt were close. Only 230 of 4,096 original
+and 39 of 4,096 uniform targets returned distinct replies.
+NAS `experiments/U-005a.14/`. Keep the local time and signal
+questions open. Check the predictive cost of storing one
+link orientation to enforce unit flux.

@@ -64,11 +64,12 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-001e.06 · Test diffusion on the inverse graphs.**
-Use [the calibrated return test](experiments/u001/inverse_diffusion.md)
-unchanged. Compare four samplers on two independent cohorts.
-Test the contact and message implications independently of
-diffusion before preferring a new model.
+**U-005b.03 · Can a link field be passive?**
+Use [the local orientation protocol](experiments/u005/orientation.md).
+Check exact restitution of arrows, then compare old distances
+and split fractions on neutral worlds. Keep the additional
+state variable explicit. A field chosen to fit a snapshot
+cannot on its own explain a new interaction.
 
 ## What we know
 

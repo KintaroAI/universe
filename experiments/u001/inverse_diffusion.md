@@ -78,3 +78,49 @@ for first in 7400 7432; do
   python3 analyze_inverse_diffusion.py "$w/$first" "$first"
 done
 ~~~
+
+## Results
+
+**Neither measurement recovered an interval near three.**
+All growth histories reached all sizes. In both cohorts,
+none of the four arms qualified at even one walk time or
+one ball radius at any sampled size. The return estimates
+below all passed the two sample sufficiency checks. Entries
+are confirmation means at 1,048,576 sites. Slope errors are
+one delete-one-graph jackknife standard error.
+
+| Rule | Mean current hops | $P_{64}$ | $d_s(64)$ | $d_s(256)$ | $d_s(1024)$ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original | 43.71 | .011661 | 2.082 ± .003 | 2.197 ± .008 | 2.266 ± .010 |
+| Matched | 52.57 | .012064 | 2.041 ± .003 | 2.126 ± .006 | 2.146 ± .013 |
+| Uniform | 70.29 | .009575 | 2.170 ± .003 | 2.178 ± .007 | 2.157 ± .012 |
+| Neutral | 65.58 | .009550 | 2.162 ± .003 | 2.191 ± .009 | 2.190 ± .015 |
+
+**The sign prediction was wrong.** The uniform sampler had
+the largest mean separation but fewer returns at 64 than
+the original. Paired differences were −.002109 ± .000008
+and −.002085 ± .000009. The direction was clear in both
+cohorts. A long global distance does not fix how often
+a local walk returns.
+
+Neutral and uniform agreed within the registered 5% band,
+with scores of .295% and .569%. Development slopes at time
+64 were 2.086, 2.043, 2.167 and 2.173 in table order. A
+spectral slope near two on this finite range does not
+establish a two-dimensional underlying space.
+
+### Cost
+
+Frozen analysis and device code `1da397f`. Each cohort used
+384 snapshots from 128 graph histories with 3,221,225,472
+walks. The RTX 3090 handled 12 IDs and the 4090 handled 20
+in both, taking 251.86 and 250.82 s before analysis. Cells
+report attempts / accepted graph changes. Uniform redraws
+are additional internal draws.
+
+| Rule | First 7400 | First 7432 | Redraws per cohort |
+| --- | ---: | ---: | ---: |
+| Original | 85,146,032 / 51,603,642 | 85,169,850 / 51,619,602 | 0 / 0 |
+| Matched | 72,214,430 / 38,672,064 | 72,217,183 / 38,667,524 | 0 / 0 |
+| Uniform | 37,147,170 / 37,147,170 | 37,147,032 / 37,147,032 | 7,596,560 / 7,595,110 |
+| Neutral | 37,142,742 / 37,142,742 | 37,137,460 / 37,137,460 | 7,587,212 / 7,583,771 |

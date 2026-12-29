@@ -94,3 +94,57 @@ for first in 8000 12096; do
   python3 analyze_size_echo.py "$w" "$first"
 done
 ~~~
+
+## Results
+
+**One-way receipt remained far easier than a distinct reply.**
+No radius passed the ruler screen in either cohort, at either
+horizon, for K or W. Every prefix check passed and no cap
+bound. A watched transfer initiated by end $v$ has $c_v$
+channels. Weighting each by $2/(a c_v)$ gives $2/a$ per
+active end, hence two units in total. This includes links
+with one inactive end in the neutral model. Equal conditional
+units do not give a reliable round-trip distance.
+
+At four hops, all shells existed and no sender joined the
+target. These entries are requests received / distinct
+replies returned. The first horizon has 4,096 observations
+per row and the extension uses the first 1,024 only. Zero
+counts refer to distinct replies at the primary horizon with
+both K and W still at zero.
+
+| First ID | Arm | At 16,384 | Zero | At 65,536 |
+| --- | --- | ---: | ---: | ---: |
+| 8000 | Original | 3,057 / 235 | 16 | 896 / 128 |
+| 12096 | Original | 3,027 / 230 | 19 | 899 / 127 |
+| 8000 | Matched | 1,921 / 19 | 2 | 603 / 16 |
+| 12096 | Matched | 1,932 / 30 | 1 | 664 / 17 |
+| 8000 | Uniform | 2,228 / 34 | 0 | 674 / 19 |
+| 12096 | Uniform | 2,220 / 39 | 6 | 676 / 20 |
+| 8000 | Neutral | 2,166 / 30 | 2 | 651 / 14 |
+| 12096 | Neutral | 2,228 / 39 | 0 | 683 / 24 |
+
+Both comparisons passed. Original minus uniform receipt
+was .2024 ± .0103 and .1970 ± .0104 at 16,384. Neutral
+minus uniform was −.0151 ± .0111 and +.0020 ± .0111, so
+both three-error scores were below .05. Uncertainty is one
+paired standard error per independent graph. This experiment
+compares the full growth and message histories, including
+their different initial shell populations.
+
+Even the extended one-hop confirmation test had mean half-W
+readings .731 ± .021, .745 ± .020, .197 ± .006 and .199 ± .006
+in table order, all below .8 despite more than 90% distinct
+completion. At six hops only the original had more than
+one reply in either cohort. The only missing shells were
+at six hops. Counts in arm order were 13, 10, 4, 29 and
+16, 5, 3, 29 at the primary horizon, and 2, 1, 0, 9 and
+4, 1, 2, 12 in the corresponding extensions.
+
+Frozen code `050f78f`. Including reruns of the common prefixes,
+development used 926,591,219 attempts, 658,319,188 changes
+and 60,936,359 internal redraws in 24.91 s. Confirmation
+used 927,048,092 attempts, 658,584,212 changes and
+60,937,485 redraws in 31.18 s. Per-arm summaries retain all
+eligible denominators, coalescences, censored cases and
+ruler tests.
