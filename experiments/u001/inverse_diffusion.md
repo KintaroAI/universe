@@ -37,3 +37,44 @@ failure or CPU discrepancy blocks interpretation.
   the full mean. Preserve failures and report mean current
   distances. One positive comparison would be specific to
   this size and walk. No walk controls graph growth.
+
+## Controls and reproduction
+
+Both cards reproduced the earlier three grid controls
+byte for byte. Largest count residuals were 2.00, 1.85
+and 1.30 standard errors. The validation batches took
+12.12 and 13.79 seconds. Both devices reproduced every
+walk, probe and ledger record. CPU reconstruction of 4,096
+walks on each of eight nonregular snapshots per device
+matched every GPU return mask. The two [earlier fixtures](diffusion.md)
+provided another 8,192 CPU comparisons per device.
+
+[Shared kernels](walk.cuh) use CUDA integer walks, the
+[history driver](inverse_diffusion.cu) uses one walk batch
+at a time per card and [analysis](analyze_inverse_diffusion.py)
+uses float64. Run in `experiments/u001` with the [standard
+toolchain](fair.md#reproduction). The NAS path is
+`experiments/U-001e.06/`.
+
+~~~sh
+mountpoint -q /data || exit 1
+w=/data/universe/experiments/U-001e.06
+b=$w/bin
+v=$w/validation
+mkdir -p "$b" "$v"/{3090,4090}
+nvcc -std=c++17 -O3 -arch=sm_86 -ccbin g++-12 -Xcompiler=-fopenmp,-Wall,-Wextra \
+  inverse_diffusion.cu -o "$b/inverse_diffusion"
+for card in 3090 4090; do
+  export CUDA_VISIBLE_DEVICES=$(nvidia-smi --query-gpu=uuid,name --format=csv,noheader |
+    awk -F, -v card="$card" '$2 ~ card {print $1}')
+  "$b/inverse_diffusion" controls > "$v/control-$card.csv"
+  OMP_NUM_THREADS=2 "$b/inverse_diffusion" 3030 3032 16 "$v/$card" gpu
+done
+cmp "$v/control-3090.csv" "$v/control-4090.csv"
+python3 check_diffusion.py "$v/control-3090.csv"
+diff -rq -x device.txt "$v"/{3090,4090}
+for first in 7400 7432; do
+  time OMP_NUM_THREADS=4 bash run_fair.sh "$b/inverse_diffusion" "$w/$first" "$first" 32 20
+  python3 analyze_inverse_diffusion.py "$w/$first" "$first"
+done
+~~~

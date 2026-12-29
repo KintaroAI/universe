@@ -17,18 +17,20 @@ def jackknife(num, den, transform):
     return transform(num.sum()/den.sum()), se
 
 
-def load_trials(folder, first):
+def load_trials(folder, first, configurations=None):
     devices, samples = Counter(), {}
-    configurations = [(p, 1<<k) for p in (80, 95, 100)
-                      for k in (16, 18, 20, 22) if k<22 or p==95]
+    if configurations is None:
+        configurations = [(p, 1<<k) for p in (80, 95, 100)
+                          for k in (16, 18, 20, 22) if k<22 or p==95]
+    length = len(configurations)
     for i in range(first, first+32):
         path = folder/str(i)
         assert (path/"done").exists()
         devices[(path/"device.txt").read_text().strip()] += 1
         hits = np.loadtxt(path/"walks.csv", skiprows=1, delimiter=",", dtype=np.int64)
         rows = np.loadtxt(path/"balls.csv", skiprows=1, delimiter=",", dtype=np.int64)
-        assert hits.shape == (10,17) and rows.shape == (2560,20)
-        for row, (p, n), probes in zip(hits, configurations, rows.reshape(10,256,20)):
+        assert hits.shape == (length,17) and rows.shape == (256*length,20)
+        for row, (p, n), probes in zip(hits, configurations, rows.reshape(length,256,20)):
             count = 1<<25 if n==1<<22 else 1<<23
             assert np.array_equal(row[:4], (p,i,n,count))
             assert np.all((0<=row[4:]) & (row[4:] <= count))
@@ -42,8 +44,7 @@ def load_trials(folder, first):
     return samples
 
 
-def analyze(folder, first):
-    samples = load_trials(folder, first)
+def score(folder, samples):
     eligible, distance, return64 = {}, {}, {}
     with (folder/"slopes.csv").open("w") as out, (folder/"volume.csv").open("w") as volume, \
             (folder/"distance.csv").open("w") as dist:
@@ -75,10 +76,15 @@ def analyze(folder, first):
             eligible[p,n] = allowed
             print(f"{p:3} N={n:7}  mean distance {d.mean():.3f}  "
                   f"walk times {sorted(allowed)}  ball radii {sorted(radii)}")
-    for p in (80, 95, 100):
+    for p in sorted(return64):
         common = eligible[p,1<<18] & eligible[p,1<<20]
         starts = sorted(t for t in common if {2*t,4*t} <= common)
         print("common three-time runs", p, starts)
+    return distance, return64
+
+
+def analyze(folder, first):
+    distance, return64 = score(folder, load_trials(folder, first))
     d, se = jackknife(distance[95,1<<22], distance[95,1<<20], lambda x: x)
     print(f"95% distance ratio {d:.5f} SE {se:.5f}, within 5% of 1.29: {abs(d/1.29-1)<.05}")
     a, ea = mean_se(return64[80])
