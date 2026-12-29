@@ -9,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "u001"))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "u005"))
 from check_inverse_drift import adjacency, edge, graphs
 from check_detailed_balance import connected
+from reachability import construct, verify
 from check_return_length import cycle_list
 
 
@@ -160,6 +161,10 @@ def held():
         ring = {edge(i, (i+j) % k) for j in (1, 2) for i in range(k)}
         r = show("ring"+str(k), k, [ring])
         assert r["visible"] == 0 and r["missed"] == int(k >= 7)
+        if k >= 7:
+            path = construct(k, ring)
+            verify(path)
+            print("from one, changes and peak", len(path)-1, max(n for n, _ in path))
     r = show("leaf", 8, [set(combinations(range(7), 2)) | {(6, 7)}])
     assert not r["holes"]
 

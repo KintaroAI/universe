@@ -1315,3 +1315,14 @@ odd chain of triangular faces forces a dense subgraph.
 Every unfilled circuit from one is witnessed somewhere
 through at least two erasures. All checks through five
 passed. Freeze before six and seven. NAS `experiments/U-002a.09/`.
+
+## 2026-12-29 UTC · U-002a.09 · Sharp density threshold
+
+The [six-site census](experiments/u002/parts.md#held-out-results)
+had no misses. At seven just one of 853 shapes hid
+a dimension. Joining sites one and two steps apart
+on a ring realizes equality in the density threshold
+and is reachable from one. The uncovered-link
+restriction already missed dimensions at six. Test
+[ordinary growth](experiments/u002/part_trials.md)
+and availability of short witnesses, with no sign.

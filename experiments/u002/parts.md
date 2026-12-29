@@ -244,3 +244,64 @@ five-site graphs. All were visible. At this size
 even the uncovered-link test attained every dimension.
 Reserve six, seven and the larger fixtures to
 separate the two tests.
+
+## Held-out results
+
+At six sites the direct calculation agreed on all
+26,704 labeled connected graphs, 1,329,888 incident
+assignments and 262,744 simple circuits. The part
+tests detected all 13,510 unfilled dimensions summed
+over graphs. Using only links with no triangle missed
+45. A simple illustration is a square with a separate
+triangular ear on each side. All four square links
+lie on faces, but each square corner distinguishes
+two parts.
+
+At seven, just **one** of the 853 connected shapes
+missed a dimension. The [orbit generator](../u001/check_detailed_balance.py)
+adds a new vertex to every smaller shape in every
+connected way. Orbit sizes from stabilizers summed
+to 1,866,256, matching the separate labeled count
+obtained by conditioning on the component of vertex
+zero. Across the 853 representatives the total rank
+was 674, the part tests spanned 673, and the uncovered
+links spanned 653.
+
+### Sharp failure
+
+On a ring of $k\ge7$ sites join all pairs one and two
+steps apart. Every neighborhood is a connected path
+of four sites. Each two-step link has its own single
+triangle, and these are all the faces. Hence
+
+$$
+m=2k,\quad R=k,\quad b=1,\quad b_{\rm visible}=0 .
+$$
+
+The ring is a sharp failure at exactly the density
+threshold. At seven sites 71 simple circuits were
+unfilled, all invisible to this test. The six-site
+version has extra faces and zero unfilled dimension.
+The rings at eight and twelve also gave the predicted
+single miss. A seven-clique with a leaf had none.
+The [reachability construction](../u001/reachability.md)
+and a separate replay of forward actions reached
+the seven-site ring from one in 158 changes with
+a peak of eleven sites. The larger witnesses took
+185 and 267 changes with peaks of twelve and sixteen.
+These are existence witnesses. The construction at
+seven uses 76 erasures and says nothing about the
+least number needed.
+
+### Reproduction
+
+Code frozen at `97d3a30` before the withheld tests.
+The explicit paths were checked afterward. Python
+3.12.3 standard library, integer computations.
+NAS `experiments/U-002a.09/validation/`. Run from
+`experiments/u002`.
+
+~~~sh
+python3 check_parts.py 6
+python3 check_parts.py held
+~~~
