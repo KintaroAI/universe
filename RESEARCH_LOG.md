@@ -1224,3 +1224,15 @@ direct comparison of causal routes, gauge changes and the
 shallow and deep communication experiments. Kept large
 data and executables outside Git. Resume at [the current
 step](AGENTS.md#current-step).
+
+## 2026-12-29 UTC · Round four · U-005a.25 / V-018
+
+Resume the [odd return length test](experiments/u005/return_length.md)
+on the unprotected distinct rule. The prior control
+compared an old assignment with a new four-link witness.
+Keep the launch carrier fixed across treatments, seek
+equal lengths, and distinguish equality of assignments
+up to flips from a match of different loop measurements.
+One independent reviewer will challenge the transmission
+bound. Start with exact geometry before measuring the
+available overlap or testing any new return frequency.
