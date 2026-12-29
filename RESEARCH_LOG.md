@@ -2216,3 +2216,14 @@ Strong deflection differs substantially closer to the
 critical orbit if the exterior continues that far.
 Cartesian shooting and radial quadrature agreed.
 Next check [apsidal motion](experiments/u006/apsides.md).
+
+## 2026-12-29 UTC · U-006a.03 · Two frequencies from bound motion
+
+[Central orbits](experiments/u006/apsides.md) put
+the reciprocal and Schwarzschild contributions near
+42.98048 arcseconds per century in the Mercury-scale
+example. All eight weak tests passed. Distant frequency
+matching made the separation clear in stronger fields.
+Both stability thresholds passed radial perturbation
+tests. Continue with [binding](experiments/u004/binding.md)
+before using total mass as the source of a moving body.

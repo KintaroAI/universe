@@ -1673,6 +1673,16 @@ bending exceeds Schwarzschild by 0.182 microarcseconds.
 The first-order time delay was within 0.003% in both
 return geometries.
 
+## L-167 · Radial and orbital periods
+
+[Two integrations](experiments/u006/apsides.md)
+support the static frequency ordering. At $X=0.10$
+the reciprocal and Schwarzschild models predict
+1.62121 and 1.58114 rotations per radial period
+for nearly circular motion. At Mercury's scale both
+give about 42.98 arcseconds per century of central
+advance.
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)

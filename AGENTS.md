@@ -64,9 +64,10 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-006a.03 · Measure apsidal motion at fixed frequencies.**
-[Compare quadratures and time evolution](experiments/u006/apsides.md),
-then test moving matter sources and radiation.
+**U-004b.04 · Binding mass and consumption.**
+[Check pressure and binding](experiments/u004/binding.md)
+then compare slow inertia and active strength. Test moving
+sources and radiation before accepting the static fit.
 Keep [U-002b.09](experiments/u002/competition.md)
 pending. [Inverse plan](RESEARCH_PLAN.md#inverse-problem--a-proton-as-input).
 
@@ -687,6 +688,10 @@ at higher orders.
 L-166 reproduced the ray and time predictions with
 independent trajectory solvers. Solar differences
 are small even when the strong-field cases diverge.
+
+L-167 Two integrations confirm the static comparison.
+The reciprocal branch loses radial stability at
+$X=0.158886$ versus $1/6$ for Schwarzschild.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

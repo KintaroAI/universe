@@ -174,9 +174,11 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-164](../experiments/u004/site_scale.md) | Derived | The length, elapsed step and ordinary volume have been identified. Trial radii are inputs. Neither a physical Planck lattice nor an actual proton is derived. | L-126, L-154, L-155, L-163, site-scale |
 | [L-165](../experiments/u006/exterior.md) | Derived | Full motion only in a static spherical test-body sector. No binary or preferred-frame agreement implied. The Solar System comparisons share a prior. | L-144, L-145, L-147, spherical-static |
 | [L-166](../experiments/u007/rays.md) | Numerical | One central scalar exterior or Schwarzschild reference, with analytic continuation when needed. No inference of detectability or observational uncertainty. | L-165, ray-tests |
+| [L-167](../experiments/u006/apsides.md) | Numerical | Specified test orbits including two crossed stability thresholds. Mercury is a geometric example. High compactness requires access to the vacuum exterior. | L-165, turning-tests |
 
 ## Assumptions
 
+- **turning-tests** — Bound test motion with two prescribed turning radii or a perturbation at fixed circular angular momentum. Coordinate time at infinity. No companions, rotation or orbital fit.
 - **ray-tests** — Prescribed outer turning rays from infinity or stationary finite endpoints in isotropic coordinates. Same photon action and weak strength, no intervening media, no refit.
 - **spherical-static** — Prescribed compact stationary spherical source, weak mass parameter μ fixed at infinity. Particle and ray actions share the field cone. Test mass, vacuum exterior and no other multipoles. Strong predictions require unobstructed exterior.
 - **site-scale** — Stationary parameter circuit with N causal steps of duration τ, ordinary reference volume (cτ)³ and mN² net marks per circuit. The optional speed cap, one-cell link flux, and attribution of ordinary site mass are separate, stronger hypotheses.

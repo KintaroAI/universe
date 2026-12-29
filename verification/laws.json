@@ -1,5 +1,6 @@
 {
   "assumptions": {
+    "turning-tests": "Bound test motion with two prescribed turning radii or a perturbation at fixed circular angular momentum. Coordinate time at infinity. No companions, rotation or orbital fit.",
     "ray-tests": "Prescribed outer turning rays from infinity or stationary finite endpoints in isotropic coordinates. Same photon action and weak strength, no intervening media, no refit.",
     "spherical-static": "Prescribed compact stationary spherical source, weak mass parameter μ fixed at infinity. Particle and ray actions share the field cone. Test mass, vacuum exterior and no other multipoles. Strong predictions require unobstructed exterior.",
     "site-scale": "Stationary parameter circuit with N causal steps of duration τ, ordinary reference volume (cτ)³ and mN² net marks per circuit. The optional speed cap, one-cell link flux, and attribution of ordinary site mass are separate, stronger hypotheses.",
@@ -1280,6 +1281,13 @@
       "assumes": ["ray-tests"],
       "uses": ["L-165"],
       "scope": "One central scalar exterior or Schwarzschild reference, with analytic continuation when needed. No inference of detectability or observational uncertainty."
+    },
+    "L-167": {
+      "status": "Numerical",
+      "source": "experiments/u006/apsides.md",
+      "assumes": ["turning-tests"],
+      "uses": ["L-165"],
+      "scope": "Specified test orbits including two crossed stability thresholds. Mercury is a geometric example. High compactness requires access to the vacuum exterior."
     }
   }
 }
