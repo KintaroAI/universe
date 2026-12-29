@@ -103,8 +103,9 @@ walk from $h$, there is exactly one walk upstairs starting
 at $(h,0)$ with that projection. Its second coordinate
 is the sum so far. Thus the endpoint $(h,1)$ tests
 odd return. Flipping a subset of sites, with indicator
-$f$, changes an open sum by $f(\mathrm{start})\oplus
-f(\mathrm{end})$. For closed walks the two terms cancel.
+$f$, changes an open sum by
+$f(\mathrm{start})\oplus f(\mathrm{end})$.
+For closed walks the two terms cancel.
 The shortest length and its multiplicity are unchanged.
 Use the number of shortest directed routes to the other
 copy, including a route and its reverse separately.
@@ -184,3 +185,71 @@ one pair of shortest routes. The direct enumeration
 omits immediate reversals since removing one preserves
 parity. The zero assignment needs no search. No prediction
 changed. Reserve the full six-site set and fixtures.
+
+### Reserved exact checks
+
+The frozen checks at `2b2faf1` passed all 256,164
+source queries on six sites. Of these, 6,480 had a
+finite return but no simple odd cycle through the
+source. Another 35,100 queries had more than two
+shortest directed returns. These counts can overlap.
+The long stem required 32 links. The two squares with
+a common corner gave four shortest walks from it.
+A two-by-seven complete bipartite graph with one
+marked link at a hub gave twelve. The all-zero and
+random flip controls passed. From the repository root
+use Python 3.12.3 with assertions.
+
+~~~sh
+python3 experiments/u005/check_return_length.py 6
+~~~
+
+## Coverage study before a delivery trial
+
+Replicate [the preceding growth procedure](same_record.md).
+Observe at 4, 16 and 64 times the placement size. For
+every uncovered incident link ask whether a new sign
+there could match the old return length. Retain lengths,
+multiplicity and the length for the sum of the two
+assignments. Infinite return on this sum means the
+two descriptions make identical predictions on every
+closed walk. Exclude these redundant matches from the
+main comparison. Infinite fresh length is ineligible.
+The field is assigned to one link only in the **fresh**
+case. Never infer that aged labels remain on that link.
+
+- Verify the extracted single-bit code against the earlier
+  results. Use IDs 3300–3331 to compare the lifted search
+  with the one-tree certificate and for fresh signs the
+  distance after link deletion. Check full sign equivalence
+  independently by propagating a putative gauge. Test a
+  second vertex labeling for the old and fresh assignments.
+  Reserve 3332–3395 for a clean repetition. Stop on any
+  disagreement, count overflow or missed crossing.
+- Use IDs 66000–67023 only for coverage. No return outcomes
+  after launch enter that estimate. Predict fewer than 5%
+  of starts will have a distinct equal-length match at
+  64 and over 10% at 4. Compare the observed frequencies
+  and report the full length distribution. Use every
+  delay for which sufficient cases can be measured.
+  Freeze separate IDs and power targets for receipt.
+  Record a second match of the number of shortest walks
+  where available. Different lengths, lengths alone,
+  and length plus count answer different questions.
+
+### Implementation checks before coverage
+
+Extracted [the probe implementation](loop_bit.hpp)
+without modifying its rules. The 32 validation files
+combined for IDs 3268–3299 matched the earlier check
+byte for byte. [Snapshot measurements](return_length.hpp)
+use exact integers. Overflow of a 64-bit unsigned
+path count aborts a history. The fresh path count is
+twice the number of shortest paths with the marked
+link removed. A minimal odd return through $hx$ must
+start or finish on it and cannot repeat it. Vertex
+flip checks use `(79, ID, size)`. On the 32 development
+IDs the measurements passed at all three delays.
+Eight worlds offered a distinct equal-length match
+at delay 4, five at 16 and two at 64. This group is
+excluded from coverage and delivery frequencies.

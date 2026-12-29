@@ -1246,3 +1246,11 @@ passed an exhaustive check through five sites. Lean
 checks arbitrary thresholds and the gauge transformation
 after correcting the grouping of XOR comparisons. Freeze
 before six sites, the long stem and multiple-route fixtures.
+
+## 2026-12-29 UTC · U-005a.25 · Coverage before timing
+
+All 256,164 queries on the [held-out six-site census](experiments/u005/return_length.md)
+and three new fixtures passed. NAS `experiments/U-005a.25/`.
+Check how often equal lengths correspond to *different*
+assignments before testing return rates. Prespecify
+earlier launches to cope with missing overlap.
