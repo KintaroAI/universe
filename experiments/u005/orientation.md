@@ -140,3 +140,39 @@ for first in 7500 7532; do
   python3 analyze_orientation.py "$w/$first" "$first" 32 20
 done
 ~~~
+
+## Million-site comparison
+
+**The arrows changed the event frequencies.** At the last
+crossing they blocked 20.905% ± .008% and 20.896% ± .008%
+of the ordinary inverse directions present in those directed
+histories. The difference in realized split fraction was
++.009323 ± .000046 and +.009357 ± .000053. Both passed
+the directional prediction. The .9517 tolerance passed for
+plain graphs and failed for directed graphs in both cohorts.
+
+| First ID | Arm | Split fraction | Final old ratio | Last factor | Current hops |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 7500 | Plain | .951760 ± .000030 | 13.206 ± .068 | 1.4906 ± .0017 | 65.07 |
+| 7500 | Arrows | .961083 ± .000032 | 13.300 ± .067 | 1.4962 ± .0020 | 65.84 |
+| 7532 | Plain | .951736 ± .000040 | 13.018 ± .065 | 1.4874 ± .0018 | 64.90 |
+| 7532 | Arrows | .961093 ± .000033 | 13.330 ± .051 | 1.4931 ± .0023 | 66.18 |
+
+Uncertainties are one graph standard error. Paired old ratio
+differences were +.094 ± .069 and +.312 ± .068. The latter
+is detectably positive but both met the 5% screen, at 2.27%
+and 3.96%. All four late factors passed. All 128 histories
+reached the last crossing. No directed graph had a leaf.
+The plain means were 16.56 and 16.28 leaves. Both arms
+missed the dimension screen at every radius.
+
+Frozen code `23f7a84`. The RTX 3090 took 12 IDs and the 4090
+20 in each cohort, in 53.83 and 54.08 s before analysis.
+Plain trials used 37,137,248 / 37,139,256 legal actions and
+7,594,522 / 7,590,037 internal redraws. Directed trials
+used 36,386,378 / 36,385,572 actions and 7,883,304 /
+7,880,462 redraws.
+
+Storing an arrow on every link solves an imposed field
+constraint and changes a falsifiable count. It has yet to
+improve a prediction of physical geometry or time.

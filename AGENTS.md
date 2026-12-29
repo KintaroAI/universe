@@ -64,12 +64,11 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-005b.03 · Can a link field be passive?**
-Use [the local orientation protocol](experiments/u005/orientation.md).
-Check exact restitution of arrows, then compare old distances
-and split fractions on neutral worlds. Keep the additional
-state variable explicit. A field chosen to fit a snapshot
-cannot on its own explain a new interaction.
+**U-005a.15 · Can every site receive a signal?**
+Use [the directed path protocol](experiments/u005/arrow_paths.md).
+Check the smallest possible failure and its typical scale on
+frozen graphs. Do not mistake static paths for delivery under
+time-dependent events.
 
 ## What we know
 
@@ -204,6 +203,10 @@ million-site graph had leaves.
 L-041 characterizes a static field for neutral charge by
 all cuts. A unit field exists after pure growth from five
 fully linked sites. Allowing inverses destroys this guarantee.
+
+L-042 shows that keeping an orientation changes probabilities
+even on identical underlying shapes. At a million sites the
+directed variant produced about 96.11% splits.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

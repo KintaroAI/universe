@@ -396,6 +396,16 @@ preserves that possibility. A single inverse can raise the
 required capacity from one to three. No finite bound covers
 all shapes, even without leaves.
 
+## L-042 · A field with predictive content
+
+[Under the orientation rule](experiments/u005/orientation.md)
+an ordinary split extends the arrows uniquely when unchanged
+links keep their orientation. A legal inverse also requires
+an arrow from the site to be removed to the shared neighbor.
+Two reachable assignments on the same seven-site shape admit
+four and one inverses respectively. Next split probabilities
+differ even though all underlying degrees and links agree.
+
 ## Replicated observations in finite graphs
 
 **L-007 · Dependence on initial separation.** At $2^{20}$ sites under

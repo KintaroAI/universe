@@ -842,3 +842,14 @@ and 39 of 4,096 uniform targets returned distinct replies.
 NAS `experiments/U-005a.14/`. Keep the local time and signal
 questions open. Check the predictive cost of storing one
 link orientation to enforce unit flux.
+
+## 2026-12-29 UTC · U-005b.03 · A unit field has an observable cost
+
+**A seven-site counterexample to ignoring the field.**
+[Two orientations of the same shape](experiments/u005/orientation.md)
+admit one or four legal inverses. In both cohorts at a million
+sites the directed histories blocked about 21% of ordinary
+inverse choices and produced 96.11% splits. The old distance
+comparison passed at 5%. No radius qualified for dimension.
+NAS `experiments/U-005b.03/`. Test whether following the
+arrows can even connect an arbitrary pair in both directions.

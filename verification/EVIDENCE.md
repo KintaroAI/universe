@@ -49,6 +49,7 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-039](../experiments/u005/charge.md) | Formal | Rational separation and uniqueness from local linear equations. The graph fixtures, real generalization and continuity interpretation are written. | L-038, additive, ordinary |
 | [L-040](../experiments/u001/ordinary.md) | Numerical | Finite uniform ordinary choices with supplied path, triangle or complete five-site graph. Full action control on the path. | L-038, ordinary, inherit, hops, fit |
 | [L-041](../experiments/u005/flux.md) | Derived | Existence of an auxiliary static field. No implied dynamics or unique assignment. Exact cut and flow checks through seven sites and on sampled histories. | L-038, flux |
+| [L-042](../experiments/u005/orientation.md) | Derived | Unique extension and a seven-site counterexample to exact projection. Uniform choice of complete directed actions. No field evolution follows in the unmarked model. | L-018, L-041, arrows, inverse |
 
 ## Assumptions
 
@@ -87,6 +88,7 @@ Inputs list direct assumptions and earlier results used. They are review depende
 - **ordinary** — On connected graphs of at least three sites allow exactly the splits with sharing and their directed inverses.
 - **additive** — Allow any symmetric function of the two endpoint degrees summed over links, plus fixed multiples of triangle and bridge counts.
 - **flux** — On a neutral graph seek an antisymmetric static link field with divergence 4 minus degree at each site.
+- **arrows** — Keep a two-outgoing orientation on the neutral graph. Require directed path replacement and exact local recovery of arrows.
 - **identity** — Credit a split to its parent and charge the whole loss to the removed site.
 - **two-channels** — The local instrument can identify two unit-weight directed transfer channels before a step. It is silent at one site.
 - **fair** — Propose a split or a contraction with equal probability, independently of the choice of oriented link.
