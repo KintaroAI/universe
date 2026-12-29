@@ -1835,3 +1835,12 @@ needed explicit rational equalities and cancellation. Use
 independently converged trajectories before interpreting
 small angular effects. The A transport analysis passed all
 19 comparisons. The B histories are still being generated.
+
+## 2026-12-29 UTC · U-004b.01 · Demand separate active and passive tests
+
+The [composition protocol](experiments/u004/composition.md)
+asks whether a constant per-proton emission can survive pair
+momentum balance and weak equivalence together. Reserve
+a second material pair after allowing unequal proton and
+neutron weights. The limits are published benchmarks, known
+before the model comparison.
