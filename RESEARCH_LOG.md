@@ -1880,3 +1880,14 @@ rate for a subluminal stream. Drop that mechanism. A variable
 strength, inertia and binding still need an account. Before
 using the action for moving cores test the [time distribution
 of collisions](experiments/u003/arrival.md).
+
+## 2026-12-29 UTC · U-003b.05 / V-033 · A pure delay cannot hide an extended pulse
+
+Every positive extended cloud has an [arrival mismatch](experiments/u003/arrival.md)
+in at least one of six directions. The first moment of
+departure positions predicts the direction dependence of
+the width. Both asymmetric walks show it. Mirroring the
+stop rule cancels that split but leaves broadening. Tested
+144 readings exactly. The proof needed a direct sign
+split. Test a [common pulse shape](experiments/u003/filter.md)
+instead of a pure delay.

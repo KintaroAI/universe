@@ -64,11 +64,10 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-003b.05 · Test the time distribution of terminal collisions.**
-[Measure arrival times](experiments/u003/arrival.md) after
-a common delay. If the stationary equivalence fails, look for
-a simpler signature that survives. Test a uniformly translating
-source next with the point source as control.
+**U-003b.06 · Test a common causal waiting profile.**
+[Compare the full exterior history](experiments/u003/filter.md)
+of stopped marks to a time-filtered point. Use the arrival
+bound if this fails. Translate the source next.
 [Inverse plan](RESEARCH_PLAN.md#inverse-problem--a-proton-as-input).
 Keep [U-002b.09](experiments/u002/competition.md) pending.
 
@@ -536,6 +535,12 @@ exchange from one classical coupling at the loss.
 
 L-127 rejects direct capture and isotropic
 re-emission with a subluminal ordinary current.
+
+L-128 shows a positive extended cloud must spread
+or shift at least one of six directed pulses.
+
+L-129 finds a pulse variance split set by the
+spatial moment of departures before loss.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

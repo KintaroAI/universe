@@ -784,3 +784,17 @@ example (M N q k : Rat) (pos : 0 < k)
   equal_counts M N q k pos left right
 
 end ForceProofs
+
+section DelayProofs
+open Universe.Arrival
+
+example (es : List Event) :
+    (es.map seen).sum = (es.map size).sum :=
+  total es
+
+example (es : List Event) (h : ∀ e ∈ es, 0 < e.w)
+    (silent : (es.map seen).sum = 0) :
+    ∀ e ∈ es, e.t = 0 ∧ e.x = 0 ∧ e.y = 0 ∧ e.z = 0 :=
+  point es h silent
+
+end DelayProofs

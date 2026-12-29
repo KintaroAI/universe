@@ -135,9 +135,12 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-125](../experiments/u004/composition.md) | Derived | Arithmetic on published nominal compositions and independent sensitivity box. No calculation of microscopic binding or inference of small additional forces from raw data. | L-124, reciprocal, constituents |
 | [L-126](../experiments/u004/exchange.md) | Derived | Conditional classical action. Exact controls are finite mode balances and static integrals. No derivation of an inertial mass or a moving delayed mark. | L-114, L-124, wave-action |
 | [L-127](../experiments/u004/exchange.md) | Derived | Central drag law and speed cap. The small-drag comparison assigns the whole fitted semimajor axis decay to this term. No orbital fit or bound on nonmaterial currents. | L-115, capture |
+| [L-128](../experiments/u003/arrival.md) | Formal | Finite rational identity on time and coordinate offsets, including equality for positive weights. The retarded far-field reduction is a separate derivation. | L-116, arrival |
+| [L-129](../experiments/u003/arrival.md) | Derived | Centered independent increments with isotropic covariance before an adapted bounded stop count. Constant time per link. | L-128, arrival, walk, cubic |
 
 ## Assumptions
 
+- **arrival** — Positive normalized compact distribution of terminal displacements and times in an otherwise undamped retarded medium. Compare leading scalar pulse at infinity in six orthogonal signed directions.
 - **wave-action** — Undamped field from rest with constant quadratic wave coefficient ρ and coupling ρsP. Fixed smooth translated profiles, fixed charges and inertial masses. Vanishing net boundary terms.
 - **capture** — Ordinary material capture and isotropic ejection with equal mass rate ρQ. Use a common linear response and central relative motion. For the speed bound take d zero, |j| ≤ c and g = 9.8 m/s².
 - **evolution-runs** — Specified histories A and B of the local staggered grid, finite steps before reflected signals, mean terminal rates and link readings. Calibrate once at distance 24.
@@ -251,3 +254,4 @@ Inputs list direct assumptions and earlier results used. They are review depende
 - **L-118** — `Universe.Stopped.nonpositive`, `Universe.Stopped.unique`, `Universe.Stopped.terminal_field`, `Universe.Stopped.difference`
 - **L-121** — `Universe.Direction.switch`, `Universe.Direction.radial`, `Universe.Direction.direction`
 - **L-124** — `Universe.Reciprocity.universal`, `Universe.Reciprocity.reference`, `Universe.Reciprocity.contrast`, `Universe.Reciprocity.equal_counts`
+- **L-128** — `Universe.Arrival.total`, `Universe.Arrival.point`

@@ -1326,6 +1326,20 @@ a slow stream would require $\kappa\ge g/c$ and at least
 64% specific angular momentum loss in a year of central
 motion. [Satellite comparison](experiments/u004/exchange.md#physical-comparison-with-direct-absorption).
 
+## L-128 · Six arrival directions exclude an extended cloud with a pure delay
+
+The six-axis mean square arrival error from a common delay
+$a$ is $\mathbb E(T-a)^2+\mathbb E|X|^2/(3c_s^2)$.
+Only a fixed-time point at the proposed origin can give zero.
+[Arrival calculation](experiments/u003/arrival.md).
+
+## L-129 · The first moment of departures splits opposite pulse widths
+
+For fixed hop time $\ell$, opposite arrival variances
+differ by $-4\ell n\cdot\mathbb E\sum_{j<N}X_j/c_s$.
+An asymmetric stopping rule can reveal itself in width
+despite equal mean delays. [Exact cases](experiments/u003/arrival.md#when-the-shape-becomes-visible).
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)
