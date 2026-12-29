@@ -100,3 +100,36 @@ claims.
   cumulative recovery at four. Flag a discrepancy
   above four standard errors. The damage comparison
   alone does not qualify a natural matter candidate.
+
+## Checks and allocation
+
+[Implementation](stretch_trials.cpp) uses the
+same first-square graph and sign streams as the
+[ball study](ball_trials.md) on new IDs. Sort
+the eligible triples before the separate uniform
+selection. Copy the graph and sampler state,
+build each injury, reindex changed degrees and
+verify both move counts. The simulator ledger
+includes the forced subdivision once. Subtract
+it out when reporting natural changes.
+
+On the first 16 checks, 15 qualified. Optimized
+and enumerated histories matched, including three
+first returns by age four, none direct. Runs took
+.029 and .078 s respectively. Of 64 timing
+histories, 61 qualified (.09 s). Replayed those
+with all checks too (2.25 s including I/O).
+Both histories matched for every pair including
+one direct return in each arm and a loss of
+information after a return. The external degree-two
+site can acquire a new neighbor and later be
+erased. It has no immediate inverse at insertion.
+Neither small suite saw a four-link reading
+entirely on new sites.
+
+Freeze 65,536 starts per group, 157000–222535
+and 222536–288071. Keep the registered decisions
+even though the point estimates for cumulative
+repair on the two small suites have the opposite
+sign. Use 36 OpenMP workers. Verify a positive
+all-new case separately if observed.

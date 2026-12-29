@@ -1557,3 +1557,13 @@ vote bound. Four had a reversal after normalization.
 All five hub examples matched the [predicted counts](experiments/u002/stretch.md).
 Proceed to the [natural pairs](experiments/u002/stretch_trials.md).
 NAS `experiments/U-002a.16/`.
+
+## 2026-12-29 UTC · U-002a.16 · All short controls match
+
+Independent contractions and direct walk searches
+matched on the 76 eligible validation and timing
+pairs. No reading using only new sites appeared.
+The small cumulative repair difference had the
+opposite sign to the forecast. Freeze [two groups
+of 65,536](experiments/u002/stretch_trials.md)
+without changing margins. NAS `experiments/U-002a.16/`.
