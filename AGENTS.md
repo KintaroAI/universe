@@ -64,12 +64,11 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-002a.12 · Let the loop use new shortcuts.**
-Check the [fan of chords](experiments/u002/fan_repair.md)
-after an erasure. Test a single daughter, the full
-family and triangle shortcuts against transported
-parity. Preserve failures. Only then compare
-persistence with the original policy on matched starts.
+**U-002a.12 · Lifetime and information after repair.**
+[Compare the three policies](experiments/u002/fan_trials.md).
+Require exact perimeter and parity checks. Separate
+the count of surviving pieces from the question of
+which ones can reveal an old distinction.
 
 ## What we know
 
@@ -397,6 +396,18 @@ too large to predict a practical lifetime.
 
 L-091 checks the finite arithmetic used to combine
 the exposure and return bounds.
+
+L-092 allows shortcuts by retaining a family of pieces.
+The sum of their responses is preserved on every
+surviving old sign. A single daughter can fail.
+
+L-093 shows that every old nonzero distinction in
+uniform birth-only growth eventually needs long
+walks, even with new circuit choices.
+
+L-094 gives examples with erasures where even a
+single mark has several equally short branches.
+The minimum length can only drop or stay unchanged.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

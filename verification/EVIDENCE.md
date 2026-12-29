@@ -99,9 +99,14 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-089](../experiments/u002/extinction.md) | Derived | Almost sure eventual failure for every individual rim under the no-chord and no-hub policy. Other circuits can replace it. The independent rate clocks are a proof device. | L-085, L-087, L-088, graph, distinct, inverse, perimeter, uncapped |
 | [L-090](../experiments/u002/extinction.md) | Derived | Mean and geometric tail of nominated ticks including the final change. No global update bound. | L-085, L-089, L-091, contact, exposure, perimeter |
 | [L-091](../experiments/u002/extinction.md) | Formal | Rational arithmetic only. No probabilistic construction in Lean. | L-087, exposure |
+| [L-092](../experiments/u002/fan_repair.md) | Derived | Material correspondence up to chord detection. Replace the stopping convention by keeping all chordless fan pieces without a hub, with multiplicity. | L-066, graph, transfer, inverse, perimeter, fan, loops |
+| [L-093](../experiments/u002/fan_repair.md) | Derived | Birth-only specialization of the exposure argument. Unlimited growth with no new assignment after observation. | L-066, graph, birth-only, loops, uncapped, hops |
+| [L-094](../experiments/u002/fan_repair.md) | Derived | Counterexample at arbitrary minimum length at least five. Applies to reselected shortest circuits, distinct from a single fixed track. | L-066, L-068, graph, distinct, inverse, hops, loops |
 
 ## Assumptions
 
+- **birth-only** — Sample uniformly among distinct splits with the usual sharing and boundary moves. No erasures.
+- **fan** — At a chord use all pieces of the fan with multiplicity, discarding triangles and circuits with a common hub. No feedback.
 - **exposure** — Embed the graph jump chain in auxiliary continuous exposure with independent exponential holds at the current total vote rate. No physical time identification.
 - **perimeter** — Track a simple rim of at least four sites without chord or common hub. Insert on subdivisions, slide across a new rim triangle and contract on erasure. Stop on failure.
 - **broadcast** — A diagnostic bit passes among every participant including the common neighbor and all neighbors of an erased site.

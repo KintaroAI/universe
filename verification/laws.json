@@ -1,5 +1,7 @@
 {
   "assumptions": {
+    "birth-only": "Sample uniformly among distinct splits with the usual sharing and boundary moves. No erasures.",
+    "fan": "At a chord use all pieces of the fan with multiplicity, discarding triangles and circuits with a common hub. No feedback.",
     "exposure": "Embed the graph jump chain in auxiliary continuous exposure with independent exponential holds at the current total vote rate. No physical time identification.",
     "perimeter": "Track a simple rim of at least four sites without chord or common hub. Insert on subdivisions, slide across a new rim triangle and contract on erasure. Stop on failure.",
     "broadcast": "A diagnostic bit passes among every participant including the common neighbor and all neighbors of an erased site.",
@@ -674,6 +676,27 @@
       "uses": ["L-087"],
       "scope": "Rational arithmetic only. No probabilistic construction in Lean.",
       "proofs": ["Universe.Lifetime.fraction", "Universe.Lifetime.packing", "Universe.Lifetime.window", "Universe.Lifetime.ratio", "Universe.Lifetime.repeat_bound", "Universe.Lifetime.renewal"]
+    },
+    "L-092": {
+      "status": "Derived",
+      "source": "experiments/u002/fan_repair.md",
+      "assumes": ["graph", "transfer", "inverse", "perimeter", "fan", "loops"],
+      "uses": ["L-066"],
+      "scope": "Material correspondence up to chord detection. Replace the stopping convention by keeping all chordless fan pieces without a hub, with multiplicity."
+    },
+    "L-093": {
+      "status": "Derived",
+      "source": "experiments/u002/fan_repair.md",
+      "assumes": ["graph", "birth-only", "loops", "uncapped", "hops"],
+      "uses": ["L-066"],
+      "scope": "Birth-only specialization of the exposure argument. Unlimited growth with no new assignment after observation."
+    },
+    "L-094": {
+      "status": "Derived",
+      "source": "experiments/u002/fan_repair.md",
+      "assumes": ["graph", "distinct", "inverse", "hops", "loops"],
+      "uses": ["L-066", "L-068"],
+      "scope": "Counterexample at arbitrary minimum length at least five. Applies to reselected shortest circuits, distinct from a single fixed track."
     }
   }
 }

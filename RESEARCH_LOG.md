@@ -1349,6 +1349,17 @@ either side of length fourteen. Freeze these and the
 initial forecast before six, seven and larger circuits.
 NAS `experiments/U-002a.10/`.
 
+## 2026-12-29 UTC · U-002a.12 · A single choice can lose an old response
+
+The six-site family census gave 2,067,840 sign
+comparisons. At seven sites two erasures required
+both daughters. The corrected shared-link prediction
+passed. A single marked link can have a shortest
+odd length that cannot grow on the next move but
+can shrink. A length-only price therefore fails
+for that minimum. Freeze [matched family trials](experiments/u002/fan_trials.md).
+NAS `experiments/U-002a.12/`.
+
 ## 2026-12-29 UTC · U-002a.12 · A loop can become several
 
 The [fan rule](experiments/u002/fan_repair.md) passed

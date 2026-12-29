@@ -240,3 +240,81 @@ original as a negative control. Freeze lengths 5,
 6, 9 and 14 with 2, 3 and 5 paths. For the two
 disjoint cycles expect zero extensions and four
 shortenings.
+
+## Reserved outcomes
+
+[Exhaustive replay](check_fan.py) passed 652,140
+six-site changes with 2,067,840 sign comparisons
+and 996,480 positive sums. It found 21,060 chord
+cases, including 2,520 repaired by peeling triangles
+to one live piece and none with two live pieces.
+The independent shortest-projection check passed
+410,100 birth cases. At seven the 853 shapes gave
+75,697 changes and 456,548 sign comparisons with
+224,347 positive sums. Of 1,363 chord cases, 253
+allowed a single surviving piece after removing
+triangles. Two changes needed both daughters.
+
+The latter cases come from the same shape. Number
+a hexagon consecutively. Attach one more site
+to corners 0, 3 and 4. Erase this extra site into
+corner 3, restoring the opposite diagonal 03.
+Two squares remain. Each can carry a distinction
+missed by the other. Swapping corner 3 and the extra
+site gives the second erasure. Fewer than seven
+sites cannot suffice since two retained pieces need
+total excess at least four and one site must be
+erased. The reserved two-arc constructions at
+lengths 6, 8 and 12 all required both routes. The
+length-eleven fan produced three live pieces.
+Thus a rule picking just one of the new chordless
+pieces can lose genuine old distinctions.
+
+### Corrected minimum forecast
+
+[Direct parity lifts](check_minimum.py) found four
+shortening votes and zero extensions for the pair
+of disjoint cycles at all four lengths. For one
+marked link, all twelve tests gave zero extensions,
+rejecting the original $2r$ count. The revised
+prediction and the shortening counts all passed.
+For example, with five branches of length 13 plus
+the single marked link there were 60 shortenings in
+510 votes. Expected minimum change was $-2/17$.
+
+For arbitrary $k\ge5$ every minimum circuit in the
+single-link construction uses that link and one
+whole branch. A split elsewhere leaves another
+untouched. On the common link every possible third
+site is the first or last interior site of one
+branch, exactly the equal-length replacement missed
+by the first count. Each disjoint ear creates two
+eligible corner shortenings. Neither terminal has
+an eligible inverse. The ear tips have degree two
+without leaf neighbors. A link added by erasure
+can reduce a surviving minimum by at most one, and
+no loss can occur from length above four by the
+[old erasure bound](loop_scale.md#length-and-loss).
+Other erasures leave the minimum unchanged, as
+following any new shorter circuit backward would
+have to give one of the old minimum circuits with
+a corner erased. This rules out any strictly
+decreasing supermartingale price of minimum length
+alone in the full rule, even starting with a single
+uncovered marked link. It does not decide eventual
+survival or growth of that minimum.
+
+### Reproduction
+
+Code `6e201d6`, Python 3.12.3 standard library,
+integer sets and exact fractions. NAS
+`experiments/U-002a.12/validation/`. Run from
+`experiments/u002`.
+
+~~~sh
+python3 check_fan.py 6
+python3 check_fan.py held
+python3 check_minimum.py
+~~~
+
+Next [test the size and information in a family](fan_trials.md).

@@ -813,6 +813,38 @@ the cost of a finite number of attempts given the
 stated inequalities. This audits the scalar part of
 the lifetime argument.
 
+## L-092 · A fan of shortcuts preserves the total response of an old loop
+
+After erasure the chords of one tracked rim share
+a site. Divide there and discard triangles and
+pieces filled by a hub. The total closed sum across
+all retained pieces agrees modulo two with the old
+response on **every** consistently transported sign.
+Total excess, length minus two per piece, cannot grow
+in an erasure. Seven sites already permit a change
+where neither of two daughters alone works for all
+old assignments. [Construction and checks](experiments/u002/fan_repair.md).
+
+## L-093 · In pure growth every old distinction requires longer walks
+
+With uniform distinct births only, the minimum odd
+length tends to infinity almost surely for any
+initial nonzero assignment, even allowing fresh
+choices of circuit. At equal length new minima
+inject into old ones, and the number at that length
+has strictly negative drift once the graph is larger.
+[Proof](experiments/u002/fan_repair.md#growth-alone).
+
+## L-094 · Minimum length alone cannot price return under erasures
+
+Several shortest branches can share a marked link.
+At every length from five up there is a state with
+positive chance of shortening and no chance of
+lengthening or losing that sign on the next vote.
+No strictly decreasing function of this minimum
+alone gives a universal supermartingale.
+[Single-link example](experiments/u002/fan_repair.md#corrected-minimum-forecast).
+
 ## Replicated observations in finite graphs
 
 **L-007 · Dependence on initial separation.** At $2^{20}$ sites under
