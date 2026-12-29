@@ -853,6 +853,16 @@ fresh and old labels was inconclusive there. The
 equal-count subsets met that margin. At delay 64 the
 paired subset represented only about 4% of starts.
 
+**L-080 · A surviving signal can miss every site.**
+In two groups of 512 from one at 256-fold growth,
+485 and 493 signs survived. Only four and one worlds,
+respectively, produced a broadcast receipt at **any**
+site among all simultaneous fresh launches before
+the next quadrupling. The mean number of sites on
+minimum cycles rose while their share fell. About
+6% of sites attained the distance bound. [Outcomes
+and rejected forecasts](experiments/u005/observer_map.md#results).
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)

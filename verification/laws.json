@@ -584,6 +584,13 @@
       "assumes": ["graph", "hops", "loops"],
       "uses": ["L-076"],
       "scope": "Static midpoint count, stripping and upper bound from the union of shortest odd cycles."
+    },
+    "L-080": {
+      "status": "Numerical",
+      "source": "experiments/u005/observer_map.md",
+      "assumes": ["graph", "distinct", "inverse", "loops", "single-start", "relay", "broadcast", "fit", "hops"],
+      "uses": ["L-074", "L-079"],
+      "scope": "Fresh all-site launches on the same history. Conditional on survival at launch. Delayed receipt is possible."
     }
   }
 }

@@ -64,13 +64,13 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-005a.26 · Every observer of one aging loop.**
-Check the [middle-of-walk count and all-source readout](experiments/u005/observer_map.md).
-Verify the GPU calculations and simultaneous flags against
-serial path searches. Test whether favorable locations
-still reveal a label. Separate an accessible region from
-a localized material pattern. Next ask what remains
-visible without a chosen link sign.
+**U-002a.09 · Intrinsic loops.**
+Try the [test using connected parts of a neighborhood](experiments/u002/parts.md).
+Measure an unfilled circuit without first marking a
+particular link. Prove what one site can detect,
+determine the rank missed even by pooling, and look
+for sharp counterexamples. Then measure typical
+growth and test whether such a witness persists.
 
 ## What we know
 
@@ -350,6 +350,10 @@ absolute margin. Individual responses still differed.
 
 L-079 counts shortest odd returns by their middle. Distance
 to the shortest cycles alone can overestimate return length.
+
+L-080 saw five worlds with a broadcast reader anywhere
+among 978 with a live sign at 256. The deadline was
+one further quadrupling.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

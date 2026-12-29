@@ -1290,3 +1290,16 @@ both kinds of route from one site in 1,800 reserved
 six-site cases. Middle counts, stripping, simultaneous
 probes and [separate CPU and GPU runs](experiments/u005/observer_map.md)
 passed. Use 512 worlds twice. NAS `experiments/U-005a.26/`.
+
+## 2026-12-29 UTC · U-005a.26 · When no site hears the signal
+
+Two GPU groups completed. Corrected one overly strong
+analysis assertion about detection size after arming.
+All data were retained. Of 978 signs live at 256,
+only five had [any reader](experiments/u005/observer_map.md#results)
+within one more quadrupling. Confirmed all 20 late
+receipts individually. The predicted 50% coverage
+of distance-bound equality failed too. Seven other
+forecasts passed. NAS `experiments/U-005a.26/`.
+Test a [structural witness](experiments/u002/parts.md)
+without choosing an external sign.

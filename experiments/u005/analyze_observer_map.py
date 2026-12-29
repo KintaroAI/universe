@@ -52,7 +52,8 @@ def observe(path):
             i, a, n, start, live, end, t, m, redraws = map(int, next(events))
             if age == 1:
                 seed, base = n, start
-                assert base <= 512 and n >= 63
+                # The detector is armed at 63. Erasures can precede the hit.
+                assert 63 <= base <= 512 and 4 <= n <= 1+base and (1+base-n) % 2 == 0
             assert i == int(path.name) and a == age and n == seed*age
             assert (prev is None or start == prev) and start < t <= base+32*n
             assert 1+t-2*m == 4*n and redraws >= 0
