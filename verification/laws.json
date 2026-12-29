@@ -1,5 +1,7 @@
 {
   "assumptions": {
+    "transport": "On a fixed medium the rate of normalized shortage equals outward divergence plus loss. Change of current responds linearly to the shortage gradient with optional uniform damping.",
+    "staggered": "Update site shortage and weighted bond current on alternating half steps with centered damping and fixed coefficients.",
     "pair": "Two fixed positive sources in Euclidean space. Smooth steady current directed strictly inward on the outer sphere and toward its own center on each core sphere. Continuous positive density and no net production at stagnation points.",
     "radial": "Prepared three-dimensional Euclidean shells, steady radial volume flux, fixed volume per ordinary quantum and external time.",
     "tracer": "Set the velocity of a probe equal to a single steady local flow velocity.",
@@ -837,6 +839,21 @@
       "assumes": ["tracer", "pair"],
       "uses": [],
       "scope": "Single-velocity current with inward boundaries. Error concerns the operator norm of a full derivative at some point. No average or typical trajectory bound."
+    },
+    "L-113": {
+      "status": "Formal",
+      "source": "experiments/u003/current.md",
+      "assumes": ["staggered"],
+      "uses": [],
+      "scope": "Rational updates and gradients on fixed neighbor lists. Edge mismatch, its finite history, reduction for matched states and the link work identity.",
+      "proofs": ["Universe.Current.difference", "Universe.Current.history", "Universe.Current.consistent", "Universe.Current.reduction", "Universe.Current.edge_work"]
+    },
+    "L-114": {
+      "status": "Derived",
+      "source": "experiments/u003/current.md",
+      "assumes": ["transport", "staggered"],
+      "uses": ["L-113"],
+      "scope": "An extra linear response, externally supplied time and mean fields. Discrete work and a sufficient stability bound use positive symmetric weights. No microscopic source or particle motion."
     }
   }
 }

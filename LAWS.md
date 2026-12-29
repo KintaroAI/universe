@@ -1197,6 +1197,25 @@ differ from the Newtonian tide by at least half its operator
 norm. An exact two-center match would require local production
 at the balance point. [Proof, limitations and controls](experiments/u004/pair_review.md).
 
+## L-113 · A local update reproduces the current from rest
+
+Given an initial gradient current, evolve the scalar memory at
+each site from its own shortage. Its weighted gradient equals the
+updated current after any finite input sequence. A mismatch
+is multiplied by the retention factor on every step.
+[Equations and Lean scope](experiments/u003/current.md#discrete-control-and-reduction).
+
+## L-114 · A steady current need not mean a persistent shortage
+
+With $j_t=c_s^2\nabla d-\gamma j$ and zero initial
+conditions the current is $\nabla P$ where
+$P_{tt}+\gamma P_t=c_s^2(\Delta P+s)$. In the stationary
+solution fixed to zero at infinity, $d=\gamma P/c_s^2$.
+With zero damping even an empty local shortage signal can
+accompany nonzero ongoing flow. A closed domain with continuing
+net consumption cannot sustain steady density.
+[Derivation, work and controls](experiments/u003/current.md).
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)

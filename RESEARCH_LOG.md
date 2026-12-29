@@ -1718,3 +1718,14 @@ missed a sign case. The revised argument checks both signs.
 The lead repeated the SymPy and Z3 controls and reviewed the
 written proof. Keep distinct probe velocities. Next test
 [transport from local loss](experiments/u003/current.md).
+
+## 2026-12-29 UTC · U-003b.02 / V-029 · A local memory of shortage
+
+The [weighted current test](experiments/u003/current.md)
+reproduced 13,596 exact cut balances and 324 staggered work
+balances. A redundant simplification in the first draft of the
+Lean proof failed and was removed. Starting from rest the
+current is a gradient of accumulated shortage. An undamped
+initial circulation escapes this description. A closed domain
+with positive ongoing loss has no steady inventory. Keep the
+open, small-signal model for a conditional probe test.

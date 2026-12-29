@@ -120,9 +120,13 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-110](../experiments/u004/advection.md) | Formal | Rational inequalities after imposing the two shell comparisons or the integrated work and slope bounds. Source scaling is conditional. No calculus in Lean. |  |
 | [L-111](../experiments/u004/advection.md) | Derived | Sharp for the stated slope class. Independent-copy scaling is only needed for the mass test. A delayed peak can evade the shape test. | L-110, radial, tracer, radial-loss, copies |
 | [L-112](../experiments/u004/pair_review.md) | Derived | Single-velocity current with inward boundaries. Error concerns the operator norm of a full derivative at some point. No average or typical trajectory bound. | tracer, pair |
+| [L-113](../experiments/u003/current.md) | Formal | Rational updates and gradients on fixed neighbor lists. Edge mismatch, its finite history, reduction for matched states and the link work identity. | staggered |
+| [L-114](../experiments/u003/current.md) | Derived | An extra linear response, externally supplied time and mean fields. Discrete work and a sufficient stability bound use positive symmetric weights. No microscopic source or particle motion. | L-113, transport, staggered |
 
 ## Assumptions
 
+- **transport** — On a fixed medium the rate of normalized shortage equals outward divergence plus loss. Change of current responds linearly to the shortage gradient with optional uniform damping.
+- **staggered** — Update site shortage and weighted bond current on alternating half steps with centered damping and fixed coefficients.
 - **pair** — Two fixed positive sources in Euclidean space. Smooth steady current directed strictly inward on the outer sphere and toward its own center on each core sphere. Continuous positive density and no net production at stagnation points.
 - **radial** — Prepared three-dimensional Euclidean shells, steady radial volume flux, fixed volume per ordinary quantum and external time.
 - **tracer** — Set the velocity of a probe equal to a single steady local flow velocity.
@@ -216,3 +220,4 @@ Inputs list direct assumptions and earlier results used. They are review depende
 - **L-105** — `Universe.Weights.opportunity`, `Universe.Weights.price`, `Universe.Weights.changed`, `Universe.Weights.budget`, `Universe.Weights.interior`
 - **L-109** — `Universe.Emitter.balance`, `Universe.Emitter.closed`, `Universe.Emitter.steady`, `Universe.Emitter.one_merge`
 - **L-110** — `Universe.Radial.drops`, `Universe.Radial.spread`, `Universe.Radial.calibration`, `Universe.Radial.mass_error`
+- **L-113** — `Universe.Current.difference`, `Universe.Current.history`, `Universe.Current.consistent`, `Universe.Current.reduction`, `Universe.Current.edge_work`

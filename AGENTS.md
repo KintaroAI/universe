@@ -64,10 +64,11 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-003b.02 · Can a current be built from local losses?**
-[Compare two transport rules](experiments/u003/current.md)
-after the [two-source obstruction](experiments/u004/pair_review.md).
-Separate the current, probe velocity and acceleration.
+**U-004a.03 · How can a probe respond without riding the current?**
+Use the [transport model](experiments/u003/current.md).
+Derive its steady and transient exterior from collision sites,
+then compare responses at one and two centers. Check against
+the [two-source objection](experiments/u004/pair_review.md).
 [Inverse plan](RESEARCH_PLAN.md#inverse-problem--a-proton-as-input).
 Keep [U-002b.09](experiments/u002/competition.md) pending.
 
@@ -481,6 +482,14 @@ identical emissions give quadratic tracer acceleration.
 L-112 rules out even approximate steady advection to
 better than half the local tidal strength everywhere
 around two sinks under the stated boundary conditions.
+
+L-113 reduces the specified bond model exactly to a
+scalar memory from rest. Initial circulation can
+remain invisible in the shortage.
+
+L-114 permits static flow with no ongoing local
+shortage in an open undamped system. A closed
+domain needs compensation for positive loss.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

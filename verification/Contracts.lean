@@ -673,3 +673,32 @@ example (q change b e : Rat) (pos : 0 < b)
   mass_error q change b e pos weak strong
 
 end Radial
+
+section CurrentProofs
+open Universe.Current
+variable {X : Type} (g : MapData X) (x : Current.State X)
+
+example (s : X → Rat) (i j : X) :
+    excess g (update g x s) i j = g.keep * excess g x i j :=
+  difference g x s i j
+
+example (sources : List (X → Rat)) (i j : X) :
+    excess g (sources.foldl (update g) x) i j =
+      g.keep ^ sources.length * excess g x i j :=
+  history g x sources i j
+
+example (sources : List (X → Rat)) (init : matched g x) :
+    matched g (sources.foldl (update g) x) :=
+  consistent g x sources init
+
+example (init : matched g x) (s t : X → Rat) :
+    (update g (update g x s) t).p = wave g x.p (update g x s).p t :=
+  reduction g x init s t
+
+example (a tau speed2 gamma old new jump : Rat)
+    (eqn : new - old = tau * (speed2*a*jump - gamma*(new+old)/2)) :
+    (new*new - old*old) + tau*gamma*(new+old)^2/2 =
+      tau*speed2*a*(new+old)*jump :=
+  edge_work a tau speed2 gamma old new jump eqn
+
+end CurrentProofs
