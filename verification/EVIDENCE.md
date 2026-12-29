@@ -157,9 +157,13 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-147](../experiments/u004/local_budget.md) | Derived | Variation at fixed momentum. Energy balance in resolved interactions. Count conversion is an extra assumption. | L-126, L-144, L-145, action-source |
 | [L-148](../experiments/u004/local_budget.md) | Formal | Pointwise rational implications for matched coefficients and positive cost. No PDE or isotropic classification in Lean. | slope-match |
 | [L-149](../experiments/u004/local_budget.md) | Derived | Local first-derivative balance for arbitrary initial data. Additional independent variables or history need separate tests. | L-114, L-144, L-147, L-148, inventory, action-source |
+| [L-150](../experiments/u002/loop_action.md) | Formal | Rational implications. Existence and dynamics are outside the Lean statements. | radial |
+| [L-151](../experiments/u002/loop_action.md) | Derived | Local thin-line action in a prescribed background. The phase profile, cone and tension are supplied. Arbitrary transverse stability and a microscopic emission rule are open. | L-144, L-145, L-147, L-150, line |
 
 ## Assumptions
 
+- **line** — Prescribed thin loop at constant external field, positive tension and compact phase stiffness. World-sheet action uses the local Minkowski metric, no self field. Pure winding, circular radial dynamics and infinitesimal test signals on the induced cone for the clock.
+- **radial** — Prepared three-dimensional Euclidean shells, steady radial volume flux, fixed volume per ordinary quantum and external time.
 - **action-source** — Set c_s=c. Matter follows the relativistic probe action in a smooth field. Resolved sources use the same variation for the field and the energy exchange. Ignore singular self interactions.
 - **inventory** — Local isotropic scalar shortage and polar vector flux use a single field and first derivatives. Smooth dependence on an open set of freely variable data, dimension at least two, unit weak static response.
 - **slope-match** — Scalar coefficients obey the two indicated lower-order matches. In the sign test the two quadratic terms vary independently over nonnegative values.
@@ -196,7 +200,6 @@ Inputs list direct assumptions and earlier results used. They are review depende
 - **transport** — On a fixed medium the rate of normalized shortage equals outward divergence plus loss. Change of current responds linearly to the shortage gradient with optional uniform damping.
 - **staggered** — Update site shortage and weighted bond current on alternating half steps with centered damping and fixed coefficients.
 - **pair** — Two fixed positive sources in Euclidean space. Smooth steady current directed strictly inward on the outer sphere and toward its own center on each core sphere. Continuous positive density and no net production at stagnation points.
-- **radial** — Prepared three-dimensional Euclidean shells, steady radial volume flux, fixed volume per ordinary quantum and external time.
 - **tracer** — Set the velocity of a probe equal to a single steady local flow velocity.
 - **radial-loss** — The inward volume flux q per solid angle satisfies q > 0 and 0 ≤ r q′ ≤ q in the tested interval. Nonnegative core loss and nonincreasing nonnegative loss per radial interval suffice.
 - **copies** — Independent identical sources at fixed geometry multiply the selected flux and derivative by source number.
@@ -298,3 +301,4 @@ Inputs list direct assumptions and earlier results used. They are review depende
 - **L-139** — `Universe.Width.sector`, `Universe.Width.parity`, `Universe.Width.aggregates`
 - **L-143** — `Universe.Shell.scales`, `Universe.Shell.unchangedSpace`, `Universe.Shell.sameSpeed`, `Universe.Shell.fixed`
 - **L-148** — `Universe.Ledger.matchSlope`, `Universe.Ledger.equalSlope`, `Universe.Ledger.conformal`, `Universe.Ledger.allowed`, `Universe.Ledger.equalPowers`
+- **L-150** — `Universe.Loop.minimum`, `Universe.Loop.minimumBound`, `Universe.Loop.virial`, `Universe.Loop.integrated`, `Universe.Loop.balanced`

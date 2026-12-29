@@ -64,9 +64,10 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-002c.01 · Test a wrapped line as an emitter.**
-[Derive the radial balance](experiments/u002/loop_action.md),
-measure the clock rate and test the [required source](experiments/u004/local_budget.md).
+**U-002c.02 · Test a distortion of the wrapped line.**
+[Measure transverse growth](experiments/u002/loop_shape.md).
+Then compare simple spin and charge assignments to the
+proton and test what a discrete loop can supply.
 [Inverse plan](RESEARCH_PLAN.md#inverse-problem--a-proton-as-input).
 Keep [U-002b.09](experiments/u002/competition.md) pending.
 
@@ -613,6 +614,14 @@ L-149 showed the reciprocal scalar needs extra vacuum
 consumption or a different inventory. No isotropic
 first-derivative count can keep its static flux and
 have only terminal losses for arbitrary waves.
+
+L-150 checked the minimum and virial algebra in Lean.
+
+L-151 gave a candidate ruler and clock. A tension
+and a wound phase set a length. A radial period is
+one null lap at all amplitudes. The action gives
+positive strength averaging to the total energy.
+Fixed length still leaves shape free.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

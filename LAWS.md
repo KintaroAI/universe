@@ -1503,6 +1503,27 @@ $2e^{4U}U_t^2/\kappa$ in the consumption rate beyond
 $qJ_m/c^2$. At zero field and equal gradient and time
 contributions this costs $2q\mathcal E_f/c^2$.
 
+## L-150 · Finite length and strength identities
+
+Given $rE=ar^2+b,\ b=az^2$, one has
+$r(E-2az)=a(r-z)^2$. Positive $a,r$ give the lower bound.
+The stipulated momentum and energy identities yield
+$J=E+v$ with $v$ the supplied virial derivative.
+[V-039](verification/Universe/Loop.lean) also checks finite
+sums of integrated strengths.
+
+## L-151 · One radial period per circuit
+
+[Pure winding](experiments/u002/loop_action.md) gives
+$W=ar+b/r$, $a=2\pi\mathcal T$, $b=\pi K n^2$ and
+$r_0=\sqrt{b/a}$. The radius is stable within the circular
+ansatz. Shape is free at fixed length. At local energy $E$,
+one induced null signal makes a lap in every radial period
+$\pi E/(ac)$. The instantaneous active strength is
+$H(1-s\cos(2acT/E))$ with $s=\sqrt{1-4ab/E^2}$.
+It averages to $H$ and gives a count per cycle proportional
+to $E^2$ with the assumed conversion.
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)

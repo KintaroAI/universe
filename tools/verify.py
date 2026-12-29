@@ -124,6 +124,7 @@ def replay():
     # Each script checks its own identities. Check a coverage marker too,
     # so that silently dropping a size or a case fails the replay.
     controls = [
+        ("u002/check_loop.py reserve", "optical integrals 5"),
         ("u004/check_local_budget.py reserve", "local polynomial searches 6 coefficients 60"),
         ("u005/check_echo_motion.py reserve", "closed paths 420"),
         ("u005/check_shell_units.py reserve", "slope controls 8 scale changes 4"),

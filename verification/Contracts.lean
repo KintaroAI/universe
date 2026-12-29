@@ -939,3 +939,34 @@ example (b v : Rat) : cost b v v = 2*v :=
   equalPowers b v
 
 end LocalInventoryProofs
+
+section LoopProofs
+open Universe.Loop
+
+example (a b r z e : Rat)
+    (balance : b = a*z*z) (energy : r*e = a*r*r + b) :
+    r*(e - 2*a*z) = a*(r-z)*(r-z) :=
+  minimum a b r z e balance energy
+
+example (a b r z e : Rat) (tension : 0 < a) (radius : 0 < r)
+    (balance : b = a*z*z) (energy : r*e = a*r*r + b) :
+    2*a*z ≤ e :=
+  minimumBound a b r z e tension radius balance energy
+
+example (t w p e j v : Rat) (energy : e*e = p*p + (t+w)*(t+w))
+    (source : e*j = 2*(p*p + w*(t+w)))
+    (motion : e*v = p*p - (t-w)*(t+w))
+    (pos : 0 < e) : j = e+v :=
+  virial t w p e j v energy source motion pos
+
+example (xs : List (Rat × Rat × Rat)) (e : Rat)
+    (hyp : ∀ p ∈ xs, p.1 = e + p.2.2 - p.2.1) :
+    (xs.map (fun p => p.1)).sum =
+      (xs.map (fun _ => e)).sum + (xs.map (fun p => p.2.2)).sum -
+        (xs.map (fun p => p.2.1)).sum :=
+  integrated xs e hyp
+
+example (t w : Rat) (balance : t = w) : 2*w = t+w :=
+  balanced t w balance
+
+end LoopProofs

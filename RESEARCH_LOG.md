@@ -2071,3 +2071,15 @@ mass. The first search exposed an invalid shortcut at
 one field value. Matching in a neighborhood resolved it.
 Return to the [wrapped core](experiments/u002/loop_action.md)
 with the corrected source target.
+
+## 2026-12-29 UTC · U-002c.01 and V-039 · A length, a clock and a source
+
+A closed line with [tension and a compact phase](experiments/u002/loop_action.md)
+supplied its own length on a prescribed geometry. The
+instantaneous strength is positive throughout circular
+breathing. Its average is total energy. One radial
+cycle takes exactly one null circuit even at large
+amplitude, checked over 36 cases. The shape at fixed
+length is free and the consumption per cycle depends
+on energy. Test [distortions](experiments/u002/loop_shape.md)
+before using the clock.

@@ -1,5 +1,7 @@
 {
   "assumptions": {
+    "line": "Prescribed thin loop at constant external field, positive tension and compact phase stiffness. World-sheet action uses the local Minkowski metric, no self field. Pure winding, circular radial dynamics and infinitesimal test signals on the induced cone for the clock.",
+    "radial": "Positive rational parameters and given polynomial equations for balance and instantaneous radial motion. For a sum, each entry already represents an integrated virial identity over an equal time interval.",
     "action-source": "Set c_s=c. Matter follows the relativistic probe action in a smooth field. Resolved sources use the same variation for the field and the energy exchange. Ignore singular self interactions.",
     "inventory": "Local isotropic scalar shortage and polar vector flux use a single field and first derivatives. Smooth dependence on an open set of freely variable data, dimension at least two, unit weak static response.",
     "slope-match": "Scalar coefficients obey the two indicated lower-order matches. In the sign test the two quadratic terms vary independently over nonnegative values.",
@@ -1141,6 +1143,21 @@
       "assumes": ["inventory", "action-source"],
       "uses": ["L-114", "L-144", "L-147", "L-148"],
       "scope": "Local first-derivative balance for arbitrary initial data. Additional independent variables or history need separate tests."
+    },
+    "L-150": {
+      "status": "Formal",
+      "source": "experiments/u002/loop_action.md",
+      "assumes": ["radial"],
+      "uses": [],
+      "scope": "Rational implications. Existence and dynamics are outside the Lean statements.",
+      "proofs": ["Universe.Loop.minimum", "Universe.Loop.minimumBound", "Universe.Loop.virial", "Universe.Loop.integrated", "Universe.Loop.balanced"]
+    },
+    "L-151": {
+      "status": "Derived",
+      "source": "experiments/u002/loop_action.md",
+      "assumes": ["line"],
+      "uses": ["L-144", "L-145", "L-147", "L-150"],
+      "scope": "Local thin-line action in a prescribed background. The phase profile, cone and tension are supplied. Arbitrary transverse stability and a microscopic emission rule are open."
     }
   }
 }
