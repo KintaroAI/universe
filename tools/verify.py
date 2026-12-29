@@ -124,6 +124,7 @@ def replay():
     # Each script checks its own identities. Check a coverage marker too,
     # so that silently dropping a size or a case fails the replay.
     controls = [
+        ("u003/check_filter.py reserve", "departure sites 54 inner 246 outer 0"),
         ("u003/check_arrival.py reserve", "clouds 12 directions 144"),
         ("u004/check_exchange.py reserve", "exact balances 16 broken controls 48"),
         ("u004/check_composition.py", "single pairs feasible 2 combined infeasible 2"),

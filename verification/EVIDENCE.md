@@ -137,9 +137,12 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-127](../experiments/u004/exchange.md) | Derived | Central drag law and speed cap. The small-drag comparison assigns the whole fitted semimajor axis decay to this term. No orbital fit or bound on nonmaterial currents. | L-115, capture |
 | [L-128](../experiments/u003/arrival.md) | Formal | Finite rational identity on time and coordinate offsets, including equality for positive weights. The retarded far-field reduction is a separate derivation. | L-116, arrival |
 | [L-129](../experiments/u003/arrival.md) | Derived | Centered independent increments with isotropic covariance before an adapted bounded stop count. Constant time per link. | L-128, arrival, walk, cubic |
+| [L-130](../experiments/u003/filter.md) | Formal | Rational recurrence given a column identity, source difference and timing relation. Localization through every level. Includes a necessary width-two inequality. No formal probability or optimality theorem. | L-113, wait, staggered |
+| [L-131](../experiments/u003/filter.md) | Derived | Sharp span within this three-time construction. Mean fields, any finite number of attempt stages. Compare only off departure sites, excluding incident bonds. Fixed update clock. | L-130, wait |
 
 ## Assumptions
 
+- **wait** — Fixed symmetric clamped graph, quiet undamped recurrence, positive incident weights. Hop times are independent of the next direction. A finite remaining stage count uses the common waiting law after an adapted stop.
 - **arrival** — Positive normalized compact distribution of terminal displacements and times in an otherwise undamped retarded medium. Compare leading scalar pulse at infinity in six orthogonal signed directions.
 - **wave-action** — Undamped field from rest with constant quadratic wave coefficient ρ and coupling ρsP. Fixed smooth translated profiles, fixed charges and inertial masses. Vanishing net boundary terms.
 - **capture** — Ordinary material capture and isotropic ejection with equal mass rate ρQ. Use a common linear response and central relative motion. For the speed bound take d zero, |j| ≤ c and g = 9.8 m/s².
@@ -255,3 +258,4 @@ Inputs list direct assumptions and earlier results used. They are review depende
 - **L-121** — `Universe.Direction.switch`, `Universe.Direction.radial`, `Universe.Direction.direction`
 - **L-124** — `Universe.Reciprocity.universal`, `Universe.Reciprocity.reference`, `Universe.Reciprocity.contrast`, `Universe.Reciprocity.equal_counts`
 - **L-128** — `Universe.Arrival.total`, `Universe.Arrival.point`
+- **L-130** — `Universe.Waiting.localize`, `Universe.Waiting.adjacent`

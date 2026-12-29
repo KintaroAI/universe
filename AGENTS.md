@@ -64,11 +64,11 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-003b.06 · Test a common causal waiting profile.**
-[Compare the full exterior history](experiments/u003/filter.md)
-of stopped marks to a time-filtered point. Use the arrival
-bound if this fails. Translate the source next.
-[Inverse plan](RESEARCH_PLAN.md#inverse-problem--a-proton-as-input).
+**U-004a.07 · Test motion of the source.**
+[Separate retarded propagation, damping and flight time](experiments/u004/moving.md).
+If motion introduces a lag, measure the error with velocity
+retained at launch. Then challenge the formulas with local
+evolution. [Inverse plan](RESEARCH_PLAN.md#inverse-problem--a-proton-as-input).
 Keep [U-002b.09](experiments/u002/competition.md) pending.
 
 ## What we know
@@ -541,6 +541,13 @@ or shift at least one of six directed pulses.
 
 L-129 finds a pulse variance split set by the
 spatial moment of departures before loss.
+
+L-130 checks a temporal replacement for one hop
+whose field discrepancy stays at its launch site.
+
+L-131 extends this to arbitrary bounded stops
+with a common positive waiting profile. The point
+is filtered in time. There is still a delay.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

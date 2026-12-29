@@ -798,3 +798,26 @@ example (es : List Event) (h : ∀ e ∈ es, 0 < e.w)
   point es h silent
 
 end DelayProofs
+
+section WaitingProofs
+open Universe.Waiting
+
+example {V : Type} (H : Profile V → Profile V) (h z b : Rat) (d p : Profile V)
+    (linear : ∀ (u : Profile V) (c : Rat) (i : V),
+      H (fun j => u j + c * d j) i = H u i + c * H d i)
+    (column : ∀ i, H d i = (2-z)*d i + z*p i) (scale : h = z*b)
+    (D W : Nat → Rat) (delay : D 0 = 0 ∧ D 1 = 0)
+    (timing : ∀ n, z*W n = D (n+2) + (z-2)*D (n+1) + D n)
+    (s t u v : Nat → Profile V)
+    (src : ∀ n i, s n i - t n i = W n * d i - D (n+1) * p i)
+    (hold : evolve H h s u) (move : evolve H h t v)
+    (u0 : quiet u) (v0 : quiet v) :
+    ∀ n i, u n i = v n i + b*D n*d i :=
+  localize H h z b d p linear column scale D W delay timing s t u v src hold move u0 v0
+
+example (z a b : Rat) (unit : a+b = 1)
+    (left : (z-2)*a+b ≥ 0) (right : (z-2)*b+a ≥ 0) :
+    1 ≤ z :=
+  adjacent z a b unit left right
+
+end WaitingProofs

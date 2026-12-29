@@ -1340,6 +1340,22 @@ differ by $-4\ell n\cdot\mathbb E\sum_{j<N}X_j/c_s$.
 An asymmetric stopping rule can reveal itself in width
 despite equal mean delays. [Exact cases](experiments/u003/arrival.md#when-the-shape-becomes-visible).
 
+## L-130 · The wave from one move can be replaced by a local wait
+
+For $z_i=c_s^2\tau^2 a_i$ with $a_i$ total weight, use a
+hop delay $D_i$ and wait $W_i=D_i+\Delta_t^2D_i/z_i$,
+with the unscaled centered second difference. The waiting
+field exceeds the moving field only at departure, by
+$D_i/a_i$. [One-move proof](experiments/u003/filter.md).
+
+## L-131 · A common pulse can reproduce every exterior step of a stopped cloud
+
+A positive wait can be constructed for a hop delay spanning
+$L$ slots iff $2\cos(\pi/(L+1))\ge 2-z$. For $N$ attempts
+with common wait $W$, a point with profile $W^{*N}$
+has the same exterior at every step.
+[Proof and histories](experiments/u003/filter.md#after-a-decision-to-stop).
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)

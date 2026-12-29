@@ -1891,3 +1891,15 @@ stop rule cancels that split but leaves broadening. Tested
 144 readings exactly. The proof needed a direct sign
 split. Test a [common pulse shape](experiments/u003/filter.md)
 instead of a pure delay.
+
+## 2026-12-29 UTC · U-003b.06 / V-034 · A local wait hides a cloud for every step
+
+[Two choices of hop time](experiments/u003/filter.md)
+allow a positive waiting profile on both grids. With a
+finite stage count it replaces the exterior of arbitrary
+adapted stopping by a point with a common pulse shape.
+All 34,104 scalar checks matched including predicted
+interior differences, even with wall returns. Three broken
+controls disagreed on every graph. Lean checks the one-step
+substitution through a whole history. Preserve its clock
+cost and test [translation](experiments/u004/moving.md).
