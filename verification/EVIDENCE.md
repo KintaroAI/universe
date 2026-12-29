@@ -173,9 +173,11 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-163](../experiments/u004/site_scale.md) | Formal | Rational implications for given scales and budgets, and an integer bound for the stipulated axial cut. The physical identifications are assumptions. | site-scale |
 | [L-164](../experiments/u004/site_scale.md) | Derived | The length, elapsed step and ordinary volume have been identified. Trial radii are inputs. Neither a physical Planck lattice nor an actual proton is derived. | L-126, L-154, L-155, L-163, site-scale |
 | [L-165](../experiments/u006/exterior.md) | Derived | Full motion only in a static spherical test-body sector. No binary or preferred-frame agreement implied. The Solar System comparisons share a prior. | L-144, L-145, L-147, spherical-static |
+| [L-166](../experiments/u007/rays.md) | Numerical | One central scalar exterior or Schwarzschild reference, with analytic continuation when needed. No inference of detectability or observational uncertainty. | L-165, ray-tests |
 
 ## Assumptions
 
+- **ray-tests** — Prescribed outer turning rays from infinity or stationary finite endpoints in isotropic coordinates. Same photon action and weak strength, no intervening media, no refit.
 - **spherical-static** — Prescribed compact stationary spherical source, weak mass parameter μ fixed at infinity. Particle and ray actions share the field cone. Test mass, vacuum exterior and no other multipoles. Strong predictions require unobstructed exterior.
 - **site-scale** — Stationary parameter circuit with N causal steps of duration τ, ordinary reference volume (cτ)³ and mN² net marks per circuit. The optional speed cap, one-cell link flux, and attribution of ordinary site mass are separate, stronger hypotheses.
 - **opposed-covers** — Allow a signed phase current on identical overlapping strands, a repeated first curve and piecewise smooth second path. Direct coupling of the mechanical source to the weak outgoing massless scalar. Ignore self forces.

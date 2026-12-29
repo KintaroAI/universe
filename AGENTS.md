@@ -64,10 +64,10 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-007a.01 · Check rays and a return signal.**
-[Integrate the direct trajectories](experiments/u007/rays.md),
-then test [apsidal rotation](experiments/u006/apsides.md)
-and identify dynamical failures. Keep [U-002b.09](experiments/u002/competition.md)
+**U-006a.03 · Measure apsidal motion at fixed frequencies.**
+[Compare quadratures and time evolution](experiments/u006/apsides.md),
+then test moving matter sources and radiation.
+Keep [U-002b.09](experiments/u002/competition.md)
 pending. [Inverse plan](RESEARCH_PLAN.md#inverse-problem--a-proton-as-input).
 
 ## What we know
@@ -683,6 +683,10 @@ L-165 derived leading agreement with static weak
 clock, ray and orbit coefficients in the reciprocal
 branch and larger bending and near-circular advance
 at higher orders.
+
+L-166 reproduced the ray and time predictions with
+independent trajectory solvers. Solar differences
+are small even when the strong-field cases diverge.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

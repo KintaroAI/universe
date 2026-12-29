@@ -1664,6 +1664,15 @@ rotations per radial period start at $X^2$, with
 $X=(\mu\Omega/c^3)^{2/3}$. Both signs persist on
 their shared outer branches.
 
+## L-166 · Numerical light and delay tests
+
+[Two ray solvers](experiments/u007/rays.md) recovered
+the predicted ordering through $r_g/b=0.18$. At twice
+the nominal solar radius as asymptotic impact, reciprocal
+bending exceeds Schwarzschild by 0.182 microarcseconds.
+The first-order time delay was within 0.003% in both
+return geometries.
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)

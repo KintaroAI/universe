@@ -2206,3 +2206,13 @@ and more rotation per small radial oscillation at fixed
 frequency. A symbolic check needed cancellation of a
 removable singularity. Test [rays](experiments/u007/rays.md)
 then [orbits](experiments/u006/apsides.md).
+
+## 2026-12-29 UTC · U-007a.01 · Deflection and signal return
+
+The [ray tests](experiments/u007/rays.md) agreed with
+both static expansions. At twice the nominal solar
+radius the predicted excess was 0.182 microarcseconds.
+Strong deflection differs substantially closer to the
+critical orbit if the exterior continues that far.
+Cartesian shooting and radial quadrature agreed.
+Next check [apsidal motion](experiments/u006/apsides.md).
