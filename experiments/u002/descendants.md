@@ -49,3 +49,111 @@ may still live forever. Bounds on joint events with a
 clock do not bound survival conditional on its reading.
 The next experiment should measure actual frequencies
 and compare to one preselected track.
+
+## Local drift before stopping
+
+For one triangle let $h_i$ count sites outside the triangle
+linked to exactly $i$ of its corners, $1\le i\le3$. At least
+one such site is needed by connectedness. Set $h=\sum h_i$.
+
+**Three births give two daughters each.** Each inner link can
+be transferred with the third corner as the shared site. The
+two possible parents give one graph change. Either can give
+its role to the child. In each daughter, the dropped endpoint
+is now an outside site adjacent to the child and the third
+corner. A daughter is special only if every previous outside
+contact was on the dropped endpoint. This restricts the gain
+to one extra unit per successful birth and at most two units
+over all three. Neither daughter of a special triangle can
+be special.
+
+**Some changes have no continuation.** Each external site
+touching just one corner offers a wrong third choice on two
+inner links. Touching more corners offers it on all three.
+Thus $F=2h_1+3(h_2+h_3)$ births lose the triangle. A corner
+of degree two has no leaf neighbor. A degree-three corner has
+just one outside neighbor. If this neighbor touches neither
+other corner, both allowed erasures merge two roles. If it
+touches one, the one distinct erasure restores the missing
+link. One compatible survivor outside the triangle can take
+the role. If it touches both, no inverse is possible.
+Higher degrees cannot be erased. Write $R$ for twice the
+number of corners in the first degree-three case. A merger
+elsewhere leaves all three corners and their links intact.
+
+Hence $Z'\mathbb E[\Delta m]=3-F-R$ for one track.
+The unweighted drift vanishes precisely on special triangles.
+When $F=2$ the only outside link gives $R=2$. When $F=3$
+one site touches two or three corners and $R=0$. Otherwise
+$F\ge4$.
+
+**Changes in weight.** A special triangle has weighted drift
+at most $3(20-11)-3(11)=-6$ in these same units. Starting
+at weight 10, first charge $10(3-F-R)$ and then add one for
+each special output, including daughters. The following
+upper bounds count all sources of extra weight.
+
+- A birth leaving the triangle intact cannot decrease $h$.
+  Transferring a link to the outside replaces that neighbor
+  by the child or adds a second one. The only way to become
+  special is from $F=2$ by transferring the sole outgoing
+  link and sharing one of the two other corners. At most
+  two gains. A merger in this case cannot make another
+  corner acquire an outside neighbor. Both degree-two
+  corners have only triangle links. With the at most two
+  daughter gains, the drift is at most $-10+4=-6$.
+- For $F=4$ the two outside sites each touch just one corner.
+  If the corners coincide, no erasure can make the triangle
+  special, for the same reason. If distinct, no daughter is
+  special and erasing either incident corner loses the
+  triangle. Any remaining gain must erase one of the two
+  outside sites, each with at most two distinct erasures.
+  Again at most four gains.
+- For $F\ge5$ the initial charge is at most $-20$. A merger
+  preserving the triangle can decrease $h$ by at most one.
+  Only erasing an outside contact or replacing a corner by
+  its sole outside neighbor can remove one. With $h\ge3$
+  this leaves too many. With $h=2$ at most four erasures
+  of outside sites and three erasures of corners can
+  qualify. Together with the two possible daughter gains
+  this still gives drift at most $-11$.
+
+The bounds hold even if raw continuations at three sites
+are allowed for this single change. Killing all tracks at
+that boundary only decreases the result. A pendant triangle
+attains $-6$. The largest next mass from one track is 21.
+Add across the family by linearity, including on shared
+changes to overlapping triangles.
+
+## From a single change to a lifetime
+
+Write $X$ for the running reading in one-channel units.
+Choose any watch in advance of a step, possibly depending
+on the history. A binary tick has probability at most
+$1/Z'$. Since on every outcome $M'\le21m$,
+
+$$
+\mathbb E[(9/7)^{\Delta X}M'\mid H]
+\le M-6m/Z'+(2/7)21m/Z'=M .
+$$
+
+The chord between 0 and 1 gives the same inequality for
+a fractional increment in that interval with the same
+upper bound on its conditional mean. No independence
+from the family is assumed. For generations, weight each
+term of $M$ additionally by $(23/21)^g$ for its own depth
+$g$. Only the three successful births advance that term.
+The extra cost before normalization is at most
+$(2/21)\,3\cdot21=6$ per unit of the previous depth factor.
+The sum again cannot increase in conditional expectation.
+
+Stop at first success or a finite cutoff. An initial value
+at most 11 buys probability at most $11/[10(9/7)^j]$ of
+a live family with reading at least $j$, or $11/[10(23/21)^g]$
+of ever reaching depth $g$, respectively. The same argument
+with plain mass gives $1.1/s$ for reaching $s$ simultaneous
+tracks. Let the cutoff increase. Finally $(2/5)^{N-3}$ has
+nonpositive conditional drift down to the boundary by
+[L-046](../../verification/distinct.md). Its value there
+is one. Add the starting value to any upper bound when
+allowing boundary visits. Cap probabilities at one.
