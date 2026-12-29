@@ -1914,3 +1914,10 @@ branch for negative velocities and missed the integral by
 29.8%. Corrected the boundary condition before opening
 the reserve comparisons. Include the finite tail and a
 grid deposition control in [U-004a.08](experiments/u004/motion_grid.md).
+
+## 2026-12-29 UTC · U-004a.08 · Freeze moving histories
+
+The [deposition and finite-time controls](experiments/u004/motion_grid.md)
+passed. CPU and both devices returned identical samples.
+Keep two opposite velocity signs and a nearest-cell control.
+Score all histories against separate continuum integrals.
