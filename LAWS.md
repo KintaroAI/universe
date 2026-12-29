@@ -1731,6 +1731,15 @@ $4(1+g)+2\alpha_2/3$. A stationary rotation gives
 zero spin dragging. No positive scalar speed
 restores agreement for the reciprocal case.
 
+## L-173 · Leading scalar binary power
+
+[Binary radiation](experiments/u004/binary.md)
+gives $P_s=P_{\rm GR}/6+G(g+1/3)^2\dot B^2/c^5$
+at leading order, with $B=Gm_1m_2/r$ and $P_{\rm GR}$
+the quadrupole reference. Circular power is one
+sixth in all three scalar branches. The reciprocal
+ratio of averages is 0.16772 at eccentricity 0.088.
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)

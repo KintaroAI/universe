@@ -180,9 +180,11 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-170](../experiments/u004/inertia.md) | Formal | Finite weighted sums with the reduction to nonnegative weights supplied. No continuum or dynamics in the proof. | kinetic-weights |
 | [L-171](../experiments/u004/inertia.md) | Derived | Conservative material model with no independent first-order induced fields. The lunar comparison is a scale test. Does not cover a current response beyond one scalar. | L-169, L-170, translate |
 | [L-172](../experiments/u004/moving_metric.md) | Derived | First post-Newtonian metric under perfect-fluid and field assumptions. Observational values used for scale. No refit for preferred motion. | L-144, L-147, L-165, weak-fluid |
+| [L-173](../experiments/u004/binary.md) | Derived | Normalizes the Green function to static gravity. Applies to weakly self-bound circular or eccentric binaries only. No inference of neutron-star mass or published-timing likelihood. | L-147, L-165, binary-weak |
 
 ## Assumptions
 
+- **binary-weak** — Two weak masses in the preferred center-of-mass frame with negligible sensitivities, Newtonian relative orbit, common signal speed, outgoing scalar, weak slow-motion expansion. No external drive at the order of energy balance.
 - **weak-fluid** — Isolated weak slow perfect fluid, standard PPN gauge and Newtonian matter continuity. Scalar speed may differ by a constant in local units. General relativistic gyroscope motion in the model metric.
 - **kinetic-weights** — A finite list with nonnegative rational weights d and multipliers n at least one. Strict case requires at least one positive weight with multiplier greater than one.
 - **translate** — Stationary elastic matter with no circulation or other first-order induced variables. Conservative regular comoving profiles even in velocity, scalar and matter cones coincide. Weak reduction assumes small net stresses.

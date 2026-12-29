@@ -64,10 +64,10 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-004b.07 · Calibrated wave power.**
-[Resolve the binary normalization](experiments/u004/binary.md)
-using direct retarded integration. Check polarization,
-then a separate response to current. Keep
+**U-007a.02 · Measure the polarization.**
+[Derive the tidal and arm response](experiments/u007/polarization.md).
+Then [test public strain](experiments/u007/event.md)
+and compare a separate response to current. Keep
 [U-002b.09](experiments/u002/competition.md)
 pending. [Inverse plan](RESEARCH_PLAN.md#inverse-problem--a-proton-as-input).
 
@@ -711,6 +711,11 @@ of 8 when $g=1$, failing the lunar comparison.
 L-172 The post-Newtonian metric confirms the
 binding failure and gives zero spin dragging. The
 reciprocal preferred-frame parameter is $-8$.
+
+L-173 Circular radiation is one sixth of the
+leading GR power. Eccentric motion adds a variable
+isotropic amplitude. Direct integration confirms
+the weak calculation.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

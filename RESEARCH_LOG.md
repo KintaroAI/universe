@@ -2270,3 +2270,17 @@ slope controls then passed. No positive choice of
 the scalar kinetic coefficient restores universal
 fall here. Next check [binary power](experiments/u004/binary.md)
 and the need for independent current response.
+
+## 2026-12-29 UTC · U-004b.07 · Binary wave normalization
+
+[Direct integration at separate retarded times](experiments/u004/binary.md)
+gave one sixth the GR power in the weak circular
+limit. The prefactor in Ibison's Eq. 43 is twice
+the one in Eq. 41. Using that change fails the
+static check. Including the variable integrated
+source and the quadrupole trace gives 0.16772 at
+eccentricity 0.088 for the reciprocal case. This
+is a weak-source comparison, with no strong-star
+calculation. All 33 propagation checks passed.
+Next test [the wave polarization](experiments/u007/polarization.md)
+and [public detector data](experiments/u007/event.md).
