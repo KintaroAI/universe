@@ -1681,3 +1681,11 @@ passed on 496 histories, including 64 overlaps. Four Lean
 statements cover the finite identity and implications. The
 excitation, core, and capacity for repeated emission remain
 assumptions. Take the passing mark to [U-004a.01](experiments/u004/advection.md).
+
+## 2026-12-29 UTC · U-004a.01 · Freeze the shape tests
+
+The tracer may enter a finite observing window with unknown
+energy. Freeze an acceleration bound that allows this freedom
+and a [separate three-speed comparison](experiments/u004/advection.md#quantitative-predictions-before-checks).
+Use an exact short fitted interval as a counterexample to a
+claim excluding every possible interval.

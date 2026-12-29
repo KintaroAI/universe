@@ -41,3 +41,31 @@ a probe released with an independent initial velocity. If
 advection fails, keep the source intact and change how probes
 respond. No search over projectile trajectories or force fits
 enters the source rule. No random draws in this check.
+
+## Quantitative predictions before checks
+
+Write $q=Q_V/(4\pi)$ for inward volume rate divided by solid
+angle. Take $u=q/r^2>0$. Test any profile with
+$0\le r q'\le q$ on $[a,b]$. Let $H=b/a$, $g=-u u'$ and
+$k=r^2 g$. Predict that
+$\max k/\min k\ge\max(1,2H/3)$, even with no condition on
+the exterior speed. Seek an extremizer with a continuous
+nonincreasing loss per unit radius. Verify the disputed factor
+$2/3$ analytically, by a finite inequality and by an independent
+check of the extremizer. An exact fit to constant $k$ on a
+short interval would disprove any stronger blanket statement.
+
+Separately use the ratio of drops in $u^2$ over two adjacent
+radii multipliers $h>1$. Predict an upper bound
+$(h^2+1)/h^4$ from just three flux values, including equality
+for linear growth followed by saturation. The inverse-square
+target gives $1/h$. Test the bound at $h=2,4,8$, reserving
+$h=16$ and fractions $3/2,5/3,7/2$. Include an increasing
+loss density and explicit launch credit as controls outside
+the class. For nonnegative core budgets use constant losses
+on the intervals from zero through the three sample radii,
+all nonincreasing triples in steps of $1/4$ from 0 to 2 and
+core consumption $0,1/3,2$. Exclude zero flow. For transcendental
+tests require relative tolerance $10^{-10}$ or absolute
+$10^{-13}$, as appropriate for zero. V-028 will check the
+finite algebra behind both tests.
