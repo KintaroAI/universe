@@ -2150,3 +2150,12 @@ marks suffice. At equal mean volume the energy ratio
 over the final doubling fell from 2.018 to 1.00001.
 Changing the timing, displacements or grid changes the
 question. Return to the [charged loop](experiments/u002/moments.md).
+
+## 2026-12-29 UTC · U-002c.04 · Can the line carry the proton's charge?
+
+The [stationary factor](experiments/u002/moments.md)
+is at most two for single-sign carriers, below the
+proton's 5.586. Moving charge can fit the moment and
+a second shape parameter can fit the radius. Both
+are inputs in the latter case. Check [Maxwell radiation](experiments/u002/loop_light.md)
+without another fit.

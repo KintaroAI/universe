@@ -1602,6 +1602,16 @@ At fixed total volume they preserve the mean exterior
 potential off the initial source. This does not remove
 the obstruction to steady translation.
 
+## L-160 · Magnetic moment of the single phase current
+
+For a [stationary line](experiments/u002/moments.md)
+with current-to-density ratio $-kc$, $g_m=1+k^2$
+at any shape with nonzero spin. Single-sign subluminal
+carriers require $g_m\le2$. The moving family $D=sC$
+has $g_m=2/(1-s^2)$. Matching the proton magnetic
+moment with a circle missed its charge radius by
+10.48%. An extra shape parameter fits both.
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)

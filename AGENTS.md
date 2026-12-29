@@ -64,11 +64,11 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-002c.04 · Test spin, charge and radiation.**
-[Compare the charged loop](experiments/u002/moments.md)
-with proton data. Check the cost of time-dependent
-solutions. Then test the common response against light
-and orbital benchmarks. Keep [U-002b.09](experiments/u002/competition.md)
+**U-002c.05 · Can the moving charge stay dark?**
+[Measure emitted power](experiments/u002/loop_light.md)
+and test an exact obstruction. Then test the common
+response against light and orbital benchmarks.
+Keep [U-002b.09](experiments/u002/competition.md)
 pending. [Inverse plan](RESEARCH_PLAN.md#inverse-problem--a-proton-as-input).
 
 ## What we know
@@ -657,6 +657,11 @@ L-159 found a sharp count of eight equal marks for
 the coherent alternating shift on the 7-point grid.
 A local arrangement removed the persistent wave
 cost without changing the mean exterior.
+
+L-160 failed the proton magnetic factor for every
+stationary single-sign phase current. The moving
+circle fitted to the magnetic moment missed the
+charge radius. Shape freedom can fit either test.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)
