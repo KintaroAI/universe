@@ -1788,3 +1788,19 @@ removal of leaf sites. Anticipating the next step and changing
 weights both broke the equivalence. Lean checks the rational
 finite identity from visit balance. Prioritize shared links over
 a scheduled direction set. Check transients and fluctuations.
+
+## 2026-12-29 UTC · U-004a.04 · Separate grid error before using a probe
+
+Register the [lattice Green function test](experiments/u004/lattice.md).
+The stencil that cancels a fourth-moment bias can leave an
+observable error from both transport and the instrument. Check
+the sign and leading coefficient at a single point source.
+
+## 2026-12-29 UTC · U-004a.04 · The sign of the grid error reverses
+
+The [infinite lattice benchmark](experiments/u004/lattice.md)
+confirmed the predicted signs and coefficients. The measured
+orders for the axial current were 2.00107 and 3.99909.
+The result is numerical support for an asymptotic expansion.
+Use [independent time evolution](experiments/u004/waves.md)
+without these field values in the dynamics.

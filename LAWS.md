@@ -1262,6 +1262,13 @@ terminal distribution of the same total weight is realizable
 exactly when the potential difference is nonnegative everywhere.
 [Proof and counterexamples](experiments/u003/stopped.md).
 
+## L-120 · The lattice correction has a measurable sign
+
+At 64 and 128 lattice spacings the relative current errors
+agree with leading terms $7/(4r^2)$ and $-3/(2r^4)$
+for the axial and face-extended stencils respectively.
+[Fourier checks](experiments/u004/lattice.md).
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)

@@ -64,11 +64,11 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-004a.04 · Measure the current without a radial field in the code.**
-Use the [local update](experiments/u003/current.md) with
-[shared link weights](experiments/u003/stopped.md) and the
-[angular controls](experiments/u003/cloud.md). Test a finite
-pulse and a steady exterior before challenging mass scaling.
+**U-004a.05 · Measure the time-dependent local field.**
+[Validate](experiments/u004/waves.md) the bond and scalar
+simulations, then freeze independent predictions of the
+exterior, tidal tensor and pulse. Keep the
+[benchmark](experiments/u004/lattice.md) out of the propagation rule.
 [Inverse plan](RESEARCH_PLAN.md#inverse-problem--a-proton-as-input).
 Keep [U-002b.09](experiments/u002/competition.md) pending.
 
@@ -508,6 +508,10 @@ identity under a specified visit balance.
 L-119 shows that shared neighbor weights give the
 same mean exterior as point consumption, even with
 asymmetric clouds. A converse needs interior readings.
+
+L-120 measures grid error of opposite sign and
+different order for two cubic stencils. Keep the
+infinite-lattice values separate from the evolution.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

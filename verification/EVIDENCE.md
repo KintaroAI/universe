@@ -127,9 +127,11 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-117](../experiments/u003/cloud.md) | Derived | Single Euclidean radius and integer endpoints for minimality. Mixed lengths test spatial moments. Angular field checks use the independent continuum benchmark. | cubic |
 | [L-118](../experiments/u003/stopped.md) | Formal | Finite rational maximum principle, uniqueness and difference identity given local balance. No proof of a stopping time or convergence in Lean. | L-113, clamped |
 | [L-119](../experiments/u003/stopped.md) | Derived | Static mean, linear transport and symmetric fixed weights. The converse constructs site-dependent stopping probabilities. No implication for individual histories or moving media. | L-114, L-118, clamped, walk |
+| [L-120](../experiments/u004/lattice.md) | Numerical | Axial comparison with continuum, quadrature at radii 8 to 128 and symbolic coefficient calculation. No certified asymptotic remainder or continuum limit. | L-117, fourier-grid |
 
 ## Assumptions
 
+- **fourier-grid** — Infinite unit cubic lattice with a single unit point loss, the specified 7- and 19-point operators and link gradient. Numerical quadrature and an expansion near zero wave number.
 - **clamped** — Finite fixed weighted network. The potential vanishes on a nonempty boundary reachable from every interior vertex. All listed link weights are positive.
 - **walk** — Symmetric conductance. Marks start off the boundary and stop before hitting it with finite mean steps. After a decision to continue the next neighbor is sampled in proportion to incident conductance. One loss at termination.
 - **cubic** — An externally supplied unit cubic lattice with equal weights under permutations and independent sign changes. Terminal displacements may be restricted to one radius.

@@ -1,5 +1,6 @@
 {
   "assumptions": {
+    "fourier-grid": "Infinite unit cubic lattice with a single unit point loss, the specified 7- and 19-point operators and link gradient. Numerical quadrature and an expansion near zero wave number.",
     "clamped": "Finite fixed weighted network. The potential vanishes on a nonempty boundary reachable from every interior vertex. All listed link weights are positive.",
     "walk": "Symmetric conductance. Marks start off the boundary and stop before hitting it with finite mean steps. After a decision to continue the next neighbor is sampled in proportion to incident conductance. One loss at termination.",
     "cubic": "An externally supplied unit cubic lattice with equal weights under permutations and independent sign changes. Terminal displacements may be restricted to one radius.",
@@ -896,6 +897,13 @@
       "assumes": ["clamped", "walk"],
       "uses": ["L-114", "L-118"],
       "scope": "Static mean, linear transport and symmetric fixed weights. The converse constructs site-dependent stopping probabilities. No implication for individual histories or moving media."
+    },
+    "L-120": {
+      "status": "Numerical",
+      "source": "experiments/u004/lattice.md",
+      "assumes": ["fourier-grid"],
+      "uses": ["L-117"],
+      "scope": "Axial comparison with continuum, quadrature at radii 8 to 128 and symbolic coefficient calculation. No certified asymptotic remainder or continuum limit."
     }
   }
 }
