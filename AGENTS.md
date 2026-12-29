@@ -64,11 +64,11 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-004a.03 · How can a probe respond without riding the current?**
-Use the [transport model](experiments/u003/current.md).
-Derive its steady and transient exterior from collision sites,
-then compare responses at one and two centers. Check against
-the [two-source objection](experiments/u004/pair_review.md).
+**U-003b.03 · Build a finite collision cloud on a lattice.**
+Test whether local hops can supply the [exterior and pulse](experiments/u004/response.md)
+without any imposed radial field. Compare simple and more
+isotropic choices of neighbors and emission direction. Then
+challenge both the response and the ability to build a source.
 [Inverse plan](RESEARCH_PLAN.md#inverse-problem--a-proton-as-input).
 Keep [U-002b.09](experiments/u002/competition.md) pending.
 
@@ -490,6 +490,13 @@ remain invisible in the shortage.
 L-114 permits static flow with no ongoing local
 shortage in an open undamped system. A closed
 domain needs compensation for positive loss.
+
+L-115 gives an inverse-square exterior for independent
+probe velocities with an additive local acceleration
+response. The sign and mass scaling remain extra inputs.
+
+L-116 predicts a transient outward current during
+sufficiently rapid switch-off in the undamped model.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

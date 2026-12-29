@@ -1,5 +1,8 @@
 {
   "assumptions": {
+    "exterior": "Prepared unbounded three-dimensional Euclidean medium. Nonnegative compact spherical net losses for the exterior test, no other loss, stationary fields vanishing at infinity and zero initial circulation.",
+    "acceleration": "Probe has independent velocity. Its acceleration depends only on the local accumulated shortage and current, is rotation covariant and adds for independent sources. The sign and common coefficient require further assumptions.",
+    "pulse": "Undamped quiet continuum and an outgoing signal, smooth time-dependent point input, three dimensions, away from the singular center.",
     "transport": "On a fixed medium the rate of normalized shortage equals outward divergence plus loss. Change of current responds linearly to the shortage gradient with optional uniform damping.",
     "staggered": "Update site shortage and weighted bond current on alternating half steps with centered damping and fixed coefficients.",
     "pair": "Two fixed positive sources in Euclidean space. Smooth steady current directed strictly inward on the outer sphere and toward its own center on each core sphere. Continuous positive density and no net production at stagnation points.",
@@ -854,6 +857,20 @@
       "assumes": ["transport", "staggered"],
       "uses": ["L-113"],
       "scope": "An extra linear response, externally supplied time and mean fields. Discrete work and a sufficient stability bound use positive symmetric weights. No microscopic source or particle motion."
+    },
+    "L-115": {
+      "status": "Derived",
+      "source": "experiments/u004/response.md",
+      "assumes": ["exterior", "acceleration"],
+      "uses": ["L-114"],
+      "scope": "Response of a probe in fixed stationary fields. No formation, source calibration, passive universality, force sign or measurement of inertia follows."
+    },
+    "L-116": {
+      "status": "Derived",
+      "source": "experiments/u004/response.md",
+      "assumes": ["pulse"],
+      "uses": ["L-114"],
+      "scope": "An imposed outgoing wave from time-dependent point loss. The scalar field and current are medium variables. No gravitational radiation interpretation."
     }
   }
 }

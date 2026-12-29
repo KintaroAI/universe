@@ -1216,6 +1216,24 @@ accompany nonzero ongoing flow. A closed domain with continuing
 net consumption cannot sustain steady density.
 [Derivation, work and controls](experiments/u003/current.md).
 
+## L-115 · An additive scalar and current response fixes a force shape
+
+Adding a hollow shell at a point increases $P$ without
+changing $j$. Isotropy and response additivity then force
+$A(P,j)=\kappa j$. For net reference volume loss $Q$ per
+time this gives $\ddot r=-\kappa Q/(4\pi r^2)$ on a radial
+trajectory exterior to a compact spherical cloud. A relative
+velocity term $-\kappa v$ would instead drain angular
+momentum for positive $\kappa$.
+[Proof and pair checks](experiments/u004/response.md).
+
+## L-116 · The current can reverse on switch-off
+
+For $t_r=t-r/c_s$ the normalized inward flow through
+a sphere is $Q(t_r)+(r/c_s)Q'(t_r)$. A falling source
+can produce a transient outward flow even with nonnegative
+consumption. [Pulse and conservation checks](experiments/u004/response.md#the-start-of-a-signal-is-measurable-separately).
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)

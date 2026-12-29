@@ -124,6 +124,7 @@ def replay():
     # Each script checks its own identities. Check a coverage marker too,
     # so that silently dropping a size or a case fails the replay.
     controls = [
+        ("u004/check_response.py all", "paired 12 tides 9"),
         ("u003/check_current.py reserve", "networks 8 cuts 4086 energy 234"),
         ("u004/check_pair_review.py all", "general transverse block and traceful exception checked"),
         ("u004/check_advection.py reserve", "profiles 1976 tight 32"),

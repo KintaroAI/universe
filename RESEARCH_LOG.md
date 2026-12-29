@@ -1729,3 +1729,23 @@ current is a gradient of accumulated shortage. An undamped
 initial circulation escapes this description. A closed domain
 with positive ongoing loss has no steady inventory. Keep the
 open, small-signal model for a conditional probe test.
+
+## 2026-12-29 UTC · U-004a.03 · Separate motion from transport
+
+Register the [probe and signal tests](experiments/u004/response.md).
+The new unknown is an acceleration response to conditions at
+one point. Use an interior shell, a pair and a pulse to expose
+dependencies hidden by a single static source.
+
+## 2026-12-29 UTC · U-004a.03 · A surviving static alternative
+
+A [position-only additive response](experiments/u004/response.md)
+to the local scalar and current must be a constant times
+the current. Positive sign and a common response give the
+Newtonian exterior form if net consumption is proportional
+to inertial mass. Direct relative-velocity kicks lose angular
+momentum. A finite pulse reversed flux on three of 27 samples.
+Twelve shell-pair checks and nine derivatives matched the
+analytic targets. The result uses a supplied response class.
+Test the field with no imposed radial dependence on a local
+lattice and keep the assumptions visible.

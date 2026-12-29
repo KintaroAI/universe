@@ -122,9 +122,14 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-112](../experiments/u004/pair_review.md) | Derived | Single-velocity current with inward boundaries. Error concerns the operator norm of a full derivative at some point. No average or typical trajectory bound. | tracer, pair |
 | [L-113](../experiments/u003/current.md) | Formal | Rational updates and gradients on fixed neighbor lists. Edge mismatch, its finite history, reduction for matched states and the link work identity. | staggered |
 | [L-114](../experiments/u003/current.md) | Derived | An extra linear response, externally supplied time and mean fields. Discrete work and a sufficient stability bound use positive symmetric weights. No microscopic source or particle motion. | L-113, transport, staggered |
+| [L-115](../experiments/u004/response.md) | Derived | Response of a probe in fixed stationary fields. No formation, source calibration, passive universality, force sign or measurement of inertia follows. | L-114, exterior, acceleration |
+| [L-116](../experiments/u004/response.md) | Derived | An imposed outgoing wave from time-dependent point loss. The scalar field and current are medium variables. No gravitational radiation interpretation. | L-114, pulse |
 
 ## Assumptions
 
+- **exterior** — Prepared unbounded three-dimensional Euclidean medium. Nonnegative compact spherical net losses for the exterior test, no other loss, stationary fields vanishing at infinity and zero initial circulation.
+- **acceleration** — Probe has independent velocity. Its acceleration depends only on the local accumulated shortage and current, is rotation covariant and adds for independent sources. The sign and common coefficient require further assumptions.
+- **pulse** — Undamped quiet continuum and an outgoing signal, smooth time-dependent point input, three dimensions, away from the singular center.
 - **transport** — On a fixed medium the rate of normalized shortage equals outward divergence plus loss. Change of current responds linearly to the shortage gradient with optional uniform damping.
 - **staggered** — Update site shortage and weighted bond current on alternating half steps with centered damping and fixed coefficients.
 - **pair** — Two fixed positive sources in Euclidean space. Smooth steady current directed strictly inward on the outer sphere and toward its own center on each core sphere. Continuous positive density and no net production at stagnation points.
