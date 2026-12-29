@@ -2118,3 +2118,16 @@ supply blocked as predicted. Arbitrary forward delivery
 order retains a mean demand per hop. Uniform changes
 very rarely start the exact prescribed action.
 Test the [actual erasures as field inputs](experiments/u004/ring_field.md).
+
+## 2026-12-29 UTC · U-004c.01 · A repeating graph drives the field
+
+All eight [graph-fed histories](experiments/u004/ring_field.md)
+passed mean tests. Two fixed 7-point harmonic checks
+failed. Alternating endpoints by a single cell gave
+current RMS as large as 82 times the mean point scale
+on that grid. A prescribed embedding, one round as
+a clock and replenishment would be required for long
+runs. Test the [startup transient](experiments/u004/ring_tail.md).
+The preceding checkpoint used an incomplete law ID.
+It was corrected to L-036 and the evidence index
+regenerated at 50fb1c0.

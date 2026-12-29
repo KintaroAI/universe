@@ -64,9 +64,10 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-004c.01 · Drive the local field by graph collisions.**
-[Compare ordered terminal streams](experiments/u004/ring_field.md)
-with the mean. Then check [spin, charge and radiation](experiments/u002/moments.md).
+**U-004c.02 · Resolve the two harmonic failures.**
+[Test later times](experiments/u004/ring_tail.md) by
+direct recurrence in elapsed steps. Then check
+[spin, charge and radiation](experiments/u002/moments.md).
 Keep [U-002b.09](experiments/u002/competition.md) pending.
 [Inverse plan](RESEARCH_PLAN.md#inverse-problem--a-proton-as-input).
 
@@ -639,6 +640,11 @@ legal changes from one site prepared a working source.
 Three examples consumed 32, 40 and 72 ordinary vertices
 in two turns while restoring their cores. Finite
 supply and an imposed dispatcher remain costs.
+
+L-156 found 768 and 1,152 graph losses produced
+the expected mean strengths on supplied grids. Two
+harmonic tests failed. The instantaneous signal can
+be far larger than the mean.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

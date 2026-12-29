@@ -1,5 +1,6 @@
 {
   "assumptions": {
+    "ring-field": "Terminal vertex stream at prescribed external positions and time from two stationary ground-state word pairs. Unit-spacing undamped linear evolution from rest and finite reservoirs. Specified time averages, no back reaction.",
     "directed-circuit": "Two prepared cyclic words are encoded by pendant stars. Only designated graph slides and terminal erasures are performed. Finite supply branches, reusable pulse stars and a dispatcher. The asynchronous bound counts legal forward word hops, without servicing the outlets.",
     "chiral": "Free one-way phase on a prepared thin line in a uniform field, piecewise smooth generating paths. Kinematics, phase stiffness, tension and reciprocal metric variation supplied. Geometry of a regular surface requires a·b greater than −1.",
     "words": "Prepared cyclic words of equal size with unit first directions, second speeds at most one, zero summed link vector and a synchronous local shift. Yield assigned at encounters. Integer axial alphabet or specified regular rational examples.",
@@ -1191,6 +1192,13 @@
       "assumes": ["directed-circuit"],
       "uses": ["L-036", "L-109", "L-154"],
       "scope": "Existence construction and exact replay with supplied topology and move choice. No typical formation, self-repair, physical rate or sustained supply follows."
+    },
+    "L-156": {
+      "status": "Numerical",
+      "source": "experiments/u004/ring_field.md",
+      "assumes": ["ring-field"],
+      "uses": ["L-123", "L-138", "L-155"],
+      "scope": "Two prepared shapes, two placements, two grids, one time window. Fixed-placement 7-point cases failed the harmonic ceiling."
     }
   }
 }

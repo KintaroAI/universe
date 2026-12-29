@@ -1567,6 +1567,16 @@ per word hop tends to $Y/(3N^2)$ for total crossing
 yield $Y$. Uniform sampling has probability at most
 $1/211$ of starting a designated change from that preparation.
 
+## L-156 · Exterior from graph erasures
+
+[Terminal vertex losses](experiments/u004/ring_field.md)
+generated 280 mean current readings. Beyond radius 16,
+both shapes agreed with the earlier inverse-square
+calibration within 0.88%. Two of eight harmonic predictions
+failed. Alternating the endpoints by one cell can make
+the 7-point field energy grow while leaving the mean
+nearly unchanged.
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)
