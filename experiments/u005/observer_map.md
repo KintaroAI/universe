@@ -175,3 +175,46 @@ Among 960 finite cases at five, 120 had odd length,
 Add a square and hexagon meeting at one site as a
 positive control. At a neighbor of the meeting site
 on the hexagon both circuits cost six if both are odd.
+
+### Reserved checks and production choice
+
+All 256,164 rooted queries on six sites passed. Of
+95,940 finite queries, 77,220 attained the minimum,
+16,560 gave odd lengths, 10,800 missed the upper
+bound, 8,280 allowed stripping and **1,800** had
+both types. The ear, two cycles, mixed lengths, stem
+and parallel paths passed as well.
+
+[Simultaneous probes](parallel_probes.hpp) pack each
+source into a different bit with separate words for
+each sign and transmission rule. The bits move through
+the actual events. Handoffs follow the erasure forest.
+For launches through 300 sites replay all sources with
+the earlier scalar detector. Above this use the old
+record and eight independent sites sampled without
+replacement (key 81, history ID, launch size). Check
+every change at the affected surviving sites. The
+[cycle controls](test_parallel_probes.cpp) passed
+across word boundaries with five double receipts and
+315 double misses.
+
+The [CUDA version](observer_map.cu) checks overflow
+in each unsigned 64-bit sum and product. It uses one
+thread block per root, with an atomic queue for each
+layer. The CPU comparison uses a parity lift and
+reversed neighbor order. Files for 3588–3591 were
+byte identical across all three runs (22,015 sites).
+Times were 1.62 s on CPU, 0.53 on the RTX 3090 and
+0.45 on the RTX 4090. The separate full-size test
+matched again (44,330 sites). Times were 20.37,
+1.89 and 1.54 s respectively. Both checks included
+success and failure of both kinds of delivery.
+
+Freeze 512 histories per group, 136000–136511 and
+136512–137023. Use five host workers per card. Report
+the [paired contrasts](analyze_observer_map.py)
+in the predicted direction. For an all-zero sample
+of worlds with a receipt, quote a one-sided 95%
+binomial upper bound assuming independent worlds.
+Give no precision claim from a zero standard error.
+All static and delivery means are over live launches.

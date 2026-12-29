@@ -86,6 +86,7 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-076](../experiments/u005/return_length.md) | Formal | For symmetric signs and a certificate of shortest paths, every odd return threshold and the effect of vertex flips on any route. Counts and the simple cycle formula are written. | L-066, graph, hops, loops |
 | [L-077](../experiments/u005/return_bound.md) | Derived | Arbitrary legal histories with surviving sign and a carried record. Birth transmissions concern one witness, while all erasures are counted. | L-066, L-076, graph, hops, loops, relay, broadcast, inverse, inherit |
 | [L-078](../experiments/u005/paired_returns.md) | Numerical | Two groups of 32,768 paired histories at matched source and launch. The multiplicity contrast is at delay four in the broadcast size window. The match is selective. | L-066, L-076, graph, distinct, inverse, loops, single-start, relay, broadcast, fit, hops |
+| [L-079](../experiments/u005/observer_map.md) | Derived | Static midpoint count, stripping and upper bound from the union of shortest odd cycles. | L-076, graph, hops, loops |
 
 ## Assumptions
 

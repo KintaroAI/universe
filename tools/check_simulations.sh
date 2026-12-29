@@ -9,7 +9,8 @@ fi
 bin=$(mktemp -d "$base/universe-controls.XXXXXXXX")
 trap 'rm -rf -- "$bin"' EXIT
 for name in u001/test_network u001/test_fair u001/test_balanced u001/test_ordinary \
-            u001/test_distinct u002/test_face u002/test_fast_face u005/test_flux; do
+            u001/test_distinct u002/test_face u002/test_fast_face u005/test_flux \
+            u005/test_parallel_probes; do
     echo "$name"
     "${CXX:-g++}" -std=c++17 -O2 -Wall -Wextra -Werror "experiments/$name.cpp" -o "$bin/check"
     "$bin/check"
@@ -54,3 +55,9 @@ echo "u005/strip_relay"
     experiments/u005/strip_relay.cpp -o "$bin/check"
 OMP_NUM_THREADS=2 "$bin/check" 3164 3166 > "$bin/relay.csv"
 grep -Fxq '3165,2,16,16,0,312,4815,2256,10278,20,256,3' "$bin/relay.csv"
+
+echo "u005/paired_returns"
+"${CXX:-g++}" -std=c++17 -O2 -fopenmp -Wall -Wextra -Werror \
+    experiments/u005/paired_returns.cpp -o "$bin/check"
+OMP_NUM_THREADS=2 "$bin/check" 3396 3400 validate > "$bin/pair.csv"
+grep -q '^3398,16,65,1163,62,420,5,5,2,3,1,1,2,5,4,8150,435,2719,1,1,5,0,3498,7,0,2,2,' "$bin/pair.csv"

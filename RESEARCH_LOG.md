@@ -1281,3 +1281,12 @@ size test. Agreement on all shortest walks still
 left 178 disagreements among 2,449 confirmation pairs.
 NAS `experiments/U-005a.25/`. Test whether an observer
 elsewhere has [better access](experiments/u005/observer_map.md).
+
+## 2026-12-29 UTC · U-005a.26 · Every source
+
+A link added around an odd square breaks equality
+with the distance bound. Shortest returns can take
+both kinds of route from one site in 1,800 reserved
+six-site cases. Middle counts, stripping, simultaneous
+probes and [separate CPU and GPU runs](experiments/u005/observer_map.md)
+passed. Use 512 worlds twice. NAS `experiments/U-005a.26/`.

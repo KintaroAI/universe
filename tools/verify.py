@@ -138,6 +138,7 @@ def replay():
         ("u005/check_strip_relay.py 7", "7 128 2048 144 804 24936"),
         ("u005/check_return_length.py 5", "5 728 920 4600 4600 1600 1000 60 180 6"),
         ("u005/check_return_bound.py 5", "5 728 192 3300 1009800 16500 9120 5040 60 3300 180"),
+        ("u005/check_observer_map.py 5", "5 728 920 4600 960 840 120 60 60 0"),
         ("u005/check_charge.py", "degree, unknowns, ordinary rank, with fallback 12 79 78 79"),
         ("u005/check_orientation.py", "7 33000 1350 0 119040 106800"),
         ("u005/check_arrow_paths.py", "6 mutual False links"),

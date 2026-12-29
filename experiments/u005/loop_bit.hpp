@@ -40,7 +40,7 @@ struct Bit {
             put(v,u,flip[v]^flip[u]^(positive && key(v,u)==key(w,x)));
         }
     }
-    void receive(Probe &p,Event e,int other) {
+    void receive(Probe &p,Event e,int other) const {
         if (p.edge.empty()) return;
         auto [split,v,x,y]=e;
         bool cost=sign(v,x);
@@ -57,7 +57,8 @@ struct Bit {
         }
     }
     void step(const Network &g,Event e,int other) {
-        auto [split,v,x,y]=e;
+        const bool split=e.split;
+        const int v=e.v,x=e.x,y=e.y;
         if (!split && home==x) home=v;
         if (!live) return;
         // A consistent positive class cannot reach a singleton.

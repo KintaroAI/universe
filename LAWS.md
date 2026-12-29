@@ -699,6 +699,18 @@ include long initial walks made short by erasures
 far from the observer. No deterministic speed in
 a nominated clock follows.
 
+## L-079 · A shortest odd return can be counted from its middle
+
+In a fixed graph with a nonzero sign class, split
+at the middle site or middle link. Both halves follow
+ordinary shortest paths. Pair their parity counts
+at the first depth with an odd closed walk. Removing
+matching first and last links gives an exact recurrence
+for counts. The sites minimizing return length form
+the union of the shortest odd simple cycles. Distance
+to this set gives an upper bound that can be strict.
+[Derivation and controls](experiments/u005/observer_map.md#middle-of-a-shortest-return).
+
 ## Replicated observations in finite graphs
 
 **L-007 · Dependence on initial separation.** At $2^{20}$ sites under

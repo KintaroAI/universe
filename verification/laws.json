@@ -577,6 +577,13 @@
       "assumes": ["graph", "distinct", "inverse", "loops", "single-start", "relay", "broadcast", "fit", "hops"],
       "uses": ["L-066", "L-076"],
       "scope": "Two groups of 32,768 paired histories at matched source and launch. The multiplicity contrast is at delay four in the broadcast size window. The match is selective."
+    },
+    "L-079": {
+      "status": "Derived",
+      "source": "experiments/u005/observer_map.md",
+      "assumes": ["graph", "hops", "loops"],
+      "uses": ["L-076"],
+      "scope": "Static midpoint count, stripping and upper bound from the union of shortest odd cycles."
     }
   }
 }
