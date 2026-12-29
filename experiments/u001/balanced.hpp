@@ -78,16 +78,21 @@ struct UniformMoves {
 
     void index(int v) { choices.update(v,weight_degree(v)); }
 
-    Event step() {
+    Event step() { return step_if([](int,int,int){return true;}); }
+
+    // Optional extra inverse test after the ordinary local criterion.
+    template<class Allow>
+    Event step_if(Allow allow) {
         if (ordinary && net.size()<3) throw std::logic_error("no ordinary move");
-        Event e=draw_action();
+        Event e=draw_action(allow);
         if (ordinary && (2*net.size()-net.edges()!=deficit || net.fallback || undo_fallback))
             throw std::logic_error("changed charge");
         return e;
     }
 
 private:
-    Event draw_action() {
+    template<class Allow>
+    Event draw_action(Allow allow) {
         ++attempts;
         if (!net.edges()) {
             int v=net.live_ids().front();
@@ -111,7 +116,7 @@ private:
             bool flip=sites.draw(2);
             auto [v,x]=net.direction(i,flip);
             int y=net.inverse_share(v,x);
-            if (y==-2 || (ordinary && y<0)) { ++redraws; continue; }
+            if (y==-2 || (ordinary && y<0) || !allow(v,x,y)) { ++redraws; continue; }
             Event e=net.propose(false,true,i,flip,share);
             assert(e.v==v && e.x==x);
             ++merges;
