@@ -64,11 +64,11 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-004a.01 · Is an advected tracer enough?**
-Keep the [closed-cycle account](experiments/u003/emission.md)
-with an excitation of existing space and one terminal merger.
-Check [radial advection](experiments/u004/advection.md) and
-two centers before adding any response rule.
+**U-004a.02 · Can two steady currents carry probes?**
+Test the velocity gradient at a vacuum balance point.
+If advection fails, keep the [emitter](experiments/u003/emission.md)
+and test independent probe motion driven by local changes
+in the surrounding space.
 [Inverse plan](RESEARCH_PLAN.md#inverse-problem--a-proton-as-input).
 Keep [U-002b.09](experiments/u002/competition.md) pending.
 
@@ -471,6 +471,13 @@ Two eligible choices can interfere at five sites.
 L-109 requires more mergers than splits for a closed emitter
 cycle with a net loss. A traveling mark and one merge
 can do it. A newly split quantum needs at least two merges.
+
+L-110 checks the finite inequalities for a tracer carried
+by a steady stream. The continuum conditions are separate.
+
+L-111 forces at least 45.45% worst error over fourfold
+radius for the tested tracer class. Independent
+identical emissions give quadratic tracer acceleration.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

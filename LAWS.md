@@ -1170,6 +1170,23 @@ exactly when $D>B$. A cycle with one merger can then consume
 space only with no split. For fixed total inventory $I=D-B$.
 [Ledger and controls](experiments/u003/emission.md).
 
+## L-110 · Finite arithmetic for tracer tests
+
+[V-028](verification/Universe/Radial.lean) checks the bound
+on successive drops in squared speed given two sampled speed
+inequalities, the extremum comparison given the reduced
+work inequalities, and two calibration bounds.
+
+## L-111 · A finite interval can rule out ordinary radial advection
+
+For $u=q/r^2$ and $0\le rq'\le q$, the ratio of the
+largest to the smallest $-r^2u u'$ over a factor $H$ in
+radius is at least $\max(1,2H/3)$. At $H=4$ this forces
+at least $5/11$ worst relative error against an inverse
+square even with a free outer speed. Independent emitters
+scale acceleration as the square of their number.
+[Proof, saturating example and tests](experiments/u004/advection.md).
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)

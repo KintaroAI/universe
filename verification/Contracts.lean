@@ -647,3 +647,29 @@ example (n : Counts) (xs : List Event)
   Emitter.one_merge n xs k e q unit sink
 
 end Emission
+
+section Radial
+open Universe.Radial
+
+example (h u v w : Rat) (scale : 1 ≤ h) (nonneg : 0 ≤ v)
+    (first : h*v ≤ u) (second : v ≤ h*h*w) :
+    h*h*h*h*(v*v-w*w) ≤ (h*h+1)*(u*u-v*v) :=
+  drops h u v w scale nonneg first second
+
+example (h m x y z k : Rat) (scale : 3 ≤ 2*h)
+    (outer : m ≤ 2*z) (work : 2*z+2*m ≤ 3*y)
+    (inner : 2*h*y ≤ 3*x) (slope : x ≤ k) :
+    2*h*m ≤ 3*k :=
+  spread h m x y z k scale outer work inner slope
+
+example (h b k e : Rat) (strength : 0 ≤ b)
+    (lo : 2*h*(1-e) ≤ 3*k) (hi : b*k ≤ 1+e) :
+    2*h*b-3 ≤ (2*h*b+3)*e :=
+  calibration h b k e strength lo hi
+
+example (q change b e : Rat) (pos : 0 < b)
+    (weak : 1-e ≤ q*(2*q-change)) (strong : b*q*(2*(b*q)-b*change) ≤ b*(1+e)) :
+    b-1 ≤ (b+1)*e :=
+  mass_error q change b e pos weak strong
+
+end Radial

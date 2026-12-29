@@ -1689,3 +1689,18 @@ energy. Freeze an acceleration bound that allows this freedom
 and a [separate three-speed comparison](experiments/u004/advection.md#quantitative-predictions-before-checks).
 Use an exact short fitted interval as a counterexample to a
 claim excluding every possible interval.
+
+## 2026-12-29 UTC · U-004a.01 / V-028 · A bound even on a finite interval
+
+[Advection](experiments/u004/advection.md) under the tested
+slope conditions must miss by at least 45.45% somewhere on
+a fourfold radius interval. The bound is sharp. It permits an
+exact fit over a factor of 1.5. Independent emission gives
+quadratic source scaling. All 1,976 reserved profiles passed
+the separate three-speed inequality. Increasing loss per
+radial length and interior production supplied counterexamples
+outside its scope. A first symbolic concavity test accidentally
+extended the formula beyond the outer boundary. The second
+derivative factors on the actual interval resolve that failure.
+Keep the one-merge emitter, change the relation between probe
+motion and inward transport.

@@ -117,9 +117,15 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-107](../experiments/u002/weights.md) | Derived | A deterministic prepared family. No requirement for an acting sign, no competing changes, no general claim of stability or natural production. | L-066, L-105, graph, tip, transfer, loops, hops |
 | [L-108](../experiments/u002/continuation.md) | Derived | Conditional on the specified local tuple and choosing its successor repeatedly. No global preparation needed for existence. No claim of natural formation or survival under other changes. | L-066, graph, transfer, loops |
 | [L-109](../experiments/u003/emission.md) | Formal | All finite histories of the signed inventory rules, including transfers. No dynamics, energy or reset mechanism. | emitter |
+| [L-110](../experiments/u004/advection.md) | Formal | Rational inequalities after imposing the two shell comparisons or the integrated work and slope bounds. Source scaling is conditional. No calculus in Lean. |  |
+| [L-111](../experiments/u004/advection.md) | Derived | Sharp for the stated slope class. Independent-copy scaling is only needed for the mass test. A delayed peak can evade the shape test. | L-110, radial, tracer, radial-loss, copies |
 
 ## Assumptions
 
+- **radial** — Prepared three-dimensional Euclidean shells, steady radial volume flux, fixed volume per ordinary quantum and external time.
+- **tracer** — Set the velocity of a probe equal to a single steady local flow velocity.
+- **radial-loss** — The inward volume flux q per solid angle satisfies q > 0 and 0 ≤ r q′ ≤ q in the tested interval. Nonnegative core loss and nonincreasing nonnegative loss per radial interval suffice.
+- **copies** — Independent identical sources at fixed geometry multiply the selected flux and derivative by source number.
 - **emitter** — Count ordinary, core and excited sites together. Launch, replacement, conversion, merger and transfer have the signed increments in the supplied emitter ledger.
 - **tip** — Use the prepared graph G_n from n at least eleven and only the single move selected by the local triangle and degree test.
 - **weight-cap** — Each distinct birth weighs at least the reciprocal degree of each compatible parent. All erasures and all slides on a current minimum weigh at most a fixed cap after a common rescaling. Other births can weigh more.
@@ -207,3 +213,4 @@ Inputs list direct assumptions and earlier results used. They are review depende
 - **L-100** — `Universe.Ball.read`, `Universe.Ball.ends`
 - **L-105** — `Universe.Weights.opportunity`, `Universe.Weights.price`, `Universe.Weights.changed`, `Universe.Weights.budget`, `Universe.Weights.interior`
 - **L-109** — `Universe.Emitter.balance`, `Universe.Emitter.closed`, `Universe.Emitter.steady`, `Universe.Emitter.one_merge`
+- **L-110** — `Universe.Radial.drops`, `Universe.Radial.spread`, `Universe.Radial.calibration`, `Universe.Radial.mass_error`

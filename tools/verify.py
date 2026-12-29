@@ -124,6 +124,7 @@ def replay():
     # Each script checks its own identities. Check a coverage marker too,
     # so that silently dropping a size or a case fails the replay.
     controls = [
+        ("u004/check_advection.py reserve", "profiles 1976 tight 32"),
         ("u003/check_emission.py reserve", "single 384 overlap 64 cut checks 80640"),
         ("u001/check_branch_bias.py", "'graphs': 27474"),
         ("u001/check_reachability.py", "ceiling, reachable, total 7 470 996"),

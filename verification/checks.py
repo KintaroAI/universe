@@ -97,6 +97,26 @@ def symbolic_checks():
     print("  SymPy checked L-001, L-008 normalization, L-010, L-019, L-035, L-038 and L-041")
 
 
+def radial_checks():
+    from sympy import Function
+    r, t = symbols("r t", positive=True)
+    q = Function("q")(r)
+    u = q/r**2
+    k = -r**2*u*diff(u, r)
+    require(simplify(k-q*(2*q-r*diff(q, r))/r**3) == 0, "L-111 scaling")
+    # Extremizer on either side of its join. Compute k from squared flux.
+    inner, outer = t*r**2, r**3*(2-r/t)
+    for q2, target in ((inner, t/r), (outer, 1)):
+        require(simplify(-r**2*diff(q2/r**4, r)/2-target) == 0, "L-111 shape")
+    for order in (0, 1):
+        require(diff(inner-outer, r, order).subs(r, t) == 0, "L-111 join")
+    # On t <= r <= 3t/2, second derivative of q is nonpositive
+    # since 2*outer*outer'' - outer'^2 is nonpositive.
+    require(expand(diff(outer, r) - 2*r**2*(3*t-2*r)/t) == 0, "L-111 slope")
+    require(expand(diff(outer, r, 2) + 12*r*(r-t)/t) == 0, "L-111 concavity")
+    print("  SymPy checked the L-111 derivative, sharp profile and join")
+
+
 def dimensional_checks():
     """Check the benchmark in docs/derivations.md using physical length and time."""
     radius, flow = symbols("radius flow", positive=True)
@@ -120,4 +140,5 @@ def dimensional_checks():
 if __name__ == "__main__":
     solver_checks()
     symbolic_checks()
+    radial_checks()
     dimensional_checks()
