@@ -912,6 +912,18 @@ then arbitrarily many sites can read simultaneously
 with one extra layer. This is static access.
 [Argument and tests](experiments/u002/ball.md).
 
+## L-102 · An admitted repair has more votes and can have lower probability
+
+After lengthening an uncovered marked link on
+a square, sharing a third site off every shortest
+circuit adds at least one distinct first-step
+repair. Every repairing inverse in the external
+subdivision remains a repair. Yet in a seven-site
+example, before injury, the normalized probabilities
+go from $6/39$ to $7/47$. The sign cannot fail
+before the first return to four. [Proof and
+examples](experiments/u002/stretch.md).
+
 ## Replicated observations in finite graphs
 
 **L-007 · Dependence on initial separation.** At $2^{20}$ sites under

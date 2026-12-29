@@ -64,11 +64,11 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-002a.16 · A matched local perturbation.**
-While [ball comparisons](experiments/u002/ball_trials.md)
-finish, test the [immediate repair count](experiments/u002/stretch.md).
-If the lower bound holds, compare later repair
-and its cause on fresh natural graphs.
+**U-002a.16 · Does a prompt repair last?**
+[Compare matched injuries](experiments/u002/stretch_trials.md).
+Check the first-return test against direct walks,
+then compare survival, local access and turnover.
+If pairs are scarce, keep the registered support.
 
 ## What we know
 
@@ -436,6 +436,10 @@ L-101 makes the minimum possible diameter and
 radius half the shortest detecting length,
 rounded down. This works even when any surviving
 old measurement is allowed.
+
+L-102 shows that one extra link can increase
+the number of repairing votes but reduce their
+chance per global change.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

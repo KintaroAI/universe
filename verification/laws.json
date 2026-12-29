@@ -749,6 +749,13 @@
       "assumes": ["graph", "hops", "loops"],
       "uses": ["L-099", "L-100"],
       "scope": "The radius and diameter are snapshot facts. The arbitrary list is fixed on entry and only shrinks. The alternative on peaks requires distinct sampling and no ceiling."
+    },
+    "L-102": {
+      "status": "Derived",
+      "source": "experiments/u002/stretch.md",
+      "assumes": ["graph", "distinct", "inverse", "hops", "loops"],
+      "uses": ["L-045", "L-049", "L-068"],
+      "scope": "The perturbation is imposed on a particular uncovered link. The extra count is a rate per unit of expected nominated ticks at the first change only."
     }
   }
 }

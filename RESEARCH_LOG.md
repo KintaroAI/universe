@@ -1549,3 +1549,11 @@ Even the old endpoint can have a new repair.
 Freeze [the hub example](experiments/u002/stretch.md)
 to test reversal per global change. NAS
 `experiments/U-002a.16/`.
+
+## 2026-12-29 UTC · U-002a.16 · Different clocks can reverse a repair comparison
+
+All 1,018 seven-site cases passed the repairing
+vote bound. Four had a reversal after normalization.
+All five hub examples matched the [predicted counts](experiments/u002/stretch.md).
+Proceed to the [natural pairs](experiments/u002/stretch_trials.md).
+NAS `experiments/U-002a.16/`.

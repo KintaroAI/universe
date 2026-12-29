@@ -159,3 +159,45 @@ $$
 
 The sign changes between six and seven. The
 example is a prediction for the held-out checker.
+
+## Reserved results
+
+[Exact comparison](check_stretch.py) at `e701651`
+passed all inclusions of the external repair set
+in the admitted one. For the 112 six-site shapes
+there were 73 eligible directed examples. In 59
+the gain exceeded one. There were no reversals.
+The 853 seven-site shapes gave 1,018 examples.
+In 776 the gain exceeded one. The square with
+a leaf reproduced its initial result. The square
+with a longer arc went from zero of 24 to four
+of 35 repairing votes.
+
+**The ranking already reverses at seven sites.**
+Use links 03, 04, 05, 06, 12, 15, 16, 25, 26
+and 34. Take $u=0$, $v=5$ and $y=3$. Recovery
+has probability $6/39$ after the external change
+and $7/47$ after the admitted one. Interchanging
+3 and 4 or 5 and 6 gives all four reversals
+among the shape representatives. Every smaller
+eligible shape passed the opposite weak inequality.
+The larger hub examples gave differences after
+cross multiplication of 24, 9, −4, −21 and −129
+at the five registered sizes, matching every
+formula.
+
+This separates opportunities at the first change
+from probability at the first change. It also
+motivates tracking repairs from other erasures
+in the [paired histories](stretch_trials.md).
+
+### Reproduction
+
+Python 3.12.3, integer arithmetic, NAS
+`experiments/U-002a.16/validation/`. From
+`experiments/u002`, the reserved test took 6.69 s.
+
+~~~sh
+python3 check_stretch.py small
+python3 check_stretch.py held
+~~~
