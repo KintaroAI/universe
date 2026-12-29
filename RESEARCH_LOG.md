@@ -1940,3 +1940,19 @@ speed 1/4 had a peak current error of 0.22486%, above the
 0.2% target. The worst readings were all behind the source.
 Register a [frequency prediction](experiments/u004/alias.md)
 to test grid sampling as a cause.
+
+## 2026-12-29 UTC · U-004a.10 · Test compact motion as a class
+
+A single alias frequency might be suppressed by choosing an
+emitter profile. Before reading U-004a.09, register the
+[more general question](experiments/u004/radiation.md).
+Does nonzero net loss make some wave energy growth
+unavoidable for all periodic translations on these grids?
+
+## 2026-12-29 UTC · U-006a.01 · Freeze free motion
+
+Three dense snapshots agreed byte for byte with all 5,940
+overlapping samples. The [subcell instrument and integrator
+controls](experiments/u006/grid_orbits.md#instrument-checks)
+passed. Freeze fall times, Newtonian period and apsidal
+tests, escape controls and torque comparison.
