@@ -1,5 +1,7 @@
 {
   "assumptions": {
+    "tidal-matrix": "Five rational source coefficients, normalized density coefficient, positive squared inverse speed ratio and the stated transverse and trace equations after choosing an axis.",
+    "retarded-stress": "Linear metric response to an arbitrary conserved symmetric source. One flat retarded 1/r kernel, local algebraic rotation and reflection invariant couplings. Require radiative curvature transverse and trace free, or use the stated reciprocal alternative.",
     "shift-match": "Rational doubled coefficient matches for g=1, transverse and longitudinal current strengths a,b and scalar inverse speed ratio squared s. The separate sign test supplies stationarity and nonnegative static cost.",
     "mass-current": "Additional weak metric shift driven by mass current through transverse and longitudinal inverse Laplacians. Linear matter coupling, no other change at first post-Newtonian order. Unconstrained mode sign test assumes positive definite stiffness.",
     "conditional-gw": "Use event pixels retained by the tested response as a common reference for residual correlations, with orthogonal projections before time selection. Gain stresses are fixed complex detector constants.",
@@ -1387,6 +1389,21 @@
       "assumes": ["mass-current"],
       "uses": ["L-171", "L-172", "L-178"],
       "scope": "The common shift is adequate at first post-Newtonian order. The instantaneous curvature counterexample assumes this shift is exact at all distances, with no compensating fields."
+    },
+    "L-180": {
+      "status": "Formal",
+      "source": "experiments/u004/stress_response.md",
+      "assumes": ["tidal-matrix"],
+      "uses": [],
+      "scope": "Finite matching over rationals. No tensor calculus, measurement of waves or classification of other possible kernels.",
+      "proofs": ["Universe.Tide.partialMatch", "Universe.Tide.unique", "Universe.Tide.reciprocal", "Universe.Tide.common"]
+    },
+    "L-181": {
+      "status": "Derived",
+      "source": "experiments/u004/stress_response.md",
+      "assumes": ["retarded-stress"],
+      "uses": ["L-174", "L-180"],
+      "scope": "Conditional linearized result under a common local metric and specified source and wave class. No nonlinear exterior or emergence of a metric from graph motion."
     }
   }
 }

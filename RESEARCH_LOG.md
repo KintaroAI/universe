@@ -2350,3 +2350,17 @@ unstable. A literal instantaneous shift responds
 outside the signal cone even for conserved sources.
 Keep the near-zone target and derive a [joint
 retarded response](experiments/u004/stress_response.md).
+
+## 2026-12-29 UTC · U-004d.02 · Five coefficients of a common stress response
+
+[Isotropy and transverse trace-free radiation](experiments/u004/stress_response.md)
+select the trace-reversed linear Einstein response
+at common speed from five unknown algebraic
+coefficients. Equivalently, pressure-weighted loss,
+static reciprocal work and transversality suffice
+at this speed. V-046 checks the finite implication.
+All 81 tilted source tests passed. The wave target
+and the metric and conserved source are inputs.
+This result recovers known linear theory. It leaves
+the physical loss interpretation open. Test
+[work and radiation](experiments/u004/stress_energy.md).

@@ -64,10 +64,10 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-004d.02 · Causal response to stress.**
-[Derive the allowed coefficients](experiments/u004/stress_response.md)
-from transverse trace-free tides. Test power and the
-local source. Keep [U-002b.09](experiments/u002/competition.md)
+**U-004d.03 · Work on matter and wave energy.**
+[Check normalization and conservation](experiments/u004/stress_energy.md)
+including internal forces, then test operational
+meaning of the count. Keep [U-002b.09](experiments/u002/competition.md)
 pending. [Inverse plan](RESEARCH_PLAN.md#inverse-problem--a-proton-as-input).
 
 ## What we know
@@ -740,6 +740,14 @@ quadratic modes.
 L-179 The coefficient four repairs weak current
 tests. Neither an isolated positive-energy vector
 wave nor an instantaneous physical shift is sufficient.
+
+L-180 V-046 checks both routes to the five
+couplings for observable tides.
+
+L-181 One retarded kernel with isotropic local
+driving and the selected tides gives linearized GR
+at common speed. Energy plus pressure trace drives
+the temporal component.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

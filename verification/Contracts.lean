@@ -1132,3 +1132,27 @@ example (a stored current : Rat)
   stableCost a stored current solution positive unit
 
 end ShiftChecks
+
+section TideChecks
+open Universe.Tide
+
+example (s : Rat) (pos : 0 < s) (r : Response) :
+    transverse s r ↔
+    r.b = s+r.c ∧ r.d = -s*r.a ∧ r.e = s*(s+r.c) :=
+  partialMatch s pos r
+
+example (s : Rat) (pos : 0 < s) (r : Response) :
+    transverse s r ∧ shear s r ↔ r = selected s :=
+  Tide.unique s pos r
+
+example (r : Response) (flow : r.a = 1)
+    (exchange : r.a = r.c) (tide : transverse 1 r) :
+    r = selected 1 :=
+  Tide.reciprocal r flow exchange tide
+
+example (s : Rat) (pos : 0 < s) (r : Response)
+    (flow : r.a = 1) (tide : transverse s r) (trace : shear s r) :
+    s = 1 :=
+  Tide.common s pos r flow tide trace
+
+end TideChecks

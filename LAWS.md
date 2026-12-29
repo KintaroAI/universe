@@ -1794,6 +1794,23 @@ unconstrained stable wave with the same static
 coupling has the wrong sign. A literal instantaneous
 shift permits an acausal tide.
 
+## L-180 · Uniqueness from the tidal coefficients
+
+[V-046](verification/Universe/Tide.lean)
+checks that the five tidal conditions select
+$(s,2s,s,-s^2,2s^2)$ for $s>0$. At $s=1$,
+pressure and exchange conditions with transversality
+alone suffice.
+
+## L-181 · A single retarded response for the full stress
+
+At common speed the [joint stress response](experiments/u004/stress_response.md)
+is $\bar h_{\mu\nu}=4\mathcal R[T_{\mu\nu}]$,
+the linearized Einstein response in Lorenz gauge.
+This gives the energy-plus-stress count as the lapse
+source, ruler slope one, current coefficient four
+and two transverse shear modes.
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)
