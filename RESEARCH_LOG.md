@@ -1813,3 +1813,13 @@ The timing pulse matched byte for byte. Freeze two geometries,
 crossed emission and propagation rules, separated pairs,
 pulses, the single calibration and rejection margins. Use CPU
 capacity for larger tests if other work is occupying the cards.
+
+## 2026-12-29 UTC · U-004a.05 and U-004a.06 · An unexpected directional cancellation
+
+The static A analysis gave 1.25% maximum calibrated error
+for the simpler propagation stencil, yet a transverse fraction
+below two parts per billion for the walk. Treat it as an
+[exploratory finding](experiments/u004/radial_direction.md).
+Freeze separate point data and independent exact checks
+before reading the second geometry. This could be an
+instrument effect.
