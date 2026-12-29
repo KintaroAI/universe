@@ -98,3 +98,66 @@ and randomly flipped checks compare at every change.
 Registration and timing precede confirmation. The probes
 add passive link data, two flags per site per instrument
 and a carried source. They have no effects on the graph.
+
+## Results
+
+In confirmation **973 of 1,024 signs survived**. By
+broadcast the continuing probe read 969 successfully.
+A fresh probe launched from the very same record after
+64-fold growth read only four in the next quadrupling.
+A launch at creation had read 407 in its first quadrupling.
+The old sign was still present in all four late successes.
+These are size-matched intervals. The launch sites may
+have very different opportunities for contact.
+
+Each group contains 1,024 histories. Columns count the
+unchanged source identity, surviving sign, its successful
+readout by the early selected and broadcast probes and
+the two late probes. Losses remain in every denominator.
+
+| First ID | Multiple | Original | Live | Early E | Early B | Late E | Late B |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 58000 | 4 | 938 | 967 | 45 | 403 | — | — |
+| 58000 | 16 | 923 | 966 | 264 | 842 | — | — |
+| 58000 | 64 | 917 | 966 | 526 | 939 | — | — |
+| 58000 | 256 | 915 | 966 | 718 | 961 | 0 | 1 |
+| 59024 | 4 | 935 | 976 | 45 | 407 | — | — |
+| 59024 | 16 | 920 | 974 | 277 | 826 | — | — |
+| 59024 | 64 | 917 | 973 | 535 | 944 | — | — |
+| 59024 | 256 | 915 | 973 | 724 | 969 | 0 | 4 |
+
+The paired first-quadrupling differences were 39.26 ± 1.53
+and 39.36 ± 1.55 percentage points. The early broadcast
+advantages over selected links at 256 were 23.73 ± 1.33
+and 23.93 ± 1.33 points. All forecasts passed. Mean
+detection size was about 65 in both cohorts with range
+62–73 overall. After first reaching 63 a world can shrink.
+No trial missed a deadline. This is a test of passive
+sign transport, with the bit set by the experiment.
+
+### Reproduction
+
+[Code](loop_bit.cpp) and [analysis](analyze_loop_bit.py)
+at `32676e3`. g++-12, Python 3.12.3. Integer histories,
+float64 summaries. The 32 withheld checks passed with
+random flips and zero labels on every change, and
+the smaller instrument gave identical measurements.
+Production took .90 and .88 s with 18,929,708 and
+18,929,310 changes, 944,790 and 944,975 erasures,
+6,089,743 and 6,091,579 redraws. NAS
+`experiments/U-005a.23/`. From `experiments/u005` run
+
+~~~sh
+mountpoint -q /data || exit 1
+w=/data/universe/experiments/U-005a.23
+mkdir -p "$w"/{bin,validation}
+g++-12 -std=c++17 -Wall -Wextra -O3 -fopenmp -Werror loop_bit.cpp -o "$w/bin/loop_bit"
+OMP_NUM_THREADS=4 "$w/bin/loop_bit" 3212 3220 test > "$w/validation/small.csv"
+OMP_NUM_THREADS=8 "$w/bin/loop_bit" 3220 3252 test > "$w/validation/held.csv"
+OMP_NUM_THREADS=4 "$w/bin/loop_bit" 3220 3252 > "$w/validation/bare.csv"
+cmp "$w/validation/held.csv" "$w/validation/bare.csv"
+for first in 58000 59024; do
+  time OMP_NUM_THREADS=36 "$w/bin/loop_bit" "$first" "$((first+1024))" > "$w/$first.csv"
+  python3 analyze_loop_bit.py "$w/$first.csv" "$first" 1024
+done
+~~~

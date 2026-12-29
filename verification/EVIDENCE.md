@@ -81,6 +81,7 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-071](../experiments/u005/strip_relay.md) | Formal | The scalar inequalities for discount, moments, end drift, decay and the final probability comparison. The gap coupling and waiting-time argument are written. | L-069, L-070, graph, inverse, strip, faces, distinct, uncapped, relay |
 | [L-072](../experiments/u005/strip_relay.md) | Derived | Prepared finite strip with opposite-side hubs. Selected-edge nonreceipt and all-participant broadcast are separate passive comparisons. | L-062, L-071, graph, inverse, strip, faces, distinct, uncapped, relay, broadcast |
 | [L-073](../experiments/u005/loop_read.md) | Numerical | Causal return at one source versus a pooled archive. Unlimited message paths and passive linear response across allowed labels. | L-066, graph, distinct, single-start, relay, broadcast, loops, fit |
+| [L-074](../experiments/u005/loop_bit.md) | Numerical | Single assigned sign, fixed per-site flags, probes at different ages and two size-matched growth intervals. | L-066, graph, distinct, inverse, loops, single-start, relay, broadcast, fit |
 
 ## Assumptions
 

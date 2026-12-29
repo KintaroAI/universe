@@ -793,6 +793,14 @@ comparisons of 6–7% of initial rank to one source,
 broadcast 55–59%. This is the rank across admissible
 assignments, with unlimited passive memory.
 
+**L-074 · A late single-bit return can be rare.** In
+[unrestricted histories](experiments/u005/loop_bit.md)
+a diagnostic sign introduced on a new four-cycle
+survived in 973/1,024 confirmation worlds. The early
+broadcast returned the difference in 969. A fresh probe
+at size multiple 64 read it by 256 in four worlds.
+Each experiment supplies one passive sign per link.
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)

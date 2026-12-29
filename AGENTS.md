@@ -66,11 +66,11 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-005a.23 · One bit and a late start.**
-Test [fresh and accumulated probes](experiments/u005/loop_bit.md)
-on a naturally created four-cycle. Keep finite flags local.
-If readout fails, distinguish erasure of the assigned value
-from failure to circulate it.
+**U-005a.24 · Simultaneous readout.**
+Test [a fresh and an old sign at one site](experiments/u005/same_record.md)
+with identical communication opportunities. Keep counts
+for ineligible sites and erasures. If few sites qualify,
+avoid drawing a conclusion about all sites.
 
 ## What we know
 
@@ -329,6 +329,9 @@ in the same change restores contact under protection.
 
 L-073 gives one source over half the initial loop rank
 by broadcast and under 7% on selected links by a fixed size.
+
+L-074 uses two flags per probe per site. Most assigned
+signs survived. A delayed readout rarely succeeded.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

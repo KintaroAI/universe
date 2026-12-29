@@ -1186,3 +1186,14 @@ could distinguish 6.09% of initial rank on selected links,
 with broadcast. All forecasts passed. NAS
 `experiments/U-005a.22/`. Test [one label and a delayed
 probe](experiments/u005/loop_bit.md) next.
+
+## 2026-12-29 UTC · U-005a.23 · Launch time
+
+[One bit on an unfilled edge](experiments/u005/loop_bit.md)
+and two parity flags per site sufficed to see many returns.
+All gauge and zero controls passed. The first quadrupling
+gave 407 returns in confirmation, a delayed quadrupling
+only four. The one sign was supplied by the experiment.
+NAS `experiments/U-005a.23/`. Try a [simultaneous local
+control](experiments/u005/same_record.md) to test whether
+the later record has lost communication opportunities.

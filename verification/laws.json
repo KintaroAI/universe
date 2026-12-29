@@ -541,6 +541,13 @@
       "assumes": ["graph", "distinct", "single-start", "relay", "broadcast", "loops", "fit"],
       "uses": ["L-066"],
       "scope": "Causal return at one source versus a pooled archive. Unlimited message paths and passive linear response across allowed labels."
+    },
+    "L-074": {
+      "status": "Numerical",
+      "source": "experiments/u005/loop_bit.md",
+      "assumes": ["graph", "distinct", "inverse", "loops", "single-start", "relay", "broadcast", "fit"],
+      "uses": ["L-066"],
+      "scope": "Single assigned sign, fixed per-site flags, probes at different ages and two size-matched growth intervals."
     }
   }
 }
