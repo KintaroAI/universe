@@ -970,3 +970,31 @@ example (t w : Rat) (balance : t = w) : 2*w = t+w :=
   balanced t w balance
 
 end LoopProofs
+
+section CrossingProofs
+open Universe.Crossings
+
+example (xs : List α) (f g : α → Rat) :
+    total (fun x => f x + g x) xs = total f xs + total g xs :=
+  Crossings.add xs f g
+
+example (xs : List α) (f : α → Rat) (c : Rat) :
+    total (fun x => c * f x) xs = c * total f xs :=
+  scale xs f c
+
+example (xs : List α) (ys : List β)
+    (u f : α → Rat) (v g : β → Rat) :
+    total (fun x => total (fun y => u x * v y - f x * g y) ys) xs =
+      total u xs * total v ys - total f xs * total g ys :=
+  cross xs ys u f v g
+
+example (l a b v : Rat) (first : a = -(l*v)) (second : b = l*v) :
+    l*l - a*b = l*l * (1+v*v) :=
+  closed l a b v first second
+
+example (parallel opposite : Rat) (rest : parallel + opposite = 2)
+    (moving : 2*parallel + 6*opposite + 8 = 20) :
+    parallel = 0 ∧ opposite = 2 :=
+  rates parallel opposite rest moving
+
+end CrossingProofs

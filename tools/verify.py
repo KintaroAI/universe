@@ -124,6 +124,7 @@ def replay():
     # Each script checks its own identities. Check a coverage marker too,
     # so that silently dropping a size or a case fails the replay.
     controls = [
+        ("u002/crossings.py reserve", "regular boost and length checks passed"),
         ("u002/check_loop_modes.py", "phase rotation, tilt and trace checked"),
         ("u002/enclose_loop.py reserve", "certified bounded growth"),
         ("u002/check_loop.py reserve", "optical integrals 5"),

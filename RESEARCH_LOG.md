@@ -2094,3 +2094,15 @@ all nonzero normal harmonics recur exactly under
 linearization. The 224 maps and 84 independent
 complex comparisons passed. Try [local crossings](experiments/u002/crossings.md)
 then [charge and spin](experiments/u002/moments.md).
+
+## 2026-12-29 UTC · U-002c.03 and V-040 · Directed steps instead of a phase angle
+
+The [two-word rule](experiments/u002/crossings.md) gives
+the required average active strength even in motion.
+All 9,184 axial pairs of words passed exact path and
+subdivision tests. Most contain singular segments.
+A regular rotating basis and boosted polygon also passed
+without such segments. A constant yield misses the
+motion term. Keep the local count rule. Test [actual
+legal graph changes](experiments/u002/crossing_graph.md)
+and a physical charged interpretation separately.

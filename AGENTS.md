@@ -64,11 +64,11 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-002c.03 · Replace smooth winding by local steps.**
-[Check emission at crossings](experiments/u002/crossings.md).
-Then compare [simple charge assignments](experiments/u002/moments.md)
-to the proton. Keep [U-002b.09](experiments/u002/competition.md)
-pending. [Inverse plan](RESEARCH_PLAN.md#inverse-problem--a-proton-as-input).
+**U-002c.03b · Test the graph implementation.**
+[Carry and absorb existing marks](experiments/u002/crossing_graph.md)
+then check [spin, charge and radiation](experiments/u002/moments.md).
+Keep [U-002b.09](experiments/u002/competition.md) pending.
+[Inverse plan](RESEARCH_PLAN.md#inverse-problem--a-proton-as-input).
 
 ## What we know
 
@@ -626,6 +626,13 @@ L-152 found exponential growth of a shape perturbation
 at 20% radial amplitude. A phase traveling one way
 at the local signal speed removes this growth in
 the linear normal sector.
+
+L-153 checked the product sum and angular yields in Lean.
+
+L-154 gave a local step rule. Two cyclic words
+meeting once per pair yield the target motion factor
+and a mass bound. Many integer examples are singular
+as smooth lines. Regular rational boosts passed too.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

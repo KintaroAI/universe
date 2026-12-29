@@ -1534,6 +1534,27 @@ $s=1/5$ and a bounded second mode at $s=1/10$ by rational
 enclosure. For null current $|\chi|=1$, every nonzero
 normal mode returns exactly after one cycle.
 
+## L-153 · Encounter sums and relative yields
+
+[V-040](verification/Universe/Crossings.lean) factors
+the sum of $u_i v_j-f_i g_j$ over all pairs into the
+difference of products of sums. Opposite summed
+directions contribute positively to the total. The
+two stated constraints force parallel yield zero
+and opposed yield two.
+
+## L-154 · Emission from two circulating words
+
+The [two-path solution](experiments/u002/crossings.md)
+gives source density $\mathcal T(1-a\cdot b)$.
+After one circuit the average strength is $E(1+|V|^2)$.
+In $c=1$ units, $M\ge4\pi|n|\sqrt{\mathcal T K}$.
+Minimum-energy preparations at fixed winding have
+a constant second direction with its signed phase step,
+so period and energy increase by the same Lorentz factor.
+A nearest-neighbor shift reproduces the integrated yields
+on polygonal cells.
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)

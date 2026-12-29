@@ -160,9 +160,13 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-150](../experiments/u002/loop_action.md) | Formal | Rational implications. Existence and dynamics are outside the Lean statements. | radial |
 | [L-151](../experiments/u002/loop_action.md) | Derived | Local thin-line action in a prescribed background. The phase profile, cone and tension are supplied. Arbitrary transverse stability and a microscopic emission rule are open. | L-144, L-145, L-147, L-150, line |
 | [L-152](../experiments/u002/loop_shape.md) | Derived | Linear normal sector only. Rational enclosures of two cases rely on the transfer argument and program. Chiral neutrality does not cover nonlinear or other perturbations. | L-151, normal-modes |
+| [L-153](../experiments/u002/crossings.md) | Formal | Rational weighted product sum for one axis, closed reduction and two angular constraints. No surface or path assumptions proved. | words |
+| [L-154](../experiments/u002/crossings.md) | Derived | Prescribed chiral line. The count law is integrated over each cell. Degenerate axial words test only the discrete identities. Supplied boosts and phase normalization. | L-147, L-152, L-153, chiral, words |
 
 ## Assumptions
 
+- **chiral** — Free one-way phase on a prepared thin line in a uniform field, piecewise smooth generating paths. Kinematics, phase stiffness, tension and reciprocal metric variation supplied. Geometry of a regular surface requires a·b greater than −1.
+- **words** — Prepared cyclic words of equal size with unit first directions, second speeds at most one, zero summed link vector and a synchronous local shift. Yield assigned at encounters. Integer axial alphabet or specified regular rational examples.
 - **normal-modes** — Induced thin-line action under uniform external conditions. Allow a conserved temporal phase component and small out-of-plane perturbations about an exact circular motion. Fixed external background, no self interaction.
 - **line** — Prescribed thin loop at constant external field, positive tension and compact phase stiffness. World-sheet action uses the local Minkowski metric, no self field. Pure winding, circular radial dynamics and infinitesimal test signals on the induced cone for the clock.
 - **radial** — Prepared three-dimensional Euclidean shells, steady radial volume flux, fixed volume per ordinary quantum and external time.
@@ -304,3 +308,4 @@ Inputs list direct assumptions and earlier results used. They are review depende
 - **L-143** — `Universe.Shell.scales`, `Universe.Shell.unchangedSpace`, `Universe.Shell.sameSpeed`, `Universe.Shell.fixed`
 - **L-148** — `Universe.Ledger.matchSlope`, `Universe.Ledger.equalSlope`, `Universe.Ledger.conformal`, `Universe.Ledger.allowed`, `Universe.Ledger.equalPowers`
 - **L-150** — `Universe.Loop.minimum`, `Universe.Loop.minimumBound`, `Universe.Loop.virial`, `Universe.Loop.integrated`, `Universe.Loop.balanced`
+- **L-153** — `Universe.Crossings.add`, `Universe.Crossings.scale`, `Universe.Crossings.cross`, `Universe.Crossings.closed`, `Universe.Crossings.rates`
