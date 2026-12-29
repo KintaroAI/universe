@@ -321,3 +321,28 @@ all such full lists through six-site shapes.
 Include losses of some coordinates and a case
 with an odd reading possible at one extra link
 but no shortest circuit at the same center.
+
+For the full list, one change can remove many
+coordinates, but cannot add any. Use the same
+minimum and count each qualifying circuit once.
+A shorter detected walk lifts to one that read
+in some old coordinate. So the same erasure
+charge holds. A slide on a bare result gives a
+previous minimum because a surviving coordinate
+reads on the cycle and its slide. A bare old
+cycle has only one independent measurement.
+Births preserve the entire list injectively, so
+the relative gain proof is unchanged. The same
+argument works for a preselected sublist.
+
+[Direct comparison](check_ball.py) passed all
+3,024 changes through five labeled sites and
+1,263 more among 43 nonempty initial pools
+on six-site shapes. Among the 1,521 compatible
+parent checks at six, 20 lost some but not all
+nonzero assignments. The shared square and
+length-five case passed. See [commands and
+readable balls](ball.md#reserved-results).
+This applies to arbitrary readings of old
+information. It makes no claim about adding
+new assignments at later times.

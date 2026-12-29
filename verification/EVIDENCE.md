@@ -108,6 +108,7 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-098](../experiments/u002/reselect.md) | Formal | Conditional rational score inequalities and induction on the exponent. Excludes graph counts and limiting arguments. | graph, distinct |
 | [L-099](../experiments/u002/reselect.md) | Derived | The birth projection in L-093 is used move by move, with erasures now allowed. No claim that length alone diverges or the sign survives forever. | L-053, L-066, L-068, L-098, graph, distinct, inverse, loops, contact, uncapped, hops |
 | [L-100](../experiments/u002/ball.md) | Formal | Existence of walks for symmetric binary labels with a shortest-path certificate for the ball center. The endpoints formula needs only symmetry. | L-076, graph, loops, hops |
+| [L-101](../experiments/u002/ball.md) | Derived | The radius and diameter are snapshot facts. The arbitrary list is fixed on entry and only shrinks. The alternative on peaks requires distinct sampling and no ceiling. | L-099, L-100, graph, hops, loops |
 
 ## Assumptions
 

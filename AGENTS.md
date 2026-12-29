@@ -64,11 +64,10 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-002a.15 · How local could any reading be?**
-[Check the minimum radius and diameter](experiments/u002/ball.md)
-and the [multiple-response extension](experiments/u002/reselect.md#extension-to-any-surviving-old-response).
-If valid, test arbitrary regions against one
-moving family and its observer in fresh worlds.
+**U-002a.15 · New sites and old measurements.**
+[Compare optimum radius, actual radius and exclusions](experiments/u002/ball_trials.md)
+on identical histories. If masks prove too expensive,
+retain the smaller size and refreeze before production.
 
 ## What we know
 
@@ -431,6 +430,11 @@ within one link of the best current length.
 L-100 gives the exact radius test for an odd
 walk anywhere in a ball and a way to compute
 all reading lengths from marked edges alone.
+
+L-101 makes the minimum possible diameter and
+radius half the shortest detecting length,
+rounded down. This works even when any surviving
+old measurement is allowed.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

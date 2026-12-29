@@ -1522,3 +1522,13 @@ After fixing a table key in the checker,
 Reserve [larger cases](experiments/u002/ball.md)
 with partial assignment loss and alternate routes.
 NAS `experiments/U-002a.15/`.
+
+## 2026-12-29 UTC · U-002a.14–15 · Minimum reading diameter
+
+[All lengths, balls and diameter checks](experiments/u002/ball.md)
+passed, including seven-site shapes and 20 partial
+losses of pooled assignments in the six-site parent
+checks. The minimum possible diameter is exactly
+half the shortest length rounded down. Compare
+[old and random exclusions](experiments/u002/ball_trials.md).
+NAS `experiments/U-002a.15/`.

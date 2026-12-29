@@ -897,6 +897,21 @@ its endpoints to the observer. The converse holds
 with the same total length, so searches from
 the marked endpoints suffice. [Lean proof](verification/Universe/Ball.lean).
 
+## L-101 · The smallest region revealing any old distinction
+
+Let $g$ be the shortest walk reading odd on
+any of a fixed list of transported assignments,
+including all surviving old assignments. Minimum
+possible ball radius and minimum possible diameter
+of any reading set both equal $\lfloor g/2\rfloor$.
+Shortest circuits preserve all polygon distances.
+L-099 also holds with this pooled measurement.
+Almost surely on indefinite survival, if a reading
+always exists somewhere within a fixed radius,
+then arbitrarily many sites can read simultaneously
+with one extra layer. This is static access.
+[Argument and tests](experiments/u002/ball.md).
+
 ## Replicated observations in finite graphs
 
 **L-007 · Dependence on initial separation.** At $2^{20}$ sites under
