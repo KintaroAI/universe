@@ -1929,3 +1929,14 @@ source test](experiments/u006/grid_orbits.md). Regenerate a
 dense readout from the validated time evolution. Require
 exact overlap with stored sparse samples and independent
 subcell controls before testing fall and orbits.
+
+## 2026-12-29 UTC · U-004a.08 · Lag trends confirmed, one profile missed
+
+Of [26 decisions](experiments/u004/motion_grid.md#results)
+25 passed. The damped lag grew with radius, old-launch lag
+fell and preserving launch velocity suppressed it. Nearest
+site motion generated large errors. Even the smooth line at
+speed 1/4 had a peak current error of 0.22486%, above the
+0.2% target. The worst readings were all behind the source.
+Register a [frequency prediction](experiments/u004/alias.md)
+to test grid sampling as a cause.

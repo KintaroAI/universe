@@ -1,5 +1,6 @@
 {
   "assumptions": {
+    "motion-grid": "Two prescribed steady translations with fixed smooth ramps and finite times, 19-point evolution. Compare continuum fields of a continuous line to sampled losses. No back reaction.",
     "translation": "Prescribed source moving uniformly at speed |v| < c_s. No incoming field. Compare the current at a fixed meter. For the steady solution use eternal motion and the decreasing branch.",
     "wait": "Fixed symmetric clamped graph, quiet undamped recurrence, positive incident weights. Hop times are independent of the next direction. A finite remaining stage count uses the common waiting law after an adapted stop.",
     "arrival": "Positive normalized compact distribution of terminal displacements and times in an otherwise undamped retarded medium. Compare leading scalar pulse at infinity in six orthogonal signed directions.",
@@ -1009,6 +1010,13 @@
       "assumes": ["translation", "walk"],
       "uses": ["L-132"],
       "scope": "Bounded launch cloud and undamped steady motion in wave-speed units. First moment controls the leading gradient direction at a transverse point. No claim about a complete relativistic force law."
+    },
+    "L-134": {
+      "status": "Numerical",
+      "source": "experiments/u004/motion_grid.md",
+      "assumes": ["motion-grid", "staggered"],
+      "uses": ["L-132", "L-133"],
+      "scope": "Prescribed motions and instantaneous sensor. Frozen speed 1/4 profile exceeded the vector error target. Stencil, smoothing, clock and pulse dependent."
     }
   }
 }

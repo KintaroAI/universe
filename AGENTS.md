@@ -64,11 +64,11 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-004a.08 · Test motion on the local grid.**
-[Validate and freeze](experiments/u004/motion_grid.md)
-a translating profile and finite-time benchmark. Test
-the angular lag of the earlier cloud and the effect of
-preserving launch velocity. Keep a stationary source control.
+**U-004a.09 · Explain the trailing wave.**
+[Forecast its spatial frequency](experiments/u004/alias.md)
+before widening a moving core. Keep the failed case.
+In parallel, [U-006a.01](experiments/u006/grid_orbits.md)
+tests orbits under the frozen static current.
 [Inverse plan](RESEARCH_PLAN.md#inverse-problem--a-proton-as-input).
 Keep [U-002b.09](experiments/u002/competition.md) pending.
 
@@ -555,6 +555,10 @@ uniform motion of a point. Damping introduces a wake.
 
 L-133 shows a separate lag from past-site
 emission. Preserving launch velocity cancels the dipole.
+
+L-134 reproduced the contrasting lag trends on
+the grid. The faster smooth line missed its accuracy
+target behind the source.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

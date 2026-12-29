@@ -116,3 +116,72 @@ All rates and positions are fixed.
    prescribes movement and compares field measurements.
    It makes no prediction of the energy needed to drive
    the source.
+
+## Results
+
+[Analysis](analyze_motion.py) · [History construction](run_motion.py)
+
+All 12 histories were completed. **25 of 26 forecasts
+passed.** The faster smooth source missed the 0.2%
+current threshold. Entries are maximum relative errors
+over each 87-reading set. The two right columns are
+measured side ratios $j_x/j_y$ at the last time.
+
+| Case | $P$ | $j$ | Ratio at 32 | At 64 |
+| --- | ---: | ---: | ---: | ---: |
+| A static | 0.00000132 | 0.00002366 | 0 | 0 |
+| A smooth | 0.00002334 | 0.00002780 | $4.61\times10^{-8}$ | $-1.18\times10^{-8}$ |
+| A nearest | 1.336 | 26.75 | 1.683 | 0.369 |
+| A old walk | 0.00002539 | 0.00003035 | 0.018110 | 0.009018 |
+| A retained | 0.00002344 | 0.00002566 | $-4.80\times10^{-7}$ | $-5.86\times10^{-8}$ |
+| A damped | 0.00007530 | 0.00002783 | 0.051211 | 0.081536 |
+| B static | 0.00000132 | 0.00002366 | 0 | 0 |
+| B smooth | 0.00021057 | **0.00224861** | 0.000147 | 0.000005 |
+| B nearest | 6.801 | 58.11 | 3.575 | −0.399 |
+| B old walk | 0.00012189 | 0.00056344 | −0.038082 | −0.018944 |
+| B retained | 0.00009588 | 0.00081473 | −0.000076 | $-4.49\times10^{-8}$ |
+| B damped | 0.00020150 | 0.00081065 | −0.106721 | −0.170227 |
+
+Old-launch lag decreased with radius. Damping lag increased.
+Using only the stationary potential for the damped line
+missed by up to 38.1% in A and 28.7% in B relative to
+that stationary prediction. In all smooth runs the absolute
+side-ratio discrepancy from the finite-time profile stayed
+below 0.000162. This includes the failed run.
+
+**Exploratory diagnosis.** The largest B smooth vector
+errors all occurred behind the moving source. The top
+three were at $(64,0,0)$ on steps 444, 440 and 448.
+The nearest-cell control failed severely at the same
+location. Suspect grid sampling of the moving source.
+Register a [separate spectral test](alias.md). A successful
+change of sampling would leave this original miss in place.
+
+### Reproduce
+
+The raw files, timing and scores are in
+`experiments/U-004a.08/` on the NAS. Use the
+[U-004a.05 binaries or rebuild them](waves.md#reproduce).
+After installing the [numerical packages](../field-requirements.txt)
+in the verification environment, these commands start at
+the repository root.
+
+~~~sh
+mountpoint -q /data || exit 1
+A=/data/universe/experiments/U-004a.05
+M=$(mktemp -d /data/universe/experiments/U-004a.08/repeat.XXXXXXXX)
+PY="$PWD/.venv/bin/python"
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=8
+cd experiments/u004
+"$PY" check_motion.py "$A/host" --out "$M/control-host.bin"
+"$PY" motion_benchmark.py
+OMP_NUM_THREADS=24 "$PY" run_motion.py "$A/host" "$M"
+"$PY" analyze_motion.py "$M"
+~~~
+
+For the optional GPU test select a card with
+`CUDA_VISIBLE_DEVICES`, run the same control with `"$A/gpu"`
+and a new output name, then compare with `cmp`. With other
+work on the cards, production used 24 CPU threads. The
+twelve histories took 272 s elapsed. The smallest wall
+margin was 33 steps. Repeat with fresh file names.

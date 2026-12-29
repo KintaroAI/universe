@@ -1371,6 +1371,14 @@ A centered walk from the past launch site has
 $\mathbb E Z_x=-v\mathbb E T$. Retained velocity removes
 that term. [Comparison](experiments/u004/moving.md#the-collision-center).
 
+## L-134 · Two distinct moving-source lags survive the local simulation
+
+In two tests the angular offset of the old-launch walk
+decreased with distance, while that of the damped line
+grew. Velocity retention reduced the first. The fast
+smooth line missed the field error threshold behind the
+source. [All cases](experiments/u004/motion_grid.md#results).
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)
