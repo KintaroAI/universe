@@ -139,9 +139,12 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-129](../experiments/u003/arrival.md) | Derived | Centered independent increments with isotropic covariance before an adapted bounded stop count. Constant time per link. | L-128, arrival, walk, cubic |
 | [L-130](../experiments/u003/filter.md) | Formal | Rational recurrence given a column identity, source difference and timing relation. Localization through every level. Includes a necessary width-two inequality. No formal probability or optimality theorem. | L-113, wait, staggered |
 | [L-131](../experiments/u003/filter.md) | Derived | Sharp span within this three-time construction. Mean fields, any finite number of attempt stages. Compare only off departure sites, excluding incident bonds. Fixed update clock. | L-130, wait |
+| [L-132](../experiments/u004/moving.md) | Derived | Continuum uniform point solution including a damped transient kernel. Meter at rest in a prescribed medium. Does not describe accelerated motion or a force on the source. | L-114, translation, transport |
+| [L-133](../experiments/u004/moving.md) | Derived | Bounded launch cloud and undamped steady motion in wave-speed units. First moment controls the leading gradient direction at a transverse point. No claim about a complete relativistic force law. | L-132, translation, walk |
 
 ## Assumptions
 
+- **translation** — Prescribed source moving uniformly at speed |v| < c_s. No incoming field. Compare the current at a fixed meter. For the steady solution use eternal motion and the decreasing branch.
 - **wait** — Fixed symmetric clamped graph, quiet undamped recurrence, positive incident weights. Hop times are independent of the next direction. A finite remaining stage count uses the common waiting law after an adapted stop.
 - **arrival** — Positive normalized compact distribution of terminal displacements and times in an otherwise undamped retarded medium. Compare leading scalar pulse at infinity in six orthogonal signed directions.
 - **wave-action** — Undamped field from rest with constant quadratic wave coefficient ρ and coupling ρsP. Fixed smooth translated profiles, fixed charges and inertial masses. Vanishing net boundary terms.

@@ -1903,3 +1903,14 @@ interior differences, even with wall returns. Three broken
 controls disagreed on every graph. Lean checks the one-step
 substitution through a whole history. Preserve its clock
 cost and test [translation](experiments/u004/moving.md).
+
+## 2026-12-29 UTC · U-004a.07 · A moving point and a delayed cloud differ
+
+Undamped [point propagation](experiments/u004/moving.md)
+produces no first-order lag at uniform speed. A mark born
+at a past position does. Retaining launch velocity removes
+its leading dipole. The first damped result selected a wrong
+branch for negative velocities and missed the integral by
+29.8%. Corrected the boundary condition before opening
+the reserve comparisons. Include the finite tail and a
+grid deposition control in [U-004a.08](experiments/u004/motion_grid.md).

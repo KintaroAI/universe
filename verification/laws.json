@@ -1,5 +1,6 @@
 {
   "assumptions": {
+    "translation": "Prescribed source moving uniformly at speed |v| < c_s. No incoming field. Compare the current at a fixed meter. For the steady solution use eternal motion and the decreasing branch.",
     "wait": "Fixed symmetric clamped graph, quiet undamped recurrence, positive incident weights. Hop times are independent of the next direction. A finite remaining stage count uses the common waiting law after an adapted stop.",
     "arrival": "Positive normalized compact distribution of terminal displacements and times in an otherwise undamped retarded medium. Compare leading scalar pulse at infinity in six orthogonal signed directions.",
     "wave-action": "Undamped field from rest with constant quadratic wave coefficient ρ and coupling ρsP. Fixed smooth translated profiles, fixed charges and inertial masses. Vanishing net boundary terms.",
@@ -994,6 +995,20 @@
       "assumes": ["wait"],
       "uses": ["L-130"],
       "scope": "Sharp span within this three-time construction. Mean fields, any finite number of attempt stages. Compare only off departure sites, excluding incident bonds. Fixed update clock."
+    },
+    "L-132": {
+      "status": "Derived",
+      "source": "experiments/u004/moving.md",
+      "assumes": ["translation", "transport"],
+      "uses": ["L-114"],
+      "scope": "Continuum uniform point solution including a damped transient kernel. Meter at rest in a prescribed medium. Does not describe accelerated motion or a force on the source."
+    },
+    "L-133": {
+      "status": "Derived",
+      "source": "experiments/u004/moving.md",
+      "assumes": ["translation", "walk"],
+      "uses": ["L-132"],
+      "scope": "Bounded launch cloud and undamped steady motion in wave-speed units. First moment controls the leading gradient direction at a transverse point. No claim about a complete relativistic force law."
     }
   }
 }

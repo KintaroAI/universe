@@ -1356,6 +1356,21 @@ with common wait $W$, a point with profile $W^{*N}$
 has the same exterior at every step.
 [Proof and histories](experiments/u003/filter.md#after-a-decision-to-stop).
 
+## L-132 · Propagation delay need not produce an angular lag
+
+For $c_s=1$, $B=1-v^2$, $R^2=x^2+B b^2$, the steady
+translating field is $Q\exp[-\gamma(vx+|v|R)/(2B)]/(4\pi R)$
+relative to the current center. Undamped motion has no
+linear aberration. [Retarded checks](experiments/u004/moving.md).
+
+## L-133 · The mark's flight time can create an independent angular lag
+
+For relative endpoint $Z$, the side ratio
+$j_x/j_y=-\mathbb E Z_x/[(1-v^2)b]+O(b^{-2})$.
+A centered walk from the past launch site has
+$\mathbb E Z_x=-v\mathbb E T$. Retained velocity removes
+that term. [Comparison](experiments/u004/moving.md#the-collision-center).
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)
