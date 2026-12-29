@@ -116,9 +116,11 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-106](../experiments/u002/weights.md) | Derived | Distinct changes with adaptive weights, including zero on any subset of erasures. Uses the deterministic counts of L-099 and, for unit births, the exposure proof of L-053 with changed constants. | L-066, L-098, L-105, weight-cap, uncapped, graph, inverse, loops, hops, transfer |
 | [L-107](../experiments/u002/weights.md) | Derived | A deterministic prepared family. No requirement for an acting sign, no competing changes, no general claim of stability or natural production. | L-066, L-105, graph, tip, transfer, loops, hops |
 | [L-108](../experiments/u002/continuation.md) | Derived | Conditional on the specified local tuple and choosing its successor repeatedly. No global preparation needed for existence. No claim of natural formation or survival under other changes. | L-066, graph, transfer, loops |
+| [L-109](../experiments/u003/emission.md) | Formal | All finite histories of the signed inventory rules, including transfers. No dynamics, energy or reset mechanism. | emitter |
 
 ## Assumptions
 
+- **emitter** — Count ordinary, core and excited sites together. Launch, replacement, conversion, merger and transfer have the signed increments in the supplied emitter ledger.
 - **tip** — Use the prepared graph G_n from n at least eleven and only the single move selected by the local triangle and degree test.
 - **weight-cap** — Each distinct birth weighs at least the reciprocal degree of each compatible parent. All erasures and all slides on a current minimum weigh at most a fixed cap after a common rescaling. Other births can weigh more.
 - **birth-only** — Sample uniformly among distinct splits with the usual sharing and boundary moves. No erasures.
@@ -204,3 +206,4 @@ Inputs list direct assumptions and earlier results used. They are review depende
 - **L-098** — `Universe.Reselect.ratio`, `Universe.Reselect.power`, `Universe.Reselect.jump`, `Universe.Reselect.gain`, `Universe.Reselect.average`
 - **L-100** — `Universe.Ball.read`, `Universe.Ball.ends`
 - **L-105** — `Universe.Weights.opportunity`, `Universe.Weights.price`, `Universe.Weights.changed`, `Universe.Weights.budget`, `Universe.Weights.interior`
+- **L-109** — `Universe.Emitter.balance`, `Universe.Emitter.closed`, `Universe.Emitter.steady`, `Universe.Emitter.one_merge`

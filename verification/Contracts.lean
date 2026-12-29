@@ -618,3 +618,32 @@ open Universe.Weights in
 example (a b c d : Nat) (closed : 3*a+4*c = 3*b+4*d)
     (size : a+b+c+d ≤ 5) : a=b ∧ c=d :=
   Weights.interior a b c d closed size
+
+section Emission
+open Universe.Emitter
+
+example (n : Counts) (xs : List Event) :
+    (xs.foldl step n).total + visits loss xs =
+      n.total + visits birth xs + visits inflow xs :=
+  Emitter.balance n xs
+
+example (n : Counts) (xs : List Event)
+    (k : (xs.foldl step n).core = n.core)
+    (e : (xs.foldl step n).excited = n.excited) (q : visits inflow xs = 0) :
+    (xs.foldl step n).ordinary < n.ordinary ↔ visits birth xs < visits loss xs :=
+  Emitter.closed n xs k e q
+
+example (n : Counts) (xs : List Event)
+    (h : (xs.foldl step n).total = n.total) :
+    visits inflow xs = visits loss xs - visits birth xs :=
+  Emitter.steady n xs h
+
+example (n : Counts) (xs : List Event)
+    (k : (xs.foldl step n).core = n.core)
+    (e : (xs.foldl step n).excited = n.excited)
+    (q : visits inflow xs = 0)
+    (unit : visits loss xs = 1) (sink : (xs.foldl step n).ordinary < n.ordinary) :
+    visits birth xs = 0 :=
+  Emitter.one_merge n xs k e q unit sink
+
+end Emission

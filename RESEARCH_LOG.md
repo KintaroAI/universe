@@ -1670,3 +1670,14 @@ Begin with [U-003b.01](experiments/u003/emission.md) and
 reviewer to test the two-center case as U-004a.02. This starts
 from the owner's hypothesis and the
 [original derivation](docs/derivations.md).
+
+## 2026-12-29 UTC · U-003b.01 / V-027 · The missing merger
+
+A new quantum followed by one merger is neutral after core
+and carrier reset. Passing a mark and ending in one merger
+consumes a site. A new quantum can do the same with two
+mergers. [Finite ledgers](experiments/u003/emission.md)
+passed on 496 histories, including 64 overlaps. Four Lean
+statements cover the finite identity and implications. The
+excitation, core, and capacity for repeated emission remain
+assumptions. Take the passing mark to [U-004a.01](experiments/u004/advection.md).

@@ -64,13 +64,13 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-003b.01 · Can a proton emit something that makes a net sink?**
-Start with the [count across a closed cycle](experiments/u003/emission.md).
-Assume a source for the [inverse problem](RESEARCH_PLAN.md#inverse-problem--a-proton-as-input).
-Then test [advection](experiments/u004/advection.md) and two centers.
-Geometry and the source are explicit fixtures. Keep
-[U-002b.09](experiments/u002/competition.md) for the return to
-microscopic formation. [Fourth report](docs/fourth-iteration.md).
+**U-004a.01 · Is an advected tracer enough?**
+Keep the [closed-cycle account](experiments/u003/emission.md)
+with an excitation of existing space and one terminal merger.
+Check [radial advection](experiments/u004/advection.md) and
+two centers before adding any response rule.
+[Inverse plan](RESEARCH_PLAN.md#inverse-problem--a-proton-as-input).
+Keep [U-002b.09](experiments/u002/competition.md) pending.
 
 ## What we know
 
@@ -467,6 +467,10 @@ under a single leaf at the active end.
 L-108 replaces the prepared strip by one local
 condition for the existence of a continuation.
 Two eligible choices can interfere at five sites.
+
+L-109 requires more mergers than splits for a closed emitter
+cycle with a net loss. A traveling mark and one merge
+can do it. A newly split quantum needs at least two merges.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

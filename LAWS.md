@@ -1161,6 +1161,15 @@ survival at age 64 fell .22 ± .03 and .18 ± .03
 points. No advantage in final access on new
 sites passed. [Paired test](experiments/u002/stretch_trials.md#results).
 
+## L-109 · An outward emission can have zero net cost
+
+If $I$ counts net arrivals, $B$ births and $D$ mergers in a
+region, $\Delta(O+E+K)=I+B-D$. With the core and excitation
+counts restored and no net transfer, ordinary space decreases
+exactly when $D>B$. A cycle with one merger can then consume
+space only with no split. For fixed total inventory $I=D-B$.
+[Ledger and controls](experiments/u003/emission.md).
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)
