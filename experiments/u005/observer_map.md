@@ -78,3 +78,100 @@ target since detection. Require all crossings.
    by three standard errors in both groups, at least
    80% of worlds eligible for each, and preserve failures.
    Zero receipts can only give a finite sample limit.
+
+### Additional exact question before inspection
+
+At $h$ remove every shortest walk that comes back along
+its initial link. Predict the remaining count is
+
+$$
+J_h=W_h-\sum_{u\sim h:\ L_u+2=L_h}W_u\ge0.
+$$
+
+Test whether some sites have both types of shortest
+walk. Try to reconstruct the counts from the remaining
+values and distances. Include the ear of a triangle
+attached to one link of an odd square, a pair of cycles
+of different sizes, a long stem and many parallel paths
+in the reserved set. These are static questions.
+
+## Middle of a shortest return
+
+For one source, compute ordinary shortest distances
+$d_v$ and numbers $p_v,q_v$ of shortest paths with
+even and odd sum. Propagate the two counts along
+links from one depth to the next, exchanging them
+on a marked link. There is one empty even path at
+the root. Check two kinds of meeting at each depth $j$.
+
+- At a vertex with $d_v=j$ count $2p_vq_v$ directed
+  returns of length $2j$.
+- On a **directed** link $uv$ whose endpoints both
+  have depth $j$, count $p_u q_v+q_u p_v$ when
+  unmarked, $p_u p_v+q_u q_v$ when marked. The
+  resulting length is $2j+1$.
+
+The first length with positive total gives $L_h$.
+Its total gives $W_h$. Each construction joins two
+actual paths, reversing the second. Any odd return at
+a least length has shortest base paths on both sides
+of its middle. Otherwise shorten one half to its middle
+endpoint. If the parity is unchanged this shortens the
+odd return. If it changes, the shortened path and
+the old half alone give an even shorter odd return.
+Each walk has exactly one middle of the indicated
+kind. This identifies the count at the minimum. The
+formula at later lengths can omit nonshortest pieces.
+
+### Reading the distance field
+
+The [cycle formula](return_length.md#cycles-tails-and-one-marked-link)
+implies that $g$ is the least length of an odd simple
+cycle. The set $C$ is exactly the union of all such
+minimum cycles. Walking to one and back proves the
+upper bound. It can be strict. Add an ear to an odd
+square by joining a fifth site to the ends of one
+unmarked link. Give just one other link the one.
+The fifth site can go around the outside in five
+steps. The bound from $C$ is six. The enumeration
+through five sites gave 60 strict inequalities.
+
+For finite returns at adjacent sites the two lengths
+can differ by at most two. A shortest walk from $h$
+starting and ending via $u$ leaves a shortest odd
+return from $u$ when the outer two links are removed.
+Any shortcut there would shorten the original walk.
+Conversely if $L_h=L_u+2$ then every shortest return
+from $u$ can be prefixed and suffixed by the link to
+$h$. This is a bijection for that choice of $u$.
+The residual $J_h$ counts exactly the other walks.
+
+Repeatedly stripping the outer links gives a unique
+path of drops by two, ending with a walk counted by
+some $J_v$. This path must itself be shortest. If
+$d(h,v)$ denotes ordinary distance and $P(h,v)$ the
+number of shortest paths, then
+
+$$
+L_h=\min_{v:\ J_v>0}(2d(h,v)+L_v),\qquad
+W_h=\sum_{v:\ 2d(h,v)+L_v=L_h}P(h,v)J_v .
+$$
+
+Indeed every shortest path to such a $v$ drops by two
+at each step by the adjacent bound, and reversing the
+stripping procedure gives a distinct shortest walk.
+A site with $J_v>0$ need not have a simple odd cycle
+through it. The two approaches can part and later
+rejoin before reaching a cycle.
+
+### Small checks
+
+[Independent enumeration](check_observer_map.py) compares
+against shortest paths in the graph of sites and
+parities and against simple cycles. Every length,
+count and stripping identity passed through five sites.
+Among 960 finite cases at five, 120 had odd length,
+60 lost walks to stripping, and none had both types.
+Add a square and hexagon meeting at one site as a
+positive control. At a neighbor of the meeting site
+on the hexagon both circuits cost six if both are odd.
