@@ -1532,3 +1532,11 @@ checks. The minimum possible diameter is exactly
 half the shortest length rounded down. Compare
 [old and random exclusions](experiments/u002/ball_trials.md).
 NAS `experiments/U-002a.15/`.
+
+## 2026-12-29 UTC · U-002a.15 · Exclusions validated
+
+The matched controls, actual observer certificate,
+small restricted searches and 56 comparison rows
+passed. Freeze [2,048 histories per group](experiments/u002/ball_trials.md)
+including paired access exclusions. NAS
+`experiments/U-002a.15/`.

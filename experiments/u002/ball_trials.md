@@ -87,3 +87,37 @@ on the same IDs. Use larger timing IDs 3658–3661
 if needed. Freeze group sizes starting at 152000
 before running. No growth past the final crossing
 in this comparison.
+
+## Methods and validation
+
+Build the two parity copies of each site. Run
+integer breadth-first searches from copy zero
+of each marked endpoint and reduce the resulting
+distances by the [endpoint identity](ball.md).
+Batch searches when necessary. For each exclusion,
+use ordinary serial searches in the potentially
+disconnected allowed cover between the two even
+ends of each remaining mark. One plus the best of
+those distances is the shortest remaining length.
+This follows by cutting a minimum circuit at the
+mark. An absent path gives no candidate. Never
+assign length zero to an actual reading.
+
+[The code](ball_trials.cu) checks the original
+record with the independent ordinary-graph tree
+certificate at all sizes. At 300 sites or less,
+check every root and compare both restricted
+lengths against direct parity searches as well.
+Recompute the [family diameters](fan_trials.md)
+on all surviving signs. The 56 rows of unchanged
+columns matched exactly. CPU and both GPU files
+matched. Small checks took 1.15, .31 and 2.06 s.
+Full checks took 1.62, .85 and 1.52 s using CPU,
+RTX 3090 and RTX 4090 in that order. Final
+numbers of marks on the four long controls ranged
+from 4 to 123. No size or overflow failure.
+
+Freeze 2,048 histories per group, 152000–154047
+and 154048–156095. Use eight host workers per
+card and power 16. Keep all registered thresholds
+and analyze both groups separately.
