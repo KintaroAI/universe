@@ -128,9 +128,13 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-118](../experiments/u003/stopped.md) | Formal | Finite rational maximum principle, uniqueness and difference identity given local balance. No proof of a stopping time or convergence in Lean. | L-113, clamped |
 | [L-119](../experiments/u003/stopped.md) | Derived | Static mean, linear transport and symmetric fixed weights. The converse constructs site-dependent stopping probabilities. No implication for individual histories or moving media. | L-114, L-118, clamped, walk |
 | [L-120](../experiments/u004/lattice.md) | Numerical | Axial comparison with continuum, quadrature at radii 8 to 128 and symbolic coefficient calculation. No certified asymptotic remainder or continuum limit. | L-117, fourier-grid |
+| [L-121](../experiments/u004/radial_direction.md) | Formal | Rational commutation and displacement identities, any finite polynomial of the propagation operator from a point. No spherical equality of magnitudes. | convolution |
+| [L-122](../experiments/u004/radial_direction.md) | Derived | Exact finite rank calculations for the six and eighteen neighbor difference instruments. A different support or interpolation can break the conclusion. | L-121, cubic, meter |
 
 ## Assumptions
 
+- **convolution** — Fixed commuting shifts and translation-invariant weights. Coordinate increments are additive. Use the matched first moment at actual lattice sites.
+- **meter** — A linear one-link difference meter on exactly the stated neighborhood. Require zero transverse response to every point impulse power.
 - **fourier-grid** — Infinite unit cubic lattice with a single unit point loss, the specified 7- and 19-point operators and link gradient. Numerical quadrature and an expansion near zero wave number.
 - **clamped** — Finite fixed weighted network. The potential vanishes on a nonempty boundary reachable from every interior vertex. All listed link weights are positive.
 - **walk** — Symmetric conductance. Marks start off the boundary and stop before hitting it with finite mean steps. After a decision to continue the next neighbor is sampled in proportion to incident conductance. One loss at termination.
@@ -235,3 +239,4 @@ Inputs list direct assumptions and earlier results used. They are review depende
 - **L-110** — `Universe.Radial.drops`, `Universe.Radial.spread`, `Universe.Radial.calibration`, `Universe.Radial.mass_error`
 - **L-113** — `Universe.Current.difference`, `Universe.Current.history`, `Universe.Current.consistent`, `Universe.Current.reduction`, `Universe.Current.edge_work`
 - **L-118** — `Universe.Stopped.nonpositive`, `Universe.Stopped.unique`, `Universe.Stopped.terminal_field`, `Universe.Stopped.difference`
+- **L-121** — `Universe.Direction.switch`, `Universe.Direction.radial`, `Universe.Direction.direction`

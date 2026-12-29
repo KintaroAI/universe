@@ -1269,6 +1269,23 @@ agree with leading terms $7/(4r^2)$ and $-3/(2r^4)$
 for the axial and face-extended stencils respectively.
 [Fourier checks](experiments/u004/lattice.md).
 
+## L-121 · The matched first moment is radial by construction
+
+For $p_n=A^n\delta_0$ on a translation-invariant lattice,
+$(n+1)M p_n(x)=-x p_{n+1}(x)$ where $M$ weights the same
+steps by displacement. Cross components vanish for a finite
+polynomial in $A$ acting on the point. Anisotropic examples
+have unequal strengths at equal radii.
+[Identity and controls](experiments/u004/radial_direction.md).
+
+## L-122 · A one-link radial meter is fixed up to scale on two cubic stencils
+
+For the two specified cubic stencils, requiring radial
+point response through the fourth input power leaves a
+one-dimensional null space of meter weights. The matched
+meter spans it. Interpolating between sites need not
+preserve radial direction. [Exact rank and interpolation](experiments/u004/radial_direction.md#tests).
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)

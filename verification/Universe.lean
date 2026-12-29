@@ -44,3 +44,5 @@ import Universe.Radial
 import Universe.Current
 
 import Universe.Stopped
+
+import Universe.Direction

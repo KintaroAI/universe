@@ -1823,3 +1823,15 @@ below two parts per billion for the walk. Treat it as an
 Freeze separate point data and independent exact checks
 before reading the second geometry. This could be an
 instrument effect.
+
+## 2026-12-29 UTC · U-004a.06 / V-031 · Zero torque can be an instrument property
+
+The [matched moment identity](experiments/u004/radial_direction.md)
+explains the observation in A. Even an anisotropic lattice
+can give exact radial directions at all sites. All exact and
+held-out controls passed. Trilinear interpolation instead
+allowed transverse fractions up to 0.00520. The Lean draft
+needed explicit rational equalities and cancellation. Use
+independently converged trajectories before interpreting
+small angular effects. The A transport analysis passed all
+19 comparisons. The B histories are still being generated.

@@ -513,6 +513,14 @@ L-120 measures grid error of opposite sign and
 different order for two cubic stencils. Keep the
 infinite-lattice values separate from the evolution.
 
+L-121 proves that a matched link meter can yield
+exactly radial directions even with directional
+bias in the magnitudes.
+
+L-122 finds one allowed ratio of link weights
+for those two one-link meters. Interpolated
+measurements can still give transverse acceleration.
+
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)
 start from extra assumptions. The gravity profile, a value of the speed

@@ -732,3 +732,30 @@ example (s b p q u : X → Rat)
   Stopped.difference g wall h s b p q u start dest visits i
 
 end StoppedProofs
+
+section DirectionProofs
+open Universe.Direction
+variable {E X : Type} (go : E → X → X) (xs : List E) (w : E → Rat)
+variable (h : commute go) (u v : X → Rat) (d e : E → Rat)
+
+include h in
+example (ys : List E) (v : E → Rat) (f : X → Rat) (x : X) :
+    act go xs w (act go ys v f) x = act go ys v (act go xs w f) x :=
+  switch go xs w h ys v f x
+
+include h in
+example (hu : coord go u d) (src : X → Rat) (atZero : ∀ x, u x * src x = 0)
+    (n : Nat) (x : X) :
+    ((n:Rat)+1) * moment go xs w d (iterate go xs w src n) x =
+      -(u x * iterate go xs w src (n+1) x) :=
+  radial go xs w h u d hu src atZero n x
+
+include h in
+example (hu : coord go u d) (hv : coord go v e)
+    (src : X → Rat) (a : ∀ x, u x * src x = 0) (b : ∀ x, v x * src x = 0)
+    (terms : List (Nat × Rat)) (x : X) :
+    v x * moment go xs w d (poly go xs w src terms) x =
+    u x * moment go xs w e (poly go xs w src terms) x :=
+  direction go xs w h u v d e hu hv src a b terms x
+
+end DirectionProofs
