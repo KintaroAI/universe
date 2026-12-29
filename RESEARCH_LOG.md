@@ -1466,3 +1466,15 @@ A shared birth both slid one piece and extended
 another in 360 of the first [5,664 tests](experiments/u002/family_size.md).
 All vote bounds passed. Freeze larger overlap and
 equality examples. NAS `experiments/U-002a.13/`.
+
+## 2026-12-29 UTC · U-002a.13 / V-023 · Repairs cannot confine membership
+
+The [membership bound](experiments/u002/family_size.md)
+passed 19,553,553 changes of families on seven-site
+shapes. The count of nearby erasures can be twice
+the count of insertion votes. An indefinite survivor
+must reach peaks at least logarithmic in nominated
+ticks almost surely. Lean checks the finite argument
+after the graph counts. Release all commitments to
+a specific circuit in a [new test](experiments/u002/reselect.md).
+NAS `experiments/U-002a.13/`.

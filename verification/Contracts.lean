@@ -515,3 +515,32 @@ example (k cost next pay : Rat) (big : 20004 ≤ k)
     (later : next ≤ 12*k) (expected : pay ≤ cost + (3/4)*next) :
     pay ≤ 12*k :=
   Lifetime.renewal k cost next pay big one later expected
+
+open Universe.Footprint in
+example (s a b c inside outside f : Nat)
+    (incidences : b+2*c ≤ s) (unpaired : 2*s+a ≤ 2*f)
+    (vertices : inside+b ≤ s+a) (boundary : outside ≤ 2*(b+c)) :
+    inside+outside ≤ 2*f ∧ s ≤ f :=
+  Footprint.charges s a b c inside outside f incidences unpaired vertices boundary
+
+open Universe.Footprint in
+example (f h p : Rat) (coverage : 1 ≤ f)
+    (charge : h ≤ 2*f) (floor : 1 ≤ p) :
+    2 ≤ f*(3*p-p)+h*(1-p) :=
+  Footprint.gain f h p coverage charge floor
+
+open Universe.Footprint in
+example (k p : Rat) (size : 4 ≤ k) (score : 1 ≤ p) :
+    8 ≤ 2*k*(2*p-p) :=
+  Footprint.bare k p size score
+
+open Universe.Footprint in
+example (cap before afterSum next z credit : Rat)
+    (growth : z*before + 2 ≤ afterSum) (votes : 0 < z)
+    (average : next*z = afterSum) (unit : credit*z = 1) :
+    2*credit + (cap-next) ≤ cap-before :=
+  Footprint.price cap before afterSum next z credit growth votes average unit
+
+open Universe.Footprint in
+example (w : Rat) (t : Trial w) : 2*t.expected ≤ w :=
+  Footprint.ticks w t

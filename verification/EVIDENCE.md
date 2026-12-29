@@ -102,6 +102,8 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-092](../experiments/u002/fan_repair.md) | Derived | Material correspondence up to chord detection. Replace the stopping convention by keeping all chordless fan pieces without a hub, with multiplicity. | L-066, graph, transfer, inverse, perimeter, fan, loops |
 | [L-093](../experiments/u002/fan_repair.md) | Derived | Birth-only specialization of the exposure argument. Unlimited growth with no new assignment after observation. | L-066, graph, birth-only, loops, uncapped, hops |
 | [L-094](../experiments/u002/fan_repair.md) | Derived | Counterexample at arbitrary minimum length at least five. Applies to reselected shortest circuits, distinct from a single fixed track. | L-066, L-068, graph, distinct, inverse, hops, loops |
+| [L-095](../experiments/u002/family_size.md) | Formal | Conditional arithmetic and finite binary trees of conditional averages. The interpretation of an incidence or a clock is separate. | graph, distinct, inverse |
+| [L-096](../experiments/u002/family_size.md) | Derived | Any fixed nonanticipating policy using the common birth lifts and keeping unaffected pieces until stopping. Bounds peak membership. The number of returns and spatial diameter remain open. | L-053, L-092, L-095, graph, distinct, inverse, uncapped, contact, fan |
 
 ## Assumptions
 
@@ -184,3 +186,4 @@ Inputs list direct assumptions and earlier results used. They are review depende
 - **L-084** — `Universe.Perimeter.exposure`, `Universe.Perimeter.return_price`, `Universe.Perimeter.increments`, `Universe.Perimeter.necessary`, `Universe.Perimeter.compare`, `Universe.Perimeter.risk`
 - **L-087** — `Universe.Alarm.rates`, `Universe.Alarm.closure`, `Universe.Alarm.cost`, `Universe.Alarm.discount`, `Universe.Alarm.large`, `Universe.Alarm.remote`
 - **L-091** — `Universe.Lifetime.fraction`, `Universe.Lifetime.packing`, `Universe.Lifetime.window`, `Universe.Lifetime.ratio`, `Universe.Lifetime.repeat_bound`, `Universe.Lifetime.renewal`
+- **L-095** — `Universe.Footprint.charges`, `Universe.Footprint.gain`, `Universe.Footprint.bare`, `Universe.Footprint.price`, `Universe.Footprint.ticks`

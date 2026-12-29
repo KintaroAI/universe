@@ -161,3 +161,99 @@ before any check ran. All 295 families of cycles
 on four and five labeled sites passed 5,664 moves.
 In 360 of these the same birth both slid and
 inserted. No positive equality $H=2F$ yet.
+
+## Consequence for confined families
+
+Under the uniform [distinct rule](../u001/distinct_moves.md)
+give one tick when a particular outcome nominated
+before the next draw occurs. Continue nominations
+until exit, including that change. With $Z$ votes
+each such change gives mean credit $1/Z$. The
+conditional gain in score is at least twice this
+credit. At any finite truncation the mean total
+ticks through exit are therefore at most
+
+$$
+\frac{2\cdot 3^{K-3}-P_{\rm start}}{2}
+<3^{K-3}.
+$$
+
+Use monotone convergence to remove the truncation.
+The [unbounded clock result](../u005/unbounded.md)
+rules out a never-ending trajectory inside the
+window, up to probability zero. A family followed
+forever must at some stage use more than any fixed
+number of distinct sites, even with a new choice of
+which daughters to retain at every affected erasure.
+A rule using an old sign to keep just one odd piece
+is included. It stops on loss of that sign. Keeping
+one odd piece is always possible while the sign
+survives, by the [sum identity](fan_repair.md).
+These qualifications apply to a policy fixed in
+advance with access to the past and current change.
+
+There is a rate statement. Let $M_j$ be the maximum
+simultaneous membership seen up to the $j$th tick.
+The event of surviving through that tick and
+$M_j\le K$ has probability at most $3^{K-3}/j$.
+Put $j_K=K^2 3^{K-3}$. For each starting index $a$,
+the probability that any such failure occurs from
+$K=a$ onward is at most $\sum_{K\ge a} K^{-2}$.
+This vanishes as $a$ increases. Interpolate between
+$j_K$ and $j_{K+1}$ by monotonicity to get, almost
+surely on indefinite survival,
+
+$$
+\liminf_{j\to\infty} M_j/\log_3 j \ge 1.
+$$
+
+This lower bound applies to **peaks**. There is
+no guarantee here against repeated returns to a
+small set. The clock is a calibrated observation
+of one result per vote list. The statement imposes
+no spatial speed or Euclidean metric. The [two
+fans](perimeter_trials.md) still allow many sites
+near one center. A circuit freshly selected from
+the entire graph after each move is a different
+question.
+
+### Held-out checks
+
+All 112 six-site shapes and 853 seven-site shapes
+were used. Largest eligible collections before
+choosing subsets had nine and eighteen rims.
+
+| Graphs | Families | Changes | Mixed insert and slide | Positive equality families |
+| --- | ---: | ---: | ---: | ---: |
+| Six | 854 | 30,477 | 12,484 | 4 |
+| Seven | 325,362 | 19,553,553 | 13,196,705 | 5 |
+| Ears with leaves | 4 | 1,012 | 0 | 4 |
+| Parallel paths | 2,259 | 626,130 | 3,228 | 0 |
+
+Both scores passed in every case. The ears gave
+the predicted exact counts, making $H\le2F$ sharp.
+A tighter comparison of *actual losses* remains
+possible. The extreme cost here is a bound.
+
+The [Lean check](../../verification/Universe/Footprint.lean)
+proves the vote inequality conditional on incidence
+and erasure counts, the score inequalities and
+the finite stopped expectation for binary trees of
+conditional averages. Use the score cap less the
+current score for the budget. Charge $1/Z$ at the
+root of a draw and zero in the auxiliary choices
+used to encode its uniform distribution. Graph
+facts, the clock interpretation and the limit are
+written arguments.
+
+### Reproduction
+
+Frozen [test](check_family_size.py) at `39a185d`,
+Python 3.12.3, integer arithmetic. NAS
+`experiments/U-002a.13/validation/`. The held-out
+test took 39.08 s. Run from `experiments/u002`.
+
+~~~sh
+python3 check_family_size.py small
+python3 check_family_size.py held
+~~~

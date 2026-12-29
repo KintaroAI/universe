@@ -845,6 +845,27 @@ No strictly decreasing function of this minimum
 alone gives a universal supermartingale.
 [Single-link example](experiments/u002/fan_repair.md#corrected-minimum-forecast).
 
+## L-095 · Incidence counts to an expected exit time
+
+The [Lean development](verification/Universe/Footprint.lean)
+combines charges at sites in a union of circuits
+and its boundary. Given the input counts, erasures
+in range number at most twice the births that
+insert somewhere. It verifies the base-three
+score and a finite stopped expectation bound.
+
+## L-096 · Shortcut repairs cannot permanently confine membership
+
+For a nonempty moving family on at most $K$ distinct
+sites, the expected nominated ticks to loss or use
+of more than $K$ sites are below $3^{K-3}$. This
+allows discarding any affected daughters at erasure,
+including choosing one that retains a single known
+sign. Every indefinite survivor reaches unbounded
+peaks of simultaneous membership almost surely.
+The liminf of peak size divided by $\log_3 j$ at
+tick $j$ is at least one. [Proof and scope](experiments/u002/family_size.md).
+
 ## Replicated observations in finite graphs
 
 **L-007 · Dependence on initial separation.** At $2^{20}$ sites under

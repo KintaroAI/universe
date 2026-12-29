@@ -64,11 +64,11 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-002a.13 · How large must a family become?**
-Complete the frozen [paired trials](experiments/u002/fan_trials.md).
-Test the [distinct membership bound](experiments/u002/family_size.md)
-including overlapping circuits. If it fails, preserve
-the first counterexample and test single circuits separately.
+**U-002a.14 · The cost of arbitrary reselection.**
+[Try the near-minimum bound](experiments/u002/reselect.md)
+for all allowed circuits in the full growth rule. If it
+fails, test the one-step erasure charge separately.
+Complete the registered [fan comparison](experiments/u002/fan_trials.md).
 
 ## What we know
 
@@ -408,6 +408,13 @@ walks, even with new circuit choices.
 L-094 gives examples with erasures where even a
 single mark has several equally short branches.
 The minimum length can only drop or stay unchanged.
+
+L-095 checks the finite steps from overlapping
+site charges to the mean exit bound.
+
+L-096 requires unbounded peaks of simultaneous
+membership in any indefinitely surviving family,
+even with a sign to guide the choice of repairs.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

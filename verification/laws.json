@@ -697,6 +697,21 @@
       "assumes": ["graph", "distinct", "inverse", "hops", "loops"],
       "uses": ["L-066", "L-068"],
       "scope": "Counterexample at arbitrary minimum length at least five. Applies to reselected shortest circuits, distinct from a single fixed track."
+    },
+    "L-095": {
+      "status": "Formal",
+      "source": "experiments/u002/family_size.md",
+      "assumes": ["graph", "distinct", "inverse"],
+      "uses": [],
+      "scope": "Conditional arithmetic and finite binary trees of conditional averages. The interpretation of an incidence or a clock is separate.",
+      "proofs": ["Universe.Footprint.charges", "Universe.Footprint.gain", "Universe.Footprint.bare", "Universe.Footprint.price", "Universe.Footprint.ticks"]
+    },
+    "L-096": {
+      "status": "Derived",
+      "source": "experiments/u002/family_size.md",
+      "assumes": ["graph", "distinct", "inverse", "uncapped", "contact", "fan"],
+      "uses": ["L-053", "L-092", "L-095"],
+      "scope": "Any fixed nonanticipating policy using the common birth lifts and keeping unaffected pieces until stopping. Bounds peak membership. The number of returns and spatial diameter remain open."
     }
   }
 }
