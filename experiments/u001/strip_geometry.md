@@ -136,3 +136,16 @@ The [disjoint votes](../u005/face_clock.md) predict the
 second clock. These are separate expectation bounds on
 diameter and site count. They are insufficient to infer
 a dimension from a fit of one against the other.
+
+### Validation
+
+[The integer program](strip_clock.cpp) carries runs and
+an index of their excess letters. A run has one duplication
+vote plus a duplication and a collapse for every excess
+letter. The direct enumerator reproduced the word output
+multiset of all 17,918 tickets on 1,023 words through length
+nine. It also rebuilt the graph and checked the ear distance
+after every ticket. All eight excluded validation histories
+completed in 1.10 s together on four workers. Length 11
+and the three new long words passed the [independent
+diameter test](check_strip_geometry.py).
