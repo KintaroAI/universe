@@ -2026,3 +2026,14 @@ Test [three possible inputs](experiments/u005/shell_units.md)
 and whether common local dynamics in a constant background
 can fix the response of both clocks and rulers. Keep
 higher-velocity matter terms open initially.
+
+## 2026-12-29 UTC · U-005c.01 / V-037 · A shell distinguishes memory from current
+
+Only [memory](experiments/u005/shell_units.md) among the
+three tested inputs retains the stationary potential inside
+an undamped shell. Common unit changes, a weak matter
+action and unchanged static operator fix reciprocal
+exponential clock and ruler factors. Holding both field
+coefficients fixed is incompatible. This recovers terms
+of a known scalar theory under additional assumptions.
+Test moving clocks before adopting its full action.

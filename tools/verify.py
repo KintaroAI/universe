@@ -124,6 +124,7 @@ def replay():
     # Each script checks its own identities. Check a coverage marker too,
     # so that silently dropping a size or a case fails the replay.
     controls = [
+        ("u005/check_shell_units.py reserve", "slope controls 8 scale changes 4"),
         ("u004/check_tube.py reserve", "strip comparisons 1296"),
         ("u004/check_guided.py reserve", "Fourier coefficients 54"),
         ("u004/check_radiation.py reserve", "strip 19 two branches 216"),

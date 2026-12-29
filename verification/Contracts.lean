@@ -885,3 +885,28 @@ example (me mo se so : Rat)
   aggregates me mo se so unit edge second lower
 
 end WidthProofs
+
+section ScaleProofs
+open Universe.Shell
+
+example (a b s t : Rat) (pa : 0 < a) (pb : 0 < b)
+    (space : s*b*b = a*b*b*b) (time : t*a*a = a*b*b*b) :
+    s = a*b ∧ t*a = b*b*b :=
+  scales a b s t pa pb space time
+
+example (a b t : Rat) (pa : 0 < a) (pb : 0 < b)
+    (space : b*b = a*b*b*b) (time : t*a*a = a*b*b*b) :
+    a*b = 1 ∧ t = b*b*b*b :=
+  unchangedSpace a b t pa pb space time
+
+example (a b s : Rat) (pa : 0 < a) (pb : 0 < b)
+    (space : s*b*b = a*b*b*b) (time : s*a*a = a*b*b*b) :
+    a = b :=
+  sameSpeed a b s pa pb space time
+
+example (a b : Rat) (pa : 0 < a) (pb : 0 < b)
+    (space : b*b = a*b*b*b) (time : a*a = a*b*b*b) :
+    a = 1 ∧ b = 1 :=
+  fixed a b pa pb space time
+
+end ScaleProofs

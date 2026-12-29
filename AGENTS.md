@@ -64,10 +64,10 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-005c.01 · Determine which local clock input can work.**
-[Use the interior of a shell](experiments/u005/shell_units.md)
-to test present density, current and memory. Check if a
-common rescaling and the static law fix ruler behavior.
+**U-005c.02 · Test clocks built from rays.**
+[Close ray circuits](experiments/u005/echo_motion.md) with
+unknown length response and check which assumptions select
+a velocity law. Keep the constant-field coefficients as controls.
 [Inverse plan](RESEARCH_PLAN.md#inverse-problem--a-proton-as-input).
 Keep [U-002b.09](experiments/u002/competition.md) pending.
 
@@ -586,6 +586,14 @@ independent discrete losses under that same schedule.
 L-142 removes periodicity and rational velocity
 for nonnegative emission in a bounded region moving
 along either grid's axis.
+
+L-143 matches field coefficients under a uniform
+change of clock and ruler scales. Both unchanged
+would leave no redshift.
+
+L-144 derives reciprocal exponential factors
+under offset composition and the linear static
+operator. This recovers a known scalar branch.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

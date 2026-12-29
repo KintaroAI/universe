@@ -1440,6 +1440,21 @@ $\mathcal E_n\ge C Q_n^2/n$ for $C>0$ depending only on
 the fixed extent, speed and stencil. No cycle or independent
 sampling is required. [Comoving frequency proof](experiments/u004/tube.md).
 
+## L-143 · Constant unit changes fix the two field coefficients
+
+Matching the local action requires $K_s=AB$ and
+$K_t A=B^3$. An unchanged static factor gives $AB=1$,
+$K_t=B^4$. Both unchanged force $A=B=1$.
+[Finite implications](experiments/u005/shell_units.md).
+
+## L-144 · The static linear branch gives reciprocal exponential factors
+
+The weak release law fixes $A'(0)=-1$. Under the offset
+and static-action hypotheses $A=e^{-U},B=e^U$ with
+$K_t=e^{4U}$. The moving relativistic completion with
+$c_s=c$ matches a known scalar theory.
+[Derivation and prior work](experiments/u005/shell_units.md).
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)
