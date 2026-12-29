@@ -2227,3 +2227,15 @@ matching made the separation clear in stronger fields.
 Both stability thresholds passed radial perturbation
 tests. Continue with [binding](experiments/u004/binding.md)
 before using total mass as the source of a moving body.
+
+## 2026-12-29 UTC · U-004b.04 · Static binding
+
+For a [relaxed isolated body](experiments/u004/binding.md)
+the integrated pressure trace equals the field gradient
+energy. The distant strength counts total energy in
+all three scalar examples. V-043 checks the finite
+implication. All 27 stationary shell tests passed.
+Forcing the coordinate radius while ignoring the
+support broke equality for every nonzero ruler slope.
+A pure-tension surface still needs local creation or
+compensating stress. Next test [slow inertia](experiments/u004/inertia.md).

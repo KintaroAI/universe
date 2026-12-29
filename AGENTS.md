@@ -64,11 +64,11 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-004b.04 · Binding mass and consumption.**
-[Check pressure and binding](experiments/u004/binding.md)
-then compare slow inertia and active strength. Test moving
-sources and radiation before accepting the static fit.
-Keep [U-002b.09](experiments/u002/competition.md)
+**U-004b.05 · Is active strength also inertia?**
+[Translate the relaxed bodies](experiments/u004/inertia.md)
+and reserve a post-Newtonian calculation for moving
+sources. Check rotation and radiation. Keep
+[U-002b.09](experiments/u002/competition.md)
 pending. [Inverse plan](RESEARCH_PLAN.md#inverse-problem--a-proton-as-input).
 
 ## What we know
@@ -692,6 +692,13 @@ are small even when the strong-field cases diverge.
 L-167 Two integrations confirm the static comparison.
 The reciprocal branch loses radial stability at
 $X=0.158886$ versus $1/6$ for Schwarzschild.
+
+L-168 V-043 checks the finite balance and shell
+identities for the active energy.
+
+L-169 Active strength includes binding in a closed,
+stationary object. Supply pressure and any supports.
+All 27 shell equilibrium tests passed.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

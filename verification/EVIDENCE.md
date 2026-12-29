@@ -175,9 +175,13 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-165](../experiments/u006/exterior.md) | Derived | Full motion only in a static spherical test-body sector. No binary or preferred-frame agreement implied. The Solar System comparisons share a prior. | L-144, L-145, L-147, spherical-static |
 | [L-166](../experiments/u007/rays.md) | Numerical | One central scalar exterior or Schwarzschild reference, with analytic continuation when needed. No inference of detectability or observational uncertainty. | L-165, ray-tests |
 | [L-167](../experiments/u006/apsides.md) | Numerical | Specified test orbits including two crossed stability thresholds. Mercury is a geometric example. High compactness requires access to the vacuum exterior. | L-165, turning-tests |
+| [L-168](../experiments/u004/binding.md) | Formal | Rational algebra with the far-field and stress equations supplied. The differential field equations and the virial identity are separate. | stress-match |
+| [L-169](../experiments/u004/binding.md) | Derived | Isolated equilibrium in the exponential family. A held object with a missing support can fail. This conclusion concerns distant strength and static energy. | L-144, L-147, L-168, static-stress |
 
 ## Assumptions
 
+- **static-stress** — Stationary solution for all matter including supports, local metric action, finite energy and no outer stress term. Flat translation symmetry of the coupled action. Optional spherical shell with positive radial stiffness.
+- **stress-match** — Rational shell or integrated balance equations. Matter energy, scalar gradient energy and integrated pressure trace use the same units.
 - **turning-tests** — Bound test motion with two prescribed turning radii or a perturbation at fixed circular angular momentum. Coordinate time at infinity. No companions, rotation or orbital fit.
 - **ray-tests** — Prescribed outer turning rays from infinity or stationary finite endpoints in isotropic coordinates. Same photon action and weak strength, no intervening media, no refit.
 - **spherical-static** — Prescribed compact stationary spherical source, weak mass parameter μ fixed at infinity. Particle and ray actions share the field cone. Test mass, vacuum exterior and no other multipoles. Strong predictions require unobstructed exterior.
@@ -336,3 +340,4 @@ Inputs list direct assumptions and earlier results used. They are review depende
 - **L-153** — `Universe.Crossings.add`, `Universe.Crossings.scale`, `Universe.Crossings.cross`, `Universe.Crossings.closed`, `Universe.Crossings.rates`
 - **L-158** — `Universe.Divisor.reduction`, `Universe.Divisor.congruences`, `Universe.Divisor.multiple`, `Universe.Divisor.minimum`, `Universe.Divisor.exampleEight`
 - **L-163** — `Universe.Site.strength`, `Universe.Site.storage`, `Universe.Site.capacity`, `Universe.Site.inlet`
+- **L-168** — `Universe.Binding.residual`, `Universe.Binding.mass`, `Universe.Binding.shell`, `Universe.Binding.source`

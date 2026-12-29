@@ -1683,6 +1683,25 @@ for nearly circular motion. At Mercury's scale both
 give about 42.98 arcseconds per century of central
 advance.
 
+## L-168 · Virial implication for the active strength
+
+[V-043](verification/Universe/Binding.lean)
+checks that $Y=m+gP-(g-1)f$ implies
+$Y-(m+f)=g(P-f)$ and, at $P=f$, $Y=m+f$.
+For a relaxed shell of nonzero surface potential
+$w$ the same equations give $(2-w)P=mw$.
+
+## L-169 · Static strength includes gravitational binding
+
+For a [stationary isolated body](experiments/u004/binding.md)
+the integrated matter pressure trace $P$ equals the
+scalar gradient energy $f$. The mass inferred from
+the exterior is $(m+f)/c^2$ with matter energy $m$.
+A weak elastic shell includes the usual negative
+first correction $-GM_0^2/(2R_0)$ to the energy.
+A nonnegative local matter yield needs a separate
+stress inequality.
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)

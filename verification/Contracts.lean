@@ -1054,3 +1054,32 @@ example (n m bonds : Nat) (sites : 0 < n)
   inlet n m bonds sites cycle flux
 
 end SiteChecks
+
+section BindingChecks
+open Universe.Binding
+
+example (m f p y g : Rat)
+    (field : y = m + g*p - (g-1)*f) :
+    y - (m+f) = g*(p-f) :=
+  residual m f p y g field
+
+example (m f p y g : Rat)
+    (field : y = m + g*p - (g-1)*f)
+    (balance : p = f) :
+    y = m+f :=
+  mass m f p y g field balance
+
+example (m f p y g w : Rat)
+    (force : 2*f + (g-1)*w*f = (m+g*p)*w)
+    (far : y*w = 2*f) (nz : w ≠ 0) :
+    y = m + g*p - (g-1)*f :=
+  Binding.shell m f p y g w force far nz
+
+example (m f p y g w : Rat)
+    (force : 2*f + (g-1)*w*f = (m+g*p)*w)
+    (far : y*w = 2*f) (nz : w ≠ 0)
+    (balance : p = f) :
+    y = m+f ∧ (2-w)*p = m*w :=
+  source m f p y g w force far nz balance
+
+end BindingChecks
