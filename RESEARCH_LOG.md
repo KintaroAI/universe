@@ -1540,3 +1540,12 @@ small restricted searches and 56 comparison rows
 passed. Freeze [2,048 histories per group](experiments/u002/ball_trials.md)
 including paired access exclusions. NAS
 `experiments/U-002a.15/`.
+
+## 2026-12-29 UTC · U-002a.16 · Require a true return to four
+
+All 240 pairs on five sites refuted the stronger
+prediction of exactly one extra repairing inverse.
+Even the old endpoint can have a new repair.
+Freeze [the hub example](experiments/u002/stretch.md)
+to test reversal per global change. NAS
+`experiments/U-002a.16/`.

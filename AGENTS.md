@@ -64,10 +64,11 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-002a.15 · New sites and old measurements.**
-[Compare optimum radius, actual radius and exclusions](experiments/u002/ball_trials.md)
-on identical histories. If masks prove too expensive,
-retain the smaller size and refreeze before production.
+**U-002a.16 · A matched local perturbation.**
+While [ball comparisons](experiments/u002/ball_trials.md)
+finish, test the [immediate repair count](experiments/u002/stretch.md).
+If the lower bound holds, compare later repair
+and its cause on fresh natural graphs.
 
 ## What we know
 
