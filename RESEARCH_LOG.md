@@ -980,3 +980,17 @@ $2/3$ and $1/2$. Most detectors were censored. NAS
 `experiments/U-005a.18/`. With neither sampling nor local
 accounting supplying a stable object, test [the entire family
 of a triangle](experiments/u002/descendants.md).
+
+## 2026-12-29 UTC · U-002a.05 / V-012 · All descendants at once
+
+The unweighted count of [all compatible tracks](experiments/u002/descendants.md)
+has zero drift on some triangles. Weighting those 11 and
+the rest 10 gives strictly negative drift of at least six
+units per track divided by total votes. The bound is sharp
+on pendant triangles. The six-site census had 720 sharp
+cases among 74,200 marked triangles. Four larger fixtures
+passed. NAS `experiments/U-002a.05/`. The Lean proof covers
+the census reduction and finite budget inequalities.
+A family could still wait forever under an observed clock
+that stalls. Test [the rate sum](experiments/u005/unbounded.md)
+before measuring the remaining lifetimes.

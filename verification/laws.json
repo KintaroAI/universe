@@ -377,6 +377,14 @@
       "assumes": ["graph", "inverse", "distinct", "paired-moves"],
       "uses": ["L-045"],
       "scope": "Comparison to uniform complete sampling. A degree report or birth observation rules out mergers. Conditional on receiving a response."
+    },
+    "L-052": {
+      "status": "Formal",
+      "source": "experiments/u002/descendants.md",
+      "assumes": ["graph", "inverse", "distinct", "uncapped", "triangle"],
+      "uses": ["L-045", "L-046", "L-049"],
+      "scope": "Census inequalities to drift, finite stopped budgets and boundary step. Local graph classification, mapping to budgets and infinite limits are written.",
+      "proofs": ["Universe.Descendants.census", "Universe.Descendants.clock", "Universe.Descendants.depth", "Universe.Descendants.spend", "Universe.Descendants.ticks", "Universe.Descendants.generations", "Universe.Descendants.boundary"]
     }
   }
 }

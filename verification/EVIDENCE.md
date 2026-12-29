@@ -59,6 +59,7 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-049](../experiments/u005/distinct_contact.md) | Derived | One contact selected in advance, observing both endpoints and the nominated option. One erased record has an explicit tie rule. | L-045, graph, inverse, distinct, transfer-clock |
 | [L-050](../experiments/u005/distinct_contact.md) | Derived | Site ledger at three or more sites. Expected tick bound includes one and two with the stated boundary actions. | L-045, L-049, graph, inverse, distinct, uncapped |
 | [L-051](../experiments/u005/local_odds.md) | Derived | Comparison to uniform complete sampling. A degree report or birth observation rules out mergers. Conditional on receiving a response. | L-045, graph, inverse, distinct, paired-moves |
+| [L-052](../experiments/u002/descendants.md) | Formal | Census inequalities to drift, finite stopped budgets and boundary step. Local graph classification, mapping to budgets and infinite limits are written. | L-045, L-046, L-049, graph, inverse, distinct, uncapped, triangle |
 
 ## Assumptions
 
@@ -122,3 +123,4 @@ Inputs list direct assumptions and earlier results used. They are review depende
 - **L-039** — `Universe.Charge.separate`, `Universe.Charge.unique`, `Universe.Charge.fallback`
 - **L-046** — `Universe.Graph.distinct_bound`, `Universe.Graph.distinct_floor`, `Universe.Graph.distinct_ratio`, `Universe.Graph.distinct_connected_bound`, `Universe.Graph.distinct_connected_floor`, `Universe.Graph.distinct_counterexample`, `Universe.Graph.distinct_connected_sharp`
 - **L-047** — `Universe.TwoSteps.block_probs`, `Universe.TwoSteps.mean_bound`, `Universe.TwoSteps.tail`, `Universe.TwoSteps.budget`
+- **L-052** — `Universe.Descendants.census`, `Universe.Descendants.clock`, `Universe.Descendants.depth`, `Universe.Descendants.spend`, `Universe.Descendants.ticks`, `Universe.Descendants.generations`, `Universe.Descendants.boundary`

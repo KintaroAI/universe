@@ -66,11 +66,11 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-002a.05 · Can any descendant of a triangle last?**
-Follow [all compatible replacements](experiments/u002/descendants.md)
-under distinct changes. Check the proposed weighted count and
-clock bound first. If either fails, preserve the smallest
-counterexample and isolate the offending local event.
+**U-005a.19 · Can a local clock freeze forever?**
+Check the [degree potential](experiments/u005/unbounded.md)
+against the exact changes. If it succeeds, combine it with
+L-052. Otherwise report which high-degree structure defeats
+the estimate and keep the finite clock bound.
 
 ## What we know
 
@@ -245,6 +245,10 @@ one-channel ticks per quadrupling approaches log 4.
 L-051 distinguishes the rules using one center's conditional
 odds. Both independent cohorts passed. Most detectors failed
 to see the required change by the deadline.
+
+L-052 bounds all compatible descendants of a triangle
+together. Each further one-channel tick reduces the bound
+by a factor of 7/9 before a return to three sites.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

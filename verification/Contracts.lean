@@ -190,3 +190,51 @@ example : ∃ h : Graph (Fin 138), h.Connected ∧ h.sites.length = 138 ∧ h.di
     h.distinctBirths = 1359 ∧ h.distinctDeaths = 222 ∧
     (h.distinctBirths : Rat)/(h.distinctBirths+h.distinctDeaths) = 453/527 :=
   Graph.distinct_connected_sharp
+
+open Universe.Descendants in
+example (single multiple loss daughter intact erased : Nat)
+    (touch : 1 ≤ single + multiple)
+    (kill : single = 1 → multiple = 0 → 2 ≤ loss)
+    (children : daughter ≤ 2)
+    (birth : intact ≤ if single = 1 ∧ multiple = 0 then 2 else 0)
+    (death : single + multiple ≠ 2 → erased = 0)
+    (pair : single = 2 → multiple = 0 → daughter + erased ≤ 4)
+    (other : erased ≤ 7)
+    (special : single = 0 → multiple = 1 → daughter + intact + erased = 0) :
+    let old := if single = 0 ∧ multiple = 1 then 11 else 10
+    60 + daughter + intact + erased + 6 ≤
+      old * (3 + 2*single + 3*multiple + loss) :=
+  Descendants.census single multiple loss daughter intact erased touch kill children birth death pair other special
+
+open Universe.Descendants in
+example (before afterSum tickSum count votes : Rat)
+    (drift : afterSum + 6*count ≤ votes*before)
+    (tick : tickSum ≤ 21*count) :
+    (afterSum-tickSum)+(9/7)*tickSum ≤ votes*before :=
+  Descendants.clock before afterSum tickSum count votes drift tick
+
+open Universe.Descendants in
+example (before afterSum bornSum votes : Rat)
+    (drift : afterSum + 6 ≤ votes*before)
+    (born : bornSum ≤ 3*21) :
+    (afterSum-bornSum)+(23/21)*bornSum ≤ votes*before :=
+  Descendants.depth before afterSum bornSum votes drift born
+
+open Universe.Descendants in
+example {price w : Rat} (t : Test price w) : price*t.chance ≤ w :=
+  Descendants.spend t
+
+open Universe.Descendants in
+example {w : Rat} (j : Nat) (hw : w ≤ 11) (t : Test (10*(9/7)^j) w) :
+    t.chance ≤ (11/10)*(7/9)^j :=
+  Descendants.ticks j hw t
+
+open Universe.Descendants in
+example {w : Rat} (g : Nat) (hw : w ≤ 11) (t : Test (10*(23/21)^g) w) :
+    t.chance ≤ (11/10)*(21/23)^g :=
+  Descendants.generations g hw t
+
+open Universe.Descendants in
+example (b c : Rat) (total : b+c = 1) (bias : 5*c ≤ 2*b) :
+    b*(2/5)^2+c ≤ 2/5 :=
+  Descendants.boundary b c total bias

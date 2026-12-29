@@ -128,6 +128,7 @@ def replay():
         ("u001/check_reachability.py", "ceiling, reachable, total 7 470 996"),
         ("u001/stress_reachability.py", "ring 127 254 131"),
         ("u002/check_inverse_turnover.py", "surviving 4 to 3 verified"),
+        ("u002/check_descendants.py 5", "5 728 1120 23060 3360 6240 80 -6 60 60 21"),
         ("u005/check_charge.py", "degree, unknowns, ordinary rank, with fallback 12 79 78 79"),
         ("u005/check_orientation.py", "7 33000 1350 0 119040 106800"),
         ("u005/check_arrow_paths.py", "6 mutual False links"),

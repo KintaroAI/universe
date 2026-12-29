@@ -496,6 +496,19 @@ the first qualifying response under [prospective
 censoring](experiments/u005/local_odds.md). The detector
 requires neither a parent label nor elapsed time.
 
+## L-052 · A bound for every descendant of a triangle
+
+Under distinct changes follow [both daughters and all
+compatible erasures](experiments/u002/descendants.md)
+of one triangle. Stop on visiting three sites. The chance
+of a live family at $j$ one-channel ticks is at most
+$1.1(7/9)^j$. Reaching generation $g$ has probability at
+most $1.1(21/23)^g$. For an unstopped family add at most
+$(2/5)^{n-3}$ from initial size $n\ge4$. Each bound covers
+the joint event of reaching the threshold and being alive
+there. The weight reduction and finite probability budget
+are checked in Lean given the local counts.
+
 ## Replicated observations in finite graphs
 
 **L-007 · Dependence on initial separation.** At $2^{20}$ sites under

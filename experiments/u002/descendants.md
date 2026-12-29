@@ -157,3 +157,41 @@ nonpositive conditional drift down to the boundary by
 [L-046](../../verification/distinct.md). Its value there
 is one. Add the starting value to any upper bound when
 allowing boundary visits. Cap probabilities at one.
+
+## Controls and verification
+
+[Direct output enumeration](check_descendants.py) established
+each count below. The held-out program and argument were
+frozen at `ff5fa7d`. Changes count input and triangle pairs
+times their vote totals. The drift column uses vote units.
+Sharp counts were unchanged when continuations to three
+sites were discarded.
+
+| Sites | Graphs | Triangles | Changes | Two daughters | Losses | Special | Maximum drift | Sharp |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 4 | 38 | 28 | 312 | 84 | 96 | 16 | −6 | 12 |
+| 5 | 728 | 1,120 | 23,060 | 3,360 | 6,240 | 80 | −6 | 60 |
+| 6 | 26,704 | 74,200 | 2,514,420 | 222,600 | 558,720 | 960 | −6 | 720 |
+
+On the larger pendant, diamond with a tail, ten-clique and
+22-page book the maxima were −6, −18, −180 and −600. The
+maximum next mass of 21 was attained at each size through six.
+
+[V-012 in Lean](../../verification/Universe/Descendants.lean)
+checks the arithmetic reduction from the local census
+inequalities, the two rational budget adjustments, finite
+stopped experiments with a specified payout and the boundary
+drift. Deriving the census from links, assigning the family
+mass at each history, fractional interpolation, unions and
+infinite limits are written arguments. A stopped experiment
+can be represented by nested binary mixtures, each internal
+budget the mean over its alternatives.
+
+~~~sh
+python3 experiments/u002/check_descendants.py 6
+.venv/bin/python tools/verify.py
+~~~
+
+Python 3 standard library and the [project Lean environment](../../verification/README.md).
+NAS `experiments/U-002a.05/`. The [next question](../u005/unbounded.md)
+is whether continuing clocks can fail to tick.
