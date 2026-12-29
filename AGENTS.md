@@ -64,10 +64,9 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-005c.03 · Construct a field mode clock.**
-[Compare cavity modes](experiments/u005/cavity.md) and
-round trips. Check finite-size effects before interpreting
-a clock as a point. Look for an internal length mechanism.
+**U-004b.03 · Test the nonlinear count and energy budgets.**
+[Check for a local inventory](experiments/u004/local_budget.md)
+and the effect of motion. Next try a [self-adjusting loop](experiments/u002/loop_action.md).
 [Inverse plan](RESEARCH_PLAN.md#inverse-problem--a-proton-as-input).
 Keep [U-002b.09](experiments/u002/competition.md) pending.
 
@@ -598,6 +597,11 @@ operator. This recovers a known scalar branch.
 L-145 obtains the relativistic velocity factor
 for closed ideal rays given reciprocal arms. Free
 action per cycle remains a hypothesis.
+
+L-146 tested a small supported field clock in a
+prescribed field. It approaches the echo rate. The sign
+of the first finite-size correction depends on mode
+and orientation.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)

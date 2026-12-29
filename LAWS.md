@@ -1464,6 +1464,17 @@ Assigning fixed action per cycle gives
 $(E/A)^2=m^2c^4+c^2|\mathbf p|^2/B^2$.
 [Event and kinetic tests](experiments/u005/echo_motion.md).
 
+## L-146 · Finite field clocks
+
+A small field cavity with fixed measured length $L$ approaches
+$A$ times its flat frequency. The first correction relative to
+a point is $L^2 B^{-2}[-U_{xx}/24+(U_{xx}-U_x^2)/(2m^2\pi^2)]$
+for mode $m$. At radius 20 and length 1, the leading expression
+predicted the six [mode corrections](experiments/u005/cavity.md)
+within 0.094%. The fundamental and the ray correction had
+opposite signs in both directions. With fixed coordinate
+length the uniform rate scales as $A^2$.
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)

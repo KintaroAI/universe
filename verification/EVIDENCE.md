@@ -153,9 +153,11 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-143](../experiments/u005/shell_units.md) | Formal | Positive rational factors after matching the transformed action coefficients. Equations given as hypotheses. No derivation of universal coupling from counts. | units |
 | [L-144](../experiments/u005/shell_units.md) | Derived | Conditional continuum reduction. Covers rest release and matter to second order in speed, without deriving microscopic clocks or imposing the full relativistic action. | L-115, L-126, L-143, units, offset |
 | [L-145](../experiments/u005/echo_motion.md) | Derived | Additional kinematic assumptions about ideal coasting standards. No proof of their mechanical stability or universal clock behavior. | L-144, ray-clock, units |
+| [L-146](../experiments/u005/cavity.md) | Numerical | Two potentials and orientations, three lengths and modes. Extrapolated frequencies checked by shooting at length one. Does not model atomic clocks. | L-144, cavity |
 
 ## Assumptions
 
+- **cavity** — Stationary ideal guide of fixed coordinate cross section, two Dirichlet ends and longitudinal scalar modes linearized in a prescribed stationary field. Equal integrated length on either side of the center. Ignore the guide’s own field.
 - **ray-clock** — Straight rays of common local speed c between uniformly translating supports. Equal echo times, reciprocal transverse comparisons and reversal symmetry. A fixed amount of free action per circuit for the matter completion.
 - **units** — Positive clock and length factors A,B normalize to one at U=0. Same relative field and matter action in local coordinates on each uniform offset. Static and temporal quadratic coefficients K_s,K_t in three spatial dimensions.
 - **offset** — Uniform scalar offsets add in U=κP/c² and their differentiable effects on A,B compose multiplicatively. Local isotropic matter action starts with rest energy mc² and kinetic mass m. For the reciprocal branch K_s=1 exactly.

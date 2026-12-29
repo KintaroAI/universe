@@ -1,5 +1,6 @@
 {
   "assumptions": {
+    "cavity": "Stationary ideal guide of fixed coordinate cross section, two Dirichlet ends and longitudinal scalar modes linearized in a prescribed stationary field. Equal integrated length on either side of the center. Ignore the guide’s own field.",
     "ray-clock": "Straight rays of common local speed c between uniformly translating supports. Equal echo times, reciprocal transverse comparisons and reversal symmetry. A fixed amount of free action per circuit for the matter completion.",
     "units": "Positive clock and length factors A,B normalize to one at U=0. Same relative field and matter action in local coordinates on each uniform offset. Static and temporal quadratic coefficients K_s,K_t in three spatial dimensions.",
     "offset": "Uniform scalar offsets add in U=κP/c² and their differentiable effects on A,B compose multiplicatively. Local isotropic matter action starts with rest energy mc² and kinetic mass m. For the reciprocal branch K_s=1 exactly.",
@@ -1108,6 +1109,13 @@
       "assumes": ["ray-clock", "units"],
       "uses": ["L-144"],
       "scope": "Additional kinematic assumptions about ideal coasting standards. No proof of their mechanical stability or universal clock behavior."
+    },
+    "L-146": {
+      "status": "Numerical",
+      "source": "experiments/u005/cavity.md",
+      "assumes": ["cavity"],
+      "uses": ["L-144"],
+      "scope": "Two potentials and orientations, three lengths and modes. Extrapolated frequencies checked by shooting at length one. Does not model atomic clocks."
     }
   }
 }

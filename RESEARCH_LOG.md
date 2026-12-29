@@ -2047,3 +2047,13 @@ the rate. A common dilation of both arms and a fixed
 coordinate dead time exposed the assumptions. Fixed
 action per circuit gives the relativistic probe branch.
 Test modes of the proposed field directly.
+
+## 2026-12-29 UTC · U-005c.03 · Small field clocks converge despite opposite finite-size signs
+
+The [cavity test](experiments/u005/cavity.md#results)
+passed. The first standing mode and a ray gave opposite
+finite-size corrections, predicted before the reserve.
+Holding the coordinate length fixed doubled the leading
+stationary redshift coefficient. Check [count compatibility](experiments/u004/local_budget.md)
+then test a [self-adjusting wrapped line](experiments/u002/loop_action.md)
+as a possible source and ruler.
