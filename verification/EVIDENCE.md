@@ -125,9 +125,13 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-115](../experiments/u004/response.md) | Derived | Response of a probe in fixed stationary fields. No formation, source calibration, passive universality, force sign or measurement of inertia follows. | L-114, exterior, acceleration |
 | [L-116](../experiments/u004/response.md) | Derived | An imposed outgoing wave from time-dependent point loss. The scalar field and current are medium variables. No gravitational radiation interpretation. | L-114, pulse |
 | [L-117](../experiments/u003/cloud.md) | Derived | Single Euclidean radius and integer endpoints for minimality. Mixed lengths test spatial moments. Angular field checks use the independent continuum benchmark. | cubic |
+| [L-118](../experiments/u003/stopped.md) | Formal | Finite rational maximum principle, uniqueness and difference identity given local balance. No proof of a stopping time or convergence in Lean. | L-113, clamped |
+| [L-119](../experiments/u003/stopped.md) | Derived | Static mean, linear transport and symmetric fixed weights. The converse constructs site-dependent stopping probabilities. No implication for individual histories or moving media. | L-114, L-118, clamped, walk |
 
 ## Assumptions
 
+- **clamped** — Finite fixed weighted network. The potential vanishes on a nonempty boundary reachable from every interior vertex. All listed link weights are positive.
+- **walk** — Symmetric conductance. Marks start off the boundary and stop before hitting it with finite mean steps. After a decision to continue the next neighbor is sampled in proportion to incident conductance. One loss at termination.
 - **cubic** — An externally supplied unit cubic lattice with equal weights under permutations and independent sign changes. Terminal displacements may be restricted to one radius.
 - **exterior** — Prepared unbounded three-dimensional Euclidean medium. Nonnegative compact spherical net losses for the exterior test, no other loss, stationary fields vanishing at infinity and zero initial circulation.
 - **acceleration** — Probe has independent velocity. Its acceleration depends only on the local accumulated shortage and current, is rotation covariant and adds for independent sources. The sign and common coefficient require further assumptions.
@@ -228,3 +232,4 @@ Inputs list direct assumptions and earlier results used. They are review depende
 - **L-109** — `Universe.Emitter.balance`, `Universe.Emitter.closed`, `Universe.Emitter.steady`, `Universe.Emitter.one_merge`
 - **L-110** — `Universe.Radial.drops`, `Universe.Radial.spread`, `Universe.Radial.calibration`, `Universe.Radial.mass_error`
 - **L-113** — `Universe.Current.difference`, `Universe.Current.history`, `Universe.Current.consistent`, `Universe.Current.reduction`, `Universe.Current.edge_work`
+- **L-118** — `Universe.Stopped.nonpositive`, `Universe.Stopped.unique`, `Universe.Stopped.terminal_field`, `Universe.Stopped.difference`

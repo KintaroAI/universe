@@ -1,5 +1,7 @@
 {
   "assumptions": {
+    "clamped": "Finite fixed weighted network. The potential vanishes on a nonempty boundary reachable from every interior vertex. All listed link weights are positive.",
+    "walk": "Symmetric conductance. Marks start off the boundary and stop before hitting it with finite mean steps. After a decision to continue the next neighbor is sampled in proportion to incident conductance. One loss at termination.",
     "cubic": "An externally supplied unit cubic lattice with equal weights under permutations and independent sign changes. Terminal displacements may be restricted to one radius.",
     "exterior": "Prepared unbounded three-dimensional Euclidean medium. Nonnegative compact spherical net losses for the exterior test, no other loss, stationary fields vanishing at infinity and zero initial circulation.",
     "acceleration": "Probe has independent velocity. Its acceleration depends only on the local accumulated shortage and current, is rotation covariant and adds for independent sources. The sign and common coefficient require further assumptions.",
@@ -879,6 +881,21 @@
       "assumes": ["cubic"],
       "uses": [],
       "scope": "Single Euclidean radius and integer endpoints for minimality. Mixed lengths test spatial moments. Angular field checks use the independent continuum benchmark."
+    },
+    "L-118": {
+      "status": "Formal",
+      "source": "experiments/u003/stopped.md",
+      "assumes": ["clamped"],
+      "uses": ["L-113"],
+      "scope": "Finite rational maximum principle, uniqueness and difference identity given local balance. No proof of a stopping time or convergence in Lean.",
+      "proofs": ["Universe.Stopped.nonpositive", "Universe.Stopped.unique", "Universe.Stopped.terminal_field", "Universe.Stopped.difference"]
+    },
+    "L-119": {
+      "status": "Derived",
+      "source": "experiments/u003/stopped.md",
+      "assumes": ["clamped", "walk"],
+      "uses": ["L-114", "L-118"],
+      "scope": "Static mean, linear transport and symmetric fixed weights. The converse constructs site-dependent stopping probabilities. No implication for individual histories or moving media."
     }
   }
 }

@@ -1243,6 +1243,25 @@ Matching instead the spatial moments of a current on axes
 and face diagonals gives link weights $1/3$ and $1/6$.
 [Derivation and independent comparisons](experiments/u003/cloud.md).
 
+## L-118 · Potential difference from visit balance
+
+For the fixed linear network with grounded boundary, the
+scalar potential is unique. If the difference between the
+terminal and initial source equals the weighted Laplacian of
+a function vanishing on the boundary, the initial potential
+minus the terminal potential equals that function.
+[Proof and scope](experiments/u003/stopped.md).
+
+## L-119 · Shared weights hide a stopped walk from exterior probes
+
+The potential from launch minus that from terminal loss at
+site $i$ equals expected departures divided by total incident
+conductance. All sites from which a mark never departs have
+identical potentials for the two sources. Conversely an interior
+terminal distribution of the same total weight is realizable
+exactly when the potential difference is nonnegative everywhere.
+[Proof and counterexamples](experiments/u003/stopped.md).
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)

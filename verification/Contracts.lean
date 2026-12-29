@@ -702,3 +702,33 @@ example (a tau speed2 gamma old new jump : Rat)
   edge_work a tau speed2 gamma old new jump eqn
 
 end CurrentProofs
+
+section StoppedProofs
+open Universe.Stopped
+variable {X : Type} (g : Current.MapData X) (wall : X → Prop)
+variable (h : Grounded g wall)
+
+include h in
+example (p : X → Rat) (vanish : ∀ i, wall i → p i = 0)
+    (harmonic : ∀ i, ¬wall i → Current.div g (Current.grad g p) i = 0)
+    (i : X) : p i ≤ 0 :=
+  nonpositive g wall h p vanish harmonic i
+
+include h in
+example (s p q : X → Rat) (a : field g wall s p) (b : field g wall s q) :
+    p = q :=
+  Stopped.unique g wall h s p q a b
+
+example (s b p u : X → Rat) (start : field g wall s p)
+    (visits : balance g wall s b u) :
+    field g wall b (fun i => p i - u i) :=
+  terminal_field g wall s b p u start visits
+
+include h in
+example (s b p q u : X → Rat)
+    (start : field g wall s p) (dest : field g wall b q)
+    (visits : balance g wall s b u) (i : X) :
+    p i - q i = u i :=
+  Stopped.difference g wall h s b p q u start dest visits i
+
+end StoppedProofs

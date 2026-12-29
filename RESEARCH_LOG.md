@@ -1775,3 +1775,16 @@ The measured continuum axial error exponent improved from
 needs just 24 marks instead of 960 per exact batch. Neither
 choice makes the tested transport isotropic to all orders.
 Proceed to U-003b.04 before adopting this extra direction rule.
+
+## 2026-12-29 UTC · U-003b.04 / V-030 · Shape can disappear from a static field
+
+Using the [same link weights](experiments/u003/stopped.md)
+for both processes makes the mean exterior identical to a
+point loss, even with a nonconvex stopping region. The interior
+potential difference gives the departure count and a constructive
+inverse. Exterior agreement alone admitted an impossible
+four-site target. A square-grid counterexample survived the
+removal of leaf sites. Anticipating the next step and changing
+weights both broke the equivalence. Lean checks the rational
+finite identity from visit balance. Prioritize shared links over
+a scheduled direction set. Check transients and fluctuations.
