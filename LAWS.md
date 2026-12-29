@@ -653,6 +653,29 @@ Event probabilities in the strip can differ by at most
 the exposure bound before a buffer is lost. The hub
 degree is the run length plus three.
 
+## L-071 · A bound on crossing aged gaps in a growing strip
+
+With one independent unit wait per vote, a gap between
+hubs on the same side can contain intermediate sites.
+A single signal entering after a delay has to cross
+the enlarged gap. The chance of crossing $g$ successive
+gaps by auxiliary time $u$ is at most
+$(1+u)(5/6)^g$ in the permanent-hub comparison.
+[Checked inequalities](verification/Universe/Relay.lean)
+support the [written proof](experiments/u005/strip_relay.md).
+Only apply the bound jointly with no exposure to an end.
+
+## L-072 · Permanent neighbors can fail to communicate
+
+Prepare a sender with at least 240 runs to either side
+and a receiver at the very next hub. With probability
+above 99.9% they stay adjacent forever without receipt
+under the selected-edge relay. With broadcast to every
+participant, continued protection and silence jointly
+have probability at most $3^{-j}$ by $j$ separate ticks.
+The [two instruments](experiments/u005/strip_relay.md)
+change no votes. Neither follows from adjacency alone.
+
 ## Replicated observations in finite graphs
 
 **L-007 · Dependence on initial separation.** At $2^{20}$ sites under

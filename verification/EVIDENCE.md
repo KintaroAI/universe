@@ -78,9 +78,12 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-068](../experiments/u002/loop_scale.md) | Derived | Deterministic lower bound on erasure count on any legal history. Separate finite measurement with the unrestricted distinct sampler. | L-066, graph, inverse, loops, hops |
 | [L-069](../experiments/u001/strip_core.md) | Formal | Scalar inequalities, optimality for the stated two weights, and finite risk with a linked budget. Word geometry and the infinite union argument are written. | L-061, L-063, graph, inverse, strip, faces, distinct, uncapped, hops |
 | [L-070](../experiments/u001/strip_core.md) | Derived | Reference distribution and a probability coupling, not a bound on the change in moments under exposure. Tested with an end clock separate from the interior. | L-061, L-069, graph, inverse, strip, faces, distinct, uncapped |
+| [L-071](../experiments/u005/strip_relay.md) | Formal | The scalar inequalities for discount, moments, end drift, decay and the final probability comparison. The gap coupling and waiting-time argument are written. | L-069, L-070, graph, inverse, strip, faces, distinct, uncapped, relay |
+| [L-072](../experiments/u005/strip_relay.md) | Derived | Prepared finite strip with opposite-side hubs. Selected-edge nonreceipt and all-participant broadcast are separate passive comparisons. | L-062, L-071, graph, inverse, strip, faces, distinct, uncapped, relay, broadcast |
 
 ## Assumptions
 
+- **broadcast** — A diagnostic bit passes among every participant including the common neighbor and all neighbors of an erased site.
 - **loops** — Binary link sums vanish on triangles. Identify assignments agreeing on all closed walks. Carry old distinctions only when every intermediate move is consistent.
 - **strip** — Start at a bare triangle and retain both boundary actions under face protection. Observe a prospectively chosen boundary subdivision.
 - **faces** — A distinct change is allowed exactly when every common neighbor on the subdivided edge is the shared site on the smaller graph.
@@ -149,3 +152,4 @@ Inputs list direct assumptions and earlier results used. They are review depende
 - **L-057** — `Universe.Faces.keep`, `Universe.Faces.surplus`, `Universe.Faces.step`, `Universe.Faces.elapsed`, `Universe.Faces.returning`
 - **L-061** — `Universe.Strip.next`, `Universe.Strip.finite`, `Universe.Strip.exposure`
 - **L-069** — `Universe.Core.end_step`, `Universe.Core.optimal`, `Universe.Core.risk`, `Universe.Core.run_length`
+- **L-071** — `Universe.Relay.ends`, `Universe.Relay.discount`, `Universe.Relay.initial`, `Universe.Relay.decay`, `Universe.Relay.example_bound`

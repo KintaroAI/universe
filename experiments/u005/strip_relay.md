@@ -46,3 +46,230 @@ Neither instrument changes a graph vote.
    practical buffer length. Set trial parameters after
    checking the local cases. No claim of a physical speed
    or of a finite limiting speed from this example.
+
+## A finite pair with a chance of permanent silence
+
+Prepare a [strip](../u002/strip.md) with a source hub
+having at least 240 other runs on each side in the order
+of faces. Make the next hub on the right the receiver.
+The two sites share a link. The source alone has the bit.
+With probability **greater than 99.9%**, the sites stay
+adjacent forever and this receiver never gets the bit
+by selected-edge transmission. The probability of the
+joint event tends to one as the smaller depth tends to
+infinity. This is a conservative bound for deliberately
+prepared starts. It gives no estimate for a shallow pair.
+
+### Where a message can travel
+
+Walk the perimeter of the polygon from one ear to the
+other, on each of its two sides. Successive hubs lie on
+opposite sides. Their common link has two incident faces.
+The selected links of a split and both candidate directions
+from an erased site use only perimeter links. Thus a
+signal starting in the interior must reach an ear to
+change sides. We will keep even the outermost carriers
+away from the ears. We also keep both old hubs internal.
+
+Between two consecutive hubs **on one side** the perimeter
+passes around one hub on the other side. Call this a gap.
+Its $K$ links correspond to one run of length $K$.
+There are $K-1$ intermediate degree-three sites. There
+is one split per link and one erasure per intermediate
+site. Use independent unit exponential waits per vote
+to compute order. The shortest wait picks a uniform
+vote, and unaffected votes can keep their residual waits
+by the exponential survival formula. The order is exactly
+the model's. There is no explosion. At size $n$ the total
+rate is at most $2n$. Up to any finite size cutoff the
+expected stopped size at auxiliary time $t$ is at most
+$n_0 e^{2t}$ by integrating this rate bound. The chance
+of hitting the cutoff by $t$ tends to zero. Within a
+bounded size the waiting rates are bounded too. The
+auxiliary variable is absent from the graph rule and
+the clock reading.
+
+Until a boundary hub of the gap reaches an end, start
+a message on the first hub with the remainder uninformed.
+It fills a prefix. With $z>0$ links from the last carrier
+to the other hub, the first split in the uninformed
+part sends to the next site. Splits further ahead add
+one link. The $z-1$ uninformed intermediate sites can
+each be erased. If the last carrier is intermediate,
+its erasure advances the signal to the next site with
+probability one half. With the other choice the distance
+is unchanged. Hence the increase rate is $z-1$ and the
+decrease rate lies between $z$ and $z+1/2$. Other moves
+leave $z$ unchanged. In particular the intervening hub
+does not get the bit. There is no bypass through a diagonal
+under this instrument.
+
+### A bound on crossing many gaps
+
+Take a fixed list of $g$ successive gaps already present
+when an interval of analysis begins. Run independent
+copies of their local votes with permanent bounding
+hubs, even if an end later reaches the list. This is a
+coupling. On histories where the gaps stay internal, the
+moves are identical. Never condition the independent
+copies on the behavior of the ends. In this auxiliary
+calculation a hub receiving a bit activates the following
+gap immediately. Thus the entry time $t$ of a gap depends
+on earlier gaps alone. It does not depend on its own
+length history. All initial lengths can be arbitrary
+positive integers.
+
+At entry the length dominates the process from one.
+Indeed, $K-1$ has birth rate $K$ and death rate $K-1$,
+so extra initial individuals can evolve with independent
+unit birth and death rates. From one the distribution at
+$t$ is geometric on positive integers, with mean $a=1+t$
+and second moment $2a^2-a$. The masses
+$t^{k-1}/(1+t)^k$ satisfy the forward equations by
+[the derivative calculation](../u001/strip_core.md#a-local-distribution-without-an-extra-physical-time).
+They sum to one. Iterating the equations in integral
+form includes all paths with bounded numbers of jumps.
+Nonexplosion gives uniqueness by increasing this bound.
+
+For a crossing time $D$ after entry, possibly infinite,
+the following estimate is uniform in all earlier gaps.
+
+$$
+\mathbb E\left[\frac1{a+D}\,\middle|\,t,\text{ earlier gaps}\right]
+\le \frac{5}{6a}.
+$$
+
+To see this let $s$ denote time since entry, $y=a+s$,
+$w=y+z$, and use $H=1/y-1/w$. It vanishes at arrival.
+Write $L$ for the sum over jump rates times the change
+of $H$. Until arrival the worst downward rate gives
+
+$$
+-(\partial_s+L)H
+\le \frac1{y^2}-\frac1{w^2}
+ +\frac{z+1/2}{w(w-1)}-\frac{z-1}{w(w+1)}
+\le \frac{2}{y^2}.
+$$
+
+The last comparison reduces to
+$y^2(w^2/2+(2z-1/2)w+1)\le w^2(w^2-1)$.
+Use $1\le w/2$, $y(w/2+2z)\le w^2$ and $yw\le w^2-1$.
+Integrate conditional changes up to arrival or a finite
+horizon, first stopping also at bounded size and then
+removing the size cutoff. The conditional increment per
+unit time is the displayed derivative plus the sum over
+one-jump changes, since multiple jumps have second-order
+probability at bounded rates. $H$ is bounded by $1/y$.
+Its residual tends to zero. Consequently
+
+$$
+\frac1a\,\mathbb E\frac K{a+K}
+\le 2\,\mathbb E\left(\frac1a-\frac1{a+D}\right).
+$$
+
+The fraction increases in $K$. For the geometric lower
+comparison its mean is at least $1/3$. Multiply the
+pointwise inequality
+$9a^2 K/(a+K)\ge 6aK-K(a+K)$ by $a+K$ to obtain
+$K(2a-K)^2\ge0$, then use the two moments above.
+This proves the estimate. By iteration, the time $T_g$
+from the start to cross all $g$ gaps satisfies
+
+$$
+\Pr(T_g\le u)\le(1+u)(5/6)^g .
+$$
+
+If one crossing never finishes, set all later times
+to infinity and their reciprocal contributions to zero.
+
+### Keeping the ends out of reach
+
+The first attempted argument gave each successive gap
+the age of the entire experiment. That fails for gaps
+born later at the ends. Use separate intervals and only
+gaps present at the beginning of each interval.
+
+Bound all carriers on the source side between two hubs
+on that side, initially both the sender. Give both
+bounds the bit for an upper comparison. Suppose at
+least $M$ runs extend outward beyond each, and choose
+$g$ with $2g+1<M$. Work for $32M$ auxiliary units.
+Let $d$ be the number of runs outward from one bound.
+Stop at that horizon or when either $d$ first reaches
+$2g$. The $g$ outward gaps on each side use $2g$ runs
+each, counting every other run as a gap and the next
+one as its terminal hub. These are buffered until the
+stop. The reference processes above apply throughout.
+
+At either end let $F=5d-I$ where $I$ indicates a
+singleton outermost run. With $r=19/20$, the relative
+rate of change of $r^F$, summed over its votes, is at
+most either of the following two bounds according to
+the end type.
+
+- At a singleton it is $r^5+r^{-5}+2r-4$.
+- At a longer run it is at most $r^4+2/r-3$.
+  A newly added run is a singleton. Only length two
+  can become a singleton in a single shortening. At
+  most two votes do that.
+
+Both are below $-1/32$. Hence the stopped expected
+$e^{s/32}r^F$ cannot increase, by the same integration
+of one-step changes. This quantity is bounded on the
+stopped interval. Its initial value is at most $r^{5M-1}$.
+On a stop caused by this end it is at least $r^{10g}$.
+At the horizon if $d<2M+2g$ it is also at least
+$r^{10g}$ because $e r^{10}>1$. Thus the risk charged
+to this end is at most $r^{5M-1-10g}$.
+
+If neither end fails and neither virtual message crosses
+its $g$ gaps, all carriers remain on the original side.
+The source and its neighbor remain internal. Enlarge
+the two bounds outward by those $g$ gaps. Each now
+has at least $2M$ runs beyond it. Restart the comparison
+with fresh waits conditional on this entire history.
+During each interval the probability of any failure
+is at most
+
+$$
+2\left[r^{5M-1-10g}+(1+32M)(5/6)^g\right].
+$$
+
+Start at $M=240$, $g=100$ and double both each time.
+Each term at least halves. Summing gives
+$4[r^{199}+7681(5/6)^{100}]<0.001$. Starting later
+in this same sequence gives a vanishing bound. The
+horizons cover all future orderings except a null
+event. By [clock renewal](face_clock.md) readings still
+advance without limit. The time used in this proof
+is unnecessary to state the result.
+
+### Broadcast changes the answer
+
+As long as both hubs are internal, each of the two
+faces along their common link has one independent
+boundary subdivision vote involving both sites. A
+broadcast on either sends the bit. Nominate a separate
+boundary vote for each tick. Until exposure or delivery,
+a race between those three votes favors the tick with
+probability at most $1/3$ including the possibility
+of earlier exposure or other delivery as failures of
+silence. Sum over the silent waiting steps and iterate.
+The **joint** probability of silence and continued
+protection through tick $j$ is at most $3^{-j}$.
+Conditional on permanent protection, eventual delivery
+therefore has probability one. The selected-edge result
+does not survive a change in what a participant observes.
+
+### Checks frozen before longer words
+
+[Direct construction](check_strip_relay.py) through
+length seven passed on 204 adjacent internal pairs
+and 35,800 choices of direction and carrier update
+across all tested frontiers. [V-017](../../verification/Universe/Relay.lean)
+checks the scalar end comparisons, cleared derivative
+inequality, moment minorant, decay comparison and numerical
+example bound. The graph coupling, conditional expectations,
+integration and infinite sequence of intervals are written.
+Use exact integers for the census and both carrier choices
+for every ambiguous outcome. Reserve lengths 8–10.

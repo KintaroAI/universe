@@ -320,6 +320,13 @@ surely in the prepared strip.
 L-070 predicts large local degree fluctuations even when
 the hub identities remain and old distances barely change.
 
+L-071 bounds the chance of crossing many successive
+gaps on one side of a buffered strip.
+
+L-072 gives permanent silence with high probability
+between prepared neighbors. Broadcasting to all sites
+in the same change restores contact under protection.
+
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)
 start from extra assumptions. The gravity profile, a value of the speed

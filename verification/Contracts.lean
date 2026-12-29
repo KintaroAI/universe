@@ -336,3 +336,30 @@ example (l r : Nat) (a b : Rat) (left : a ≤ 1) (right : b ≤ 1)
 open Universe.Core in
 example (k : Rat) : k*(k+1)+(k-1)*(k-1) = (2*k-1)*k+1 :=
   Core.run_length k
+
+open Universe.Relay in
+example (c : Rat) (rate : c ≤ 1/32) :
+    r^5 + 1/r^5 + 2*r + c ≤ 4 ∧
+    r^4 + 2/r + c ≤ 3 ∧ (2:Rat)*r^10 ≥ 1 :=
+  Relay.ends c rate
+
+open Universe.Relay in
+example (y z w : Rat) (Y : 1 ≤ y) (Z : 1 ≤ z) (W : w = y+z) :
+    y^2*(w^2/2+(2*z-1/2)*w+1) ≤ w^2*(w^2-1) :=
+  Relay.discount y z w Y Z W
+
+open Universe.Relay in
+example (a k : Rat) (K : 0 ≤ k) :
+    (6*a*k-k*(a+k))*(a+k) ≤ 9*a^2*k :=
+  Relay.initial a k K
+
+open Universe.Relay in
+example (a b x y : Rat) (A : 0 ≤ a) (B : 0 ≤ b)
+    (X : x ≤ r^200) (Y : y ≤ (5/6)^100) :
+    a*x+2*b*y ≤ (a+b)/2 :=
+  Relay.decay a b x y A B X Y
+
+open Universe.Relay in
+example (p : Rat) (risk : p ≤ 4*(r^199+7681*(5/6)^100)) :
+    p < 1/1000 :=
+  Relay.example_bound p risk

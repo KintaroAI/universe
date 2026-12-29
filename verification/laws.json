@@ -1,5 +1,6 @@
 {
   "assumptions": {
+    "broadcast": "A diagnostic bit passes among every participant including the common neighbor and all neighbors of an erased site.",
     "loops": "Binary link sums vanish on triangles. Identify assignments agreeing on all closed walks. Carry old distinctions only when every intermediate move is consistent.",
     "strip": "Start at a bare triangle and retain both boundary actions under face protection. Observe a prospectively chosen boundary subdivision.",
     "faces": "A distinct change is allowed exactly when every common neighbor on the subdivided edge is the shared site on the smaller graph.",
@@ -518,6 +519,21 @@
       "assumes": ["graph", "inverse", "strip", "faces", "distinct", "uncapped"],
       "uses": ["L-061", "L-069"],
       "scope": "Reference distribution and a probability coupling, not a bound on the change in moments under exposure. Tested with an end clock separate from the interior."
+    },
+    "L-071": {
+      "status": "Formal",
+      "source": "experiments/u005/strip_relay.md",
+      "assumes": ["graph", "inverse", "strip", "faces", "distinct", "uncapped", "relay"],
+      "uses": ["L-069", "L-070"],
+      "scope": "The scalar inequalities for discount, moments, end drift, decay and the final probability comparison. The gap coupling and waiting-time argument are written.",
+      "proofs": ["Universe.Relay.ends", "Universe.Relay.discount", "Universe.Relay.initial", "Universe.Relay.decay", "Universe.Relay.example_bound"]
+    },
+    "L-072": {
+      "status": "Derived",
+      "source": "experiments/u005/strip_relay.md",
+      "assumes": ["graph", "inverse", "strip", "faces", "distinct", "uncapped", "relay", "broadcast"],
+      "uses": ["L-062", "L-071"],
+      "scope": "Prepared finite strip with opposite-side hubs. Selected-edge nonreceipt and all-participant broadcast are separate passive comparisons."
     }
   }
 }
