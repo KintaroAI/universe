@@ -184,9 +184,11 @@ Inputs list direct assumptions and earlier results used. They are review depende
 | [L-174](../experiments/u007/polarization.md) | Derived | Linear metric tides and ideal round-trip light. Does not model detector control or calibration. Long-wavelength reduction requires small transit phases. | L-144, L-145, mirror-wave |
 | [L-175](../experiments/u007/event.md) | Numerical | One known event and 115 overlapping comparison times. Detector calibration, sky, phase choice, noise and glitch treatment limit inference. The registered two-band threshold failed. | L-174, gw-event |
 | [L-176](../experiments/u007/track.md) | Numerical | Same event as L-175, new statistic. Overlapping windows and segments. Identifies excess raw power, insufficient for the registered scalar decision. | L-174, gw-track |
+| [L-177](../experiments/u007/correlation.md) | Numerical | Post hoc test design on the same event, fixed before this calculation. Full-track decision only. Limited sensitivity at early times and for distinguishing alternative polarizations. | L-176, conditional-gw |
 
 ## Assumptions
 
+- **conditional-gw** — Use event pixels retained by the tested response as a common reference for residual correlations, with orthogonal projections before time selection. Gain stresses are fixed complex detector constants.
 - **gw-track** — Same cleaned event release and known optical sky, per-detector spectral whitening followed by projection and summed power in the specified leading inspiral time-frequency windows.
 - **gw-event** — Cleaned GWOSC GW170817 H1/L1/V1 strain version 2 at 4096 Hz. Fixed optical sky, fixed common propagation speed and frozen antenna geometry. Same linear chirp filter and time search in each data segment.
 - **mirror-wave** — Weak plane wave of the single scalar with speed c_s on a flat background. Test mirrors and rays follow the same metric. Equal arms and ideal differential readout.

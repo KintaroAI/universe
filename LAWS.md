@@ -1767,6 +1767,14 @@ Livingston seconds. On the full track the scalar
 residual power was below 13 of 115 controls. Wrong
 delay inputs could reverse the decision.
 
+## L-177 · Conditional correlation in the detector network
+
+[Full-track projection](experiments/u007/correlation.md)
+left a scalar residual correlation of 9.65 against
+control maximum 5.21. The tensor value was 2.18
+against 3.96. All 64 gain corners kept the scalar
+excess. The early time cut missed the criterion.
+
 ## Mechanisms ruled out under stated assumptions
 
 - **Expansion is fixed by the event counts.** The [paired replay](experiments/u001/locations.md)

@@ -2323,3 +2323,16 @@ as high. Deliberately wrong detector timing would
 have passed. Keep the physical delays. Test
 [correlations with the allowed part](experiments/u007/correlation.md)
 once and return to the field model.
+
+## 2026-12-29 UTC · U-007a.05 · Conditional network correlation
+
+[Correlating the allowed component with the residual](experiments/u007/correlation.md)
+gave scalar score 9.65 against a maximum of 5.21
+across 115 controls. The tensor residual was ordinary.
+All 64 constant gain corners retained the scalar
+excess. The reverse control and the early cut did
+not pass. This follow-up uses the same event after
+two failed decisions. It is evidence for a mismatch
+on the full track with limited early sensitivity.
+End the event study. Return to [the field response
+to current](experiments/u004/current_response.md).

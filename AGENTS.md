@@ -64,11 +64,11 @@ distinguish a property of the simulator from a physical observation.
 
 ## Current step
 
-**U-007a.05 · Correlation after projection.**
-[Check residual correlations](experiments/u007/correlation.md)
-with the existing event protocol, then return to
-the source model and current response. Keep
-[U-002b.09](experiments/u002/competition.md)
+**U-004d.01 · A response to the momentum of the emitter.**
+[Determine the needed strength and sign](experiments/u004/current_response.md)
+and test stability and causality. Then ask if one
+causal response can also explain polarization.
+Keep [U-002b.09](experiments/u002/competition.md)
 pending. [Inverse plan](RESEARCH_PLAN.md#inverse-problem--a-proton-as-input).
 
 ## What we know
@@ -729,6 +729,10 @@ exceeded all control values. Preserve the failure.
 L-176 The phase-free energy test found the
 event but failed to reject the scalar response.
 Wrong timing could reverse that result.
+
+L-177 A follow-up correlation test found a high
+scalar residual on the full event, with a null
+early result. End these tests on the same data.
 
 We have yet to establish three-dimensional space or recover a physical
 law from the rules. The [hourglass and clock calculations](docs/derivations.md)
